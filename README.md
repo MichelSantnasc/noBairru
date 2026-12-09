@@ -1,4 +1,4 @@
-# NexoCidade
+# noBairru
 
 Acompanhe o caminhão de lixo e receba um alerta quando ele estiver perto da
 sua casa. PWA (app instalável no celular, sem Play Store), feito para usar

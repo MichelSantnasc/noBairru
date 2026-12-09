@@ -1,7 +1,7 @@
-// NexoCidade — service worker mínimo (PWA).
+// noBairru — service worker mínimo (PWA).
 // Só guarda em cache os arquivos do próprio app (mesma origem).
 // Mapa real (Leaflet/OpenStreetMap) e rota OSRM continuam vindo da internet.
-const CACHE = 'nexocidade-v1';
+const CACHE = 'nobairru-v1';
 const CORE = ['./index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
