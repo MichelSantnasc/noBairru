@@ -305,6 +305,15 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .source-txt b{font-size:12px;letter-spacing:.07em;display:block}
 .source-txt span{font-size:12.5px;color:var(--ink-muted);line-height:1.45;display:block;margin-top:1px}
 .live-line{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-muted);margin-top:9px;position:relative;z-index:1;word-break:break-all;line-height:1.5}
+/* ——— Pinos do mapa real: casa e desenho do caminhão ——— */
+.nb-map-pin{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.nb-map-pin-label{font-size:11px;font-weight:800;line-height:1.2;background:#fff;color:#0A1F16;padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(10,31,22,.22);white-space:nowrap}
+.nb-map-pin-badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#2563EB;border:3px solid #fff;box-shadow:0 8px 18px rgba(10,31,22,.30);color:#fff}
+.nb-map-pin-badge svg{width:23px;height:23px}
+.nb-map-pin--truck .nb-map-pin-badge{width:52px;height:52px;background:#FF8A00;animation:truckPinPulse 1.8s ease-in-out infinite}
+.nb-map-pin--truck .nb-map-pin-badge svg{width:28px;height:28px}
+.nb-map-pin--truck .nb-map-pin-label{background:#FF8A00;color:#1A1200}
+@keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 0 rgba(255,138,0,.45)}50%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 9px rgba(255,138,0,0)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -408,7 +417,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
             <p id="geoMsg" style="margin:12px 0 0;display:none"></p>
           </div>
           <div id="realMap" style="display:none" role="img" aria-label="Mapa real das ruas ao redor da sua casa"></div>
-          <p class="real-note" id="realNote" style="display:none">Mapa real das suas ruas. Os pinos são a sua casa e a garagem e o círculo é o seu raio de alerta. Quando o motorista está enviando o GPS, a posição ao vivo dele aparece aqui e vale mais que a simulação; sem sinal ao vivo, vale a simulação — o selo no card de rastreio mostra qual dos dois está valendo.</p>
+          <p class="real-note" id="realNote" style="display:none">Mapa real das suas ruas. O pino azul é a sua casa e o círculo é o seu raio de alerta. A garagem não é marcada no mapa — ela aparece só como aviso de status no card de rastreio (“Na garagem” / “saiu da garagem”). Quando o motorista está enviando o GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo dele e vale mais que a simulação; sem sinal ao vivo, vale a simulação — o selo no card de rastreio mostra qual dos dois está valendo.</p>
         </div>
         <div class="sim-wrap" id="simWrap">
           <svg viewBox="0 0 800 520" role="img" aria-label="Mapa desenhado do bairro com ruas, sua casa, o caminhão e o círculo do raio de alerta">
@@ -693,7 +702,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       <ul class="roadmap">
         <li class="next">
           <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <div><span class="st">Parcial — já dá para testar</span><b>Mapa real das suas ruas</b><p>Ele aparece ao tocar em “Mapa real” e ativar a localização: suas ruas de verdade, sua casa, a garagem e o raio de alerta. Com o motorista enviando GPS, a posição ao vivo aparece neste mapa; sem ela, o trajeto é simulado.</p></div>
+          <div><span class="st">Parcial — já dá para testar</span><b>Mapa real das suas ruas</b><p>Ele aparece ao tocar em “Mapa real” e ativar a localização: suas ruas de verdade, sua casa e o raio de alerta — sem marcador de garagem e sem rota desenhada a partir dela. Com o motorista enviando GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo; sem ela, o trajeto é simulado.</p></div>
         </li>
         <li class="done">
           <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -1183,36 +1192,35 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     for(var i=0;i<=48;i++){ var a=(i/48)*Math.PI*2; pts.push([lng+lngR*Math.cos(a), lat+latR*Math.sin(a)]); }
     return pts;
   }
+  function realMapMarker(place){
+    if(place && place.kind==='truck'){
+      return '<div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div>';
+    }
+    return '<div class="nb-map-pin nb-map-pin--home"><span class="nb-map-pin-label">Sua casa</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span></div>';
+  }
   function mountRealMap(){
     if(!window.MapHelpers) return;
     if(!state.geo && !(live.active && liveFresh())) return;
     var el=$('realMap');
     if(realHandle){ try{ realHandle.destroy(); }catch(e){} realHandle=null; el.innerHTML=''; }
     if(!state.geo){
-      /* Sem a localização do morador, o mapa real centra na posição ao vivo do caminhão */
-      var onlyTruck={label:'Caminhão (GPS ao vivo)', lat:live.lat, lng:live.lng};
-      realHandle = MapHelpers.mountMap(el, { places:[onlyTruck], center:{lat:live.lat, lng:live.lng}, zoom:15, baseStyle:'light' }, function(){ realHandle=null; });
+      /* Sem a localização do morador, o mapa real centra no desenho do caminhão com o GPS ao vivo.
+         Sem marcador de garagem e sem rota saindo dela — a garagem é só aviso de status no card. */
+      var onlyTruck={label:'Caminhão', kind:'truck', lat:live.lat, lng:live.lng};
+      realHandle = MapHelpers.mountMap(el, { places:[onlyTruck], marker:realMapMarker, center:{lat:live.lat, lng:live.lng}, zoom:15, baseStyle:'light' }, function(){ realHandle=null; });
       return;
     }
-    var home={label:'Sua casa', lat:state.geo.lat, lng:state.geo.lng};
-    var gar={label:'Garagem', lat:state.geo.lat-0.0108, lng:state.geo.lng-0.0135};
-    var mid1={lat:(home.lat+gar.lat)/2+0.004, lng:(home.lng+gar.lng)/2-0.004};
-    var mid2={lat:home.lat+0.005, lng:home.lng+0.006};
-    var mid3={lat:home.lat-0.004, lng:home.lng+0.009};
-    var route={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[gar.lng,gar.lat],[mid1.lng,mid1.lat],[home.lng,home.lat],[mid2.lng,mid2.lat],[mid3.lng,mid3.lat]]}}]};
+    var home={label:'Sua casa', kind:'home', lat:state.geo.lat, lng:state.geo.lng};
     var circ={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circleCoords(home.lat,home.lng,state.radius)]}}]};
     var overlays=[
       {id:'nx-radius', data:circ, layers:[
         {id:'nx-radius-fill', type:'fill', source:'nx-radius', paint:{'fill-color':'#2563EB','fill-opacity':0.14}},
         {id:'nx-radius-line', type:'line', source:'nx-radius', paint:{'line-color':'#2563EB','line-width':2}}
-      ]},
-      {id:'nx-route', data:route, layers:[
-        {id:'nx-route-line', type:'line', source:'nx-route', layout:{'line-cap':'round','line-join':'round'}, paint:{'line-color':'#07875E','line-width':5,'line-opacity':0.9}}
       ]}
     ];
-    var places=[gar,home];
-    if(live.active && liveFresh()) places.push({label:'Caminhão (GPS ao vivo)', lat:live.lat, lng:live.lng});
-    realHandle = MapHelpers.mountMap(el, { places:places, overlays:overlays, center:{lat:home.lat,lng:home.lng}, zoom:14, baseStyle:'light' }, function(){
+    var places=[home];
+    if(live.active && liveFresh()) places.push({label:'Caminhão', kind:'truck', lat:live.lat, lng:live.lng});
+    realHandle = MapHelpers.mountMap(el, { places:places, marker:realMapMarker, overlays:overlays, center:{lat:home.lat,lng:home.lng}, zoom:14, baseStyle:'light' }, function(){
       realHandle=null;
       $('realMap').style.display='none'; $('realNote').style.display='none';
       $('geoCta').classList.add('show');
