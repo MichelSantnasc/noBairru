@@ -250,6 +250,54 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .tab-btn.active .tab-label{display:inline}
 .tab-btn .tb-badge{min-width:19px;height:19px;border-radius:999px;background:var(--amber);color:#1A1200;font-size:10.5px;font-weight:800;display:none;place-items:center;padding:0 5px}
 .tab-btn .tb-badge.show{display:grid}
+/* ——— Topo de dashboard (só PC / tela grande) ——— */
+.dash-top{display:none}
+@media(min-width:1024px){
+  body{background:#0B1610;background-image:radial-gradient(900px 480px at 85% -80px, rgba(46,211,154,.16), transparent 60%),linear-gradient(180deg,#0E1D15,#0B1610)}
+  .wrap{max-width:1400px;padding:0 30px 46px}
+  .app-head{padding:24px 2px 18px}
+  .app-head .who b{color:#F2F8F3}
+  .app-head .who span{color:#9DBFA9}
+  .icon-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#F2F8F3;box-shadow:none}
+  .badge{border-color:#0E1D15}
+  .dash-top{display:block;padding:4px 2px 26px}
+  .dash-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:6px;width:fit-content;max-width:100%}
+  .dash-pill{border:0;background:transparent;color:#C4D8CB;border-radius:999px;padding:0 16px;min-height:40px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+  .dash-pill:hover{color:#fff}
+  .dash-pill.is-active{background:#2ED39A;color:#06130C;box-shadow:0 6px 16px rgba(46,211,154,.35)}
+  .dash-nav-spacer{width:8px;flex-shrink:0}
+  .dash-pill.ghost{border:1px solid rgba(255,255,255,.18)}
+  .dash-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:28px;flex-wrap:wrap}
+  .dash-title{margin:0;font-size:42px;letter-spacing:-.03em;color:#F5FAF6;line-height:1.05}
+  .dash-sub{margin:9px 0 0;color:#9DBFA9;font-size:15px;font-weight:600;line-height:1.5}
+  .dash-sub b{color:#DCEEDF}
+  .dash-cta{border:0;background:#F5FAF6;color:#0B1F16;border-radius:999px;padding:0 22px;min-height:48px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .dash-cta:hover{background:#2ED39A}
+  .dash-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+  .dash-stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:16px 18px;min-width:0}
+  .dash-stat>span{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8FAE99;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dash-stat b{font-size:23px;letter-spacing:-.02em;color:#F5FAF6;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dash-progress{height:8px;border-radius:999px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:11px}
+  #dashProgressFill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),#2ED39A);border-radius:999px;transition:width .45s ease}
+  .alert-banner{margin-bottom:16px}
+  .screen.active{background:#F7F9F7;border-radius:30px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  #screen-rota.active{display:grid;grid-template-columns:minmax(360px,430px) 1fr;grid-template-areas:"track map" "how map" "quick map";gap:16px;align-items:start}
+  #screen-rota .track-card{grid-area:track;position:static;width:auto;max-width:none}
+  #screen-rota .map-card{grid-area:map;margin-top:0;position:relative}
+  #screen-rota .accordion{grid-area:how;margin-top:0;align-self:start}
+  #screen-rota .how-steps{grid-template-columns:1fr}
+  #screen-rota .quick-grid{grid-area:quick;margin-top:0;grid-template-columns:repeat(2,1fr);align-content:start}
+  .map-mode{justify-content:flex-end;padding:14px 14px 0}
+  .map-mode button{flex:0 0 210px}
+  .map-body{padding:14px}
+  #realMap{height:600px}
+  .map-legend{position:absolute;right:28px;bottom:28px;z-index:5;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:9px 15px;box-shadow:var(--shadow-sm)}
+  .tabbar{display:none}
+}
+@media(min-width:1024px) and (prefers-color-scheme:dark){
+  .screen.active{background:#132219}
+  .map-legend{background:rgba(14,28,19,.94)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -268,6 +316,35 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       <span class="badge" id="bellBadge">0</span>
     </button>
   </header>
+
+  <!-- Topo de dashboard — só aparece no PC / tela grande -->
+  <div class="dash-top">
+    <nav class="dash-nav" aria-label="Serviços do NexoCidade">
+      <button class="dash-pill is-active" data-goto="rota">Rota do Lixo</button>
+      <button class="dash-pill" data-goto="gas">Gás e Água</button>
+      <button class="dash-pill" data-goto="prestadores">Prestadores</button>
+      <button class="dash-pill" data-goto="prefeitura">Prefeitura</button>
+      <button class="dash-pill" data-goto="saneamento">Saneamento</button>
+      <button class="dash-pill" data-goto="urbanos">Serviços Urbanos</button>
+      <span class="dash-nav-spacer" aria-hidden="true"></span>
+      <button class="dash-pill ghost" data-goto="casa">Minha Casa</button>
+      <button class="dash-pill ghost" data-goto="alertas">Alertas</button>
+      <button class="dash-pill ghost" data-goto="app">Instalar App</button>
+    </nav>
+    <div class="dash-title-row">
+      <div>
+        <h1 class="dash-title">Coleta de lixo</h1>
+        <p class="dash-sub"><b id="dashAddr">Rua das Flores, 248 • Centro</b> — o caminhão, a distância e o alerta de proximidade em um painel só.</p>
+      </div>
+      <button class="dash-cta" data-goto="motorista">Modo motorista</button>
+    </div>
+    <div class="dash-summary" aria-label="Resumo da coleta de hoje">
+      <div class="dash-stat"><span>Status da coleta</span><b id="dashStatus">Na garagem</b></div>
+      <div class="dash-stat"><span>Distância até sua casa</span><b id="dashDist">—</b></div>
+      <div class="dash-stat"><span>Chega em</span><b id="dashEta">—</b></div>
+      <div class="dash-stat"><span>Raio de alerta • <span id="dashRadius">400 m</span></span><b>Progresso da rota</b><div class="dash-progress" aria-hidden="true"><div id="dashProgressFill"></div></div></div>
+    </div>
+  </div>
 
   <div class="alert-banner" id="alertBanner" role="status">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
@@ -670,6 +747,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       b.classList.toggle('active', on);
       if(on && b.scrollIntoView) b.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
     });
+    document.querySelectorAll('.dash-pill[data-goto]').forEach(function(p){ p.classList.toggle('is-active', p.getAttribute('data-goto')===name); });
     if(name==='alertas'){ unread = 0; renderBadges(); }
     window.scrollTo({top:0, behavior:'smooth'});
   }
@@ -791,6 +869,11 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       setStatus('','Rota concluída');
       if(!state.milestones.done){ state.milestones.done=true; addNotif('flag','Rota concluída','A coleta de hoje foi finalizada em todo o bairro.'); }
     }
+    var dStatus=$('dashStatus'), dDist=$('dashDist'), dEta=$('dashEta'), dFill=$('dashProgressFill');
+    if(dStatus) dStatus.textContent=statusText.textContent;
+    if(dDist) dDist.textContent=distVal.textContent;
+    if(dEta) dEta.textContent=etaVal.textContent;
+    if(dFill) dFill.style.width=progressFill.style.width;
   }
 
   function loop(ts){
@@ -839,6 +922,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   function applyRadius(){
     state.radius=parseInt(radiusRange.value,10);
     radiusVal.textContent=state.radius+' m da sua casa';
+    var dr=$('dashRadius'); if(dr) dr.textContent=state.radius+' m';
     var rPx=state.radius/PX_TO_M;
     $('homeRadius').setAttribute('r',rPx);
     $('homeRadiusRing').setAttribute('r',rPx);
@@ -852,6 +936,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     var hood=$('hood').value.trim();
     $('homeLabel').textContent='SUA CASA'+(num?' • nº '+num:'');
     $('headAddr').textContent=street+(num?', '+num:'')+(hood?' • '+hood:'');
+    var da=$('dashAddr'); if(da) da.textContent=street+(num?', '+num:'')+(hood?' • '+hood:'');
     var t=$('homeToast');
     t.textContent='Endereço salvo: '+street+(num?', '+num:'')+(hood?' — '+hood:'')+' ✓';
     t.classList.add('show');
