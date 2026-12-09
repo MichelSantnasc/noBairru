@@ -98,28 +98,21 @@ button{min-height:44px}
 
 /* ——— Mapa ——— */
 .map-card{margin-top:14px}
-.map-mode{display:flex;gap:8px;padding:12px 12px 0}
-.map-mode button{flex:1;border:1.5px solid var(--line);background:var(--surface2);color:var(--text);border-radius:999px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:44px;padding:0 10px}
-.map-mode button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media(prefers-color-scheme:dark){.map-mode button.active{background:var(--primary);border-color:var(--primary);color:#06130C}}
 .map-body{padding:12px}
-.sim-wrap{background:#DCE8D6;border-radius:16px;overflow:hidden;position:relative}
-@media(prefers-color-scheme:dark){.sim-wrap{background:#16261E}}
-.sim-wrap svg{width:100%;height:auto;display:block}
-.sim-wrap text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-.street-lbl{paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:3px;stroke-linejoin:round}
-#truck .truck-halo{transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
-@keyframes halo{0%{transform:scale(.65);opacity:.55}70%{transform:scale(1.45);opacity:0}100%{transform:scale(1.45);opacity:0}}
-.map-card.is-near #homeRadius{animation:radiusPulse 1.1s ease-in-out infinite}
-@keyframes radiusPulse{0%,100%{opacity:.10}50%{opacity:.28}}
-.real-wrap{display:none}
-.real-wrap.show{display:block}
+.map-card.is-near #realMap{animation:radiusPulse 1.1s ease-in-out infinite}
+@keyframes radiusPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}50%{box-shadow:0 0 0 5px rgba(37,99,235,.28)}}
 #realMap{height:380px;border-radius:16px;overflow:hidden;background:var(--surface2)}
 .real-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:9px 2px 0;line-height:1.5}
-.geo-cta{display:none;text-align:center;padding:26px 18px;background:var(--surface2);border:1.5px dashed var(--line);border-radius:16px}
-.geo-cta.show{display:block}
-.geo-cta b{font-size:15.5px;display:block;margin-bottom:5px}
-.geo-cta p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.map-stage{position:relative}
+.map-stage.locked #realMap{pointer-events:none}
+.map-lock{display:none;position:absolute;inset:0;z-index:6;align-items:flex-end;justify-content:center;padding:14px;background:linear-gradient(180deg,rgba(10,25,17,.05) 42%,rgba(10,25,17,.34));border-radius:16px;touch-action:pan-y}
+.map-lock.show{display:flex}
+.map-lock-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;text-align:center;width:100%;max-width:460px}
+.map-lock-box b{font-size:15.5px;display:block;margin-bottom:5px}
+.map-lock-box p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.map-lock-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+@media(max-width:480px){.map-lock-btns{grid-template-columns:1fr}}
+.map-lock-btns .btn{width:100%}
 .map-legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 14px 13px;font-size:12.5px;font-weight:700;color:var(--muted)}
 .legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
 
@@ -181,9 +174,6 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .btn-ghost:disabled{opacity:.5;cursor:default}
 .btn-dark{background:var(--ink);color:#fff;width:100%}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.speeds{display:flex;gap:8px;margin-top:8px}
-.speeds button{flex:1;border:1.5px solid var(--line);background:var(--surface2);border-radius:10px;font-weight:800;cursor:pointer;color:var(--text);min-height:44px}
-.speeds button.active{background:var(--text);color:var(--surface);border-color:var(--text)}
 .toast{display:none;background:var(--text);color:var(--surface);padding:12px 14px;border-radius:12px;font-size:14px;font-weight:600;margin-top:12px}
 .toast.show{display:block}
 .coords{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:12px;display:none;word-break:break-all}
@@ -301,8 +291,6 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   #screen-rota .accordion{grid-area:how;margin-top:0;align-self:start}
   #screen-rota .how-steps{grid-template-columns:1fr}
   #screen-rota .quick-grid{grid-area:quick;margin-top:0;grid-template-columns:repeat(2,1fr);align-content:start}
-  .map-mode{justify-content:flex-end;padding:14px 14px 0}
-  .map-mode button{flex:0 0 210px}
   .map-body{padding:14px}
   #realMap{height:600px}
   .map-legend{position:absolute;right:28px;bottom:28px;z-index:5;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:9px 15px;box-shadow:var(--shadow-sm)}
@@ -312,7 +300,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   .screen.active{background:#132219}
   .map-legend{background:rgba(14,28,19,.94)}
 }
-/* ——— Selo AO VIVO / SIMULADO ——— */
+/* ——— Selo de fonte do GPS (ao vivo / aguardando) ——— */
 .source-pill{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);position:relative;z-index:1}
 .source-pill .source-dot{width:10px;height:10px;border-radius:50%;background:var(--amber);flex-shrink:0;margin-top:4px}
 .source-pill.live .source-dot{background:#2ED39A;box-shadow:0 0 0 4px rgba(46,211,154,.22);animation:pulse 1.6s infinite}
@@ -328,19 +316,49 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .nb-map-pin--truck .nb-map-pin-badge svg{width:28px;height:28px}
 .nb-map-pin--truck .nb-map-pin-label{background:#FF8A00;color:#1A1200}
 @keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 0 rgba(255,138,0,.45)}50%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 9px rgba(255,138,0,0)}}
+/* ——— Tela de acesso (login por perfil) ——— */
+body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .alert-banner{display:none!important}
+.login-hero{padding:26px 2px 6px;text-align:center}
+.login-hero .login-mark{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 12px 26px rgba(7,135,94,.35)}
+.login-hero .login-mark svg{width:32px;height:32px}
+.login-hero h1{margin:0;font-size:27px;letter-spacing:-.02em}
+.login-hero p{margin:7px auto 0;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:420px}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.role-opt{border:1.5px solid var(--line);background:var(--surface2);border-radius:16px;padding:14px 12px;cursor:pointer;text-align:left;color:var(--text);display:flex;flex-direction:column;gap:7px;min-height:104px}
+.role-opt .r-ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary-dark)}
+.role-opt.driver .r-ic{background:var(--amber-soft);color:#8A5A00}
+@media(prefers-color-scheme:dark){.role-opt .r-ic{color:var(--primary)}.role-opt.driver .r-ic{color:var(--amber)}}
+.role-opt .r-ic svg{width:20px;height:20px}
+.role-opt b{font-size:15px}
+.role-opt span{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.4}
+.role-opt.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 1px var(--primary)}
+.role-opt.driver.active{border-color:var(--amber);background:var(--amber-soft);box-shadow:0 0 0 1px var(--amber)}
+.login-err{display:none;color:#B3261E;font-size:13px;font-weight:700;margin-top:10px}
+.login-err.show{display:block}
+.login-note{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.5;margin:12px 0 0;text-align:center}
+.role-chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary-dark);vertical-align:2px;margin-left:7px}
+.role-chip.driver{background:var(--amber-soft);color:#8A5A00}
+@media(prefers-color-scheme:dark){.role-chip{color:var(--primary)}.role-chip.driver{color:var(--amber)}}
+.logout-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:0 14px;min-height:44px;font-weight:800;font-size:13px;cursor:pointer;flex-shrink:0;box-shadow:var(--shadow-sm)}
+.session-line{display:flex;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:13.5px}
+.session-line .s-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0}
+.session-line.driver .s-av{background:linear-gradient(135deg,#FF9F1C,var(--amber));color:#1A1200}
+.session-line b{display:block;font-size:14px}
+.session-line span{color:var(--muted);font-weight:600;font-size:12.5px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="locked">
 <div class="wrap">
 
   <!-- Cabeçalho -->
   <header class="app-head">
-    <div class="avatar" aria-hidden="true">M</div>
+    <div class="avatar" id="headAvatar" aria-hidden="true">?</div>
     <div class="who">
-      <b id="greeting">Olá, Michel</b>
+      <b><span id="greeting">Olá</span><span class="role-chip" id="roleChip" style="display:none"></span></b>
       <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="headAddr">Rua das Flores, 248 • Centro</span></span>
     </div>
+    <button class="logout-btn" id="logoutBtn">Sair</button>
     <button class="icon-btn" id="bellBtn" aria-label="Ver alertas">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
       <span class="badge" id="bellBadge">0</span>
@@ -382,16 +400,50 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     <button class="btn btn-ghost" id="dismissAlert" style="background:#fff;color:#0F241B;border:0;min-height:44px">Entendi</button>
   </div>
 
+  <!-- ══════════ TELA: ACESSO (LOGIN) ══════════ -->
+  <main class="screen active" id="screen-login">
+    <div class="login-hero">
+      <span class="login-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+      <h1>Entrar no noBairru</h1>
+      <p>Escolha como você usa o app: morador acompanhando a coleta, ou motorista enviando a posição do caminhão.</p>
+    </div>
+    <section class="card panel" style="margin-top:16px">
+      <label style="margin-top:0">Eu sou</label>
+      <div class="role-grid" role="radiogroup" aria-label="Tipo de acesso">
+        <button type="button" class="role-opt resident active" id="roleMorador" role="radio" aria-checked="true">
+          <span class="r-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>
+          <b>Morador</b>
+          <span>Acompanho o caminhão e recebo o alerta quando ele chega perto da minha casa.</span>
+        </button>
+        <button type="button" class="role-opt driver" id="roleMotorista" role="radio" aria-checked="false">
+          <span class="r-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M3.5 16.5l2.8-1M20.5 16.5l-2.8-1"/></svg></span>
+          <b>Motorista</b>
+          <span>Aviso a saída da garagem e envio o GPS do caminhão durante a rota.</span>
+        </button>
+      </div>
+      <label for="loginName">Seu nome</label>
+      <input type="text" id="loginName" autocomplete="name" placeholder="Ex.: Michel">
+      <div id="driverFields" style="display:none">
+        <label for="loginTruck">Caminhão</label>
+        <input type="text" id="loginTruck" value="NB-LIXO-01" placeholder="Ex.: NB-LIXO-01">
+        <p class="field-hint">É o caminhão que você dirige nesta rota. O código aparece no rastreio dos moradores.</p>
+      </div>
+      <p class="login-err" id="loginErr">Digite seu nome para entrar.</p>
+      <button class="btn btn-primary" id="loginBtn" style="margin-top:14px">Entrar</button>
+      <p class="login-note">O acesso vale neste aparelho, durante esta visita — toque em “Sair” para trocar de perfil. As contas com senha entram numa próxima etapa.</p>
+    </section>
+  </main>
+
   <!-- ══════════ TELA: ROTA DO LIXO ══════════ -->
-  <main class="screen active" id="screen-rota">
+  <main class="screen" id="screen-rota">
     <section class="track-card" aria-label="Rastreio da coleta de lixo">
       <div class="track-top">
-        <div class="track-code">#NB-LIXO-01<small>Coleta de lixo • hoje</small></div>
+        <div class="track-code"><span id="trackCode">#NB-LIXO-01</span><small>Coleta de lixo • hoje</small></div>
         <span class="chip" id="statusChip"><span class="dot"></span><span id="statusText">Na garagem</span></span>
       </div>
-      <div class="source-pill sim" id="sourcePill" role="status">
+      <div class="source-pill" id="sourcePill" role="status">
         <span class="source-dot" aria-hidden="true"></span>
-        <div class="source-txt"><b id="sourceTitle">SIMULADO</b><span id="sourceDesc">Sem posição ao vivo agora — o caminhão segue a rota de simulação.</span></div>
+        <div class="source-txt"><b id="sourceTitle">AGUARDANDO O MOTORISTA</b><span id="sourceDesc">O caminhão aparece aqui quando o motorista avisar a saída e enviar o GPS.</span></div>
       </div>
       <div class="live-line" id="liveLine" style="display:none"></div>
       <div class="track-loc">
@@ -415,84 +467,31 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     </section>
 
     <section class="card map-card" id="mapCard" aria-label="Mapa">
-      <div class="map-mode" role="tablist" aria-label="Tipo de mapa">
-        <button id="modeReal" role="tab" aria-selected="false">Mapa real</button>
-        <button id="modeSim" class="active" role="tab" aria-selected="true">Simulação do bairro</button>
-      </div>
       <div class="map-body">
         <div class="real-wrap" id="realWrap">
-          <div class="geo-cta" id="geoCta">
-            <b>Mapa real do seu bairro</b>
-            <p>Ative a localização do celular para ver as ruas de verdade ao redor da sua casa, com o raio de alerta desenhado sobre o mapa.</p>
-            <button class="btn btn-primary" id="geoBtn" style="width:auto;padding:0 22px">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
-              Usar minha localização
-            </button>
-            <p id="geoMsg" style="margin:12px 0 0;display:none"></p>
+          <div class="map-stage locked" id="mapStage">
+            <div id="realMap" role="img" aria-label="Mapa real — prévia sem interação até ativar a localização ou informar o endereço"></div>
+            <div class="map-lock show" id="mapLock">
+              <div class="map-lock-box">
+                <b>Mapa real do seu bairro — prévia</b>
+                <p>O mapa já está aqui, mas ainda não dá para mover nem dar zoom. Ative a localização ou informe seu endereço para liberar o mapa com a sua casa, o raio de alerta e o caminhão.</p>
+                <div class="map-lock-btns">
+                  <button class="btn btn-primary" id="geoBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+                    Usar minha localização
+                  </button>
+                  <button class="btn btn-ghost" id="addrBtn">Digitar meu endereço</button>
+                </div>
+                <p id="geoMsg" style="margin:12px 0 0;display:none"></p>
+              </div>
+            </div>
           </div>
-          <div id="realMap" style="display:none" role="img" aria-label="Mapa real das ruas ao redor da sua casa"></div>
-          <p class="real-note" id="realNote" style="display:none">Mapa real das suas ruas. O pino azul é a sua casa e o círculo é o seu raio de alerta. A garagem não é marcada no mapa — ela aparece só como aviso de status no card de rastreio (“Na garagem” / “saiu da garagem”). Quando o motorista está enviando o GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo dele e vale mais que a simulação; sem sinal ao vivo, vale a simulação — o selo no card de rastreio mostra qual dos dois está valendo.</p>
-        </div>
-        <div class="sim-wrap" id="simWrap">
-          <svg viewBox="0 0 800 520" role="img" aria-label="Mapa desenhado do bairro com ruas, sua casa, o caminhão e o círculo do raio de alerta">
-            <defs>
-              <path id="routeGeom" d="M 72 458 C 68 410, 79 372, 70 332 C 62 296, 79 242, 72 198 C 112 188, 176 203, 238 192 C 246 150, 234 112, 242 72 C 302 62, 402 79, 483 68 C 493 110, 477 152, 488 192 C 542 185, 600 203, 648 193 C 659 242, 641 286, 652 328 C 600 339, 540 321, 488 332 C 480 376, 493 416, 484 453 C 542 464, 600 447, 652 456"/>
-            </defs>
-            <rect x="0" y="0" width="800" height="520" fill="#DCE8D4"/>
-            <path d="M 585 -10 C 640 28, 690 18, 745 52 C 770 68, 795 66, 810 58 L 810 -10 Z" fill="#B9DDF0"/>
-            <path d="M 600 2 C 650 34, 700 26, 752 58" fill="none" stroke="#8FC3E4" stroke-width="3" opacity=".7"/>
-            <g fill="#EDF2E4" stroke="#C9D6BC" stroke-width="1.2">
-              <path d="M14 14 L150 10 L148 118 L16 122 Z"/><path d="M172 12 L312 8 L318 118 L174 120 Z"/><path d="M342 10 L462 14 L458 50 L340 54 Z"/>
-              <path d="M14 142 L52 144 L54 176 L18 180 Z"/><path d="M96 142 L220 146 L218 176 L94 174 Z"/><path d="M264 92 L306 94 L308 176 L262 178 Z"/>
-              <path d="M516 92 L560 90 L566 176 L514 178 Z"/><path d="M676 92 L786 88 L788 176 L678 178 Z"/>
-              <path d="M14 216 L52 214 L54 312 L16 316 Z"/><path d="M96 216 L306 212 L310 250 L98 254 Z"/><path d="M96 282 L306 284 L308 314 L94 312 Z"/>
-              <path d="M342 216 L462 214 L464 312 L340 314 Z"/><path d="M676 216 L788 214 L786 312 L674 314 Z"/>
-              <path d="M14 342 L52 340 L50 486 L14 490 Z"/><path d="M96 354 L218 350 L222 486 L98 488 Z"/><path d="M264 354 L462 350 L460 392 L266 396 Z"/>
-              <path d="M264 420 L460 424 L462 488 L268 486 Z"/>
-              <path d="M516 356 L560 352 L566 434 L512 438 Z"/><path d="M676 354 L786 350 L788 486 L678 488 Z"/>
-            </g>
-            <g opacity=".92">
-              <g fill="#E8B4A0"><rect x="30" y="28" width="26" height="18" rx="2"/><rect x="92" y="26" width="24" height="17" rx="2" transform="rotate(3 104 34)"/><rect x="188" y="28" width="26" height="18" rx="2"/><rect x="252" y="30" width="22" height="16" rx="2"/><rect x="356" y="24" width="24" height="16" rx="2"/><rect x="30" y="66" width="24" height="17" rx="2"/><rect x="96" y="68" width="26" height="18" rx="2"/><rect x="196" y="66" width="23" height="16" rx="2"/><rect x="690" y="106" width="25" height="17" rx="2"/><rect x="742" y="108" width="24" height="16" rx="2"/><rect x="108" y="228" width="25" height="17" rx="2"/><rect x="168" y="226" width="24" height="16" rx="2"/><rect x="238" y="228" width="23" height="16" rx="2"/><rect x="690" y="228" width="26" height="18" rx="2"/><rect x="742" y="230" width="23" height="16" rx="2"/><rect x="110" y="368" width="24" height="17" rx="2"/><rect x="168" y="370" width="25" height="16" rx="2"/><rect x="282" y="434" width="24" height="16" rx="2"/><rect x="342" y="436" width="25" height="17" rx="2"/><rect x="692" y="368" width="24" height="16" rx="2"/><rect x="742" y="368" width="25" height="17" rx="2"/><rect x="692" y="428" width="25" height="17" rx="2"/></g>
-              <g fill="#CBD8E2"><rect x="62" y="28" width="22" height="15" rx="2"/><rect x="224" y="28" width="22" height="15" rx="2" transform="rotate(-3 235 35)"/><rect x="282" y="66" width="22" height="15" rx="2"/><rect x="30" y="88" width="22" height="15" rx="2"/><rect x="128" y="88" width="22" height="15" rx="2"/><rect x="700" y="132" width="22" height="15" rx="2"/><rect x="140" y="228" width="22" height="15" rx="2"/><rect x="356" y="228" width="24" height="16" rx="2"/><rect x="410" y="228" width="22" height="15" rx="2"/><rect x="720" y="258" width="22" height="15" rx="2"/><rect x="138" y="368" width="22" height="15" rx="2"/><rect x="282" y="366" width="22" height="15" rx="2"/><rect x="398" y="366" width="22" height="15" rx="2"/><rect x="312" y="434" width="22" height="15" rx="2"/><rect x="404" y="436" width="22" height="15" rx="2"/><rect x="722" y="398" width="22" height="15" rx="2"/></g>
-              <g fill="#D9C7A7"><rect x="188" y="88" width="22" height="15" rx="2"/><rect x="252" y="88" width="22" height="15" rx="2"/><rect x="108" y="288" width="22" height="15" rx="2"/><rect x="196" y="288" width="22" height="15" rx="2"/><rect x="356" y="282" width="22" height="15" rx="2"/><rect x="410" y="282" width="22" height="15" rx="2"/><rect x="168" y="428" width="22" height="15" rx="2"/><rect x="110" y="428" width="22" height="15" rx="2"/><rect x="742" y="428" width="22" height="15" rx="2"/></g>
-            </g>
-            <path d="M342 92 C 390 82, 438 90, 462 108 C 470 140, 458 172, 430 180 C 392 188, 352 180, 340 152 C 332 128, 334 104, 342 92 Z" fill="#9CCB8E"/>
-            <path d="M352 136 C 380 124, 420 124, 452 138 M402 94 C 398 122, 400 152, 404 178" stroke="#E7DDBE" stroke-width="7" fill="none" stroke-linecap="round"/>
-            <g fill="#5FA463"><circle cx="362" cy="108" r="11"/><circle cx="382" cy="100" r="8"/><circle cx="438" cy="106" r="10"/><circle cx="356" cy="162" r="9"/><circle cx="444" cy="164" r="11"/><circle cx="420" cy="168" r="7"/><circle cx="368" cy="132" r="6"/><circle cx="436" cy="134" r="6"/></g>
-            <text x="402" y="142" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2F5D33" class="street-lbl">Praça Central</text>
-            <g fill="none" stroke-linecap="round">
-              <g stroke="#C3CFB6" stroke-width="17"><path d="M0 132 C 200 124, 420 140, 800 128"/><path d="M0 268 C 250 258, 550 276, 800 262"/><path d="M0 398 C 200 388, 520 406, 800 392"/><path d="M156 0 C 148 160, 166 350, 152 520"/><path d="M328 0 C 318 180, 340 340, 322 520"/><path d="M578 0 C 570 90, 584 150, 576 210"/><path d="M718 216 C 710 320, 730 420, 714 520"/></g>
-              <g stroke="#FFFFFF" stroke-width="12"><path d="M0 132 C 200 124, 420 140, 800 128"/><path d="M0 268 C 250 258, 550 276, 800 262"/><path d="M0 398 C 200 388, 520 406, 800 392"/><path d="M156 0 C 148 160, 166 350, 152 520"/><path d="M328 0 C 318 180, 340 340, 322 520"/><path d="M578 0 C 570 90, 584 150, 576 210"/><path d="M718 216 C 710 320, 730 420, 714 520"/></g>
-              <g stroke="#D8DECF" stroke-width="1.6" stroke-dasharray="7 7"><path d="M0 132 C 200 124, 420 140, 800 128"/><path d="M0 268 C 250 258, 550 276, 800 262"/><path d="M156 0 C 148 160, 166 350, 152 520"/><path d="M328 0 C 318 180, 340 340, 322 520"/></g>
-            </g>
-            <use href="#routeGeom" fill="none" stroke="#A9B99B" stroke-width="29" stroke-linecap="round"/>
-            <use href="#routeGeom" fill="none" stroke="#FFFFFF" stroke-width="23" stroke-linecap="round"/>
-            <use href="#routeGeom" fill="none" stroke="#D8DECF" stroke-width="1.8" stroke-dasharray="9 9"/>
-            <g fill="#5A6B62" font-weight="700">
-              <text x="52" y="300" font-size="11.5" transform="rotate(-88 52 300)" class="street-lbl">Av. Central</text>
-              <text x="150" y="182" font-size="11.5" class="street-lbl">Rua das Acácias</text>
-              <text x="318" y="58" font-size="11.5" class="street-lbl">Av. das Palmeiras</text>
-              <text x="520" y="180" font-size="11.5" fill="#1D4ED8" class="street-lbl">Rua das Flores • sua rua</text>
-              <text x="522" y="352" font-size="11.5" class="street-lbl">Rua do Comércio</text>
-              <text x="352" y="472" font-size="11.5" class="street-lbl">Rua São José</text>
-            </g>
-            <path id="routeDone" d="M 72 458 C 68 410, 79 372, 70 332 C 62 296, 79 242, 72 198 C 112 188, 176 203, 238 192 C 246 150, 234 112, 242 72 C 302 62, 402 79, 483 68 C 493 110, 477 152, 488 192 C 542 185, 600 203, 648 193 C 659 242, 641 286, 652 328 C 600 339, 540 321, 488 332 C 480 376, 493 416, 484 453 C 542 464, 600 447, 652 456" fill="none" stroke="#FF9F1C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-            <circle id="homeRadius" cx="648" cy="193" r="133" fill="#2563EB" opacity="0.12"/>
-            <circle id="homeRadiusRing" cx="648" cy="193" r="133" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
-            <g transform="translate(72,458)"><circle r="17" fill="#0F241B" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="12" fill="#fff" font-weight="800">G</text><text x="24" y="4" font-size="10.5" font-weight="800" fill="#0F241B" class="street-lbl">GARAGEM</text></g>
-            <g transform="translate(648,193)"><circle r="21" fill="#2563EB" stroke="#fff" stroke-width="3.5"/><text y="6" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">⌂</text><text y="-30" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF" class="street-lbl" id="homeLabel">SUA CASA • nº 248</text></g>
-            <g id="truck" transform="translate(72,458)">
-              <circle class="truck-halo" r="28" fill="#FF9F1C" opacity=".35"/>
-              <circle r="23" fill="#FF9F1C" stroke="white" stroke-width="4"/>
-              <text y="6" text-anchor="middle" font-size="12" fill="#fff" font-weight="800">NB</text>
-            </g>
-          </svg>
+          <p class="real-note" id="realNote" style="display:none">Mapa real das suas ruas. O pino azul é a sua casa e o círculo é o seu raio de alerta. A garagem não é marcada no mapa — ela aparece só como aviso de status no card de rastreio (“Na garagem” / “saiu da garagem”). Quando o motorista está enviando o GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo dele.</p>
         </div>
       </div>
       <div class="map-legend">
         <span><i class="legend-dot" style="background:#FF9F1C"></i>Caminhão</span>
         <span><i class="legend-dot" style="background:#2563EB"></i>Sua casa + raio</span>
-        <span><i class="legend-dot" style="background:#0F241B"></i>Garagem</span>
       </div>
     </section>
 
@@ -505,7 +504,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       <div class="accordion-body">
         <div class="how-steps">
           <div class="how-step"><span class="n">1</span><b>Motorista avisa a saída</b><p>Ao sair da garagem, ele toca em “Avisar saída” e a coleta do dia começa para todo o bairro.</p></div>
-          <div class="how-step"><span class="n">2</span><b>Você acompanha no mapa</b><p>A posição do caminhão anda pelas ruas, com distância e tempo estimado até a sua casa.</p></div>
+          <div class="how-step"><span class="n">2</span><b>Você acompanha no mapa</b><p>A posição ao vivo do caminhão anda pelo mapa real das suas ruas, com distância e tempo estimado até a sua casa.</p></div>
           <div class="how-step"><span class="n">3</span><b>Alerta ao entrar no seu raio</b><p>Quando ele entra no raio que você definiu, o aviso aparece na hora — sem precisar ficar olhando o mapa.</p></div>
           <div class="how-step"><span class="n">4</span><b>Lixo pra fora, sem perder a coleta</b><p>Você coloca o lixo para fora só na hora certa e recebe a confirmação quando a coleta passa na sua rua.</p></div>
         </div>
@@ -522,36 +521,35 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 
   <!-- ══════════ TELA: MOTORISTA ══════════ -->
   <main class="screen" id="screen-motorista">
-    <h2 class="screen-title">Modo motorista</h2>
-    <p class="screen-sub">Estes são os controles de quem dirige o caminhão. No app em produção, eles ficam só no celular do motorista — aqui você usa para testar a rota.</p>
+    <h2 class="screen-title">Área do motorista</h2>
+    <p class="screen-sub">Os controles de quem dirige o caminhão: avisar a saída, enviar o GPS durante a rota e encerrar no fim da coleta.</p>
+    <div class="session-line driver" id="driverSessionLine" style="display:none">
+      <span class="s-av" id="driverAvatar">?</span>
+      <div><b id="driverNameLine">Motorista</b><span id="driverTruckLine">Caminhão NB-LIXO-01</span></div>
+    </div>
     <section class="card panel" style="margin-top:0">
       <span class="who driver">Motorista</span>
       <h3>Controle da rota</h3>
-      <p class="desc">Ao tocar em “Avisar saída”, todos os moradores do bairro passam a acompanhar o caminhão.</p>
+      <p class="desc">Ao tocar em “Avisar saída”, este celular começa a enviar o GPS e todos os moradores do bairro passam a acompanhar o caminhão no mapa real.</p>
       <button class="btn-start" id="startBtn" style="margin-top:10px;border:0;cursor:pointer;font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
         Avisar saída da garagem
       </button>
-      <div class="btn-row">
-        <button class="btn btn-ghost" id="pauseBtn" disabled>Pausar</button>
-        <button class="btn btn-ghost" id="resetBtn">Reiniciar</button>
-      </div>
-      <label>Velocidade da simulação</label>
-      <div class="speeds"><button data-speed="1" class="active">1×</button><button data-speed="2.2">2×</button><button data-speed="4">4× rápido</button></div>
+      <button class="btn btn-ghost" id="resetBtn" style="width:100%;margin-top:10px" disabled>Encerrar rota — voltar à garagem</button>
       <div class="toast" id="driverToast"></div>
     </section>
     <section class="card panel">
       <span class="who driver">GPS real • Firebase</span>
       <h3>Envio da posição ao vivo</h3>
-      <p class="desc">Ao tocar em “Avisar saída”, este celular pede a sua localização e passa a enviar a posição para o Firebase (Realtime Database) a cada poucos segundos. O app dos moradores ouve essa posição e move o caminhão com ela. Se o GPS for negado ou falhar, nada é enviado e a simulação continua como reserva.</p>
+      <p class="desc">Ao tocar em “Avisar saída”, este celular pede a sua localização e passa a enviar a posição para o Firebase (Realtime Database) a cada poucos segundos. O app dos moradores ouve essa posição e move o desenho do caminhão no mapa real. Se o GPS for negado ou falhar, nada é enviado e os moradores continuam vendo o caminhão na garagem.</p>
       <div class="coords show" id="gpsBox">Status: parado — nenhum envio ativo.<br>Firebase: <span id="fbState">conectando…</span></div>
       <button class="btn btn-ghost" id="stopGpsBtn" style="margin-top:12px" disabled>Parar envio de GPS</button>
       <div class="toast" id="gpsToast"></div>
     </section>
     <section class="card panel">
-      <span class="who driver">Passo 1 do GPS real — ligado</span>
+      <span class="who driver">GPS real — ligado</span>
       <h3>Como funciona agora</h3>
-      <p class="desc">O Firebase já está ligado ao noBairru. Com posição ao vivo, a tela do morador mostra o selo “AO VIVO” e usa o GPS real do motorista; sem posição ao vivo — ou com o sinal parado há mais de 45 segundos — ela volta para a simulação e mostra o selo “SIMULADO”. Para testar de verdade, use dois aparelhos: um no modo motorista enviando o GPS e outro como morador acompanhando.</p>
+      <p class="desc">O Firebase já está ligado ao noBairru. Com posição ao vivo (sinal de menos de 45 segundos), a tela do morador mostra o selo “AO VIVO” e o caminhão anda no mapa real com o GPS deste celular. Sem posição ao vivo, o morador vê o caminhão na garagem ou aguardando o sinal. Para testar de verdade, use dois aparelhos: um entrou como motorista enviando o GPS e outro como morador acompanhando.</p>
     </section>
   </main>
 
@@ -559,6 +557,10 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   <main class="screen" id="screen-casa">
     <h2 class="screen-title">Minha casa</h2>
     <p class="screen-sub">É para este endereço que o alerta de proximidade vale. Ajuste o raio: quando o caminhão entrar nele, você é avisado.</p>
+    <div class="session-line" id="residentSessionLine" style="display:none">
+      <span class="s-av" id="residentAvatar">?</span>
+      <div><b id="residentNameLine">Morador</b><span>Morador • alertas valem para o endereço abaixo</span></div>
+    </div>
     <section class="card panel" style="margin-top:0">
       <span class="who">Morador</span>
       <h3>Endereço e alerta</h3>
@@ -721,9 +723,9 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       <h3 style="margin:0 0 4px;font-size:16.5px">O caminho até o app de verdade</h3>
       <p class="desc" style="margin:0 0 6px;color:var(--muted);font-size:13.5px;line-height:1.55">O que já funciona e o que entra em cada próxima etapa — sem pular passos.</p>
       <ul class="roadmap">
-        <li class="next">
+        <li class="done">
           <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <div><span class="st">Parcial — já dá para testar</span><b>Mapa real das suas ruas</b><p>Ele aparece ao tocar em “Mapa real” e ativar a localização: suas ruas de verdade, sua casa e o raio de alerta — sem marcador de garagem e sem rota desenhada a partir dela. Com o motorista enviando GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo; sem ela, o trajeto é simulado.</p></div>
+          <div><span class="st">Funcionando</span><b>Mapa real das suas ruas</b><p>É o único mapa do app agora — a simulação de bairro saiu. Ele fica sempre visível como prévia, sem mover nem dar zoom; ao ativar a localização ou informar o endereço, o mapa libera a interação com suas ruas de verdade, sua casa e o raio de alerta — sem marcador de garagem e sem rota desenhada a partir dela. Com o motorista enviando GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo.</p></div>
         </li>
         <li class="done">
           <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -731,11 +733,11 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
         </li>
         <li class="done">
           <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div><span class="st">Funcionando</span><b>Alerta de proximidade</b><p>O aviso dispara sozinho quando o caminhão entra no raio que você definiu — por enquanto, na rota simulada.</p></div>
+          <div><span class="st">Funcionando</span><b>Alerta de proximidade</b><p>O aviso dispara sozinho quando o caminhão entra no raio que você definiu — calculado com o GPS ao vivo do motorista e a localização da sua casa.</p></div>
         </li>
         <li class="next">
           <span class="rm-ic">4</span>
-          <div><span class="st">Passo 1 ligado — em teste</span><b>GPS real do motorista</b><p>O Firebase está conectado: ao avisar a saída, o celular do motorista envia a posição ao Realtime Database e o app do morador ouve e move o caminhão com ela. Sem posição ao vivo, a simulação continua como reserva — e a tela sempre mostra qual dos dois está valendo.</p></div>
+          <div><span class="st">Passo 1 ligado — em teste</span><b>GPS real do motorista</b><p>O Firebase está conectado: ao avisar a saída, o celular do motorista envia a posição ao Realtime Database e o app do morador ouve e move o caminhão com ela no mapa real. Sem posição ao vivo, a tela do morador mostra o caminhão na garagem ou aguardando o sinal.</p></div>
         </li>
         <li>
           <span class="rm-ic">5</span>
@@ -743,7 +745,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
         </li>
         <li>
           <span class="rm-ic">6</span>
-          <div><span class="st">Depois</span><b>Contas e endereços salvos</b><p>Morador e motorista com login, e o endereço guardado para não digitar de novo a cada visita.</p></div>
+          <div><span class="st">Parcial — nesta sessão</span><b>Contas de morador e motorista</b><p>As telas de acesso já existem: morador e motorista entram com o nome (e o caminhão, no caso do motorista) e cada um cai direto na sua tela — morador no rastreio e em Minha Casa, motorista nos controles da rota. Falta a etapa do servidor para a conta com senha e o endereço ficarem salvos entre visitas.</p></div>
         </li>
       </ul>
     </section>
@@ -802,6 +804,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     });
     document.querySelectorAll('.dash-pill[data-goto]').forEach(function(p){ p.classList.toggle('is-active', p.getAttribute('data-goto')===name); });
     if(name==='alertas'){ unread = 0; renderBadges(); }
+    if(name==='rota') refreshMapVisibility(); /* remonta o mapa já com a tela visível, para a prévia/interativo sair no tamanho certo */
     window.scrollTo({top:0, behavior:'smooth'});
   }
   tabBtns.forEach(function(b){ b.addEventListener('click', function(){ switchScreen(b.getAttribute('data-screen')); }); });
@@ -814,21 +817,76 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     });
   }
 
-  /* Saudação por horário */
-  var h = new Date().getHours();
-  $('greeting').textContent = (h<12 ? 'Bom dia' : h<18 ? 'Boa tarde' : 'Boa noite') + ', Michel';
+  /* ───────── Acesso (login por perfil, nesta sessão) ───────── */
+  var session = { role:null, name:'', truck:'NB-LIXO-01' };
+  var loginRole = 'morador';
+  function greetingPrefix(){
+    var hh = new Date().getHours();
+    return hh<12 ? 'Bom dia' : hh<18 ? 'Boa tarde' : 'Boa noite';
+  }
+  function setLoginRole(role){
+    loginRole = role;
+    var m=$('roleMorador'), d=$('roleMotorista');
+    m.classList.toggle('active', role==='morador');
+    m.setAttribute('aria-checked', role==='morador');
+    d.classList.toggle('active', role==='motorista');
+    d.setAttribute('aria-checked', role==='motorista');
+    $('driverFields').style.display = role==='motorista' ? '' : 'none';
+    $('loginErr').classList.remove('show');
+  }
+  $('roleMorador').addEventListener('click', function(){ setLoginRole('morador'); });
+  $('roleMotorista').addEventListener('click', function(){ setLoginRole('motorista'); });
+  function applySessionUI(){
+    var first = session.name ? session.name.trim().split(' ')[0] : '';
+    $('greeting').textContent = greetingPrefix() + (first ? ', ' + first : '');
+    $('headAvatar').textContent = session.name ? session.name.trim().charAt(0).toUpperCase() : '?';
+    var chipEl=$('roleChip');
+    chipEl.style.display='';
+    chipEl.textContent = session.role==='motorista' ? 'Motorista' : 'Morador';
+    chipEl.classList.toggle('driver', session.role==='motorista');
+    if(session.role==='motorista'){
+      $('driverSessionLine').style.display='';
+      $('driverAvatar').textContent = session.name.trim().charAt(0).toUpperCase();
+      $('driverNameLine').textContent = session.name;
+      $('driverTruckLine').textContent = 'Caminhão ' + session.truck + ' • rota de coleta de hoje';
+      $('trackCode').textContent = '#' + session.truck;
+    }
+    if(session.role==='morador'){
+      $('residentSessionLine').style.display='';
+      $('residentAvatar').textContent = session.name.trim().charAt(0).toUpperCase();
+      $('residentNameLine').textContent = session.name;
+    }
+  }
+  $('loginBtn').addEventListener('click', function(){
+    var name = $('loginName').value.trim();
+    if(!name){ $('loginErr').classList.add('show'); $('loginName').focus(); return; }
+    session.role = loginRole;
+    session.name = name;
+    if(loginRole==='motorista'){
+      var t = $('loginTruck').value.trim().toUpperCase();
+      session.truck = t || 'NB-LIXO-01';
+    }
+    document.body.classList.remove('locked');
+    applySessionUI();
+    addNotif(session.role==='motorista' ? 'truck' : 'home',
+      'Olá, ' + name.split(' ')[0] + '!',
+      session.role==='motorista'
+        ? 'Você entrou como motorista do caminhão ' + session.truck + '. Toque em “Avisar saída da garagem” para começar a rota.'
+        : 'Você entrou como morador. O mapa já aparece como prévia — ative a localização ou informe seu endereço para liberar o mapa e acompanhar o caminhão.');
+    switchScreen(session.role==='motorista' ? 'motorista' : 'rota');
+  });
+  $('loginName').addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); $('loginBtn').click(); } });
+  $('logoutBtn').addEventListener('click', function(){
+    if(driver.sending) stopDriverGps(true);
+    session.role=null; session.name='';
+    document.body.classList.add('locked');
+    switchScreen('login');
+  });
 
-  /* ───────── Simulação da rota (mapa desenhado) ───────── */
-  var path = $('routeGeom'), donePath = $('routeDone'), truck = $('truck');
-  var total = path.getTotalLength();
-  donePath.style.strokeDasharray = total;
-  donePath.style.strokeDashoffset = total;
-  var HOME = {x:648, y:193};
-  var PX_TO_M = 3;
-  var state = { playing:false, distAlong:0, speed:1, radius:400, alerted:false, passed:false, milestones:{}, lastUpdateSec:-1, geo:null, homeFromGps:false };
-  var lastTs = null;
+  /* ───────── Estado do rastreio (só GPS real — sem simulação) ───────── */
+  var state = { radius:400, alerted:false, passed:false, wasNear:false, routeSeen:false, geo:null, homeFromGps:false };
 
-  var startBtn=$('startBtn'), pauseBtn=$('pauseBtn'), resetBtn=$('resetBtn');
+  var startBtn=$('startBtn'), resetBtn=$('resetBtn');
   var startLabel = startBtn.childNodes[startBtn.childNodes.length-1];
   var distVal=$('distVal'), etaVal=$('etaVal'), updatedVal=$('updatedVal'), locText=$('locText');
   var chip=$('statusChip'), statusText=$('statusText'), banner=$('alertBanner');
@@ -875,17 +933,52 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     var pill=$('sourcePill'); if(!pill) return;
     var isLive = live.active && liveFresh();
     pill.classList.toggle('live', isLive);
-    pill.classList.toggle('sim', !isLive);
     if(isLive){
       $('sourceTitle').textContent='AO VIVO — GPS DO MOTORISTA';
-      $('sourceDesc').textContent='Posição real enviada pelo celular do motorista via Firebase. A simulação está de reserva.';
+      $('sourceDesc').textContent='Posição real enviada pelo celular do motorista via Firebase, andando no mapa real.';
+    } else if(!fbOk){
+      $('sourceTitle').textContent='SEM CONEXÃO COM O GPS';
+      $('sourceDesc').textContent='O Firebase não respondeu neste aparelho. Quando a conexão voltar, a posição ao vivo do motorista aparece aqui.';
+      $('liveLine').style.display='none';
+    } else if(live.status==='em_rota'){
+      $('sourceTitle').textContent='EM ROTA — AGUARDANDO GPS';
+      $('sourceDesc').textContent='O motorista avisou a saída, mas ainda não há posição recente (menos de 45 s). Assim que o GPS chegar, o caminhão aparece no mapa real.';
+      $('liveLine').style.display='none';
     } else {
-      $('sourceTitle').textContent='SIMULADO';
-      $('sourceDesc').textContent = fbOk
-        ? 'Sem posição ao vivo agora — mostrando a simulação. Quando o motorista enviar o GPS, esta tela troca sozinha para AO VIVO.'
-        : 'Firebase indisponível neste navegador — mostrando a simulação.';
+      $('sourceTitle').textContent='AGUARDANDO O MOTORISTA';
+      $('sourceDesc').textContent='O caminhão aparece aqui — e no mapa real — quando o motorista avisar a saída e enviar o GPS.';
       $('liveLine').style.display='none';
     }
+  }
+  function syncDash(){
+    var dStatus=$('dashStatus'), dDist=$('dashDist'), dEta=$('dashEta'), dFill=$('dashProgressFill');
+    if(dStatus) dStatus.textContent=statusText.textContent;
+    if(dDist) dDist.textContent=distVal.textContent;
+    if(dEta) dEta.textContent=etaVal.textContent;
+    if(dFill) dFill.style.width=progressFill.style.width;
+  }
+  function renderIdle(){
+    /* Sem posição ao vivo: nada anda no mapa — o card mostra a garagem ou a espera pelo sinal. */
+    mapCard.classList.remove('is-near');
+    trackProgress.classList.toggle('is-near', false);
+    $('liveLine').style.display='none';
+    distVal.textContent='—'; etaVal.textContent='—'; updatedVal.textContent='—';
+    progressFill.style.width='0%';
+    stepGarage.classList.toggle('active', true);
+    stepRoute.classList.toggle('active', live.status==='em_rota');
+    stepNear.classList.toggle('active', false);
+    stepDone.classList.toggle('active', state.passed);
+    if(state.passed){
+      locText.textContent='Sua rua — coleta feita';
+      setStatus('on','Coletado');
+    } else if(live.status==='em_rota'){
+      locText.textContent='Em rota — aguardando a posição GPS do motorista';
+      setStatus('on','Em rota • sem sinal GPS');
+    } else {
+      locText.textContent='Garagem municipal';
+      setStatus('','Na garagem');
+    }
+    syncDash();
   }
   function updateLiveCard(){
     if(live.lat==null || live.lng==null) return;
@@ -900,64 +993,82 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     ll.textContent='GPS '+live.lat.toFixed(5)+', '+live.lng.toFixed(5)+' • atualizado há '+ago+' s'+(state.geo ? '' : ' • ative sua localização (Minha Casa) para ver a distância até você');
     mapCard.classList.toggle('is-near', near);
     trackProgress.classList.toggle('is-near', near);
-    stepGarage.classList.toggle('active', false);
+    stepGarage.classList.toggle('active', true);
     stepRoute.classList.toggle('active', true);
     stepNear.classList.toggle('active', near || state.alerted);
-    stepDone.classList.toggle('active', false);
+    stepDone.classList.toggle('active', state.passed);
     progressFill.style.width = distM!=null
       ? Math.max(4, Math.min(96, Math.round((1-Math.min(distM,3000)/3000)*100)))+'%'
       : '50%';
     if(distM!=null){
       distVal.textContent=fmt(distM);
-      etaVal.textContent = distM<60 ? 'Agora' : '± '+Math.max(1, Math.round(distM/180))+' min';
+      etaVal.textContent = state.passed ? 'Já passou' : (distM<60 ? 'Agora' : '± '+Math.max(1, Math.round(distM/180))+' min');
     } else { distVal.textContent='—'; etaVal.textContent='—'; }
     var d=new Date(live.ts||Date.now());
     updatedVal.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    if(state.passed) locText.textContent='Sua rua — coleta feita';
     setStatus(near ? 'near' : 'on', near ? 'Perto de você' : 'Ao vivo • em rota');
     if(near && !state.alerted){
-      state.alerted=true; banner.classList.add('show');
+      state.alerted=true; state.wasNear=true; banner.classList.add('show');
       addNotif('bell','Caminhão perto de você (GPS ao vivo)','Ele entrou no raio de '+state.radius+' m do seu endereço. Coloque o lixo para fora.');
       if(navigator.vibrate) navigator.vibrate(180);
     }
-    var dStatus=$('dashStatus'), dDist=$('dashDist'), dEta=$('dashEta'), dFill=$('dashProgressFill');
-    if(dStatus) dStatus.textContent=statusText.textContent;
-    if(dDist) dDist.textContent=distVal.textContent;
-    if(dEta) dEta.textContent=etaVal.textContent;
-    if(dFill) dFill.style.width=progressFill.style.width;
-    if(mapMode==='real' && Date.now()-lastLiveMapMount>LIVE_STALE_MS){ lastLiveMapMount=Date.now(); mountRealMap(); }
+    if(near) state.wasNear=true;
+    if(state.wasNear && !state.passed && distM!=null && distM > state.radius*1.6 + 150){
+      state.passed=true; banner.classList.remove('show');
+      stepDone.classList.toggle('active', true);
+      addNotif('check','Coleta feita na sua rua','O caminhão entrou no seu raio e já seguiu a rota. Até a próxima coleta!');
+    }
+    syncDash();
+    if(Date.now()-lastLiveMapMount>LIVE_STALE_MS){ lastLiveMapMount=Date.now(); mountRealMap(); }
   }
   function activateLive(){
-    var first=!live.active;
     live.active=true;
-    state.playing=false; /* o GPS real assume; a simulação para */
     setSourceUI(); updateLiveCard();
-    if(first) addNotif('pin','Posição ao vivo recebida','O GPS real do motorista assumiu o acompanhamento. A simulação ficou de reserva.');
-    if(mapMode!=='real'){ lastLiveMapMount=Date.now(); setMapMode('real'); }
+    refreshMapVisibility();
   }
   function deactivateLive(notify){
-    if(!live.active) { setSourceUI(); return; }
+    if(!live.active) { setSourceUI(); renderIdle(); return; }
     live.active=false;
     setSourceUI();
-    if(notify) addNotif('bell','Sinal ao vivo perdido','Sem posição nova do motorista há mais de 45 s. Voltando para a simulação.');
-    update();
+    if(notify) addNotif('bell','Sinal ao vivo perdido','Sem posição nova do motorista há mais de 45 s. O caminhão volta a aparecer no mapa quando o GPS retornar.');
+    renderIdle();
+    refreshMapVisibility();
   }
+  var fbInitDone=false, routeActive=false;
   function onLiveData(v){
-    if(!v || v.status==='garagem' || !v.posicao || typeof v.posicao.lat!=='number' || typeof v.posicao.lng!=='number'){
+    var status = v ? (v.status || null) : null;
+    var hasPos = !!(v && v.posicao && typeof v.posicao.lat==='number' && typeof v.posicao.lng==='number');
+    if(status==='em_rota' && !routeActive){
+      routeActive=true;
+      if(fbInitDone){
+        state.alerted=false; state.passed=false; state.wasNear=false; banner.classList.remove('show');
+        addNotif('truck','Caminhão saiu da garagem','A coleta de hoje começou. Você será avisado quando ele estiver perto da sua casa.');
+      }
+    }
+    if(status!=='em_rota' && routeActive){
+      routeActive=false;
+      if(state.alerted && !state.passed) state.passed=true;
+      state.alerted=false; state.wasNear=false;
+    }
+    live.status=status;
+    if(!hasPos){
       var was=live.active;
-      live.lat=null; live.lng=null; live.ts=0; live.status=v ? v.status : null;
-      if(was) deactivateLive(false); else setSourceUI();
+      live.lat=null; live.lng=null; live.ts=0;
+      if(was) deactivateLive(false); else { setSourceUI(); renderIdle(); }
+      fbInitDone=true;
       return;
     }
     live.lat=v.posicao.lat; live.lng=v.posicao.lng;
     live.ts=v.posicao.atualizadoEm || v.atualizadoEm || 0;
-    live.status=v.status || 'em_rota';
     if(liveFresh()) activateLive();
     else if(live.active) deactivateLive(true);
-    else setSourceUI();
+    else { setSourceUI(); renderIdle(); }
+    fbInitDone=true;
   }
   function initFirebase(){
     if(!window.firebase || !window.firebase.database){
-      fbOk=false; setFbState('indisponível neste navegador — só simulação'); setSourceUI(); return;
+      fbOk=false; setFbState('indisponível neste navegador'); setSourceUI(); return;
     }
     try{
       var app = (window.firebase.apps && window.firebase.apps.length) ? window.firebase.apps[0] : window.firebase.initializeApp(firebaseConfig);
@@ -965,13 +1076,18 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       truckRef = fbDb.ref('caminhao/lixo01');
       fbOk=true; setFbState('conectado (projeto nobairru)');
       truckRef.on('value', function(snap){ onLiveData(snap.val()); }, function(){
-        fbOk=false; setFbState('erro de leitura — só simulação'); setSourceUI();
+        fbOk=false; setFbState('erro de leitura do GPS ao vivo'); setSourceUI();
       });
     }catch(e){
-      fbOk=false; setFbState('falhou ao conectar — só simulação'); setSourceUI();
+      fbOk=false; setFbState('falhou ao conectar'); setSourceUI();
     }
   }
   /* ——— Motorista: envio do GPS real ——— */
+  function driverRouteUI(running){
+    startBtn.disabled = running;
+    startLabel.textContent = running ? ' Em rota — enviando GPS…' : ' Avisar saída da garagem';
+    resetBtn.disabled = !running;
+  }
   function sendDriverPos(pos){
     driver.lastPos=pos; driver.lastSentAt=Date.now();
     var lat=pos.coords.latitude, lng=pos.coords.longitude;
@@ -985,17 +1101,18 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       posicao:{ lat:lat, lng:lng, precisao: pos.coords.accuracy ? Math.round(pos.coords.accuracy) : null, atualizadoEm: Date.now() },
       atualizadoEm: Date.now()
     }).catch(function(err){
-      setGpsBox('Status: o GPS está ok, mas o Firebase recusou o envio'+(err && err.code ? ' ('+err.code+')' : '')+'. Confira se o Realtime Database ainda está em modo de teste. A simulação segue como reserva.');
+      setGpsBox('Status: o GPS está ok, mas o Firebase recusou o envio'+(err && err.code ? ' ('+err.code+')' : '')+'. Confira se o Realtime Database ainda está em modo de teste.');
     });
   }
   function startDriverGps(){
     if(driver.sending) return;
     if(!('geolocation' in navigator)){
-      gpsToastMsg('Este aparelho não oferece geolocalização — a simulação continua.');
+      gpsToastMsg('Este aparelho não oferece geolocalização — nada será enviado.');
       setGpsBox('Status: aparelho sem geolocalização — nada será enviado.<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
       return;
     }
     driver.sending=true;
+    driverRouteUI(true);
     var sb=$('stopGpsBtn'); if(sb) sb.disabled=false;
     setGpsBox('Status: pedindo permissão de localização…<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
     driver.watchId = navigator.geolocation.watchPosition(function(pos){
@@ -1003,9 +1120,10 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       else driver.lastPos=pos;
     }, function(err){
       driver.sending=false;
+      driverRouteUI(false);
       var sb2=$('stopGpsBtn'); if(sb2) sb2.disabled=true;
-      setGpsBox('Status: localização '+(err && err.code===1 ? 'negada' : 'indisponível')+' — nada foi enviado ao Firebase. A simulação continua como reserva.<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
-      gpsToastMsg('GPS não autorizado — seguindo só com a simulação.');
+      setGpsBox('Status: localização '+(err && err.code===1 ? 'negada' : 'indisponível')+' — nada foi enviado ao Firebase. Os moradores continuam vendo o caminhão na garagem.<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
+      gpsToastMsg('GPS não autorizado — nada foi enviado aos moradores.');
     }, { enableHighAccuracy:true, maximumAge:3000, timeout:15000 });
     navigator.geolocation.getCurrentPosition(function(pos){ if(driver.sending) sendDriverPos(pos); }, function(){}, { enableHighAccuracy:true, timeout:15000 });
     if(truckRef) truckRef.update({ status:'em_rota', atualizadoEm: Date.now() }).catch(function(){});
@@ -1013,9 +1131,10 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   function stopDriverGps(writeGarage){
     if(driver.watchId!=null && navigator.geolocation) navigator.geolocation.clearWatch(driver.watchId);
     driver.watchId=null; driver.sending=false; driver.lastPos=null;
+    driverRouteUI(false);
     var sb=$('stopGpsBtn'); if(sb) sb.disabled=true;
     if(writeGarage && truckRef) truckRef.update({ status:'garagem', posicao:null, atualizadoEm: Date.now() }).catch(function(){});
-    setGpsBox('Status: envio parado.<br>Firebase: '+(fbOk ? 'conectado (projeto nobairru)' : 'indisponível — só simulação'));
+    setGpsBox('Status: envio parado.<br>Firebase: '+(fbOk ? 'conectado (projeto nobairru)' : 'indisponível'));
   }
 
   function pad(n){ return String(n).padStart(2,'0'); }
@@ -1043,117 +1162,18 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     if(mode) chip.classList.add(mode);
     statusText.textContent=text;
   }
-  function locByProg(prog, near){
-    if(state.passed) return 'Sua rua — coleta feita';
-    if(near) return 'Rua das Flores • sua rua';
-    if(prog<=0) return 'Garagem municipal';
-    if(prog<0.28) return 'Av. Central';
-    if(prog<0.48) return 'Av. das Palmeiras';
-    if(prog<0.66) return 'Rua das Flores';
-    if(prog<0.86) return 'Rua do Comércio';
-    return 'Rua São José';
-  }
-  function setProgress(prog, near){
-    progressFill.style.width=Math.round(prog*100)+'%';
-    trackProgress.classList.toggle('is-near', !!near);
-    stepGarage.classList.toggle('active', true);
-    stepRoute.classList.toggle('active', prog>0.02);
-    stepNear.classList.toggle('active', !!near || state.alerted);
-    stepDone.classList.toggle('active', state.passed || prog>=1);
-  }
-
-  function update(){
-    if(live.active && liveFresh()){ updateLiveCard(); return; }
-    var pt = path.getPointAtLength(state.distAlong);
-    truck.setAttribute('transform','translate('+pt.x+','+pt.y+')');
-    donePath.style.strokeDashoffset = total - state.distAlong;
-    var dx=pt.x-HOME.x, dy=pt.y-HOME.y;
-    var distM = Math.sqrt(dx*dx+dy*dy)*PX_TO_M;
-    var prog = total? state.distAlong/total : 0;
-    var near = state.distAlong>0 && distM <= state.radius && !state.passed;
-    mapCard.classList.toggle('is-near', near);
-    setProgress(prog, near);
-    locText.textContent = locByProg(prog, near);
-
-    if(state.distAlong===0){
-      distVal.textContent='—'; etaVal.textContent='—'; updatedVal.textContent='—';
-      setStatus('','Na garagem');
-      return;
-    }
-    distVal.textContent=fmt(distM);
-    var etaMin = Math.max(0, Math.round(distM/180));
-    etaVal.textContent = state.passed ? 'Já passou' : (distM<60 ? 'Agora' : '± '+etaMin+' min');
-    var d=new Date();
-    if(d.getSeconds()!==state.lastUpdateSec){ state.lastUpdateSec=d.getSeconds(); updatedVal.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); }
-
-    if(state.passed){ setStatus('on','Em rota'); }
-    else if(distM <= state.radius){ setStatus('near','Perto de você'); }
-    else { setStatus('on','Em rota'); }
-
-    if(state.playing && !state.milestones.left){ state.milestones.left=true; addNotif('truck','Caminhão saiu da garagem','A coleta de hoje começou. Você será avisado quando ele estiver perto da sua casa.'); }
-    if(prog>0.35 && !state.milestones.hood){ state.milestones.hood=true; addNotif('pin','Caminhão entrou no seu bairro','Ele já está coletando nas ruas próximas à sua casa.'); }
-    if(distM<=state.radius && !state.alerted){
-      state.alerted=true; banner.classList.add('show');
-      addNotif('bell','Caminhão perto de você','Ele entrou no raio de '+state.radius+' m do seu endereço. Coloque o lixo para fora.');
-      if(navigator.vibrate) navigator.vibrate(180);
-    }
-    if(!state.passed && state.alerted && prog>0.72 && distM>120){
-      state.passed=true; addNotif('check','Coleta feita na sua rua','O caminhão passou pelo seu endereço. Até a próxima coleta!'); banner.classList.remove('show');
-    }
-    if(prog>=1){
-      state.playing=false; pauseBtn.disabled=true;
-      startLabel.textContent=' Rota concluída — reinicie para simular de novo'; startBtn.disabled=true;
-      setStatus('','Rota concluída');
-      if(!state.milestones.done){ state.milestones.done=true; addNotif('flag','Rota concluída','A coleta de hoje foi finalizada em todo o bairro.'); }
-    }
-    var dStatus=$('dashStatus'), dDist=$('dashDist'), dEta=$('dashEta'), dFill=$('dashProgressFill');
-    if(dStatus) dStatus.textContent=statusText.textContent;
-    if(dDist) dDist.textContent=distVal.textContent;
-    if(dEta) dEta.textContent=etaVal.textContent;
-    if(dFill) dFill.style.width=progressFill.style.width;
-  }
-
-  function loop(ts){
-    if(!state.playing){ lastTs=null; return; }
-    if(lastTs==null) lastTs=ts;
-    var dt=(ts-lastTs)/1000; lastTs=ts;
-    var duration=52;
-    state.distAlong += (total/duration)*state.speed*dt;
-    if(state.distAlong>total) state.distAlong=total;
-    update();
-    if(state.distAlong<total) requestAnimationFrame(loop); else { state.playing=false; update(); }
-  }
-
+  /* ───────── Controles da rota (motorista) ───────── */
   startBtn.addEventListener('click',function(){
-    if(state.distAlong>=total) return;
-    startDriverGps(); /* GPS real primeiro; a simulação abaixo é o fallback */
-    state.playing=true;
-    startLabel.textContent=' Caminhão em rota…'; startBtn.disabled=true;
-    pauseBtn.disabled=false; pauseBtn.textContent='Pausar';
-    switchScreen('rota');
-    requestAnimationFrame(loop); update();
-  });
-  pauseBtn.addEventListener('click',function(){
-    if(state.playing){ state.playing=false; pauseBtn.textContent='Continuar'; }
-    else if(state.distAlong>0 && state.distAlong<total){ state.playing=true; pauseBtn.textContent='Pausar'; requestAnimationFrame(loop); }
+    startDriverGps(); /* GPS real via Firebase — sem GPS autorizado, nada é enviado */
+    if(driver.sending) switchScreen('rota');
   });
   resetBtn.addEventListener('click',function(){
     stopDriverGps(true); /* para o GPS e marca "garagem" no Firebase */
-    live.active=false; live.lat=null; live.lng=null; live.ts=0; setSourceUI();
-    state.playing=false; state.distAlong=0; state.alerted=false; state.passed=false; state.milestones={}; state.lastUpdateSec=-1;
-    startBtn.disabled=false; startLabel.textContent=' Avisar saída da garagem';
-    pauseBtn.disabled=true; pauseBtn.textContent='Pausar';
+    live.active=false; live.lat=null; live.lng=null; live.ts=0; live.status='garagem'; routeActive=false;
+    state.alerted=false; state.passed=false; state.wasNear=false;
     banner.classList.remove('show');
-    $('notifList').innerHTML='';
-    var empty=$('notifEmpty'); if(empty) empty.style.display='';
-    unread=0; renderBadges();
-    update();
-  });
-  document.querySelectorAll('.speeds button').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.querySelectorAll('.speeds button').forEach(function(x){x.classList.remove('active')});
-      b.classList.add('active'); state.speed=parseFloat(b.getAttribute('data-speed'));
-    });
+    setSourceUI(); renderIdle(); refreshMapVisibility();
+    gpsToastMsg('Rota encerrada. Os moradores veem o caminhão na garagem.');
   });
   $('dismissAlert').addEventListener('click',function(){ banner.classList.remove('show'); });
 
@@ -1163,11 +1183,8 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     state.radius=parseInt(radiusRange.value,10);
     radiusVal.textContent=state.radius+' m da sua casa';
     var dr=$('dashRadius'); if(dr) dr.textContent=state.radius+' m';
-    var rPx=state.radius/PX_TO_M;
-    $('homeRadius').setAttribute('r',rPx);
-    $('homeRadiusRing').setAttribute('r',rPx);
-    if(state.geo && mapMode==='real') mountRealMap();
-    update();
+    if(state.geo) mountRealMap();
+    if(live.active && liveFresh()) updateLiveCard(); else renderIdle();
   }
   radiusRange.addEventListener('input',applyRadius);
 
@@ -1257,7 +1274,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       state.geo={ lat:lat, lng:lng };
       var cb=$('coordsBox'); if(cb){ cb.textContent='Rua escolhida na lista: '+road+(hood?' • '+hood:'')+' — '+lat.toFixed(5)+', '+lng.toFixed(5); cb.classList.add('show'); }
       var gs=$('geoState'); if(gs) gs.textContent='Definida pelo endereço';
-      if(mapMode==='real') mountRealMap();
+      refreshMapVisibility();
     }
     /* Escolher na lista não é o GPS do celular — o selo de "número opcional" continua valendo só para quem usou a localização.
        Se a pessoa já tinha usado a localização, mantém o estado. */
@@ -1311,7 +1328,6 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     /* Número vazio é aceito quando a casa veio da localização do celular (state.homeFromGps ou state.geo).
        Sem localização e sem número, salva mesmo assim, mas avisa que o número ajuda a identificar a casa. */
     var noNumNote = (!num && state.homeFromGps) ? ' (sem número — vale a localização do celular)' : '';
-    $('homeLabel').textContent='SUA CASA'+(num?' • nº '+num:'');
     $('headAddr').textContent=street+(num?', '+num:'')+(hood?' • '+hood:'');
     var da=$('dashAddr'); if(da) da.textContent=street+(num?', '+num:'')+(hood?' • '+hood:'');
     var t=$('homeToast');
@@ -1327,23 +1343,20 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   });
 
   /* ───────── Mapa real + geolocalização ───────── */
-  var realHandle=null, mapMode='sim';
-  var modeReal=$('modeReal'), modeSim=$('modeSim');
-  function setMapMode(mode){
-    mapMode=mode;
-    modeReal.classList.toggle('active', mode==='real');
-    modeSim.classList.toggle('active', mode==='sim');
-    modeReal.setAttribute('aria-selected', mode==='real');
-    modeSim.setAttribute('aria-selected', mode==='sim');
-    $('realWrap').classList.toggle('show', mode==='real');
-    $('simWrap').style.display = mode==='real' ? 'none' : '';
-    if(mode==='real'){
-      if(state.geo || (live.active && liveFresh())){ $('geoCta').classList.remove('show'); $('realMap').style.display=''; $('realNote').style.display=''; mountRealMap(); }
-      else { $('geoCta').classList.add('show'); $('realMap').style.display='none'; $('realNote').style.display='none'; }
-    }
+  var realHandle=null;
+  function refreshMapVisibility(){
+    /* O mapa real fica SEMPRE visível. Sem a localização do morador, ele é só
+       uma prévia travada: a camada #mapLock por cima bloqueia mover, tocar e
+       dar zoom, com o aviso para ativar a localização ou informar o endereço.
+       Quando state.geo existe (localização automática ou rua escolhida no
+       endereço manual), a camada some e o mapa libera a interação. */
+    var unlocked = !!state.geo;
+    $('realMap').style.display='';
+    $('realNote').style.display = unlocked ? '' : 'none';
+    var stage=$('mapStage'); if(stage) stage.classList.toggle('locked', !unlocked);
+    var lock=$('mapLock'); if(lock) lock.classList.toggle('show', !unlocked);
+    mountRealMap();
   }
-  modeReal.addEventListener('click',function(){ setMapMode('real'); });
-  modeSim.addEventListener('click',function(){ setMapMode('sim'); });
 
   function circleCoords(lat,lng,rMeters){
     var pts=[], latR=rMeters/111320, lngR=rMeters/(111320*Math.cos(lat*Math.PI/180));
@@ -1358,14 +1371,26 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   }
   function mountRealMap(){
     if(!window.MapHelpers) return;
-    if(!state.geo && !(live.active && liveFresh())) return;
     var el=$('realMap');
     if(realHandle){ try{ realHandle.destroy(); }catch(e){} realHandle=null; el.innerHTML=''; }
+    function onFail(){
+      realHandle=null;
+      var st=$('mapStage'); if(st) st.classList.add('locked');
+      var lk=$('mapLock'); if(lk) lk.classList.add('show');
+      showGeoMsg('O mapa real não carregou neste navegador. Tente recarregar a página.', true);
+    }
+    if(!state.geo && !(live.active && liveFresh())){
+      /* Prévia travada: sem localização e sem GPS ao vivo, o mapa real fica visível
+         numa vista ampla do Brasil, sem pinos — a camada de aviso por cima bloqueia
+         mover, tocar e dar zoom até a pessoa definir onde mora. */
+      realHandle = MapHelpers.mountMap(el, { places:[], center:{lat:-14.235,lng:-51.925}, zoom:4, baseStyle:'light' }, onFail);
+      return;
+    }
     if(!state.geo){
       /* Sem a localização do morador, o mapa real centra no desenho do caminhão com o GPS ao vivo.
          Sem marcador de garagem e sem rota saindo dela — a garagem é só aviso de status no card. */
       var onlyTruck={label:'Caminhão', kind:'truck', lat:live.lat, lng:live.lng};
-      realHandle = MapHelpers.mountMap(el, { places:[onlyTruck], marker:realMapMarker, center:{lat:live.lat, lng:live.lng}, zoom:15, baseStyle:'light' }, function(){ realHandle=null; });
+      realHandle = MapHelpers.mountMap(el, { places:[onlyTruck], marker:realMapMarker, center:{lat:live.lat, lng:live.lng}, zoom:15, baseStyle:'light' }, onFail);
       return;
     }
     var home={label:'Sua casa', kind:'home', lat:state.geo.lat, lng:state.geo.lng};
@@ -1378,12 +1403,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
     ];
     var places=[home];
     if(live.active && liveFresh()) places.push({label:'Caminhão', kind:'truck', lat:live.lat, lng:live.lng});
-    realHandle = MapHelpers.mountMap(el, { places:places, marker:realMapMarker, overlays:overlays, center:{lat:home.lat,lng:home.lng}, zoom:14, baseStyle:'light' }, function(){
-      realHandle=null;
-      $('realMap').style.display='none'; $('realNote').style.display='none';
-      $('geoCta').classList.add('show');
-      showGeoMsg('O mapa real não carregou neste navegador. A simulação do bairro continua disponível na aba ao lado.', true);
-    });
+    realHandle = MapHelpers.mountMap(el, { places:places, marker:realMapMarker, overlays:overlays, center:{lat:home.lat,lng:home.lng}, zoom:14, baseStyle:'light' }, onFail);
   }
   function showGeoMsg(text, isError){
     [$('geoMsg'), $('geoMsg2')].forEach(function(m){
@@ -1400,7 +1420,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
       var cb=$('coordsBox'); cb.textContent=txt; cb.classList.add('show');
       $('geoState').textContent='Ativada';
       showGeoMsg('Localização ativada. Buscando o nome da sua rua…', false);
-      setMapMode('real');
+      refreshMapVisibility();
       /* Preenche a rua (e o bairro) automaticamente a partir do ponto do GPS */
       reverseGeocodeStreet(state.geo.lat, state.geo.lng).then(function(info){
         if(info && info.road){
@@ -1421,6 +1441,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   }
   $('geoBtn').addEventListener('click', requestGeo);
   $('geoBtn2').addEventListener('click', requestGeo);
+  $('addrBtn').addEventListener('click', function(){ switchScreen('casa'); });
 
   /* ───────── PWA: instalação e estado ───────── */
   var deferredPrompt=null;
@@ -1464,9 +1485,9 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   var stopBtn=$('stopGpsBtn');
   if(stopBtn) stopBtn.addEventListener('click',function(){
     stopDriverGps(true);
-    live.active=false; live.lat=null; live.lng=null; live.ts=0;
-    setSourceUI(); update();
-    gpsToastMsg('Envio de GPS parado. Os moradores voltam para a simulação.');
+    live.active=false; live.lat=null; live.lng=null; live.ts=0; live.status='garagem'; routeActive=false;
+    setSourceUI(); renderIdle(); refreshMapVisibility();
+    gpsToastMsg('Envio de GPS parado. Os moradores veem o caminhão na garagem.');
   });
   setInterval(function(){
     if(live.active && !liveFresh()) deactivateLive(true);
@@ -1474,7 +1495,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   }, 5000);
   initFirebase(); setSourceUI();
 
-  applyRadius(); update(); renderBadges();
+  applyRadius(); refreshMapVisibility(); renderBadges();
 })();
 </script>
 </body>
