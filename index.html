@@ -99,7 +99,7 @@ button{min-height:44px}
 /* ——— Mapa ——— */
 .map-card{margin-top:14px}
 .map-body{padding:12px}
-.map-card.is-near #realMap{animation:radiusPulse 1.1s ease-in-out infinite}
+.map-card.is-near{animation:radiusPulse 1.1s ease-in-out infinite}
 @keyframes radiusPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}50%{box-shadow:0 0 0 5px rgba(37,99,235,.28)}}
 #realMap{height:380px;border-radius:16px;overflow:hidden;background:var(--surface2)}
 /* ——— Mapa do motorista: a própria posição ao vivo ——— */
@@ -323,6 +323,9 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 @keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 0 rgba(255,138,0,.45)}50%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 9px rgba(255,138,0,0)}}
 /* ——— Pino do caminhão sobre o mapa fixo: desliza sem remontar o mapa ——— */
 .truck-pin-overlay{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-100%);transition:left 2.6s linear,top 2.6s linear,opacity .3s ease;will-change:left,top}
+/* Botão de recentrar: só aparece depois que a pessoa arrasta/dá zoom no mapa;
+   o mapa NUNCA recentraliza sozinho a cada atualização do GPS. */
+.map-recenter{position:absolute;top:10px;right:10px;z-index:7;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:var(--shadow-sm)}
 /* ——— Tela de acesso (login por perfil) ——— */
 body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .alert-banner{display:none!important}
 .login-hero{padding:26px 2px 6px;text-align:center}
@@ -518,6 +521,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
               </div>
             </div>
             <div class="truck-pin-overlay" id="truckPinReal" style="display:none" aria-hidden="true"><div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div></div>
+            <button type="button" class="map-recenter" id="recenterReal" style="display:none">Recentrar no caminhão</button>
           </div>
           <p class="real-note" id="realNote" style="display:none">Mapa real das suas ruas. O pino azul é a sua casa e o círculo é o seu raio de alerta. A garagem não é marcada no mapa — ela aparece só como aviso de status no card de rastreio (“Na garagem” / “saiu da garagem”). Quando o motorista está enviando o GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo dele.</p>
         </div>
@@ -586,6 +590,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       <div class="driver-map-wrap">
         <div id="driverMap" role="img" aria-label="Mapa com a sua posição ao vivo durante a rota"></div>
         <div class="truck-pin-overlay" id="truckPinDriver" style="display:none" aria-hidden="true"><div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div></div>
+        <button type="button" class="map-recenter" id="recenterDriver" style="display:none">Recentrar em mim</button>
         <div class="driver-map-empty" id="driverMapEmpty">Você ainda não aparece no mapa.<br>Toque em “Avisar saída da garagem” e permita a localização — assim que o GPS pegar, o caminhão aparece aqui, na sua posição.</div>
       </div>
       <p class="field-hint" style="margin-top:10px">Pino laranja “Caminhão” = você, na posição GPS atual deste celular.</p>
@@ -1111,8 +1116,10 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     live.active=true;
     setSourceUI(); updateLiveCard();
     /* Posição nova NÃO remonta o mapa (era a causa da piscada e dos pulos):
-       só acerta a trava e desliza o pino sobre o mapa-base, que fica parado. */
-    syncMapLock(); placeTruckPins();
+       mountRealMap() sem force só monta quando a CENA muda (ex.: a prévia
+       vira a moldura do caminhão quando o GPS começa) — no estado estável
+       ele é não-op e quem anda é só o pino, sobre o mapa-base parado. */
+    syncMapLock(); mountRealMap(); placeTruckPins();
   }
   function deactivateLive(notify){
     if(!live.active) { setSourceUI(); renderIdle(); return; }
@@ -1182,7 +1189,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
        3) Push recebido com o app aberto chega em onMessage → vira banner +
           item na lista de Alertas + notificação do sistema.
           Push recebido com o app fechado é mostrado pelo service worker
-          (data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHNlcnZpY2Ugd29ya2VyCiAgIEZheiBjYWNoZSBkb3MgYXJxdWl2b3MgZG8gYXBwIHF1ZSBlc3TDo28gbmVzdGEgcGFzdGEgKMOtY29uZXMsIG1hbmlmZXN0byBlIG8KICAgcnVudGltZSBkbyBtYXBhKSBwYXJhIGFicmlyIG1haXMgcsOhcGlkbyBuYXMgcHLDs3hpbWFzIHZpc2l0YXMuCiAgIFRhbWLDqW0gcmVjZWJlIGFzIG5vdGlmaWNhw6fDtWVzIFBVU0ggKEZpcmViYXNlIENsb3VkIE1lc3NhZ2luZyk6IG8gZXZlbnRvCiAgICJwdXNoIiBhYmFpeG8gw6kgbyBxdWUgbW9zdHJhIG8gYXZpc28gbmEgYmFycmEgZGUgbm90aWZpY2HDp8O1ZXMgZSBuYSB0ZWxhCiAgIGRlIGJsb3F1ZWlvIE1FU01PIENPTSBPIEFQUCBGRUNIQURPLiBUb2NhciBuYSBub3RpZmljYcOnw6NvIGFicmUgbyBhcHAuICovCnZhciBDQUNIRSA9ICdub2JhaXJydS1hc3NldHMtdjInOwp2YXIgRklMRVMgPSBbCiAgJ21hbmlmZXN0LndlYm1hbmlmZXN0JywKICAnaWNvbi0xOTIucG5nJywKICAnaWNvbi01MTIucG5nJywKICAnYXBwbGUtdG91Y2gtaWNvbi5wbmcnLAogICdoYXRjaC1tYXBzLmNzcycsCiAgJ21hcF9oZWxwZXJzLmpzJywKICAnZmlyZWJhc2UtbWVzc2FnaW5nLXN3LmpzJwpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChGSUxFUy5tYXAoZnVuY3Rpb24gKGYpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKGYpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogc2VndWUgc2VtIGVzdGUgYXJxdWl2byAqLyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIGlmIChrICE9PSBDQUNIRSkgcmV0dXJuIGNhY2hlcy5kZWxldGUoayk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgaWYgKGV2ZW50LnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICBpZiAoY2FjaGVkKSByZXR1cm4gY2FjaGVkOwogICAgICByZXR1cm4gZmV0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7CgovKiDilIDilIDilIDilIDilIDilIDilIDilIDilIAgUFVTSCAoRkNNKSBjb20gbyBhcHAgZmVjaGFkbyDilIDilIDilIDilIDilIDilIDilIDilIDilIAKICAgTyBGQ00gZW50cmVnYSBhIG1lbnNhZ2VtIG5lc3RlIGV2ZW50byAicHVzaCIuIE8gcGF5bG9hZCBwb2RlIHZpciBlbQogICBwYXlsb2FkLm5vdGlmaWNhdGlvbiAodMOtdHVsby9jb3JwbykgZS9vdSBwYXlsb2FkLmRhdGEuIFNlIG8gcmVjZXB0b3IKICAgRkNNIGRlIGZ1bmRvIChmaXJlYmFzZS1tZXNzYWdpbmctc3cuanMpIGrDoSB0aXZlciBtb3N0cmFkbyBhIG5vdGlmaWNhw6fDo28sCiAgIG8gbmF2ZWdhZG9yIHBvZGUgZW50cmVnYXIgbyBwdXNoIGFxdWkgdGFtYsOpbSDigJQgbyAidGFnIiBmaXhvIHBvciBldmVudG8KICAgZmF6IGEgc2VndW5kYSBleGliacOnw6NvIHN1YnN0aXR1aXIgYSBwcmltZWlyYSwgc2VtIGR1cGxpY2FyLiAqLwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ3B1c2gnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgdGl0bGUgPSAnbm9CYWlycnUnOwogIHZhciBib2R5ID0gJ0jDoSB1bSBhdmlzbyBub3ZvIGRhIGNvbGV0YS4nOwogIHZhciB0YWcgPSAnbm9iYWlycnUtcHVzaCc7CiAgdHJ5IHsKICAgIHZhciBwYXlsb2FkID0gZXZlbnQuZGF0YSA/IGV2ZW50LmRhdGEuanNvbigpIDogbnVsbDsKICAgIGlmIChwYXlsb2FkKSB7CiAgICAgIHZhciBuID0gcGF5bG9hZC5ub3RpZmljYXRpb24gfHwge307CiAgICAgIHZhciBkID0gcGF5bG9hZC5kYXRhIHx8IHt9OwogICAgICB0aXRsZSA9IG4udGl0bGUgfHwgZC50aXRsZSB8fCB0aXRsZTsKICAgICAgYm9keSA9IG4uYm9keSB8fCBkLmJvZHkgfHwgYm9keTsKICAgICAgaWYgKGQuZXZlbnRvID09PSAnc2FpZGEnKSB0YWcgPSAnbm9iYWlycnUtc2FpZGEnOwogICAgICBpZiAoZC5ldmVudG8gPT09ICdwZXJ0bycpIHRhZyA9ICdub2JhaXJydS1wZXJ0byc7CiAgICB9CiAgfSBjYXRjaCAoZSkgewogICAgdHJ5IHsgaWYgKGV2ZW50LmRhdGEpIGJvZHkgPSBldmVudC5kYXRhLnRleHQoKSB8fCBib2R5OyB9IGNhdGNoIChlMikge30KICB9CiAgdmFyIG9wdGlvbnMgPSB7CiAgICBib2R5OiBib2R5LAogICAgaWNvbjogJ2ljb24tMTkyLnBuZycsCiAgICBiYWRnZTogJ2ljb24tMTkyLnBuZycsCiAgICB0YWc6IHRhZywKICAgIHZpYnJhdGU6IFsxODAsIDgwLCAxODBdLAogICAgcmVub3RpZnk6IHRydWUsCiAgICBkYXRhOiB7IHVybDogJy4uL2luZGV4Lmh0bWwnIH0KICB9OwogIGV2ZW50LndhaXRVbnRpbChzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKHRpdGxlLCBvcHRpb25zKSk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdub3RpZmljYXRpb25jbGljaycsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50Lm5vdGlmaWNhdGlvbi5jbG9zZSgpOwogIHZhciB0YXJnZXQgPSAoZXZlbnQubm90aWZpY2F0aW9uLmRhdGEgJiYgZXZlbnQubm90aWZpY2F0aW9uLmRhdGEudXJsKSB8fCAnLi4vaW5kZXguaHRtbCc7CiAgZXZlbnQud2FpdFVudGlsKAogICAgc2VsZi5jbGllbnRzLm1hdGNoQWxsKHsgdHlwZTogJ3dpbmRvdycsIGluY2x1ZGVVbmNvbnRyb2xsZWQ6IHRydWUgfSkudGhlbihmdW5jdGlvbiAobGlzdCkgewogICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGxpc3QubGVuZ3RoOyBpKyspIHsKICAgICAgICBpZiAobGlzdFtpXS5mb2N1cykgcmV0dXJuIGxpc3RbaV0uZm9jdXMoKTsKICAgICAgfQogICAgICBpZiAoc2VsZi5jbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgfSkKICApOwp9KTsK trata o evento "push"; data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHJlY2VwdG9yIGRlIGZ1bmRvIGRvIEZpcmViYXNlIENsb3VkIE1lc3NhZ2luZyAoRkNNKQogICDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAKICAgRXN0ZSBhcnF1aXZvIMOpIG8gc2VydmljZSB3b3JrZXIgcXVlIG8gRkNNIHVzYSBwYXJhIGVudHJlZ2FyIG8gcHVzaAogICBxdWFuZG8gbyBhcHAgZXN0w6EgRkVDSEFETy4gRWxlIG1vc3RyYSBhIG5vdGlmaWNhw6fDo28gbmEgYmFycmEgZSBuYQogICB0ZWxhIGRlIGJsb3F1ZWlvIG5vcyBkb2lzIGV2ZW50b3MgZG8gbm9CYWlycnU6CiAgICAg4oCiIGRhdGEuZXZlbnRvID0gInNhaWRhIiAg4oaSIGNhbWluaMOjbyBzYWl1IGRhIGdhcmFnZW0KICAgICDigKIgZGF0YS5ldmVudG8gPSAicGVydG8iICDihpIgY2FtaW5ow6NvIHBlcnRvIGRhIGNhc2EgZG8gbW9yYWRvcgoKICAgT05ERSBFTlRSQSBBIENIQVZFIFZBUElEPyAgTsOjbyBhcXVpLiBBIGNoYXZlIFZBUElEIChjaGF2ZSBww7pibGljYSBkbwogICBwYXIgZGUgY2hhdmVzIGVtIENvbnNvbGUgZG8gRmlyZWJhc2Ug4oaSIENvbmZpZ3VyYcOnw7VlcyBkbyBwcm9qZXRvIOKGkgogICBDbG91ZCBNZXNzYWdpbmcg4oaSIENvbmZpZ3VyYcOnw6NvIGRhIFdlYikgZW50cmEgU8OTIG5hIHDDoWdpbmEsIG5hCiAgIGNvbnN0YW50ZSBGQ01fVkFQSURfS0VZIGxvZ28gYWJhaXhvIGRvIGZpcmViYXNlQ29uZmlnIGVtIGluZGV4Lmh0bWwuCiAgIEVzdGUgYXJxdWl2byBzw7MgcHJlY2lzYSBkYSBNRVNNQSBmaXJlYmFzZUNvbmZpZyBkbyBwcm9qZXRvLgoKICAgQU8gUFVCTElDQVIgTk8gR0lUSFVCIFBBR0VTOiBtYW50ZW5oYSBlc3RlIGFycXVpdm8gYWNlc3PDrXZlbCBwZWxvCiAgIHNpdGUgKGhvamUgZW0gYXNzZXRzL2ZpcmViYXNlLW1lc3NhZ2luZy1zdy5qczsgYSBww6FnaW5hIHBhc3NhIG8KICAgc2VydmljZSB3b3JrZXIgcmVnaXN0cmFkbyBleHBsaWNpdGFtZW50ZSBhbyBnZXRUb2tlbiwgZW50w6NvIGVsZSBuw6NvCiAgIHByZWNpc2EgZmljYXIgbmEgcmFpeiDigJQgbWFzLCBzZSB1bSBkaWEgbyBnZXRUb2tlbiBmb3IgY2hhbWFkbyBzZW0KICAgZXNzYSBvcMOnw6NvLCBvIEZDTSBwcm9jdXJhIGV4YXRhbWVudGUgIi9maXJlYmFzZS1tZXNzYWdpbmctc3cuanMiCiAgIG5hIHJhaXogZG8gc2l0ZTogbmVzc2UgY2FzbywgY29waWUgZXN0ZSBhcnF1aXZvIHBhcmEgYSByYWl6KS4KICAg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAICovCmltcG9ydFNjcmlwdHMoJ2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1hcHAtY29tcGF0LmpzJyk7CmltcG9ydFNjcmlwdHMoJ2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1tZXNzYWdpbmctY29tcGF0LmpzJyk7CgpmaXJlYmFzZS5pbml0aWFsaXplQXBwKHsKICBhcGlLZXk6ICJBSXphU3lETVo1SVduWUhMNjEzcGZZemtBTmQtOFJLcHFFM2NUb3MiLAogIGF1dGhEb21haW46ICJub2JhaXJydS5maXJlYmFzZWFwcC5jb20iLAogIGRhdGFiYXNlVVJMOiAiaHR0cHM6Ly9ub2JhaXJydS1kZWZhdWx0LXJ0ZGIuZmlyZWJhc2Vpby5jb20iLAogIHByb2plY3RJZDogIm5vYmFpcnJ1IiwKICBzdG9yYWdlQnVja2V0OiAibm9iYWlycnUuZmlyZWJhc2VzdG9yYWdlLmFwcCIsCiAgbWVzc2FnaW5nU2VuZGVySWQ6ICI4NDE0NjE4MjgzODMiLAogIGFwcElkOiAiMTo4NDE0NjE4MjgzODM6d2ViOjdmOTBhN2IzZmFjNWRmODY2ZjNlMmEiCn0pOwoKdHJ5IHsKICB2YXIgbWVzc2FnaW5nID0gZmlyZWJhc2UubWVzc2FnaW5nKCk7CiAgbWVzc2FnaW5nLm9uQmFja2dyb3VuZE1lc3NhZ2UoZnVuY3Rpb24gKHBheWxvYWQpIHsKICAgIHZhciBuID0gKHBheWxvYWQgJiYgcGF5bG9hZC5ub3RpZmljYXRpb24pIHx8IHt9OwogICAgdmFyIGQgPSAocGF5bG9hZCAmJiBwYXlsb2FkLmRhdGEpIHx8IHt9OwogICAgdmFyIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8ICdub0JhaXJydSc7CiAgICB2YXIgYm9keSA9IG4uYm9keSB8fCBkLmJvZHkgfHwgJ0jDoSB1bSBhdmlzbyBub3ZvIGRhIGNvbGV0YS4nOwogICAgdmFyIHRhZyA9IGQuZXZlbnRvID09PSAncGVydG8nID8gJ25vYmFpcnJ1LXBlcnRvJyA6IChkLmV2ZW50byA9PT0gJ3NhaWRhJyA/ICdub2JhaXJydS1zYWlkYScgOiAnbm9iYWlycnUtcHVzaCcpOwogICAgcmV0dXJuIHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIHsKICAgICAgYm9keTogYm9keSwKICAgICAgaWNvbjogJ2ljb24tMTkyLnBuZycsCiAgICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgICAgdGFnOiB0YWcsCiAgICAgIHZpYnJhdGU6IFsxODAsIDgwLCAxODBdLAogICAgICByZW5vdGlmeTogdHJ1ZSwKICAgICAgZGF0YTogeyB1cmw6ICcuLi9pbmRleC5odG1sJyB9CiAgICB9KTsKICB9KTsKfSBjYXRjaCAoZSkgewogIC8qIFNlIG8gRkNNIGRlIGZ1bmRvIG7Do28gaW5pY2lhciwgbyBldmVudG8gInB1c2giIGVtIGFzc2V0cy9zdy5qcwogICAgIGNvbnRpbnVhIG1vc3RyYW5kbyBhIG5vdGlmaWNhw6fDo28gY29tIG8gYXBwIGZlY2hhZG8uICovCn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignbm90aWZpY2F0aW9uY2xpY2snLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC5ub3RpZmljYXRpb24uY2xvc2UoKTsKICB2YXIgdGFyZ2V0ID0gKGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhICYmIGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhLnVybCkgfHwgJy4uL2luZGV4Lmh0bWwnOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICd3aW5kb3cnLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGxpc3QpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBsaXN0Lmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKGxpc3RbaV0uZm9jdXMpIHJldHVybiBsaXN0W2ldLmZvY3VzKCk7CiAgICAgIH0KICAgICAgaWYgKHNlbGYuY2xpZW50cy5vcGVuV2luZG93KSByZXR1cm4gc2VsZi5jbGllbnRzLm9wZW5XaW5kb3codGFyZ2V0KTsKICAgIH0pCiAgKTsKfSk7Cg==
+          (data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHNlcnZpY2Ugd29ya2VyCiAgIENhY2hlIGRvcyBhcnF1aXZvcyBlc3TDoXRpY29zIGRvIGFwcCAow61jb25lcywgbWFuaWZlc3RvIGUgaGVscGVycykgcGFyYQogICBhYnJpciBtYWlzIHLDoXBpZG8gbmFzIHByw7N4aW1hcyB2aXNpdGFzLgogICBBIFDDgUdJTkEgKGluZGV4Lmh0bWwpIE7Dg08gZW50cmEgbm8gY2FjaGUtZmlyc3Q6IGVsYSDDqSBidXNjYWRhIGRhIHJlZGUKICAgcHJpbWVpcm8sIHNlbXByZS4gRm9pIG8gY2FjaGUtZmlyc3QgZGEgcMOhZ2luYSBxdWUgbWFudGV2ZSBvcyBjZWx1bGFyZXMKICAgcHJlc29zIG51bWEgdmVyc8OjbyBhbnRpZ2EgZG8gYXBwIOKAlCBhcyBjb3JyZcOnw7VlcyBwdWJsaWNhZGFzIChjb21vIGEgZG8KICAgbWFwYSBwaXNjYW5kbykgbnVuY2EgY2hlZ2F2YW0gYW8gYXBhcmVsaG8sIHBvcnF1ZSBvIG5hdmVnYWRvciBzZXJ2aWEKICAgbyBpbmRleC5odG1sIGd1YXJkYWRvLiBDb20gcmVkZS1wcmltZWlybyBwYXJhIGEgcMOhZ2luYSBlIGEgdHJvY2EgZG8KICAgbm9tZSBkbyBjYWNoZSBhIGNhZGEgdmVyc8OjbywgYSB2ZXJzw6NvIG5vdmEgZW50cmEgc296aW5oYS4KICAgVGFtYsOpbSByZWNlYmUgYXMgbm90aWZpY2HDp8O1ZXMgUFVTSCAoRmlyZWJhc2UgQ2xvdWQgTWVzc2FnaW5nKTogbyBldmVudG8KICAgInB1c2giIGFiYWl4byDDqSBvIHF1ZSBtb3N0cmEgbyBhdmlzbyBuYSBiYXJyYSBkZSBub3RpZmljYcOnw7VlcyBlIG5hIHRlbGEKICAgZGUgYmxvcXVlaW8gTUVTTU8gQ09NIE8gQVBQIEZFQ0hBRE8uIFRvY2FyIG5hIG5vdGlmaWNhw6fDo28gYWJyZSBvIGFwcC4gKi8KdmFyIENBQ0hFID0gJ25vYmFpcnJ1LWFzc2V0cy12Myc7CnZhciBGSUxFUyA9IFsKICAnbWFuaWZlc3Qud2VibWFuaWZlc3QnLAogICdpY29uLTE5Mi5wbmcnLAogICdpY29uLTUxMi5wbmcnLAogICdhcHBsZS10b3VjaC1pY29uLnBuZycsCiAgJ2hhdGNoLW1hcHMuY3NzJywKICAnbWFwX2hlbHBlcnMuanMnLAogICdmaXJlYmFzZS1tZXNzYWdpbmctc3cuanMnCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAoZikgewogICAgICAgIHJldHVybiBjYWNoZS5hZGQoZikuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBzZWd1ZSBzZW0gZXN0ZSBhcnF1aXZvICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignYWN0aXZhdGUnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICdHRVQnKSByZXR1cm47CiAgdmFyIHVybDsKICB0cnkgeyB1cmwgPSBuZXcgVVJMKGV2ZW50LnJlcXVlc3QudXJsKTsgfSBjYXRjaCAoZSkgeyByZXR1cm47IH0KICB2YXIgaXNQYWdlID0gZXZlbnQucmVxdWVzdC5tb2RlID09PSAnbmF2aWdhdGUnIHx8CiAgICB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJy8nKSB8fCB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJ2luZGV4Lmh0bWwnKTsKICBpZiAoaXNQYWdlKSB7CiAgICAvKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChjYWkgcGFyYSBvIGNhY2hlIHPDsyBzZSBlc3RpdmVyIG9mZmxpbmUpLgogICAgICAgTnVuY2Egc2VydmlyIHVtYSBjw7NwaWEgdmVsaGEgZGEgcMOhZ2luYSBwb3IgY2ltYSBkYSB2ZXJzw6NvIG5vdmEuICovCiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOyAvKiBtYXBhL0ZpcmViYXNlOiByZWRlIGRpcmV0YSwgc2VtIHBhc3NhciBwZWxvIGNhY2hlICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsKCi8qIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgCBQVVNIIChGQ00pIGNvbSBvIGFwcCBmZWNoYWRvIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgAogICBPIEZDTSBlbnRyZWdhIGEgbWVuc2FnZW0gbmVzdGUgZXZlbnRvICJwdXNoIi4gTyBwYXlsb2FkIHBvZGUgdmlyIGVtCiAgIHBheWxvYWQubm90aWZpY2F0aW9uICh0w610dWxvL2NvcnBvKSBlL291IHBheWxvYWQuZGF0YS4gU2UgbyByZWNlcHRvcgogICBGQ00gZGUgZnVuZG8gKGZpcmViYXNlLW1lc3NhZ2luZy1zdy5qcykgasOhIHRpdmVyIG1vc3RyYWRvIGEgbm90aWZpY2HDp8OjbywKICAgbyBuYXZlZ2Fkb3IgcG9kZSBlbnRyZWdhciBvIHB1c2ggYXF1aSB0YW1iw6ltIOKAlCBvICJ0YWciIGZpeG8gcG9yIGV2ZW50bwogICBmYXogYSBzZWd1bmRhIGV4aWJpw6fDo28gc3Vic3RpdHVpciBhIHByaW1laXJhLCBzZW0gZHVwbGljYXIuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigncHVzaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciB0aXRsZSA9ICdub0JhaXJydSc7CiAgdmFyIGJvZHkgPSAnSMOhIHVtIGF2aXNvIG5vdm8gZGEgY29sZXRhLic7CiAgdmFyIHRhZyA9ICdub2JhaXJydS1wdXNoJzsKICB0cnkgewogICAgdmFyIHBheWxvYWQgPSBldmVudC5kYXRhID8gZXZlbnQuZGF0YS5qc29uKCkgOiBudWxsOwogICAgaWYgKHBheWxvYWQpIHsKICAgICAgdmFyIG4gPSBwYXlsb2FkLm5vdGlmaWNhdGlvbiB8fCB7fTsKICAgICAgdmFyIGQgPSBwYXlsb2FkLmRhdGEgfHwge307CiAgICAgIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8IHRpdGxlOwogICAgICBib2R5ID0gbi5ib2R5IHx8IGQuYm9keSB8fCBib2R5OwogICAgICBpZiAoZC5ldmVudG8gPT09ICdzYWlkYScpIHRhZyA9ICdub2JhaXJydS1zYWlkYSc7CiAgICAgIGlmIChkLmV2ZW50byA9PT0gJ3BlcnRvJykgdGFnID0gJ25vYmFpcnJ1LXBlcnRvJzsKICAgIH0KICB9IGNhdGNoIChlKSB7CiAgICB0cnkgeyBpZiAoZXZlbnQuZGF0YSkgYm9keSA9IGV2ZW50LmRhdGEudGV4dCgpIHx8IGJvZHk7IH0gY2F0Y2ggKGUyKSB7fQogIH0KICB2YXIgb3B0aW9ucyA9IHsKICAgIGJvZHk6IGJvZHksCiAgICBpY29uOiAnaWNvbi0xOTIucG5nJywKICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgIHRhZzogdGFnLAogICAgdmlicmF0ZTogWzE4MCwgODAsIDE4MF0sCiAgICByZW5vdGlmeTogdHJ1ZSwKICAgIGRhdGE6IHsgdXJsOiAnLi4vaW5kZXguaHRtbCcgfQogIH07CiAgZXZlbnQud2FpdFVudGlsKHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIG9wdGlvbnMpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ25vdGlmaWNhdGlvbmNsaWNrJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8ICcuLi9pbmRleC5odG1sJzsKICBldmVudC53YWl0VW50aWwoCiAgICBzZWxmLmNsaWVudHMubWF0Y2hBbGwoeyB0eXBlOiAnd2luZG93JywgaW5jbHVkZVVuY29udHJvbGxlZDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChsaXN0KSB7CiAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgbGlzdC5sZW5ndGg7IGkrKykgewogICAgICAgIGlmIChsaXN0W2ldLmZvY3VzKSByZXR1cm4gbGlzdFtpXS5mb2N1cygpOwogICAgICB9CiAgICAgIGlmIChzZWxmLmNsaWVudHMub3BlbldpbmRvdykgcmV0dXJuIHNlbGYuY2xpZW50cy5vcGVuV2luZG93KHRhcmdldCk7CiAgICB9KQogICk7Cn0pOwo= trata o evento "push"; data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHJlY2VwdG9yIGRlIGZ1bmRvIGRvIEZpcmViYXNlIENsb3VkIE1lc3NhZ2luZyAoRkNNKQogICDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAKICAgRXN0ZSBhcnF1aXZvIMOpIG8gc2VydmljZSB3b3JrZXIgcXVlIG8gRkNNIHVzYSBwYXJhIGVudHJlZ2FyIG8gcHVzaAogICBxdWFuZG8gbyBhcHAgZXN0w6EgRkVDSEFETy4gRWxlIG1vc3RyYSBhIG5vdGlmaWNhw6fDo28gbmEgYmFycmEgZSBuYQogICB0ZWxhIGRlIGJsb3F1ZWlvIG5vcyBkb2lzIGV2ZW50b3MgZG8gbm9CYWlycnU6CiAgICAg4oCiIGRhdGEuZXZlbnRvID0gInNhaWRhIiAg4oaSIGNhbWluaMOjbyBzYWl1IGRhIGdhcmFnZW0KICAgICDigKIgZGF0YS5ldmVudG8gPSAicGVydG8iICDihpIgY2FtaW5ow6NvIHBlcnRvIGRhIGNhc2EgZG8gbW9yYWRvcgoKICAgT05ERSBFTlRSQSBBIENIQVZFIFZBUElEPyAgTsOjbyBhcXVpLiBBIGNoYXZlIFZBUElEIChjaGF2ZSBww7pibGljYSBkbwogICBwYXIgZGUgY2hhdmVzIGVtIENvbnNvbGUgZG8gRmlyZWJhc2Ug4oaSIENvbmZpZ3VyYcOnw7VlcyBkbyBwcm9qZXRvIOKGkgogICBDbG91ZCBNZXNzYWdpbmcg4oaSIENvbmZpZ3VyYcOnw6NvIGRhIFdlYikgZW50cmEgU8OTIG5hIHDDoWdpbmEsIG5hCiAgIGNvbnN0YW50ZSBGQ01fVkFQSURfS0VZIGxvZ28gYWJhaXhvIGRvIGZpcmViYXNlQ29uZmlnIGVtIGluZGV4Lmh0bWwuCiAgIEVzdGUgYXJxdWl2byBzw7MgcHJlY2lzYSBkYSBNRVNNQSBmaXJlYmFzZUNvbmZpZyBkbyBwcm9qZXRvLgoKICAgQU8gUFVCTElDQVIgTk8gR0lUSFVCIFBBR0VTOiBtYW50ZW5oYSBlc3RlIGFycXVpdm8gYWNlc3PDrXZlbCBwZWxvCiAgIHNpdGUgKGhvamUgZW0gYXNzZXRzL2ZpcmViYXNlLW1lc3NhZ2luZy1zdy5qczsgYSBww6FnaW5hIHBhc3NhIG8KICAgc2VydmljZSB3b3JrZXIgcmVnaXN0cmFkbyBleHBsaWNpdGFtZW50ZSBhbyBnZXRUb2tlbiwgZW50w6NvIGVsZSBuw6NvCiAgIHByZWNpc2EgZmljYXIgbmEgcmFpeiDigJQgbWFzLCBzZSB1bSBkaWEgbyBnZXRUb2tlbiBmb3IgY2hhbWFkbyBzZW0KICAgZXNzYSBvcMOnw6NvLCBvIEZDTSBwcm9jdXJhIGV4YXRhbWVudGUgIi9maXJlYmFzZS1tZXNzYWdpbmctc3cuanMiCiAgIG5hIHJhaXogZG8gc2l0ZTogbmVzc2UgY2FzbywgY29waWUgZXN0ZSBhcnF1aXZvIHBhcmEgYSByYWl6KS4KICAg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAICovCmltcG9ydFNjcmlwdHMoJ2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1hcHAtY29tcGF0LmpzJyk7CmltcG9ydFNjcmlwdHMoJ2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1tZXNzYWdpbmctY29tcGF0LmpzJyk7CgpmaXJlYmFzZS5pbml0aWFsaXplQXBwKHsKICBhcGlLZXk6ICJBSXphU3lETVo1SVduWUhMNjEzcGZZemtBTmQtOFJLcHFFM2NUb3MiLAogIGF1dGhEb21haW46ICJub2JhaXJydS5maXJlYmFzZWFwcC5jb20iLAogIGRhdGFiYXNlVVJMOiAiaHR0cHM6Ly9ub2JhaXJydS1kZWZhdWx0LXJ0ZGIuZmlyZWJhc2Vpby5jb20iLAogIHByb2plY3RJZDogIm5vYmFpcnJ1IiwKICBzdG9yYWdlQnVja2V0OiAibm9iYWlycnUuZmlyZWJhc2VzdG9yYWdlLmFwcCIsCiAgbWVzc2FnaW5nU2VuZGVySWQ6ICI4NDE0NjE4MjgzODMiLAogIGFwcElkOiAiMTo4NDE0NjE4MjgzODM6d2ViOjdmOTBhN2IzZmFjNWRmODY2ZjNlMmEiCn0pOwoKdHJ5IHsKICB2YXIgbWVzc2FnaW5nID0gZmlyZWJhc2UubWVzc2FnaW5nKCk7CiAgbWVzc2FnaW5nLm9uQmFja2dyb3VuZE1lc3NhZ2UoZnVuY3Rpb24gKHBheWxvYWQpIHsKICAgIHZhciBuID0gKHBheWxvYWQgJiYgcGF5bG9hZC5ub3RpZmljYXRpb24pIHx8IHt9OwogICAgdmFyIGQgPSAocGF5bG9hZCAmJiBwYXlsb2FkLmRhdGEpIHx8IHt9OwogICAgdmFyIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8ICdub0JhaXJydSc7CiAgICB2YXIgYm9keSA9IG4uYm9keSB8fCBkLmJvZHkgfHwgJ0jDoSB1bSBhdmlzbyBub3ZvIGRhIGNvbGV0YS4nOwogICAgdmFyIHRhZyA9IGQuZXZlbnRvID09PSAncGVydG8nID8gJ25vYmFpcnJ1LXBlcnRvJyA6IChkLmV2ZW50byA9PT0gJ3NhaWRhJyA/ICdub2JhaXJydS1zYWlkYScgOiAnbm9iYWlycnUtcHVzaCcpOwogICAgcmV0dXJuIHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIHsKICAgICAgYm9keTogYm9keSwKICAgICAgaWNvbjogJ2ljb24tMTkyLnBuZycsCiAgICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgICAgdGFnOiB0YWcsCiAgICAgIHZpYnJhdGU6IFsxODAsIDgwLCAxODBdLAogICAgICByZW5vdGlmeTogdHJ1ZSwKICAgICAgZGF0YTogeyB1cmw6ICcuLi9pbmRleC5odG1sJyB9CiAgICB9KTsKICB9KTsKfSBjYXRjaCAoZSkgewogIC8qIFNlIG8gRkNNIGRlIGZ1bmRvIG7Do28gaW5pY2lhciwgbyBldmVudG8gInB1c2giIGVtIGFzc2V0cy9zdy5qcwogICAgIGNvbnRpbnVhIG1vc3RyYW5kbyBhIG5vdGlmaWNhw6fDo28gY29tIG8gYXBwIGZlY2hhZG8uICovCn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignbm90aWZpY2F0aW9uY2xpY2snLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC5ub3RpZmljYXRpb24uY2xvc2UoKTsKICB2YXIgdGFyZ2V0ID0gKGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhICYmIGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhLnVybCkgfHwgJy4uL2luZGV4Lmh0bWwnOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICd3aW5kb3cnLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGxpc3QpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBsaXN0Lmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKGxpc3RbaV0uZm9jdXMpIHJldHVybiBsaXN0W2ldLmZvY3VzKCk7CiAgICAgIH0KICAgICAgaWYgKHNlbGYuY2xpZW50cy5vcGVuV2luZG93KSByZXR1cm4gc2VsZi5jbGllbnRzLm9wZW5XaW5kb3codGFyZ2V0KTsKICAgIH0pCiAgKTsKfSk7Cg==
           traz o receptor FCM de fundo) na barra e na tela de bloqueio.
      Sem VAPID ou sem o enviador no servidor, os eventos locais (saída da
      garagem / proximidade) continuam gerando o aviso dentro do app e, com a
@@ -1593,20 +1600,32 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 
   /* ───────── Mapas ao vivo: base fixa + caminhão que desliza ─────────
      Causa raiz da piscada e dos pulos: o HatchMaps não expõe mover um
-     marcador — a única forma de mudar um lugar no mapa é destruir e
-     recriar o mapa inteiro. Cada posição nova do GPS (a cada poucos
-     segundos, no Firebase e no eco local do motorista) remontava os
-     dois mapas: os tiles recarregavam do zero (a piscada) e o centro
+     marcador nem recentralizar — a única forma de mudar um lugar no mapa
+     é destruir e recriar o mapa inteiro. Cada posição nova do GPS (a cada
+     poucos segundos, no Firebase e no eco local do motorista) remontava
+     os dois mapas: os tiles recarregavam do zero (a piscada) e o centro
      saltava para a posição nova (o mapa "andando" junto, com o caminhão
-     pulando de lugar).
-     Correção: o mapa-base é montado UMA vez por cena (prévia / casa+raio
-     / moldura do caminhão) e NÃO é remontado a cada posição. O caminhão
-     vira um pino HTML sobre o mapa, posicionado pela projeção de
-     Mercator a partir do centro/zoom da montagem; a cada posição nova
-     ele só muda de left/top com transição — desliza suave, com o mapa
-     parado. Se a pessoa arrastar ou der zoom no mapa, a projeção perde
-     a referência: o pino some durante o gesto e, ao soltar, o mapa se
-     remonta UMA vez na moldura de rastreio. */
+     pulando de lugar). Uma segunda causa mantinha o problema mesmo depois
+     da primeira correção: o service worker servia o index.html do cache
+     para sempre, então o celular rodava a versão antiga do app.
+     Correção definitiva:
+     1) O mapa-base é montado UMA vez por cena (prévia / casa+raio /
+        moldura do caminhão) e NUNCA é remontado por atualização de GPS —
+        nem por distância: os antigos limites de 750 m/1.200 m que
+        recentralizavam destruindo o mapa saíram.
+     2) O caminhão é um pino HTML sobre o mapa, posicionado pela projeção
+        de Mercator a partir do centro/zoom da montagem; a cada posição
+        nova ele só muda de left/top com transição — desliza suave, com o
+        mapa parado. Se ele sai da moldura, o pino encosta na borda mais
+        próxima e continua visível (nunca some, nunca recentraliza).
+     3) A cena certa é garantida no caminho da atualização (activateLive →
+        mountRealMap sem force), que só monta quando a cena muda — no
+        estado estável é não-op.
+     4) Se a pessoa arrastar ou der zoom, a projeção perde a referência:
+        o pino some e aparece o botão "Recentrar" — o mapa só volta à
+        moldura de rastreio quando a PESSOA toca nele, nunca sozinho.
+     5) O service worker busca a página da rede primeiro (data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHNlcnZpY2Ugd29ya2VyCiAgIENhY2hlIGRvcyBhcnF1aXZvcyBlc3TDoXRpY29zIGRvIGFwcCAow61jb25lcywgbWFuaWZlc3RvIGUgaGVscGVycykgcGFyYQogICBhYnJpciBtYWlzIHLDoXBpZG8gbmFzIHByw7N4aW1hcyB2aXNpdGFzLgogICBBIFDDgUdJTkEgKGluZGV4Lmh0bWwpIE7Dg08gZW50cmEgbm8gY2FjaGUtZmlyc3Q6IGVsYSDDqSBidXNjYWRhIGRhIHJlZGUKICAgcHJpbWVpcm8sIHNlbXByZS4gRm9pIG8gY2FjaGUtZmlyc3QgZGEgcMOhZ2luYSBxdWUgbWFudGV2ZSBvcyBjZWx1bGFyZXMKICAgcHJlc29zIG51bWEgdmVyc8OjbyBhbnRpZ2EgZG8gYXBwIOKAlCBhcyBjb3JyZcOnw7VlcyBwdWJsaWNhZGFzIChjb21vIGEgZG8KICAgbWFwYSBwaXNjYW5kbykgbnVuY2EgY2hlZ2F2YW0gYW8gYXBhcmVsaG8sIHBvcnF1ZSBvIG5hdmVnYWRvciBzZXJ2aWEKICAgbyBpbmRleC5odG1sIGd1YXJkYWRvLiBDb20gcmVkZS1wcmltZWlybyBwYXJhIGEgcMOhZ2luYSBlIGEgdHJvY2EgZG8KICAgbm9tZSBkbyBjYWNoZSBhIGNhZGEgdmVyc8OjbywgYSB2ZXJzw6NvIG5vdmEgZW50cmEgc296aW5oYS4KICAgVGFtYsOpbSByZWNlYmUgYXMgbm90aWZpY2HDp8O1ZXMgUFVTSCAoRmlyZWJhc2UgQ2xvdWQgTWVzc2FnaW5nKTogbyBldmVudG8KICAgInB1c2giIGFiYWl4byDDqSBvIHF1ZSBtb3N0cmEgbyBhdmlzbyBuYSBiYXJyYSBkZSBub3RpZmljYcOnw7VlcyBlIG5hIHRlbGEKICAgZGUgYmxvcXVlaW8gTUVTTU8gQ09NIE8gQVBQIEZFQ0hBRE8uIFRvY2FyIG5hIG5vdGlmaWNhw6fDo28gYWJyZSBvIGFwcC4gKi8KdmFyIENBQ0hFID0gJ25vYmFpcnJ1LWFzc2V0cy12Myc7CnZhciBGSUxFUyA9IFsKICAnbWFuaWZlc3Qud2VibWFuaWZlc3QnLAogICdpY29uLTE5Mi5wbmcnLAogICdpY29uLTUxMi5wbmcnLAogICdhcHBsZS10b3VjaC1pY29uLnBuZycsCiAgJ2hhdGNoLW1hcHMuY3NzJywKICAnbWFwX2hlbHBlcnMuanMnLAogICdmaXJlYmFzZS1tZXNzYWdpbmctc3cuanMnCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAoZikgewogICAgICAgIHJldHVybiBjYWNoZS5hZGQoZikuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBzZWd1ZSBzZW0gZXN0ZSBhcnF1aXZvICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignYWN0aXZhdGUnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICdHRVQnKSByZXR1cm47CiAgdmFyIHVybDsKICB0cnkgeyB1cmwgPSBuZXcgVVJMKGV2ZW50LnJlcXVlc3QudXJsKTsgfSBjYXRjaCAoZSkgeyByZXR1cm47IH0KICB2YXIgaXNQYWdlID0gZXZlbnQucmVxdWVzdC5tb2RlID09PSAnbmF2aWdhdGUnIHx8CiAgICB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJy8nKSB8fCB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJ2luZGV4Lmh0bWwnKTsKICBpZiAoaXNQYWdlKSB7CiAgICAvKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChjYWkgcGFyYSBvIGNhY2hlIHPDsyBzZSBlc3RpdmVyIG9mZmxpbmUpLgogICAgICAgTnVuY2Egc2VydmlyIHVtYSBjw7NwaWEgdmVsaGEgZGEgcMOhZ2luYSBwb3IgY2ltYSBkYSB2ZXJzw6NvIG5vdmEuICovCiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOyAvKiBtYXBhL0ZpcmViYXNlOiByZWRlIGRpcmV0YSwgc2VtIHBhc3NhciBwZWxvIGNhY2hlICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsKCi8qIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgCBQVVNIIChGQ00pIGNvbSBvIGFwcCBmZWNoYWRvIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgAogICBPIEZDTSBlbnRyZWdhIGEgbWVuc2FnZW0gbmVzdGUgZXZlbnRvICJwdXNoIi4gTyBwYXlsb2FkIHBvZGUgdmlyIGVtCiAgIHBheWxvYWQubm90aWZpY2F0aW9uICh0w610dWxvL2NvcnBvKSBlL291IHBheWxvYWQuZGF0YS4gU2UgbyByZWNlcHRvcgogICBGQ00gZGUgZnVuZG8gKGZpcmViYXNlLW1lc3NhZ2luZy1zdy5qcykgasOhIHRpdmVyIG1vc3RyYWRvIGEgbm90aWZpY2HDp8OjbywKICAgbyBuYXZlZ2Fkb3IgcG9kZSBlbnRyZWdhciBvIHB1c2ggYXF1aSB0YW1iw6ltIOKAlCBvICJ0YWciIGZpeG8gcG9yIGV2ZW50bwogICBmYXogYSBzZWd1bmRhIGV4aWJpw6fDo28gc3Vic3RpdHVpciBhIHByaW1laXJhLCBzZW0gZHVwbGljYXIuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigncHVzaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciB0aXRsZSA9ICdub0JhaXJydSc7CiAgdmFyIGJvZHkgPSAnSMOhIHVtIGF2aXNvIG5vdm8gZGEgY29sZXRhLic7CiAgdmFyIHRhZyA9ICdub2JhaXJydS1wdXNoJzsKICB0cnkgewogICAgdmFyIHBheWxvYWQgPSBldmVudC5kYXRhID8gZXZlbnQuZGF0YS5qc29uKCkgOiBudWxsOwogICAgaWYgKHBheWxvYWQpIHsKICAgICAgdmFyIG4gPSBwYXlsb2FkLm5vdGlmaWNhdGlvbiB8fCB7fTsKICAgICAgdmFyIGQgPSBwYXlsb2FkLmRhdGEgfHwge307CiAgICAgIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8IHRpdGxlOwogICAgICBib2R5ID0gbi5ib2R5IHx8IGQuYm9keSB8fCBib2R5OwogICAgICBpZiAoZC5ldmVudG8gPT09ICdzYWlkYScpIHRhZyA9ICdub2JhaXJydS1zYWlkYSc7CiAgICAgIGlmIChkLmV2ZW50byA9PT0gJ3BlcnRvJykgdGFnID0gJ25vYmFpcnJ1LXBlcnRvJzsKICAgIH0KICB9IGNhdGNoIChlKSB7CiAgICB0cnkgeyBpZiAoZXZlbnQuZGF0YSkgYm9keSA9IGV2ZW50LmRhdGEudGV4dCgpIHx8IGJvZHk7IH0gY2F0Y2ggKGUyKSB7fQogIH0KICB2YXIgb3B0aW9ucyA9IHsKICAgIGJvZHk6IGJvZHksCiAgICBpY29uOiAnaWNvbi0xOTIucG5nJywKICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgIHRhZzogdGFnLAogICAgdmlicmF0ZTogWzE4MCwgODAsIDE4MF0sCiAgICByZW5vdGlmeTogdHJ1ZSwKICAgIGRhdGE6IHsgdXJsOiAnLi4vaW5kZXguaHRtbCcgfQogIH07CiAgZXZlbnQud2FpdFVudGlsKHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIG9wdGlvbnMpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ25vdGlmaWNhdGlvbmNsaWNrJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8ICcuLi9pbmRleC5odG1sJzsKICBldmVudC53YWl0VW50aWwoCiAgICBzZWxmLmNsaWVudHMubWF0Y2hBbGwoeyB0eXBlOiAnd2luZG93JywgaW5jbHVkZVVuY29udHJvbGxlZDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChsaXN0KSB7CiAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgbGlzdC5sZW5ndGg7IGkrKykgewogICAgICAgIGlmIChsaXN0W2ldLmZvY3VzKSByZXR1cm4gbGlzdFtpXS5mb2N1cygpOwogICAgICB9CiAgICAgIGlmIChzZWxmLmNsaWVudHMub3BlbldpbmRvdykgcmV0dXJuIHNlbGYuY2xpZW50cy5vcGVuV2luZG93KHRhcmdldCk7CiAgICB9KQogICk7Cn0pOwo=),
+        para a versão corrigida chegar de verdade ao celular. */
   function mercPx(lat,lng,zoom){
     var s=256*Math.pow(2,zoom);
     var sn=Math.sin(lat*Math.PI/180);
@@ -1620,8 +1639,13 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     if(!w || !h) return false; /* tela escondida: reposiciona quando voltar */
     var c=mercPx(view.center.lat, view.center.lng, view.zoom);
     var p=mercPx(lat, lng, view.zoom);
-    var x=p.x-c.x+w/2, y=p.y-c.y+h/2, margin=80;
-    if(x<-margin || x>w+margin || y<-margin || y>h+margin){ el.style.display='none'; view.placed=false; return false; }
+    var x=p.x-c.x+w/2, y=p.y-c.y+h/2;
+    /* Fora da moldura NÃO some nem recentraliza: o pino encosta na borda
+       mais próxima e continua visível, indicando a direção do caminhão.
+       (A âncora do pino é a base dele: translate(-50%,-100%) — por isso o
+       limite de cima reserva a altura do selo + círculo.) */
+    x=Math.max(30, Math.min(w-30, x));
+    y=Math.max(86, Math.min(h-4, y));
     el.style.transition = view.placed ? '' : 'none'; /* 1ª vez: sem deslizar do canto */
     el.style.left=x+'px'; el.style.top=y+'px'; el.style.display='';
     view.placed=true;
@@ -1632,11 +1656,9 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     if(rp){
       var showR = !!(live.active && liveFresh() && live.lat!=null && realView.center && !realView.userMoved);
       if(showR){
+        /* Só desliza o pino sobre a moldura fixa — sem recentralizar,
+           sem remontar, por mais longe que o caminhão vá. */
         setPin(rp, realView, live.lat, live.lng, $('realMap'));
-        /* Moldura centrada no caminhão (morador sem endereço): se ele
-           andar para longe da moldura fixa, recentra UMA vez — nunca a
-           cada atualização. */
-        if(realView.mode==='truck' && haversineM(realView.center.lat, realView.center.lng, live.lat, live.lng)>1200) mountRealMap(true);
       } else { rp.style.display='none'; realView.placed=false; }
     }
     var dp=$('truckPinDriver');
@@ -1644,32 +1666,43 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       var pos=null;
       if(driver.lastPos) pos={ lat:driver.lastPos.coords.latitude, lng:driver.lastPos.coords.longitude };
       else if(live.lat!=null && liveFresh()) pos={ lat:live.lat, lng:live.lng };
+      /* Primeira posição com a base ainda não montada: monta UMA vez.
+         (Antes a base só nascia no recentralizar por distância — era ele
+         que fazia o mapa do motorista piscar enquanto dirigia.) */
+      if(pos && !driverHandle) mountDriverMap();
       var showD = !!(pos && driverView.center && !driverView.userMoved);
       if(showD){
         setPin(dp, driverView, pos.lat, pos.lng, $('driverMap'));
-        if(haversineM(driverView.center.lat, driverView.center.lng, pos.lat, pos.lng)>750) mountDriverMap(true);
       } else { dp.style.display='none'; driverView.placed=false; }
     }
   }
   /* Gestos no mapa (arrastar/zoom) quebram a referência da projeção:
-     esconde o pino durante o gesto e remonta a moldura uma vez ao fim. */
-  function watchMapGestures(hostEl, view, pinEl, remount){
+     o pino some e aparece o botão "Recentrar". O mapa NÃO se remonta
+     sozinho — nem ao soltar o gesto, nem a cada atualização: ele só
+     volta à moldura de rastreio quando a pessoa toca no botão. Um toque
+     simples (sem arrastar) não conta como gesto. */
+  function watchMapGestures(hostEl, view, pinEl, chipEl, remount){
     if(!hostEl) return;
-    var arm=function(){
+    var downX=null, downY=null;
+    function moved(){
+      if(view.userMoved) return;
       view.userMoved=true;
       if(pinEl) pinEl.style.display='none';
       view.placed=false;
-      if(view.resyncTimer) clearTimeout(view.resyncTimer);
-      view.resyncTimer=setTimeout(function(){ view.resyncTimer=null; remount(); }, 1000);
-    };
-    hostEl.addEventListener('pointerdown', arm);
-    hostEl.addEventListener('wheel', arm, { passive:true });
-    hostEl.addEventListener('touchmove', arm, { passive:true });
-    hostEl.addEventListener('pointerup', arm);
-    hostEl.addEventListener('touchend', arm);
+      if(chipEl) chipEl.style.display='';
+    }
+    hostEl.addEventListener('pointerdown', function(e){ downX=e.clientX; downY=e.clientY; });
+    hostEl.addEventListener('pointermove', function(e){
+      if(downX!=null && (Math.abs(e.clientX-downX)>6 || Math.abs(e.clientY-downY)>6)) moved();
+    });
+    hostEl.addEventListener('pointerup', function(){ downX=null; downY=null; });
+    hostEl.addEventListener('pointercancel', function(){ downX=null; downY=null; });
+    hostEl.addEventListener('wheel', moved, { passive:true });
+    hostEl.addEventListener('touchmove', moved, { passive:true });
+    if(chipEl) chipEl.addEventListener('click', function(){ chipEl.style.display='none'; remount(); });
   }
-  watchMapGestures($('realMap'), realView, $('truckPinReal'), function(){ mountRealMap(true); });
-  watchMapGestures($('driverMap'), driverView, $('truckPinDriver'), function(){ mountDriverMap(true); });
+  watchMapGestures($('realMap'), realView, $('truckPinReal'), $('recenterReal'), function(){ mountRealMap(true); });
+  watchMapGestures($('driverMap'), driverView, $('truckPinDriver'), $('recenterDriver'), function(){ mountDriverMap(true); });
 
   /* ───────── Mapa do motorista: ele se vê dirigindo ─────────
      Fica na área do motorista e mostra o caminhão (ele) na posição GPS
@@ -1694,9 +1727,10 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     if(!scr || !scr.classList.contains('active')) return; /* monta quando a área do motorista estiver aberta (switchScreen chama de novo) */
     if(driverHandle && !force){ placeTruckPins(); return; } /* base já montada: só o pino anda */
     if(driverHandle){ try{ driverHandle.destroy(); }catch(e){} driverHandle=null; el.innerHTML=''; }
-    driverView.center={ lat:pos.lat, lng:pos.lng }; driverView.zoom=16; driverView.mode='driver'; driverView.userMoved=false; driverView.placed=false;
+    driverView.center={ lat:pos.lat, lng:pos.lng }; driverView.zoom=15; driverView.mode='driver'; driverView.userMoved=false; driverView.placed=false;
+    var rcD=$('recenterDriver'); if(rcD) rcD.style.display='none';
     driverHandle = MapHelpers.mountMap(el, {
-      places:[], center:{lat:pos.lat, lng:pos.lng}, zoom:16, baseStyle:'light'
+      places:[], center:{lat:pos.lat, lng:pos.lng}, zoom:15, baseStyle:'light'
     }, function(){ driverHandle=null; });
     placeTruckPins();
   }
@@ -1731,7 +1765,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       /* Sem a localização do morador, a moldura centra na primeira posição
          ao vivo do caminhão e fica PARADA — sem marcador de garagem e sem
          rota saindo dela; quem se move dentro da moldura é só o pino. */
-      mode='truck'; zoom=15; sceneKey='truck';
+      mode='truck'; zoom=14; sceneKey='truck';
       center = (realView.mode==='truck' && realView.center && !force) ? realView.center : {lat:live.lat, lng:live.lng};
     } else {
       mode='home'; zoom=14;
@@ -1749,6 +1783,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     if(realHandle && !force && realView.sceneKey===sceneKey){ placeTruckPins(); return; } /* mesma cena: base fica, só o pino anda */
     if(realHandle){ try{ realHandle.destroy(); }catch(e){} realHandle=null; el.innerHTML=''; }
     realView.center=center; realView.zoom=zoom; realView.mode=mode; realView.sceneKey=sceneKey; realView.userMoved=false; realView.placed=false;
+    var rcR=$('recenterReal'); if(rcR) rcR.style.display='none';
     var opts={ places:places, marker:realMapMarker, center:center, zoom:zoom, baseStyle:'light' };
     if(overlays) opts.overlays=overlays;
     realHandle = MapHelpers.mountMap(el, opts, onFail);
@@ -1808,7 +1843,16 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   });
   /* Service worker: registra e mostra o estado real na tela App */
   if('serviceWorker' in navigator){
+    /* Atualização do app: se uma versão nova assumir o controle, recarrega
+       UMA vez para rodar o código novo. Sem isto, o celular pode ficar
+       preso por semanas numa versão antiga guardada em cache — foi o que
+       manteve o mapa piscando mesmo depois da correção publicada. */
+    var hadController = !!navigator.serviceWorker.controller, swReloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(hadController && !swReloaded){ swReloaded=true; window.location.reload(); }
+    });
     navigator.serviceWorker.register('./sw.js').then(function(reg){
+      if(reg.update) reg.update().catch(function(){});
       swRegistration = reg; /* usado pelo FCM (getToken) e para mostrar a notificação com o app em 2º plano/fechado */
       var sw = reg.active || reg.installing || reg.waiting;
       $('swState').textContent = sw ? 'Registrado' : 'Registrando…';
