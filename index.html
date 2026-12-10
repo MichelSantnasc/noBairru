@@ -322,6 +322,25 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   .screen.active{background:#132219}
   .map-legend{background:rgba(14,28,19,.94)}
 }
+/* ——— Boas-vindas no PC: landing page centrada, sem esticar ———
+   No celular nada muda: continua a coluna simples de sempre. */
+@media(min-width:1024px){
+  #screen-welcome.active{display:grid;grid-template-columns:1.02fr .98fr;grid-template-areas:"hero feats" "cta feats";column-gap:64px;align-items:center;max-width:1060px;margin:5vh auto 0;padding:64px 68px}
+  #screen-welcome .welcome-hero{grid-area:hero;padding-top:0;text-align:left}
+  #screen-welcome .welcome-mark{width:84px;height:84px;border-radius:26px;margin:0 0 22px}
+  #screen-welcome .welcome-mark svg{width:42px;height:42px}
+  #screen-welcome .welcome-hero h1{font-size:56px}
+  #screen-welcome .welcome-tagline{margin:14px 0 0;font-size:20px;line-height:1.45;max-width:400px}
+  #screen-welcome .welcome-feats{grid-area:feats;margin-top:0}
+  #screen-welcome .welcome-feat{padding:22px 4px;gap:16px}
+  #screen-welcome .welcome-feat .wf-ic{width:50px;height:50px}
+  #screen-welcome .welcome-feat .wf-ic svg{width:24px;height:24px}
+  #screen-welcome .welcome-feat b{font-size:17px}
+  #screen-welcome .welcome-feat p{font-size:14.5px}
+  #screen-welcome .welcome-cta{grid-area:cta;margin-top:30px}
+  #screen-welcome .welcome-login-btn{width:auto;min-height:56px;padding:0 36px;font-size:16.5px;border-radius:999px}
+  #screen-welcome .welcome-note{text-align:left;margin:16px 0 0;max-width:400px}
+}
 /* ——— Selo de fonte do GPS (ao vivo / aguardando) ——— */
 .source-pill{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);position:relative;z-index:1}
 .source-pill .source-dot{width:10px;height:10px;border-radius:50%;background:var(--amber);flex-shrink:0;margin-top:4px}
@@ -630,7 +649,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
         Fazer login
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:19px;height:19px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </button>
-      <p class="welcome-note">Já tem conta? Toque em <b>Fazer login</b> para entrar.<br>Ainda não tem? Na próxima tela você cria a sua em menos de um minuto.</p>
+      <p class="welcome-note">Já tem conta? Toque em <b>Fazer login</b> para entrar.<br>Ainda não tem? Na próxima tela você entra com o link do e-mail — sem senha, e a conta é criada na hora.</p>
     </div>
   </main>
 
@@ -642,27 +661,21 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       <p>Acompanhe o caminhão de lixo e receba o alerta quando ele estiver perto da sua casa.</p>
     </div>
     <section class="card panel" style="margin-top:16px">
-      <div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
-        <button type="button" class="auth-tab active" id="tabEntrar">Entrar</button>
-        <button type="button" class="auth-tab" id="tabCriar">Criar conta</button>
-      </div>
-      <div id="registerFields" style="display:none">
-        <label for="loginName">Seu nome</label>
-        <input type="text" id="loginName" autocomplete="name" placeholder="Ex.: Michel">
-      </div>
-      <label for="loginEmail">E-mail</label>
+      <label for="loginEmail">Seu e-mail</label>
       <input type="email" id="loginEmail" autocomplete="email" placeholder="voce@exemplo.com">
-      <label for="loginPassword">Senha</label>
-      <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Sua senha">
-      <p class="login-err" id="loginErr">Preencha e-mail e senha para continuar.</p>
-      <div class="auth-status" id="authStatus" role="status">Entre com seu e-mail e senha. Ainda não tem conta? Toque em “Criar conta” — leva menos de um minuto.</div>
-      <button class="btn btn-primary" id="loginBtn" style="margin-top:14px">Entrar</button>
-      <button class="btn btn-primary" id="registerBtn" style="margin-top:14px;display:none">Criar minha conta</button>
-      <button class="btn btn-ghost" id="forgotBtn" style="width:100%;margin-top:10px">Esqueci minha senha</button>
-      <p class="login-note">Todo mundo entra pelo <b>mesmo login</b>, com e-mail e senha — sem escolher papel e sem senha separada. É a sua conta que define o que aparece para você: <b>morador</b> vê só a área de morador; <b>motorista autorizado</b> vê morador e motorista; <b>administrador</b> vê também a área de motoristas; e o <b>dono</b> vê tudo, incluindo a aba só dele. Ao criar a conta, você recebe um <b>código só seu</b> (ex.: NB-XXX-XXX) — é com ele que o administrador libera a função de motorista.</p>
+      <p class="login-err" id="loginErr">Digite seu e-mail para continuar.</p>
+      <div class="auth-status" id="authStatus" role="status">Digite seu e-mail e toque em “Enviar link de acesso”. Você recebe um link no e-mail: é só tocar nele para entrar — sem senha. Primeira vez aqui? Sua conta é criada automaticamente na primeira entrada pelo link.</div>
+      <button class="btn btn-primary" id="loginBtn" style="margin-top:14px">Enviar link de acesso</button>
+      <button class="btn btn-primary" id="completeLinkBtn" style="margin-top:14px;display:none">Concluir entrada</button>
+      <div id="completeProfilePanel" style="display:none">
+        <label for="profileName">Seu nome</label>
+        <input type="text" id="profileName" autocomplete="name" placeholder="Ex.: Michel">
+        <button class="btn btn-primary" id="completeProfileBtn" style="margin-top:14px">Criar minha conta e entrar</button>
+      </div>
+      <p class="login-note">Todo mundo entra pelo <b>mesmo login</b>: só o e-mail e o link que chega nele — <b>sem senha</b>, sem escolher papel e sem senha separada. É a sua conta que define o que aparece para você: <b>morador</b> vê só a área de morador; <b>motorista autorizado</b> vê morador e motorista; <b>administrador</b> vê também a área de motoristas; e o <b>dono</b> vê tudo, incluindo a aba só dele. Ao entrar pela primeira vez, você recebe um <b>código só seu</b> (ex.: NB-XXX-XXX) — é com ele que o administrador libera a função de motorista.</p>
       <details class="login-details">
         <summary>Primeira configuração do Firebase (dono do sistema)</summary>
-        <p>Para o login funcionar, ative <b>Authentication → Sign-in method → E-mail/senha</b> no console do projeto <b>nobairru</b> e confira o domínio do app em <b>Authentication → Settings → Authorized domains</b>. As contas ficam em <code>usuarios/{uid}</code> (nome, e-mail, código e <code>papel</code>: <code>morador</code>, <code>administrador</code> ou <code>dono</code>) e as liberações de motorista em <code>motoristas/{uid}</code>. <b>Para marcar a sua conta como dono:</b> entre uma vez com seu e-mail e senha, depois no Realtime Database abra <code>usuarios</code> → sua conta e troque <code>papel</code> para <code>dono</code> (ou salve seu e-mail em <code>config/donoEmail</code>). Na próxima entrada, a aba <b>Dono</b> aparece só para você — e é por ela que você cria contas e dá acesso de administrador, sem precisar voltar ao Firebase.</p>
+        <p>Para o login por link de e-mail funcionar, no console do projeto <b>nobairru</b>: <b>1)</b> ative <b>Authentication → Sign-in method → E-mail/senha</b> e, dentro dele, ative também a opção <b>Link de e-mail (login sem senha)</b> → Salvar — é essa segunda opção que liga o login sem senha; sem ela, o link não é enviado. <b>2)</b> Em <b>Authentication → Settings → Authorized domains</b>, confira se o domínio onde o app roda está na lista (ex.: <code>michelsantnasc.github.io</code>): o link do e-mail traz a pessoa de volta para o endereço do app, e o Firebase só conclui a entrada vinda de domínio autorizado. As contas ficam em <code>usuarios/{uid}</code> (nome, e-mail, código e <code>papel</code>: <code>morador</code>, <code>administrador</code> ou <code>dono</code>), os convites que o dono prepara em <code>convites/</code> e as liberações de motorista em <code>motoristas/{uid}</code>. <b>Para marcar a sua conta como dono:</b> entre uma vez pelo link do seu e-mail, depois no Realtime Database abra <code>usuarios</code> → sua conta e troque <code>papel</code> para <code>dono</code> (ou salve seu e-mail em <code>config/donoEmail</code>). Na próxima entrada, a aba <b>Dono</b> aparece só para você — e é por ela que você prepara contas e dá acesso de administrador, sem precisar voltar ao Firebase.</p>
       </details>
     </section>
     <div class="welcome-back"><button type="button" id="loginBackBtn">← Voltar para a tela inicial</button></div>
@@ -853,7 +866,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   <!-- ══════════ TELA: GERENCIAR MOTORISTAS (RESPONSÁVEL) ══════════ -->
   <main class="screen" id="screen-admin">
     <h2 class="screen-title">Gerenciar motoristas</h2>
-    <p class="screen-sub">Área de quem tem papel de <b>administrador</b> (ou de dono) na conta. Você entrou pelo login normal, com seu e-mail e senha — é o papel da sua conta que libera esta tela. Para autorizar um motorista, use o <b>código noBairru</b> que aparece na conta dele — sem código, não há liberação.</p>
+    <p class="screen-sub">Área de quem tem papel de <b>administrador</b> (ou de dono) na conta. Você entrou pelo link de e-mail, sem senha — é o papel da sua conta que libera esta tela. Para autorizar um motorista, use o <b>código noBairru</b> que aparece na conta dele — sem código, não há liberação.</p>
     <div class="session-line" id="adminSessionLine" style="display:none">
       <span class="s-av" id="adminAvatar">?</span>
       <div><b id="adminNameLine">Administrador</b><span>Administrador • gerenciamento de motoristas</span></div>
@@ -907,7 +920,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   <!-- ══════════ TELA: DONO DO SISTEMA ══════════ -->
   <main class="screen" id="screen-dono">
     <h2 class="screen-title">Dono do sistema</h2>
-    <p class="screen-sub">Esta aba só aparece para a sua conta — você entrou pelo login normal, como morador, com seu e-mail e senha. É o papel <b>dono</b> na sua conta que libera esta tela. Aqui você cria contas e dá ou tira o acesso de administrador; o administrador, por sua vez, libera os motoristas.</p>
+    <p class="screen-sub">Esta aba só aparece para a sua conta — você entrou pelo link de e-mail, como morador, sem senha. É o papel <b>dono</b> na sua conta que libera esta tela. Aqui você prepara contas e dá ou tira o acesso de administrador; o administrador, por sua vez, libera os motoristas.</p>
     <div class="session-line" id="donoSessionLine" style="display:none">
       <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#9333EA,#7E22CE)">?</span>
       <div><b id="donoNameLine">Dono</b><span>Dono • vê tudo: morador, motorista, administrador e esta aba</span></div>
@@ -915,19 +928,17 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     <section class="card panel" style="margin-top:0">
       <span class="who owner">Dono</span>
       <h3>Criar uma conta</h3>
-      <p class="desc">Crie a conta de uma pessoa direto daqui — ela já nasce com o papel que você escolher e com um código noBairru próprio. A pessoa depois entra pelo login normal, com esse e-mail e essa senha. Criar como <b>administrador</b> já libera a área de motoristas para ela; criar como <b>morador</b> é a conta comum.</p>
+      <p class="desc">Prepare a conta de uma pessoa direto daqui: você cadastra o nome, o e-mail e o papel, e o app guarda um <b>convite</b> com um código noBairru próprio. Quando a pessoa entrar pelo link de e-mail usando exatamente esse e-mail, a conta dela já nasce com esse papel e esse código — sem senha em nenhum momento. Criar como <b>administrador</b> já libera a área de motoristas para ela; criar como <b>morador</b> é a conta comum.</p>
       <label for="ownerNewName">Nome da pessoa</label>
       <input type="text" id="ownerNewName" autocomplete="off" placeholder="Ex.: Carlos — administrador do bairro">
       <label for="ownerNewEmail">E-mail da pessoa</label>
       <input type="email" id="ownerNewEmail" autocomplete="off" placeholder="pessoa@exemplo.com">
-      <label for="ownerNewPass">Senha inicial</label>
-      <input type="password" id="ownerNewPass" autocomplete="off" placeholder="Mínimo 6 caracteres — passe para a pessoa depois">
       <label for="ownerNewRole">Papel desta conta</label>
       <select id="ownerNewRole">
         <option value="morador">Morador — só a área de morador</option>
         <option value="administrador">Administrador — morador + área de motoristas</option>
       </select>
-      <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome, e-mail e senha e toque em “Criar conta”. Você continua logado na sua conta de dono — a conta nova é criada sem te deslogar.</div>
+      <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome e e-mail, escolha o papel e toque em “Criar conta”. Você continua logado na sua conta de dono — a pessoa entra depois, pelo link que chega no e-mail dela, e a conta nasce com o papel e o código do convite.</div>
       <button class="btn btn-primary" id="ownerCreateBtn" style="margin-top:12px;background:#7E22CE">Criar conta</button>
     </section>
     <section class="card panel">
@@ -952,12 +963,12 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     </section>
     <section class="card panel">
       <h3>Todas as contas</h3>
-      <p class="desc">Todo mundo que tem conta no noBairru, com o papel de cada um. É o papel — definido aqui e guardado em <code>usuarios/{uid}.papel</code> — que separa o que cada pessoa vê ao entrar com seu e-mail e senha.</p>
+      <p class="desc">Todo mundo que tem conta no noBairru, com o papel de cada um. É o papel — definido aqui e guardado em <code>usuarios/{uid}.papel</code> — que separa o que cada pessoa vê ao entrar pelo link de e-mail.</p>
       <div id="listUsers"><p class="empty">Nenhuma conta carregada ainda.</p></div>
     </section>
     <section class="card panel">
       <h3>Como a hierarquia funciona</h3>
-      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login, e-mail e senha, sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando um administrador libera pelo código dele — vê morador + motorista, e pode alternar entre as duas. 4) <b>Administrador</b> (acesso dado por você, nesta aba): vê morador + a área <b>Gerenciar motoristas</b>, onde autoriza e revoga motoristas pelo código e vê a lista de motoristas. 5) <b>Dono</b> (só a sua conta): vê tudo — morador, motorista, administrador e esta aba — e é o único que cria contas e dá ou tira o acesso de administrador.</p>
+      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — link de e-mail, sem senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando um administrador libera pelo código dele — vê morador + motorista, e pode alternar entre as duas. 4) <b>Administrador</b> (acesso dado por você, nesta aba): vê morador + a área <b>Gerenciar motoristas</b>, onde autoriza e revoga motoristas pelo código e vê a lista de motoristas. 5) <b>Dono</b> (só a sua conta): vê tudo — morador, motorista, administrador e esta aba — e é o único que prepara contas e dá ou tira o acesso de administrador.</p>
     </section>
   </main>
 
@@ -1173,7 +1184,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     <section class="card map-card" style="margin-top:0" aria-label="Mapa das linhas do VLT Natal">
       <div class="map-body">
         <div id="vltMap" role="img" aria-label="Mapa real com as estações das linhas Norte e Sul do VLT Natal"></div>
-        <p class="real-note" id="vltMapNote">Mapa real da Grande Natal com as estações das duas linhas: azul é a <b>Linha Norte</b> (até Ceará-Mirim) e laranja é a <b>Linha Sul</b> (até Nísia Floresta). A Estação Natal, na Ribeira, é onde as duas linhas se encontram — é lá que se troca de linha. Quatro estações ainda não têm o ponto confirmado no mapa (Raposa, Cajupiranga, Bonfim e São José de Mipibu); elas aparecem na ordem certa no diagrama das linhas, logo abaixo.</p>
+        <p class="real-note" id="vltMapNote">Mapa real da Grande Natal com as estações das duas linhas: azul é a <b>Linha Norte</b> (até Ceará-Mirim) e laranja é a <b>Linha Sul</b> (até Nísia Floresta). A Estação Natal, na Ribeira, é onde as duas linhas se encontram — é lá que se troca de linha. Todas as 28 estações estão no mapa, na ordem certa das linhas — o diagrama logo abaixo mostra a mesma sequência.</p>
       </div>
       <div class="map-legend">
         <span><i class="legend-dot" style="background:#2563EB"></i>Linha Norte</span>
@@ -1281,7 +1292,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
         </li>
         <li>
           <span class="rm-ic">6</span>
-          <div><span class="st">Código pronto — ativar no Firebase</span><b>Contas simples, com código próprio</b><p>Login único com e-mail e senha via Firebase Authentication — sem opção de administrador na tela de login e sem senha mestre: toda conta nasce morador e recebe um código alfanumérico próprio, e o papel guardado na conta (morador, administrador ou dono) é que separa o que cada pessoa vê. O dono entra normal como morador e, na aba Dono — só dele — cria contas e dá acesso de administrador; o administrador libera a função de motorista pelo código da pessoa e lista os motoristas; o motorista autorizado alterna entre a função motorista e a função morador. Para funcionar de verdade, ative E-mail/senha em Authentication e marque a sua conta como dono uma única vez (papel dono em usuarios/{uid} ou config/donoEmail) — o passo a passo está na tela de login.</p></div>
+          <div><span class="st">Código pronto — ativar no Firebase</span><b>Contas simples, com código próprio</b><p>Login único por link de e-mail via Firebase Authentication — sem senha, sem campo de senha, sem opção de administrador na tela de login e sem senha mestre: a pessoa digita só o e-mail, recebe o link e entra ao tocar nele; toda conta nasce morador e recebe um código alfanumérico próprio, e o papel guardado na conta (morador, administrador ou dono) é que separa o que cada pessoa vê. O dono entra normal como morador e, na aba Dono — só dele — prepara contas (convites que já nascem com papel e código na primeira entrada pelo link) e dá acesso de administrador; o administrador libera a função de motorista pelo código da pessoa e lista os motoristas; o motorista autorizado alterna entre a função motorista e a função morador. Para funcionar de verdade, ative E-mail/senha com a opção Link de e-mail (login sem senha) em Authentication, confira o domínio do app em Authorized domains e marque a sua conta como dono uma única vez (papel dono em usuarios/{uid} ou config/donoEmail) — o passo a passo está na tela de login.</p></div>
         </li>
       </ul>
     </section>
@@ -1337,7 +1348,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
   var unread = 0;
   function switchScreen(name){
-    /* Trava por papel — o e-mail/senha de cada um já separou a função:
+    /* Trava por papel — o link de e-mail de cada um já separou a função:
        morador vê só morador; motorista autorizado vê morador + motorista;
        administrador vê também a área de motoristas; dono vê tudo,
        incluindo a aba Dono. Quem não tem o papel volta para a rota. */
@@ -1378,10 +1389,14 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 
   /* ───────── Acesso: um login só — o papel da conta separa tudo ─────────
      Modelo (pedido do dono):
-     • NÃO há mais opção de administrador na tela de login, nem senha
-       mestre: todo mundo entra pelo mesmo login, com e-mail e senha.
+     • NÃO há senha em nenhum lugar: todo mundo entra pelo mesmo login,
+       só com o e-mail. O Firebase manda um link de acesso para o e-mail
+       da pessoa e ela entra ao tocar nele (login sem senha, por link).
      • Toda conta nasce MORADOR e ganha um código alfanumérico próprio
-       (usuarios/{uid}.codigo + índice codigos/{CODIGO}=uid).
+       (usuarios/{uid}.codigo + índice codigos/{CODIGO}=uid). A conta é
+       criada na primeira entrada pelo link: se o dono já deixou um
+       convite para aquele e-mail (convites/), o perfil nasce com o
+       papel e o código do convite; senão, o app pede só o nome.
      • O papel fica na conta (usuarios/{uid}.papel): morador,
        administrador ou dono. É ele — e a liberação de motorista — que
        decide o que aparece para cada pessoa ao entrar:
@@ -1389,13 +1404,13 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
          motorista liberado . morador + motorista (alterna entre os dois)
          administrador ...... morador + área de motoristas
          dono ............... tudo, incluindo a aba Dono
-     • O DONO entra normal, como morador. Na aba Dono (só dele) ele cria
-       contas e dá/tita o papel de administrador pelo código da pessoa.
-     • O ADMINISTRADOR, na área dele, dá/tita o acesso de motorista pelo
+     • O DONO entra normal, como morador. Na aba Dono (só dele) ele
+       prepara contas (convites) e dá/tira o papel de administrador
+       pelo código da pessoa.
+     • O ADMINISTRADOR, na área dele, dá/tira o acesso de motorista pelo
        código (motoristas/{uid} {nome,email,codigo,caminhao,status}) e
        lista os motoristas. */
   var session = { role:null, papel:'morador', name:'', truck:'NB-LIXO-01', uid:null, email:'', driverStatus:null, codigo:'', isAdmin:false, isOwner:false };
-  var authMode = 'entrar';
   var fbAuth = null;
   var driverStatusRef = null, adminDriversRef = null, ownerUsersRef = null;
   function computeRoles(){
@@ -1416,14 +1431,14 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   }
   function authErrorText(err){
     var code = err && err.code ? err.code : '';
-    if(code==='auth/operation-not-allowed') return 'O login por e-mail/senha ainda NÃO está ativado no Firebase. Console → Authentication → Sign-in method → E-mail/senha → Ativar. Depois tente de novo — veja “Primeira configuração do Firebase” nesta tela.';
-    if(code==='auth/invalid-credential' || code==='auth/wrong-password' || code==='auth/user-not-found') return 'E-mail ou senha incorretos. Confira os dados ou use “Esqueci minha senha”.';
-    if(code==='auth/email-already-in-use') return 'Este e-mail já tem conta. Toque em “Já tenho conta” e entre com a senha.';
-    if(code==='auth/weak-password') return 'Senha fraca: use pelo menos 6 caracteres.';
+    if(code==='auth/operation-not-allowed') return 'O login por link de e-mail ainda NÃO está ativado no Firebase. Console → Authentication → Sign-in method → E-mail/senha → Ativar e, dentro dele, ativar também “Link de e-mail (login sem senha)”. Depois tente de novo — veja “Primeira configuração do Firebase” nesta tela.';
+    if(code==='auth/invalid-action-code' || code==='auth/expired-action-code') return 'Este link de acesso já foi usado ou expirou. Volte à tela de login e peça um link novo.';
     if(code==='auth/invalid-email') return 'E-mail inválido. Confira o endereço digitado.';
+    if(code==='auth/user-disabled') return 'Esta conta foi desativada no Firebase. Fale com o dono do sistema.';
     if(code==='auth/network-request-failed') return 'Sem conexão com o Firebase agora. Confira a internet e tente de novo.';
-    if(code==='auth/unauthorized-domain') return 'Este domínio não está autorizado no Firebase. Console → Authentication → Settings → Authorized domains → adicione o domínio onde o app roda.';
-    return 'Não foi possível concluir: ' + (code || (err && err.message) || 'erro desconhecido') + '. Se for a primeira vez, confira se E-mail/senha está ativado no Firebase (veja “Primeira configuração do Firebase” nesta tela).';
+    if(code==='auth/unauthorized-domain' || code==='auth/invalid-continue-uri' || code==='auth/missing-continue-uri' || code==='auth/unauthorized-continue-uri') return 'O domínio onde o app roda não está autorizado para o link de e-mail. Console → Authentication → Settings → Authorized domains → adicione o domínio do app.';
+    if(code==='auth/argument-error') return 'Não foi possível concluir a entrada por este link. Peça um link novo na tela de login e abra ele neste mesmo aparelho.';
+    return 'Não foi possível concluir: ' + (code || (err && err.message) || 'erro desconhecido') + '. Se for a primeira vez, confira se o login por link de e-mail está ativado no Firebase (veja “Primeira configuração do Firebase” nesta tela).';
   }
   /* ── Código próprio da conta ──
      Formato NB-XXX-XXX, com letras/números sem caracteres confusos (sem
@@ -1454,19 +1469,50 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     };
     return attempt(4);
   }
-  function setAuthMode(mode){
-    authMode = mode;
-    var isCreate = mode==='criar';
-    $('tabEntrar').classList.toggle('active', !isCreate);
-    $('tabCriar').classList.toggle('active', isCreate);
-    $('loginBtn').style.display = isCreate ? 'none' : '';
-    $('registerBtn').style.display = isCreate ? '' : 'none';
-    $('registerFields').style.display = isCreate ? '' : 'none';
-    $('loginPassword').setAttribute('autocomplete', isCreate ? 'new-password' : 'current-password');
-    $('loginErr').classList.remove('show');
+  /* ── Login por link de e-mail (sem senha) ──
+     Fluxo:
+     1) A pessoa digita o e-mail e toca em "Enviar link de acesso":
+        sendSignInLinkToEmail manda o link para o e-mail dela, com
+        retorno para o endereço do próprio app (handleCodeInApp).
+     2) Ao tocar no link, ela volta ao app com o código de acesso na
+        URL (isSignInWithEmailLink detecta isso no initFirebase). O app
+        não guarda o e-mail digitado neste aparelho, então a tela pede
+        a confirmação do mesmo e-mail e conclui com
+        signInWithEmailLink — funciona também se o link abrir em outro
+        aparelho/navegador.
+     3) Primeira entrada = conta criada na hora (ver loadProfileAndEnter:
+        convite do dono ou pedido de nome). */
+  var linkMode = false;          /* true quando a página abriu por um link de acesso */
+  var pendingLinkUser = null;    /* usuário autenticado pelo link, ainda sem perfil */
+  var pendingProfileDone = null; /* continuação após criar o perfil da 1ª entrada */
+  function linkActionSettings(){
+    return { url: window.location.href.split(/[?#]/)[0], handleCodeInApp: true };
   }
-  var teEl=$('tabEntrar'); if(teEl) teEl.addEventListener('click', function(){ setAuthMode('entrar'); });
-  var tcEl=$('tabCriar'); if(tcEl) tcEl.addEventListener('click', function(){ setAuthMode('criar'); });
+  function enterLinkCompletionMode(){
+    linkMode = true;
+    var lb=$('loginBtn'); if(lb) lb.style.display='none';
+    var cb=$('completeLinkBtn'); if(cb) cb.style.display='';
+    setAuthStatus('Você abriu o link de acesso do seu e-mail. Confirme o mesmo e-mail no campo acima e toque em “Concluir entrada” para entrar — sem senha.','warn');
+    var em=$('loginEmail'); if(em) em.focus();
+  }
+  function completeEmailLink(){
+    var email=$('loginEmail').value.trim();
+    if(!email){ $('loginErr').textContent='Confirme o e-mail que recebeu o link para concluir a entrada.'; $('loginErr').classList.add('show'); return; }
+    $('loginErr').classList.remove('show');
+    var auth=ensureAuth();
+    if(!auth){ setAuthStatus('Firebase Authentication não iniciou. Ative o login por link de e-mail no console (veja “Primeira configuração do Firebase” nesta tela) e peça um link novo.','err'); return; }
+    setAuthStatus('Concluindo sua entrada…','warn');
+    auth.signInWithEmailLink(email, window.location.href).then(function(cred){
+      /* O código do link é de uso único: limpa a URL para um recarregar
+         da página não disparar uma nova tentativa com o mesmo código. */
+      try{ window.history.replaceState(null, '', window.location.href.split(/[?#]/)[0]); }catch(e){}
+      linkMode=false;
+      setAuthStatus('Entrada confirmada! Carregando seu perfil…','ok');
+      loadProfileAndEnter(cred.user, null);
+    }).catch(function(err){ setAuthStatus(authErrorText(err),'err'); });
+  }
+  var completeLinkBtnEl=$('completeLinkBtn');
+  if(completeLinkBtnEl) completeLinkBtnEl.addEventListener('click', completeEmailLink);
   function isDriverAuthorized(){ return session.driverStatus==='autorizado'; }
   function updateDriverAuthBanner(){
     var b=$('driverAuthBanner'); if(!b) return;
@@ -1623,10 +1669,11 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       var as=$('adminStatus'); if(as) as.textContent='Não foi possível ler motoristas/ ('+(err && err.code ? err.code : 'erro')+'). Confira as regras do Realtime Database para o administrador.';
     });
   }
-  /* ── Dono: papéis das contas (criar conta, dar/tirar administrador) ──
-     Só roda para quem tem papel 'dono'. O dono cria contas por um app
-     secundário do Firebase Auth, para criar sem deslogar a própria
-     sessão; e promove/rebaixa contas gravando usuarios/{uid}.papel. */
+  /* ── Dono: papéis das contas (preparar conta, dar/tirar administrador) ──
+     Só roda para quem tem papel 'dono'. Como o login é por link de
+     e-mail (sem senha), o dono não cria a conta pronta: ele deixa um
+     convite em convites/ e a conta nasce dele na primeira entrada da
+     pessoa; e promove/rebaixa contas gravando usuarios/{uid}.papel. */
   function setOwnerStatus(id, text, mode){
     var el=$(id); if(!el) return;
     el.textContent=text;
@@ -1716,7 +1763,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       if(!f){ setOwnerStatus('ownerAdminStatus','Nenhuma conta encontrada com este código — nada foi promovido.','err'); return; }
       if(f.uid===session.uid){ setOwnerStatus('ownerAdminStatus','Este é o seu próprio código — você já é o dono e vê tudo.','warn'); return; }
       setUserPapel(f.uid,'administrador').then(function(ok){
-        setOwnerStatus('ownerAdminStatus', ok ? ('Pronto! '+(f.nome||'A conta')+' agora é administrador: ao entrar com o e-mail e a senha dela, a área de motoristas aparece para ela.') : 'O Firebase recusou a promoção. Confira as regras de usuarios/.', ok?'ok':'err');
+        setOwnerStatus('ownerAdminStatus', ok ? ('Pronto! '+(f.nome||'A conta')+' agora é administrador: ao entrar pelo link de e-mail, a área de motoristas aparece para ela.') : 'O Firebase recusou a promoção. Confira as regras de usuarios/.', ok?'ok':'err');
       });
     });
   });
@@ -1733,36 +1780,23 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   });
   var ownerCreateBtnEl=$('ownerCreateBtn');
   if(ownerCreateBtnEl) ownerCreateBtnEl.addEventListener('click', function(){
-    if(!session.isOwner){ setOwnerStatus('ownerCreateStatus','Só o dono cria contas por aqui.','err'); return; }
+    if(!session.isOwner){ setOwnerStatus('ownerCreateStatus','Só o dono prepara contas por aqui.','err'); return; }
     var name=($('ownerNewName').value||'').trim();
-    var email=($('ownerNewEmail').value||'').trim();
-    var pass=$('ownerNewPass').value||'';
+    var email=($('ownerNewEmail').value||'').trim().toLowerCase();
     var papel=$('ownerNewRole').value||'morador';
-    if(!name || !email || !pass){ setOwnerStatus('ownerCreateStatus','Preencha nome, e-mail e senha (mínimo 6 caracteres) para criar a conta.','warn'); return; }
-    if(!window.firebase || !window.firebase.initializeApp){ setOwnerStatus('ownerCreateStatus','O Firebase não carregou neste aparelho. Confira a internet e recarregue a página.','err'); return; }
-    setOwnerStatus('ownerCreateStatus','Criando a conta de '+name+'…','warn');
-    var secApp=null;
-    try{ secApp = window.firebase.initializeApp(firebaseConfig, 'nb-owner-create-'+Date.now()); }
-    catch(e){ setOwnerStatus('ownerCreateStatus','Não foi possível iniciar a criação da conta neste navegador.','err'); return; }
-    var secAuth = secApp.auth();
-    secAuth.createUserWithEmailAndPassword(email, pass).then(function(cred){
-      var uid=cred.user.uid;
-      var codigo=genCodigo();
-      var profile={ nome:name, email:email, papel:papel, codigo:codigo, criadoEm:Date.now(), criadoPor:'dono' };
-      var writes=[];
-      if(fbDb){
-        writes.push(fbDb.ref('usuarios/'+uid).set(profile));
-        writes.push(fbDb.ref('codigos/'+normalizeCodigo(codigo)).set(uid));
-      }
-      return Promise.all(writes).then(function(){
-        setOwnerStatus('ownerCreateStatus','Conta criada! '+name+' ('+email+') já pode entrar pelo login normal como '+papel+'. Código dela: '+codigo+'. Passe o e-mail e a senha inicial para a pessoa.','ok');
-        $('ownerNewName').value=''; $('ownerNewEmail').value=''; $('ownerNewPass').value='';
-        return secAuth.signOut().catch(function(){});
-      });
+    if(!name || !email){ setOwnerStatus('ownerCreateStatus','Preencha nome e e-mail para preparar a conta.','warn'); return; }
+    if(!fbDb){ setOwnerStatus('ownerCreateStatus','O Firebase não conectou neste aparelho. Confira a internet e recarregue a página.','err'); return; }
+    setOwnerStatus('ownerCreateStatus','Preparando a conta de '+name+'…','warn');
+    /* Sem senha, não há como "criar a conta" pronta no Authentication:
+       o dono deixa um CONVITE (convites/) com nome, papel e código.
+       Quando a pessoa entrar pelo link de e-mail com esse e-mail, o
+       perfil dela nasce do convite (ver loadProfileAndEnter). */
+    var codigo=genCodigo();
+    fbDb.ref('convites').push({ nome:name, email:email, papel:papel, codigo:codigo, criadoEm:Date.now(), criadoPor:'dono' }).then(function(){
+      setOwnerStatus('ownerCreateStatus','Conta preparada! Quando '+name+' entrar pelo link de e-mail com '+email+', a conta nasce como '+papel+', com o código '+codigo+'. Avise a pessoa para usar exatamente esse e-mail — não há senha nenhuma.','ok');
+      $('ownerNewName').value=''; $('ownerNewEmail').value='';
     }).catch(function(err){
-      setOwnerStatus('ownerCreateStatus', authErrorText(err), 'err');
-    }).then(function(){
-      if(secApp && secApp.delete) secApp.delete().catch(function(){});
+      setOwnerStatus('ownerCreateStatus','O Firebase recusou o convite ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de convites/ no Realtime Database.','err');
     });
   });
 
@@ -1851,7 +1885,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     listenOwnerUsers();
     if(firstTime){
       var hello='Olá, ' + (session.name||'').split(' ')[0] + '!';
-      if(session.isOwner) addNotif('check', hello, 'Você entrou pelo login normal e é o dono do sistema: além de morador, você vê a área de motoristas e a aba Dono, onde cria contas e dá acesso de administrador.');
+      if(session.isOwner) addNotif('check', hello, 'Você entrou pelo link de e-mail e é o dono do sistema: além de morador, você vê a área de motoristas e a aba Dono, onde prepara contas e dá acesso de administrador.');
       else if(session.isAdmin) addNotif('check', hello, 'Você é administrador: além de morador, a área “Gerenciar motoristas” está liberada para você — autorize os motoristas pelo código noBairru de cada um.');
       else if(session.driverStatus==='autorizado') addNotif('truck', hello, 'Você é motorista autorizado do caminhão '+session.truck+': toque em “Função motorista” para trabalhar, ou continue aqui como morador.');
       else addNotif('home', hello, 'Você entrou como morador. Seu código noBairru é '+(session.codigo||'—')+' — ele fica em Minha Casa → Minha conta.');
@@ -1870,6 +1904,53 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     }catch(e){ fbAuth=null; }
     return fbAuth;
   }
+  /* ── Primeira entrada pelo link: a conta nasce aqui ──
+     Quem entra pelo link e ainda não tem perfil em usuarios/{uid}:
+     1) Se o dono deixou um convite para este e-mail (convites/), o
+        perfil nasce com o nome, o papel e o código do convite, e o
+        convite é marcado como usado.
+     2) Senão, o app pede só o nome (painel na tela de login) e cria o
+        perfil de morador, com código próprio gerado na hora. */
+  function findConvite(email){
+    if(!fbDb || !email) return Promise.resolve(null);
+    return fbDb.ref('convites').orderByChild('email').equalTo(String(email).toLowerCase()).once('value').then(function(snap){
+      var all=snap.val()||{}, found=null;
+      Object.keys(all).forEach(function(k){
+        var c=all[k];
+        if(c && !c.usadoEm && !found){ c._key=k; found=c; }
+      });
+      return found;
+    }).catch(function(){ return null; });
+  }
+  function showNameStep(){
+    document.body.classList.add('locked');
+    switchScreen('login');
+    var lb=$('loginBtn'); if(lb) lb.style.display='none';
+    var cb=$('completeLinkBtn'); if(cb) cb.style.display='none';
+    var em=$('loginEmail'); if(em) em.disabled=true;
+    var panel=$('completeProfilePanel'); if(panel) panel.style.display='';
+    setAuthStatus('É a sua primeira vez no noBairru! Sua conta é criada agora, sem senha: diga só o seu nome e toque em “Criar minha conta e entrar”. Você já recebe o seu código noBairru.','warn');
+    var nm=$('profileName'); if(nm) nm.focus();
+  }
+  var completeProfileBtnEl=$('completeProfileBtn');
+  if(completeProfileBtnEl) completeProfileBtnEl.addEventListener('click', function(){
+    var user=pendingLinkUser; if(!user) return;
+    var name=($('profileName').value||'').trim() || (user.email||'').split('@')[0];
+    var codigo=genCodigo();
+    var profile={ nome:name, email:user.email||'', papel:'morador', codigo:codigo, criadoEm:Date.now() };
+    var writes=[];
+    if(fbDb){
+      writes.push(fbDb.ref('usuarios/'+user.uid).set(profile));
+      writes.push(fbDb.ref('codigos/'+normalizeCodigo(codigo)).set(user.uid));
+    }
+    Promise.all(writes).then(function(){
+      setAuthStatus('Conta criada! Seu código noBairru é '+codigo+' — ele fica salvo em Minha Casa → Minha conta.','ok');
+      var done=pendingProfileDone; pendingLinkUser=null; pendingProfileDone=null;
+      var panel=$('completeProfilePanel'); if(panel) panel.style.display='none';
+      var em=$('loginEmail'); if(em) em.disabled=false;
+      if(done) done(profile);
+    }).catch(function(){ setAuthStatus('Não foi possível salvar a sua conta agora. Confira a internet e toque de novo.','err'); });
+  });
   function loadProfileAndEnter(user, fallback){
     session.uid=user.uid; session.email=user.email||'';
     var finish=function(profile, donoOverride){
@@ -1914,57 +1995,47 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
         finish(profile, !!isDono);
       }).catch(function(){ finish(profile, false); });
     };
+    var resolveProfile=function(profile){
+      if(profile){ loadWithDonoCheck(profile); return; }
+      /* Sem perfil: primeira entrada desta conta pelo link. */
+      findConvite(user.email).then(function(conv){
+        if(conv){
+          var novo={ nome:conv.nome||(user.email||'').split('@')[0], email:user.email||conv.email||'', papel:conv.papel||'morador', codigo:conv.codigo||genCodigo(), criadoEm:Date.now(), criadoPor:'convite-do-dono' };
+          var writes=[];
+          writes.push(fbDb.ref('usuarios/'+user.uid).set(novo));
+          writes.push(fbDb.ref('codigos/'+normalizeCodigo(novo.codigo)).set(user.uid));
+          if(conv._key) writes.push(fbDb.ref('convites/'+conv._key).update({ usadoEm:Date.now(), uid:user.uid }));
+          Promise.all(writes).then(function(){ loadWithDonoCheck(novo); }).catch(function(){ loadWithDonoCheck(novo); });
+        } else {
+          pendingLinkUser=user;
+          pendingProfileDone=function(p){ loadWithDonoCheck(p); };
+          showNameStep();
+        }
+      });
+    };
     if(fbDb){
-      fbDb.ref('usuarios/'+user.uid).once('value').then(function(snap){ loadWithDonoCheck(snap.val()); }).catch(function(){ finish(null, false); });
+      fbDb.ref('usuarios/'+user.uid).once('value').then(function(snap){ resolveProfile(snap.val()); }).catch(function(){ finish(null, false); });
     } else finish(null, false);
   }
-  $('registerBtn').addEventListener('click', function(){
-    var name=$('loginName').value.trim();
-    var email=$('loginEmail').value.trim();
-    var pass=$('loginPassword').value;
-    if(!name || !email || !pass){ $('loginErr').textContent='Para criar a conta, preencha nome, e-mail e senha (mínimo 6 caracteres).'; $('loginErr').classList.add('show'); return; }
-    var auth=ensureAuth();
-    if(!auth){ setAuthStatus('Firebase Authentication não iniciou. Ative E-mail/senha no console (veja “Primeira configuração do Firebase” nesta tela) e recarregue a página.','err'); return; }
-    setAuthStatus('Criando sua conta…','warn');
-    auth.createUserWithEmailAndPassword(email, pass).then(function(cred){
-      var user=cred.user;
-      /* Conta nova = morador, com um código próprio gerado na hora.
-         O código vai para usuarios/{uid}.codigo e para o índice
-         codigos/{CODIGO}=uid, que o administrador usa na liberação. */
-      var codigo=genCodigo();
-      var profile={ nome:name, email:email, papel:'morador', codigo:codigo, criadoEm:Date.now() };
-      var writes=[];
-      if(fbDb){
-        writes.push(fbDb.ref('usuarios/'+user.uid).set(profile));
-        writes.push(fbDb.ref('codigos/'+normalizeCodigo(codigo)).set(user.uid));
-      }
-      return Promise.all(writes).then(function(){
-        setAuthStatus('Conta criada! Seu código noBairru é '+codigo+' — ele fica salvo em Minha Casa → Minha conta.','ok');
-        session.driverStatus=null;
-        loadProfileAndEnter(user, profile);
-      });
-    }).catch(function(err){ setAuthStatus(authErrorText(err),'err'); });
-  });
   $('loginBtn').addEventListener('click', function(){
     var email=$('loginEmail').value.trim();
-    var pass=$('loginPassword').value;
-    if(!email || !pass){ $('loginErr').textContent='Preencha e-mail e senha para entrar.'; $('loginErr').classList.add('show'); return; }
+    if(!email){ $('loginErr').textContent='Digite seu e-mail para receber o link de acesso.'; $('loginErr').classList.add('show'); return; }
+    $('loginErr').classList.remove('show');
     var auth=ensureAuth();
-    if(!auth){ setAuthStatus('Firebase Authentication não iniciou. Ative E-mail/senha no console (veja “Primeira configuração do Firebase” nesta tela) e recarregue a página.','err'); return; }
-    setAuthStatus('Entrando…','warn');
-    auth.signInWithEmailAndPassword(email, pass).then(function(cred){
-      setAuthStatus('Login feito! Carregando seu perfil…','ok');
-      loadProfileAndEnter(cred.user, null);
+    if(!auth){ setAuthStatus('Firebase Authentication não iniciou. Ative o login por link de e-mail no console (veja “Primeira configuração do Firebase” nesta tela) e recarregue a página.','err'); return; }
+    setAuthStatus('Enviando o link de acesso para '+email+'…','warn');
+    auth.sendSignInLinkToEmail(email, linkActionSettings()).then(function(){
+      setAuthStatus('Link enviado para '+email+'! Abra o e-mail do noBairru (confira também o spam) e toque no link — você entra direto, sem senha. O link é de uso único e vale por algumas horas; se abrir neste mesmo aparelho, é só confirmar o e-mail para concluir.','ok');
     }).catch(function(err){ setAuthStatus(authErrorText(err),'err'); });
   });
-  var forgotEl=$('forgotBtn'); if(forgotEl) forgotEl.addEventListener('click', function(){
-    var email=$('loginEmail').value.trim();
-    if(!email){ setAuthStatus('Digite seu e-mail acima e toque de novo em “Esqueci minha senha” para receber o link de redefinição.','warn'); return; }
-    var auth=ensureAuth(); if(!auth){ setAuthStatus('Firebase Authentication não iniciou — ative E-mail/senha no console.','err'); return; }
-    auth.sendPasswordResetEmail(email).then(function(){ setAuthStatus('E-mail de redefinição enviado para '+email+'. Confira a caixa de entrada e o spam.','ok'); }).catch(function(err){ setAuthStatus(authErrorText(err),'err'); });
-  });
-  ['loginEmail','loginPassword','loginName'].forEach(function(id){
-    var el=$(id); if(el) el.addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); (authMode==='criar' ? $('registerBtn') : $('loginBtn')).click(); } });
+  ['loginEmail','profileName'].forEach(function(id){
+    var el=$(id); if(el) el.addEventListener('keydown', function(ev){
+      if(ev.key!=='Enter') return;
+      ev.preventDefault();
+      if(id==='profileName'){ var b=$('completeProfileBtn'); if(b) b.click(); }
+      else if(linkMode){ completeEmailLink(); }
+      else { $('loginBtn').click(); }
+    });
   });
   $('logoutBtn').addEventListener('click', function(){
     if(window.__nbDriver && window.__nbDriver.sending && typeof stopDriverGps==='function') stopDriverGps(true);
@@ -2204,8 +2275,15 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
             document.body.classList.add('locked'); switchScreen('welcome');
           }
         });
+        /* A página abriu pelo link de acesso do e-mail? Então mostra a
+           tela de login em modo de conclusão: a pessoa confirma o
+           e-mail e o signInWithEmailLink conclui a entrada. */
+        if(auth0.isSignInWithEmailLink && auth0.isSignInWithEmailLink(window.location.href)){
+          switchScreen('login');
+          enterLinkCompletionMode();
+        }
       } else {
-        setAuthStatus('Firebase Authentication não carregou. Confira se E-mail/senha está ativado e recarregue a página.','warn');
+        setAuthStatus('Firebase Authentication não carregou. Confira se o login por link de e-mail está ativado e recarregue a página.','warn');
       }
     }catch(e){
       fbOk=false; setFbState('falhou ao conectar'); setSourceUI();
@@ -2927,9 +3005,10 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
      página: ela é ESTIMADA pela proporção do trajeto percorrido (distância
      entre as estações sobre a duração total da viagem) e aparece sempre
      rotulada como estimativa. Coordenadas das estações: mapa oficial da
-     CBTU (via páginas das estações) e endereços das estações — Raposa,
-     Cajupiranga, Bonfim e São José de Mipibu não têm ponto confirmado e
-     ficam fora do mapa, mas estão no diagrama, na ordem certa. */
+     CBTU (via páginas das estações) e endereços das estações — todas as
+     28 estações têm ponto confirmado no mapa, incluindo Raposa,
+     Cajupiranga, Bonfim e São José de Mipibu; o terminal da Linha Sul é a
+     Estação Papary, em Nísia Floresta. */
   function vltMin(hhmm){ var p=hhmm.split(':'); return parseInt(p[0],10)*60+parseInt(p[1],10); }
   function vltHHMM(min){ min=Math.round(min); var h=Math.floor(min/60), m=min%60; return pad(h)+':'+pad(m); }
   var VLT_LINES = {
@@ -2946,7 +3025,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
         {n:'Nordelândia', c:'Natal • Lagoa Azul', lat:-5.72806, lng:-35.27667},
         {n:'Estrela do Mar', c:'Extremoz', lat:-5.70750, lng:-35.28861},
         {n:'Extremoz', c:'Extremoz', lat:-5.70583, lng:-35.30444},
-        {n:'Raposa', c:'Ceará-Mirim', lat:null, lng:null},
+        {n:'Raposa', c:'Ceará-Mirim', lat:-5.66216, lng:-35.33385},
         {n:'Massangana', c:'Ceará-Mirim', lat:-5.64611, lng:-35.35194},
         {n:'Lagoa Grande', c:'Ceará-Mirim', lat:-5.63667, lng:-35.38583},
         {n:'Ceará-Mirim', c:'Ceará-Mirim', lat:-5.63194, lng:-35.42111, badge:'Terminal'}
@@ -2978,10 +3057,10 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
         {n:'Jardim Aeroporto', c:'Parnamirim • Emaús', lat:-5.88250, lng:-35.25500},
         {n:'Parnamirim', c:'Parnamirim • Centro', lat:-5.91528, lng:-35.25778},
         {n:'Boa Esperança', c:'Parnamirim', lat:-5.93196, lng:-35.25916},
-        {n:'Cajupiranga', c:'Parnamirim', lat:null, lng:null},
-        {n:'Bonfim', c:'São José de Mipibu', lat:null, lng:null},
-        {n:'São José de Mipibu', c:'São José de Mipibu', lat:null, lng:null},
-        {n:'Nísia Floresta', c:'Nísia Floresta', lat:-6.07103, lng:-35.23379, badge:'Terminal'}
+        {n:'Cajupiranga', c:'Parnamirim', lat:-5.942422, lng:-35.241542},
+        {n:'Bonfim', c:'São José de Mipibu', lat:-6.024546, lng:-35.230698},
+        {n:'São José de Mipibu', c:'São José de Mipibu', lat:-6.07063, lng:-35.234442},
+        {n:'Nísia Floresta', c:'Nísia Floresta • Estação Papary', lat:-6.082964, lng:-35.228126, badge:'Terminal'}
       ],
       dirs:[
         { from:'Natal', to:'Nísia Floresta', trips:[
@@ -3267,7 +3346,6 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     }
   }
 
-  setAuthMode('entrar');
   applyRadius(); refreshMapVisibility(); renderBadges();
 })();
 </script>
