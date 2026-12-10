@@ -321,6 +321,8 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .nb-map-pin--truck .nb-map-pin-badge svg{width:28px;height:28px}
 .nb-map-pin--truck .nb-map-pin-label{background:#FF8A00;color:#1A1200}
 @keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 0 rgba(255,138,0,.45)}50%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 9px rgba(255,138,0,0)}}
+/* ——— Pino do caminhão sobre o mapa fixo: desliza sem remontar o mapa ——— */
+.truck-pin-overlay{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-100%);transition:left 2.6s linear,top 2.6s linear,opacity .3s ease;will-change:left,top}
 /* ——— Tela de acesso (login por perfil) ——— */
 body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .alert-banner{display:none!important}
 .login-hero{padding:26px 2px 6px;text-align:center}
@@ -515,6 +517,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
                 <p id="geoMsg" style="margin:12px 0 0;display:none"></p>
               </div>
             </div>
+            <div class="truck-pin-overlay" id="truckPinReal" style="display:none" aria-hidden="true"><div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div></div>
           </div>
           <p class="real-note" id="realNote" style="display:none">Mapa real das suas ruas. O pino azul é a sua casa e o círculo é o seu raio de alerta. A garagem não é marcada no mapa — ela aparece só como aviso de status no card de rastreio (“Na garagem” / “saiu da garagem”). Quando o motorista está enviando o GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo dele.</p>
         </div>
@@ -582,6 +585,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       <p class="desc" id="driverMapNote">Você continua nesta tela ao iniciar a rota. Quando o GPS começar a enviar, o caminhão laranja neste mapa é você — ele acompanha a sua posição enquanto você dirige, e o mapa se atualiza sozinho, sem piscar.</p>
       <div class="driver-map-wrap">
         <div id="driverMap" role="img" aria-label="Mapa com a sua posição ao vivo durante a rota"></div>
+        <div class="truck-pin-overlay" id="truckPinDriver" style="display:none" aria-hidden="true"><div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div></div>
         <div class="driver-map-empty" id="driverMapEmpty">Você ainda não aparece no mapa.<br>Toque em “Avisar saída da garagem” e permita a localização — assim que o GPS pegar, o caminhão aparece aqui, na sua posição.</div>
       </div>
       <p class="field-hint" style="margin-top:10px">Pino laranja “Caminhão” = você, na posição GPS atual deste celular.</p>
@@ -989,7 +993,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   var fbDb=null, truckRef=null, fbOk=false, fbApp=null;
   var live={ active:false, lat:null, lng:null, ts:0, status:null };
   var driver={ sending:false, watchId:null, lastPos:null, lastSentAt:0 };
-  var lastLiveMapMount=0;
   var LIVE_STALE_MS=45000;
 
   function liveFresh(){ return !!(live.ts && (Date.now()-live.ts) < LIVE_STALE_MS); }
@@ -1102,14 +1105,14 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       addNotif('check','Coleta feita na sua rua','O caminhão entrou no seu raio e já seguiu a rota. Até a próxima coleta!');
     }
     syncDash();
-    refreshLiveMaps(); /* remonta os mapas no ritmo limitado (sem piscar) */
+    placeTruckPins(); /* só desliza o pino do caminhão sobre o mapa fixo — sem remontar */
   }
   function activateLive(){
     live.active=true;
     setSourceUI(); updateLiveCard();
-    /* Posição nova NÃO remonta o mapa na hora (era a causa da piscada):
-       só acerta a trava e agenda a remontagem limitada de refreshLiveMaps. */
-    syncMapLock(); refreshLiveMaps();
+    /* Posição nova NÃO remonta o mapa (era a causa da piscada e dos pulos):
+       só acerta a trava e desliza o pino sobre o mapa-base, que fica parado. */
+    syncMapLock(); placeTruckPins();
   }
   function deactivateLive(notify){
     if(!live.active) { setSourceUI(); renderIdle(); return; }
@@ -1406,11 +1409,15 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 
   /* ───────── Minha casa: endereço + raio ───────── */
   var radiusRange=$('radiusRange'), radiusVal=$('radiusVal');
+  var radiusMountTimer=null;
   function applyRadius(){
     state.radius=parseInt(radiusRange.value,10);
     radiusVal.textContent=state.radius+' m da sua casa';
     var dr=$('dashRadius'); if(dr) dr.textContent=state.radius+' m';
-    if(state.geo) mountRealMap();
+    if(state.geo){ /* arrastar o controle dispara dezenas de eventos: remonta o círculo uma vez, ao parar */
+      if(radiusMountTimer) clearTimeout(radiusMountTimer);
+      radiusMountTimer=setTimeout(function(){ radiusMountTimer=null; mountRealMap(); },220);
+    }
     if(live.active && liveFresh()) updateLiveCard(); else renderIdle();
   }
   radiusRange.addEventListener('input',applyRadius);
@@ -1581,40 +1588,95 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   }
   function refreshMapVisibility(){
     syncMapLock();
-    mountRealMap();
+    mountRealMap(true); /* eventos discretos (troca de tela, endereço, fim de rota): remonta uma vez, já com a tela visível */
   }
 
-  /* ───────── Mapas ao vivo sem piscar ─────────
-     O mapa (HatchMaps) não tem como só mover o pino: atualizar a posição
-     exige destruir e recriar o mapa inteiro. Antes, CADA posição nova do
-     GPS (a cada poucos segundos, mais o eco do Firebase no próprio celular
-     do motorista) remontava o mapa — era isso que fazia a tela piscar sem
-     parar. Agora a remontagem por posição nova acontece no máximo a cada
-     10 s, com uma remontagem final agendada para a última posição entrar. */
-  var liveMapTimer=null;
-  var LIVE_MAP_REMOUNT_MS=10000;
-  function refreshLiveMaps(){
-    var now=Date.now();
-    var elapsed=now-lastLiveMapMount;
-    if(elapsed>=LIVE_MAP_REMOUNT_MS){
-      lastLiveMapMount=now;
-      mountRealMap(); mountDriverMap();
-      return;
+  /* ───────── Mapas ao vivo: base fixa + caminhão que desliza ─────────
+     Causa raiz da piscada e dos pulos: o HatchMaps não expõe mover um
+     marcador — a única forma de mudar um lugar no mapa é destruir e
+     recriar o mapa inteiro. Cada posição nova do GPS (a cada poucos
+     segundos, no Firebase e no eco local do motorista) remontava os
+     dois mapas: os tiles recarregavam do zero (a piscada) e o centro
+     saltava para a posição nova (o mapa "andando" junto, com o caminhão
+     pulando de lugar).
+     Correção: o mapa-base é montado UMA vez por cena (prévia / casa+raio
+     / moldura do caminhão) e NÃO é remontado a cada posição. O caminhão
+     vira um pino HTML sobre o mapa, posicionado pela projeção de
+     Mercator a partir do centro/zoom da montagem; a cada posição nova
+     ele só muda de left/top com transição — desliza suave, com o mapa
+     parado. Se a pessoa arrastar ou der zoom no mapa, a projeção perde
+     a referência: o pino some durante o gesto e, ao soltar, o mapa se
+     remonta UMA vez na moldura de rastreio. */
+  function mercPx(lat,lng,zoom){
+    var s=256*Math.pow(2,zoom);
+    var sn=Math.sin(lat*Math.PI/180);
+    return { x:(lng+180)/360*s, y:(0.5-Math.log((1+sn)/(1-sn))/(4*Math.PI))*s };
+  }
+  function makeView(){ return { center:null, zoom:0, mode:'', sceneKey:'', userMoved:false, resyncTimer:null, placed:false }; }
+  var realView=makeView(), driverView=makeView();
+  function setPin(el, view, lat, lng, hostEl){
+    if(!el || !view.center || !hostEl) return false;
+    var w=hostEl.clientWidth, h=hostEl.clientHeight;
+    if(!w || !h) return false; /* tela escondida: reposiciona quando voltar */
+    var c=mercPx(view.center.lat, view.center.lng, view.zoom);
+    var p=mercPx(lat, lng, view.zoom);
+    var x=p.x-c.x+w/2, y=p.y-c.y+h/2, margin=80;
+    if(x<-margin || x>w+margin || y<-margin || y>h+margin){ el.style.display='none'; view.placed=false; return false; }
+    el.style.transition = view.placed ? '' : 'none'; /* 1ª vez: sem deslizar do canto */
+    el.style.left=x+'px'; el.style.top=y+'px'; el.style.display='';
+    view.placed=true;
+    return true;
+  }
+  function placeTruckPins(){
+    var rp=$('truckPinReal');
+    if(rp){
+      var showR = !!(live.active && liveFresh() && live.lat!=null && realView.center && !realView.userMoved);
+      if(showR){
+        setPin(rp, realView, live.lat, live.lng, $('realMap'));
+        /* Moldura centrada no caminhão (morador sem endereço): se ele
+           andar para longe da moldura fixa, recentra UMA vez — nunca a
+           cada atualização. */
+        if(realView.mode==='truck' && haversineM(realView.center.lat, realView.center.lng, live.lat, live.lng)>1200) mountRealMap(true);
+      } else { rp.style.display='none'; realView.placed=false; }
     }
-    if(!liveMapTimer){
-      liveMapTimer=setTimeout(function(){
-        liveMapTimer=null; lastLiveMapMount=Date.now();
-        mountRealMap(); mountDriverMap();
-      }, LIVE_MAP_REMOUNT_MS-elapsed);
+    var dp=$('truckPinDriver');
+    if(dp){
+      var pos=null;
+      if(driver.lastPos) pos={ lat:driver.lastPos.coords.latitude, lng:driver.lastPos.coords.longitude };
+      else if(live.lat!=null && liveFresh()) pos={ lat:live.lat, lng:live.lng };
+      var showD = !!(pos && driverView.center && !driverView.userMoved);
+      if(showD){
+        setPin(dp, driverView, pos.lat, pos.lng, $('driverMap'));
+        if(haversineM(driverView.center.lat, driverView.center.lng, pos.lat, pos.lng)>750) mountDriverMap(true);
+      } else { dp.style.display='none'; driverView.placed=false; }
     }
   }
+  /* Gestos no mapa (arrastar/zoom) quebram a referência da projeção:
+     esconde o pino durante o gesto e remonta a moldura uma vez ao fim. */
+  function watchMapGestures(hostEl, view, pinEl, remount){
+    if(!hostEl) return;
+    var arm=function(){
+      view.userMoved=true;
+      if(pinEl) pinEl.style.display='none';
+      view.placed=false;
+      if(view.resyncTimer) clearTimeout(view.resyncTimer);
+      view.resyncTimer=setTimeout(function(){ view.resyncTimer=null; remount(); }, 1000);
+    };
+    hostEl.addEventListener('pointerdown', arm);
+    hostEl.addEventListener('wheel', arm, { passive:true });
+    hostEl.addEventListener('touchmove', arm, { passive:true });
+    hostEl.addEventListener('pointerup', arm);
+    hostEl.addEventListener('touchend', arm);
+  }
+  watchMapGestures($('realMap'), realView, $('truckPinReal'), function(){ mountRealMap(true); });
+  watchMapGestures($('driverMap'), driverView, $('truckPinDriver'), function(){ mountDriverMap(true); });
+
   /* ───────── Mapa do motorista: ele se vê dirigindo ─────────
      Fica na área do motorista e mostra o caminhão (ele) na posição GPS
-     atual deste celular. Antes não havia mapa nenhum na tela do motorista:
-     ao avisar a saída ele era jogado para a tela do morador, onde o mapa
-     ficava coberto pela trava de endereço — por isso ele não se via. */
+     atual deste celular. A base é montada uma vez; quem anda é só o
+     pino laranja sobre o mapa, sem remontar e sem piscar. */
   var driverHandle=null;
-  function mountDriverMap(){
+  function mountDriverMap(force){
     var el=$('driverMap'); if(!el) return;
     var pos=null;
     if(driver.lastPos) pos={ lat:driver.lastPos.coords.latitude, lng:driver.lastPos.coords.longitude };
@@ -1623,17 +1685,20 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     if(empty) empty.style.display = pos ? 'none' : '';
     if(!pos){
       if(driverHandle){ try{ driverHandle.destroy(); }catch(e){} driverHandle=null; el.innerHTML=''; }
+      driverView.center=null; driverView.sceneKey=''; driverView.placed=false;
+      var dp0=$('truckPinDriver'); if(dp0) dp0.style.display='none';
       return;
     }
     if(!window.MapHelpers) return;
     var scr=$('screen-motorista');
     if(!scr || !scr.classList.contains('active')) return; /* monta quando a área do motorista estiver aberta (switchScreen chama de novo) */
+    if(driverHandle && !force){ placeTruckPins(); return; } /* base já montada: só o pino anda */
     if(driverHandle){ try{ driverHandle.destroy(); }catch(e){} driverHandle=null; el.innerHTML=''; }
+    driverView.center={ lat:pos.lat, lng:pos.lng }; driverView.zoom=16; driverView.mode='driver'; driverView.userMoved=false; driverView.placed=false;
     driverHandle = MapHelpers.mountMap(el, {
-      places:[{label:'Caminhão', kind:'truck', lat:pos.lat, lng:pos.lng}],
-      marker:realMapMarker,
-      center:{lat:pos.lat, lng:pos.lng}, zoom:16, baseStyle:'light'
+      places:[], center:{lat:pos.lat, lng:pos.lng}, zoom:16, baseStyle:'light'
     }, function(){ driverHandle=null; });
+    placeTruckPins();
   }
 
   function circleCoords(lat,lng,rMeters){
@@ -1647,41 +1712,47 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     }
     return '<div class="nb-map-pin nb-map-pin--home"><span class="nb-map-pin-label">Sua casa</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span></div>';
   }
-  function mountRealMap(){
+  function mountRealMap(force){
     if(!window.MapHelpers) return;
     var el=$('realMap');
-    if(realHandle){ try{ realHandle.destroy(); }catch(e){} realHandle=null; el.innerHTML=''; }
     function onFail(){
       realHandle=null;
       var st=$('mapStage'); if(st) st.classList.add('locked');
       var lk=$('mapLock'); if(lk) lk.classList.add('show');
       showGeoMsg('O mapa real não carregou neste navegador. Tente recarregar a página.', true);
     }
+    var mode, center, zoom, sceneKey, places=[], overlays=null;
     if(!state.geo && !(live.active && liveFresh())){
       /* Prévia travada: sem localização e sem GPS ao vivo, o mapa real fica visível
          numa vista ampla do Brasil, sem pinos — a camada de aviso por cima bloqueia
          mover, tocar e dar zoom até a pessoa definir onde mora. */
-      realHandle = MapHelpers.mountMap(el, { places:[], center:{lat:-14.235,lng:-51.925}, zoom:4, baseStyle:'light' }, onFail);
-      return;
+      mode='preview'; center={lat:-14.235,lng:-51.925}; zoom=4; sceneKey='preview';
+    } else if(!state.geo){
+      /* Sem a localização do morador, a moldura centra na primeira posição
+         ao vivo do caminhão e fica PARADA — sem marcador de garagem e sem
+         rota saindo dela; quem se move dentro da moldura é só o pino. */
+      mode='truck'; zoom=15; sceneKey='truck';
+      center = (realView.mode==='truck' && realView.center && !force) ? realView.center : {lat:live.lat, lng:live.lng};
+    } else {
+      mode='home'; zoom=14;
+      center={lat:state.geo.lat, lng:state.geo.lng};
+      places=[{label:'Sua casa', kind:'home', lat:center.lat, lng:center.lng}];
+      var circ={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circleCoords(center.lat,center.lng,state.radius)]}}]};
+      overlays=[
+        {id:'nx-radius', data:circ, layers:[
+          {id:'nx-radius-fill', type:'fill', source:'nx-radius', paint:{'fill-color':'#2563EB','fill-opacity':0.14}},
+          {id:'nx-radius-line', type:'line', source:'nx-radius', paint:{'line-color':'#2563EB','line-width':2}}
+        ]}
+      ];
+      sceneKey='home:'+center.lat.toFixed(5)+','+center.lng.toFixed(5)+':'+state.radius;
     }
-    if(!state.geo){
-      /* Sem a localização do morador, o mapa real centra no desenho do caminhão com o GPS ao vivo.
-         Sem marcador de garagem e sem rota saindo dela — a garagem é só aviso de status no card. */
-      var onlyTruck={label:'Caminhão', kind:'truck', lat:live.lat, lng:live.lng};
-      realHandle = MapHelpers.mountMap(el, { places:[onlyTruck], marker:realMapMarker, center:{lat:live.lat, lng:live.lng}, zoom:15, baseStyle:'light' }, onFail);
-      return;
-    }
-    var home={label:'Sua casa', kind:'home', lat:state.geo.lat, lng:state.geo.lng};
-    var circ={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circleCoords(home.lat,home.lng,state.radius)]}}]};
-    var overlays=[
-      {id:'nx-radius', data:circ, layers:[
-        {id:'nx-radius-fill', type:'fill', source:'nx-radius', paint:{'fill-color':'#2563EB','fill-opacity':0.14}},
-        {id:'nx-radius-line', type:'line', source:'nx-radius', paint:{'line-color':'#2563EB','line-width':2}}
-      ]}
-    ];
-    var places=[home];
-    if(live.active && liveFresh()) places.push({label:'Caminhão', kind:'truck', lat:live.lat, lng:live.lng});
-    realHandle = MapHelpers.mountMap(el, { places:places, marker:realMapMarker, overlays:overlays, center:{lat:home.lat,lng:home.lng}, zoom:14, baseStyle:'light' }, onFail);
+    if(realHandle && !force && realView.sceneKey===sceneKey){ placeTruckPins(); return; } /* mesma cena: base fica, só o pino anda */
+    if(realHandle){ try{ realHandle.destroy(); }catch(e){} realHandle=null; el.innerHTML=''; }
+    realView.center=center; realView.zoom=zoom; realView.mode=mode; realView.sceneKey=sceneKey; realView.userMoved=false; realView.placed=false;
+    var opts={ places:places, marker:realMapMarker, center:center, zoom:zoom, baseStyle:'light' };
+    if(overlays) opts.overlays=overlays;
+    realHandle = MapHelpers.mountMap(el, opts, onFail);
+    placeTruckPins();
   }
   function showGeoMsg(text, isError){
     [$('geoMsg'), $('geoMsg2')].forEach(function(m){
