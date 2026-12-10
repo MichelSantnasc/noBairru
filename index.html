@@ -211,19 +211,6 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .notif time{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap;font-weight:700;padding-top:3px}
 .empty{padding:18px 0 8px;color:var(--muted);font-size:14px;text-align:center;line-height:1.55}
 
-/* ——— Serviços ——— */
-.svc-list{display:flex;flex-direction:column;gap:12px}
-.svc{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow-sm);width:100%;text-align:left;cursor:pointer;color:var(--text)}
-.svc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex-shrink:0}
-.svc .ic svg{width:25px;height:25px}
-.svc h3{margin:0 0 4px;font-size:16px}
-.svc p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
-.svc .tag{display:inline-block;margin-top:9px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--bg2);color:var(--muted)}
-.svc .tag.live{background:var(--primary-soft);color:var(--primary-dark)}
-@media(prefers-color-scheme:dark){.svc .tag.live{color:var(--primary)}}
-.svc .go{margin-left:auto;color:var(--muted);flex-shrink:0;display:grid;place-items:center;padding-top:4px}
-.svc .go svg{width:18px;height:18px}
-
 /* ——— Tela de serviço futuro ——— */
 .svc-hero{display:flex;gap:14px;align-items:center;margin-bottom:14px}
 .svc-hero .ic{width:60px;height:60px;border-radius:19px;display:grid;place-items:center;flex-shrink:0}
@@ -266,7 +253,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 
 /* ——— Barra inferior em carrossel ——— */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 12px);z-index:60;width:min(94vw,520px)}
-.tabbar-inner{display:flex;gap:4px;background:var(--ink);border-radius:999px;padding:6px;box-shadow:0 18px 40px rgba(6,20,12,.42);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabbar-inner{display:flex;gap:4px;justify-content:center;background:var(--ink);border-radius:999px;padding:6px;box-shadow:0 18px 40px rgba(6,20,12,.42);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabbar-inner::-webkit-scrollbar{display:none}
 .tab-btn{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#C4D8CB;border-radius:999px;padding:0 15px;min-height:52px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .2s ease,color .2s ease}
 .tab-btn svg{width:20px;height:20px;flex-shrink:0}
@@ -359,6 +346,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 @keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 0 rgba(255,138,0,.45)}50%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 9px rgba(255,138,0,0)}}
 /* ——— Pino do caminhão sobre o mapa fixo: desliza sem remontar o mapa ——— */
 .truck-pin-overlay{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-100%);transition:left 2.6s linear,top 2.6s linear,opacity .3s ease;will-change:left,top}
+.truck-pin-overlay.stale{opacity:.72;filter:grayscale(.45)}
 /* Botão de recentrar: só aparece depois que a pessoa arrasta/dá zoom no mapa;
    o mapa NUNCA recentraliza sozinho a cada atualização do GPS. */
 .map-recenter{position:absolute;top:10px;right:10px;z-index:7;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:var(--shadow-sm)}
@@ -506,6 +494,20 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .status-pill.dono{background:#F3E8FF;color:#7E22CE;border:1px solid #C084FC}
 .status-pill.administrador{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue)}
 .status-pill.morador{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+/* ——— Gestão (dono e administrador): layout em colunas, sem acúmulo ———
+   Celular: uma coluna só, com respiro entre os blocos. PC (≥1024px):
+   duas colunas — ações (formulários) à esquerda, listas à direita —
+   e as explicações longas recolhidas em acordeão, fora do caminho. */
+.mgmt-grid{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.mgmt-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.mgmt-col .panel{margin-top:0}
+.mgmt-summary .admin-counts{margin-top:2px}
+.mgmt-how{margin-top:14px}
+.accordion-body p.desc{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.65}
+.accordion-body p.desc code{font-family:"JetBrains Mono",monospace;font-size:11.5px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-all}
+@media(min-width:1024px){
+  #screen-admin .mgmt-grid,#screen-dono .mgmt-grid{display:grid;grid-template-columns:minmax(350px,410px) minmax(0,1fr);gap:16px;align-items:start}
+}
 /* ——— VLT Natal (CBTU): próximo trem, mapa, diagrama e grades ——— */
 .vlt-next{background:linear-gradient(160deg,var(--ink2),var(--ink));color:var(--ink-text);border-radius:26px;padding:20px;box-shadow:0 18px 38px rgba(6,20,12,.35);position:relative;overflow:hidden;margin-bottom:14px}
 .vlt-next::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.30),transparent 68%);pointer-events:none}
@@ -590,11 +592,6 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     <nav class="dash-nav" aria-label="Serviços do noBairru">
       <button class="dash-pill is-active" data-goto="rota">Rota do Lixo</button>
       <button class="dash-pill" data-goto="vlt">VLT Natal</button>
-      <button class="dash-pill" data-goto="gas">Gás e Água</button>
-      <button class="dash-pill" data-goto="prestadores">Prestadores</button>
-      <button class="dash-pill" data-goto="prefeitura">Prefeitura</button>
-      <button class="dash-pill" data-goto="saneamento">Saneamento</button>
-      <button class="dash-pill" data-goto="urbanos">Serviços Urbanos</button>
       <span class="dash-nav-spacer" aria-hidden="true"></span>
       <button class="dash-pill ghost" data-goto="casa">Minha Casa</button>
       <button class="dash-pill ghost" data-goto="alertas">Alertas</button>
@@ -614,7 +611,6 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     <div class="dash-summary" aria-label="Resumo da coleta de hoje">
       <div class="dash-stat"><span>Status da coleta</span><b id="dashStatus">Na garagem</b></div>
       <div class="dash-stat"><span>Distância até sua casa</span><b id="dashDist">—</b></div>
-      <div class="dash-stat"><span>Chega em</span><b id="dashEta">—</b></div>
       <div class="dash-stat"><span>Raio de alerta • <span id="dashRadius">400 m</span></span><b>Progresso da rota</b><div class="dash-progress" aria-hidden="true"><div id="dashProgressFill"></div></div></div>
     </div>
   </div>
@@ -649,7 +645,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
         Fazer login
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:19px;height:19px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </button>
-      <p class="welcome-note">Já tem conta? Toque em <b>Fazer login</b> para entrar.<br>Ainda não tem? Na próxima tela você entra com o link do e-mail — sem senha, e a conta é criada na hora.</p>
+      <p class="welcome-note">Já tem conta? Toque em <b>Fazer login</b> para entrar.<br>Ainda não tem? Na próxima tela você cria a sua com e-mail e senha — e depois entra direto, sem precisar abrir a caixa de e-mail.</p>
     </div>
   </main>
 
@@ -661,21 +657,30 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       <p>Acompanhe o caminhão de lixo e receba o alerta quando ele estiver perto da sua casa.</p>
     </div>
     <section class="card panel" style="margin-top:16px">
+      <div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
+        <button class="auth-tab active" id="tabSignIn" type="button">Entrar</button>
+        <button class="auth-tab" id="tabSignUp" type="button">Criar conta</button>
+      </div>
+      <div id="nameField" style="display:none">
+        <label for="loginName">Seu nome</label>
+        <input type="text" id="loginName" autocomplete="name" placeholder="Ex.: Michel">
+      </div>
       <label for="loginEmail">Seu e-mail</label>
       <input type="email" id="loginEmail" autocomplete="email" placeholder="voce@exemplo.com">
-      <p class="login-err" id="loginErr">Digite seu e-mail para continuar.</p>
-      <div class="auth-status" id="authStatus" role="status">Digite seu e-mail e toque em “Enviar link de acesso”. Você recebe um link no e-mail: é só tocar nele para entrar — sem senha. Primeira vez aqui? Sua conta é criada automaticamente na primeira entrada pelo link.</div>
-      <button class="btn btn-primary" id="loginBtn" style="margin-top:14px">Enviar link de acesso</button>
-      <button class="btn btn-primary" id="completeLinkBtn" style="margin-top:14px;display:none">Concluir entrada</button>
+      <label for="loginPassword">Sua senha</label>
+      <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Sua senha">
+      <p class="login-err" id="loginErr">Digite seu e-mail e sua senha para continuar.</p>
+      <div class="auth-status" id="authStatus" role="status">Digite seu e-mail e sua senha e toque em “Entrar” — direto, sem precisar abrir a caixa de e-mail. Primeira vez aqui? Toque em “Criar conta”, escolha sua senha uma única vez e entre; nas próximas vezes é só e-mail e senha.</div>
+      <button class="btn btn-primary" id="loginBtn" style="margin-top:14px">Entrar</button>
       <div id="completeProfilePanel" style="display:none">
         <label for="profileName">Seu nome</label>
         <input type="text" id="profileName" autocomplete="name" placeholder="Ex.: Michel">
-        <button class="btn btn-primary" id="completeProfileBtn" style="margin-top:14px">Criar minha conta e entrar</button>
+        <button class="btn btn-primary" id="completeProfileBtn" style="margin-top:14px">Salvar meu nome e entrar</button>
       </div>
-      <p class="login-note">Todo mundo entra pelo <b>mesmo login</b>: só o e-mail e o link que chega nele — <b>sem senha</b>, sem escolher papel e sem senha separada. É a sua conta que define o que aparece para você: <b>morador</b> vê só a área de morador; <b>motorista autorizado</b> vê morador e motorista; <b>administrador</b> vê também a área de motoristas; e o <b>dono</b> vê tudo, incluindo a aba só dele. Ao entrar pela primeira vez, você recebe um <b>código só seu</b> (ex.: NB-XXX-XXX) — é com ele que o administrador libera a função de motorista.</p>
+      <p class="login-note">Todo mundo entra pelo <b>mesmo login</b>: e-mail e senha, sem escolher papel e sem senha mestre. É a sua conta que define o que aparece para você: <b>morador</b> vê só a área de morador; <b>motorista autorizado</b> vê morador e motorista; <b>administrador</b> vê também a área de motoristas; e o <b>dono</b> vê tudo, incluindo a aba só dele. Ao criar a conta, você recebe um <b>código só seu</b> (ex.: NB-XXX-XXX) — é com ele que o administrador libera a função de motorista.</p>
       <details class="login-details">
         <summary>Primeira configuração do Firebase (dono do sistema)</summary>
-        <p>Para o login por link de e-mail funcionar, no console do projeto <b>nobairru</b>: <b>1)</b> ative <b>Authentication → Sign-in method → E-mail/senha</b> e, dentro dele, ative também a opção <b>Link de e-mail (login sem senha)</b> → Salvar — é essa segunda opção que liga o login sem senha; sem ela, o link não é enviado. <b>2)</b> Em <b>Authentication → Settings → Authorized domains</b>, confira se o domínio onde o app roda está na lista (ex.: <code>michelsantnasc.github.io</code>): o link do e-mail traz a pessoa de volta para o endereço do app, e o Firebase só conclui a entrada vinda de domínio autorizado. As contas ficam em <code>usuarios/{uid}</code> (nome, e-mail, código e <code>papel</code>: <code>morador</code>, <code>administrador</code> ou <code>dono</code>), os convites que o dono prepara em <code>convites/</code> e as liberações de motorista em <code>motoristas/{uid}</code>. <b>Para marcar a sua conta como dono:</b> entre uma vez pelo link do seu e-mail, depois no Realtime Database abra <code>usuarios</code> → sua conta e troque <code>papel</code> para <code>dono</code> (ou salve seu e-mail em <code>config/donoEmail</code>). Na próxima entrada, a aba <b>Dono</b> aparece só para você — e é por ela que você prepara contas e dá acesso de administrador, sem precisar voltar ao Firebase.</p>
+        <p>Para o login por <b>e-mail e senha</b> funcionar, no console do projeto <b>nobairru</b>: <b>1)</b> abra <b>Authentication → Sign-in method (Método de login)</b>; <b>2)</b> clique em <b>E-mail/senha</b>, ative a opção <b>Ativar</b> e toque em <b>Salvar</b> — é só isso. Não precisa ativar o “Link de e-mail (login sem senha)” nem mexer em domínios autorizados para entrar com senha. Se o provedor E-mail/senha estiver desligado, o app mostra o erro <code>auth/operation-not-allowed</code> e ninguém consegue entrar nem criar conta. As contas ficam em <code>usuarios/{uid}</code> (nome, e-mail, código e <code>papel</code>: <code>morador</code>, <code>administrador</code> ou <code>dono</code>) e as liberações de motorista em <code>motoristas/{uid}</code>. <b>Para marcar a sua conta como dono:</b> crie sua conta normalmente nesta tela (ou entre com ela), depois no Realtime Database abra <code>usuarios</code> → sua conta e troque <code>papel</code> para <code>dono</code> (ou salve seu e-mail em <code>config/donoEmail</code>). Na próxima entrada, a aba <b>Dono</b> aparece só para você — e é por ela que você cria contas com papel e dá acesso de administrador, sem precisar voltar ao Firebase. <b>Conta da época do link de e-mail?</b> Ela ainda não tem senha: defina uma, uma única vez, em <b>Authentication → Usuários → menu da conta → Redefinir senha</b> (dessa vez a pessoa recebe o e-mail de definição); depois ela entra normal, com e-mail e senha, sem link nenhum.</p>
       </details>
     </section>
     <div class="welcome-back"><button type="button" id="loginBackBtn">← Voltar para a tela inicial</button></div>
@@ -699,7 +704,6 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       </div>
       <div class="track-stats">
         <div class="tstat"><span>Distância</span><b id="distVal">—</b></div>
-        <div class="tstat"><span>Chega em</span><b id="etaVal">—</b></div>
         <div class="tstat"><span>Atualizado</span><b id="updatedVal">—</b></div>
       </div>
       <div class="track-progress" id="trackProgress">
@@ -775,7 +779,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       <div class="accordion-body">
         <div class="how-steps">
           <div class="how-step"><span class="n">1</span><b>Motorista avisa a saída</b><p>Ao sair da garagem, ele toca em “Avisar saída” e a coleta do dia começa para todo o bairro.</p></div>
-          <div class="how-step"><span class="n">2</span><b>Você acompanha no mapa</b><p>A posição ao vivo do caminhão anda pelo mapa real das suas ruas, com distância e tempo estimado até a sua casa.</p></div>
+          <div class="how-step"><span class="n">2</span><b>Você acompanha no mapa</b><p>A posição ao vivo do caminhão anda pelo mapa real das suas ruas, com a distância até a sua casa.</p></div>
           <div class="how-step"><span class="n">3</span><b>Alerta ao entrar no seu raio</b><p>Quando ele entra no raio que você definiu, o aviso aparece na hora — sem precisar ficar olhando o mapa.</p></div>
           <div class="how-step"><span class="n">4</span><b>Lixo pra fora, sem perder a coleta</b><p>Você coloca o lixo para fora só na hora certa e recebe a confirmação quando a coleta passa na sua rua.</p></div>
         </div>
@@ -866,12 +870,24 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   <!-- ══════════ TELA: GERENCIAR MOTORISTAS (RESPONSÁVEL) ══════════ -->
   <main class="screen" id="screen-admin">
     <h2 class="screen-title">Gerenciar motoristas</h2>
-    <p class="screen-sub">Área de quem tem papel de <b>administrador</b> (ou de dono) na conta. Você entrou pelo link de e-mail, sem senha — é o papel da sua conta que libera esta tela. Para autorizar um motorista, use o <b>código noBairru</b> que aparece na conta dele — sem código, não há liberação.</p>
+    <p class="screen-sub">Área de quem tem papel de <b>administrador</b> (ou de dono) na conta. Você entrou com e-mail e senha — é o papel da sua conta que libera esta tela. Para autorizar um motorista, use o <b>código noBairru</b> que aparece na conta dele — sem código, não há liberação.</p>
     <div class="session-line" id="adminSessionLine" style="display:none">
       <span class="s-av" id="adminAvatar">?</span>
       <div><b id="adminNameLine">Administrador</b><span>Administrador • gerenciamento de motoristas</span></div>
     </div>
-    <section class="card panel" style="margin-top:0">
+    <section class="card panel mgmt-summary" style="margin-top:0">
+      <span class="who" style="background:var(--blue-soft);color:var(--blue)">Administrador</span>
+      <h3>Resumo</h3>
+      <div class="admin-counts">
+        <div class="admin-count"><b id="countPendente">0</b><span>Pendentes</span></div>
+        <div class="admin-count"><b id="countAutorizado">0</b><span>Autorizados</span></div>
+        <div class="admin-count"><b id="countRecusado">0</b><span>Recusados</span></div>
+      </div>
+      <div class="auth-status" id="adminStatus" role="status">Carregando motoristas do Firebase…</div>
+    </section>
+    <div class="mgmt-grid">
+    <div class="mgmt-col">
+    <section class="card panel">
       <span class="who" style="background:var(--blue-soft);color:var(--blue)">Administrador</span>
       <h3>Liberar motorista pelo código</h3>
       <p class="desc">Peça o código noBairru da pessoa (ele fica em <b>Minha Casa → Minha conta</b> no app dela), digite aqui e autorize. A liberação vale na hora: na próxima vez que ela entrar — ou na hora, se estiver com o app aberto — a função de motorista aparece para ela, junto da função de morador.</p>
@@ -886,16 +902,8 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       </div>
       <button class="btn btn-revoke" id="adminRevokeBtn">Revogar autorização deste código</button>
     </section>
-    <section class="card panel">
-      <span class="who" style="background:var(--blue-soft);color:var(--blue)">Administrador</span>
-      <h3>Resumo</h3>
-      <div class="admin-counts">
-        <div class="admin-count"><b id="countPendente">0</b><span>Pendentes</span></div>
-        <div class="admin-count"><b id="countAutorizado">0</b><span>Autorizados</span></div>
-        <div class="admin-count"><b id="countRecusado">0</b><span>Recusados</span></div>
-      </div>
-      <div class="auth-status" id="adminStatus" role="status">Carregando motoristas do Firebase…</div>
-    </section>
+    </div>
+    <div class="mgmt-col">
     <section class="card panel">
       <h3>Pedidos pendentes</h3>
       <p class="desc">Pedidos da versão anterior do login que ainda estão esperando. Novos motoristas não nascem mais aqui: eles são liberados pelo código, no painel acima.</p>
@@ -911,34 +919,46 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       <p class="desc">Pedidos recusados. Você pode aprovar depois, se foi engano.</p>
       <div id="listRecusados"><p class="empty">Nenhum motorista recusado.</p></div>
     </section>
-    <section class="card panel">
-      <h3>Como a autorização funciona</h3>
+    </div>
+    </div>
+    <details class="card accordion mgmt-how">
+      <summary>
+        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span><b>Como a autorização funciona</b><small>Toque para ver o passo a passo</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="accordion-body">
       <p class="desc">1) A pessoa cria a conta normal no noBairru — toda conta nasce <b>morador</b> e recebe um <b>código próprio</b> (em Minha Casa → Minha conta). 2) Ela passa esse código para você. 3) Você digita o código no painel “Liberar motorista pelo código”, confere o nome e autoriza — o registro vai para <code>motoristas/{uid}</code> com <code>status: autorizado</code>. 4) A partir daí, ao entrar, ela escolhe entre a <b>função motorista</b> e a <b>função morador</b> (para cadastrar a casa dela). 5) Revogar pelo código — ou no botão do card — tira a função de motorista na hora, sem apagar a conta de morador dela. Só quem tem papel de administrador ou de dono na conta vê esta área; morador comum não vê nem consegue abrir esta tela.</p>
-    </section>
+      </div>
+    </details>
   </main>
 
   <!-- ══════════ TELA: DONO DO SISTEMA ══════════ -->
   <main class="screen" id="screen-dono">
     <h2 class="screen-title">Dono do sistema</h2>
-    <p class="screen-sub">Esta aba só aparece para a sua conta — você entrou pelo link de e-mail, como morador, sem senha. É o papel <b>dono</b> na sua conta que libera esta tela. Aqui você prepara contas e dá ou tira o acesso de administrador; o administrador, por sua vez, libera os motoristas.</p>
+    <p class="screen-sub">Esta aba só aparece para a sua conta — você entrou com e-mail e senha, como morador. É o papel <b>dono</b> na sua conta que libera esta tela. Aqui você cria contas e dá ou tira o acesso de administrador; o administrador, por sua vez, libera os motoristas.</p>
     <div class="session-line" id="donoSessionLine" style="display:none">
       <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#9333EA,#7E22CE)">?</span>
       <div><b id="donoNameLine">Dono</b><span>Dono • vê tudo: morador, motorista, administrador e esta aba</span></div>
     </div>
-    <section class="card panel" style="margin-top:0">
+    <div class="mgmt-grid">
+    <div class="mgmt-col">
+    <section class="card panel">
       <span class="who owner">Dono</span>
       <h3>Criar uma conta</h3>
-      <p class="desc">Prepare a conta de uma pessoa direto daqui: você cadastra o nome, o e-mail e o papel, e o app guarda um <b>convite</b> com um código noBairru próprio. Quando a pessoa entrar pelo link de e-mail usando exatamente esse e-mail, a conta dela já nasce com esse papel e esse código — sem senha em nenhum momento. Criar como <b>administrador</b> já libera a área de motoristas para ela; criar como <b>morador</b> é a conta comum.</p>
+      <p class="desc">Crie a conta de uma pessoa direto daqui: nome, e-mail, uma <b>senha inicial</b> (que você passa para ela) e o papel. A conta é criada de verdade no Firebase Authentication, já com código noBairru próprio e o papel gravado — e você continua logado na sua conta de dono. A pessoa entra depois com esse e-mail e essa senha, sem precisar abrir a caixa de e-mail. Criar como <b>administrador</b> já libera a área de motoristas para ela; criar como <b>morador</b> é a conta comum.</p>
       <label for="ownerNewName">Nome da pessoa</label>
       <input type="text" id="ownerNewName" autocomplete="off" placeholder="Ex.: Carlos — administrador do bairro">
       <label for="ownerNewEmail">E-mail da pessoa</label>
       <input type="email" id="ownerNewEmail" autocomplete="off" placeholder="pessoa@exemplo.com">
+      <label for="ownerNewPassword">Senha inicial da conta</label>
+      <input type="password" id="ownerNewPassword" autocomplete="off" placeholder="Mínimo 6 caracteres — você passa para a pessoa">
       <label for="ownerNewRole">Papel desta conta</label>
       <select id="ownerNewRole">
         <option value="morador">Morador — só a área de morador</option>
         <option value="administrador">Administrador — morador + área de motoristas</option>
       </select>
-      <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome e e-mail, escolha o papel e toque em “Criar conta”. Você continua logado na sua conta de dono — a pessoa entra depois, pelo link que chega no e-mail dela, e a conta nasce com o papel e o código do convite.</div>
+      <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome, e-mail e a senha inicial, escolha o papel e toque em “Criar conta”. A conta nasce pronta no Firebase, com o papel e o código — depois é só passar o e-mail e a senha inicial para a pessoa entrar.</div>
       <button class="btn btn-primary" id="ownerCreateBtn" style="margin-top:12px;background:#7E22CE">Criar conta</button>
     </section>
     <section class="card panel">
@@ -954,6 +974,8 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       </div>
       <button class="btn btn-revoke" id="ownerDemoteBtn">Voltar esta conta para morador</button>
     </section>
+    </div>
+    <div class="mgmt-col">
     <section class="card panel">
       <span class="who owner">Dono</span>
       <h3>Administradores</h3>
@@ -963,13 +985,21 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     </section>
     <section class="card panel">
       <h3>Todas as contas</h3>
-      <p class="desc">Todo mundo que tem conta no noBairru, com o papel de cada um. É o papel — definido aqui e guardado em <code>usuarios/{uid}.papel</code> — que separa o que cada pessoa vê ao entrar pelo link de e-mail.</p>
+      <p class="desc">Todo mundo que tem conta no noBairru, com o papel de cada um. É o papel — definido aqui e guardado em <code>usuarios/{uid}.papel</code> — que separa o que cada pessoa vê ao entrar com e-mail e senha.</p>
       <div id="listUsers"><p class="empty">Nenhuma conta carregada ainda.</p></div>
     </section>
-    <section class="card panel">
-      <h3>Como a hierarquia funciona</h3>
-      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — link de e-mail, sem senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando um administrador libera pelo código dele — vê morador + motorista, e pode alternar entre as duas. 4) <b>Administrador</b> (acesso dado por você, nesta aba): vê morador + a área <b>Gerenciar motoristas</b>, onde autoriza e revoga motoristas pelo código e vê a lista de motoristas. 5) <b>Dono</b> (só a sua conta): vê tudo — morador, motorista, administrador e esta aba — e é o único que prepara contas e dá ou tira o acesso de administrador.</p>
-    </section>
+    </div>
+    </div>
+    <details class="card accordion mgmt-how">
+      <summary>
+        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
+        <span><b>Como a hierarquia funciona</b><small>Toque para ver quem vê o quê</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="accordion-body">
+      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — e-mail e senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando um administrador libera pelo código dele — vê morador + motorista, e pode alternar entre as duas. 4) <b>Administrador</b> (acesso dado por você, nesta aba): vê morador + a área <b>Gerenciar motoristas</b>, onde autoriza e revoga motoristas pelo código e vê a lista de motoristas. 5) <b>Dono</b> (só a sua conta): vê tudo — morador, motorista, administrador e esta aba — e é o único que cria contas e dá ou tira o acesso de administrador.</p>
+      </div>
+    </details>
   </main>
 
   <!-- ══════════ TELA: MINHA CASA ══════════ -->
@@ -1057,96 +1087,6 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     <section class="card card-pad" style="margin-top:14px">
       <div class="empty" id="notifEmpty">Nenhum aviso ainda.<br>Quando o caminhão sair da garagem, o aviso aparece aqui.</div>
       <ul class="notif" id="notifList"></ul>
-    </section>
-  </main>
-
-  <!-- ══════════ TELA: GÁS E ÁGUA ══════════ -->
-  <main class="screen" id="screen-gas">
-    <div class="svc-hero">
-      <span class="ic" style="background:#FFE8C2;color:#B35E00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
-      <div><h2>Gás e água</h2><p>Entrega na sua porta, com aviso de proximidade</p></div>
-    </div>
-    <section class="card card-pad">
-      <span class="tag" style="display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--bg2);color:var(--muted)">Em breve — ainda não ativo</span>
-      <ul class="svc-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Vendedor em rota:</b> o entregador de gás ou água avisa quando sair para as entregas do bairro.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Alerta igual ao do lixo:</b> quando ele entrar no seu raio, você recebe o aviso para se preparar.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Contato direto:</b> chamar o vendedor do seu bairro sem procurar o número toda vez.</span></li>
-      </ul>
-      <p style="margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55">Este botão já está na barra porque o serviço faz parte do plano do noBairru. Ele entra depois que a rota do lixo estiver rodando com GPS real — um serviço de cada vez, para não virar bagunça.</p>
-      <button class="btn btn-primary" data-goto="rota" style="margin-top:14px">Voltar para a Rota do Lixo</button>
-    </section>
-  </main>
-
-  <!-- ══════════ TELA: PRESTADORES DE SERVIÇO ══════════ -->
-  <main class="screen" id="screen-prestadores">
-    <div class="svc-hero">
-      <span class="ic" style="background:#E0E7FF;color:#4338CA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-      <div><h2>Prestadores de serviço</h2><p>Profissionais locais, com aviso de chegada</p></div>
-    </div>
-    <section class="card card-pad">
-      <span class="tag" style="display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--bg2);color:var(--muted)">Em breve — ainda não ativo</span>
-      <ul class="svc-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Profissionais do bairro:</b> eletricista, encanador, pedreiro e outros, com contato direto.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Aviso de chegada:</b> o prestador avisa quando estiver a caminho da sua casa.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Sem desencontro:</b> você sabe a hora de estar em casa para receber o serviço.</span></li>
-      </ul>
-      <p style="margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55">Este botão já está na barra porque o serviço faz parte do plano do noBairru. Ele entra depois que a rota do lixo estiver rodando com GPS real — um serviço de cada vez, para não virar bagunça.</p>
-      <button class="btn btn-primary" data-goto="rota" style="margin-top:14px">Voltar para a Rota do Lixo</button>
-    </section>
-  </main>
-
-  <!-- ══════════ TELA: PREFEITURA E GOVERNO ══════════ -->
-  <main class="screen" id="screen-prefeitura">
-    <div class="svc-hero">
-      <span class="ic" style="background:#FFE4E0;color:#B91C1C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
-      <div><h2>Prefeitura e governo</h2><p>Avisos oficiais e serviços da cidade</p></div>
-    </div>
-    <section class="card card-pad">
-      <span class="tag" style="display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--bg2);color:var(--muted)">Em breve — ainda não ativo</span>
-      <ul class="svc-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Comunicados do bairro:</b> avisos oficiais da prefeitura direto no app.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Calendário de serviços:</b> coleta seletiva, mutirões e campanhas com data e rua.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Obras e interdições:</b> aviso quando uma equipe estiver trabalhando na sua rua.</span></li>
-      </ul>
-      <p style="margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55">Este botão já está na barra porque o serviço faz parte do plano do noBairru. Ele entra depois que a rota do lixo estiver rodando com GPS real — um serviço de cada vez, para não virar bagunça.</p>
-      <button class="btn btn-primary" data-goto="rota" style="margin-top:14px">Voltar para a Rota do Lixo</button>
-    </section>
-  </main>
-
-  <!-- ══════════ TELA: ÁGUA E SANEAMENTO ══════════ -->
-  <main class="screen" id="screen-saneamento">
-    <div class="svc-hero">
-      <span class="ic" style="background:#E0F2FE;color:#0369A1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
-      <div><h2>Água e saneamento</h2><p>Rede de água e esgoto, sem surpresa</p></div>
-    </div>
-    <section class="card card-pad">
-      <span class="tag" style="display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--bg2);color:var(--muted)">Em breve — ainda não ativo</span>
-      <ul class="svc-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Falta de água:</b> alerta quando houver desligamento programado na sua rua.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Manutenção na rede:</b> equipes técnicas em rota aparecem no mapa, como o caminhão.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Retorno do serviço:</b> aviso quando a água voltar, sem precisar ficar testando a torneira.</span></li>
-      </ul>
-      <p style="margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55">Este botão já está na barra porque o serviço faz parte do plano do noBairru. Ele entra depois que a rota do lixo estiver rodando com GPS real — um serviço de cada vez, para não virar bagunça.</p>
-      <button class="btn btn-primary" data-goto="rota" style="margin-top:14px">Voltar para a Rota do Lixo</button>
-    </section>
-  </main>
-
-  <!-- ══════════ TELA: SERVIÇOS URBANOS ══════════ -->
-  <main class="screen" id="screen-urbanos">
-    <div class="svc-hero">
-      <span class="ic" style="background:#F3E8FF;color:#7E22CE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
-      <div><h2>Serviços urbanos</h2><p>Equipes da cidade passando pela sua rua</p></div>
-    </div>
-    <section class="card card-pad">
-      <span class="tag" style="display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--bg2);color:var(--muted)">Em breve — ainda não ativo</span>
-      <ul class="svc-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Iluminação pública:</b> troca de lâmpadas e manutenção com aviso de passagem.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Poda e limpeza:</b> equipes de poda de árvores e limpeza de ruas em rota pelo bairro.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Mesma lógica da coleta:</b> saiu, andou, chegou perto — você fica sabendo.</span></li>
-      </ul>
-      <p style="margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55">Este botão já está na barra porque o serviço faz parte do plano do noBairru. Ele entra depois que a rota do lixo estiver rodando com GPS real — um serviço de cada vez, para não virar bagunça.</p>
-      <button class="btn btn-primary" data-goto="rota" style="margin-top:14px">Voltar para a Rota do Lixo</button>
     </section>
   </main>
 
@@ -1292,7 +1232,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
         </li>
         <li>
           <span class="rm-ic">6</span>
-          <div><span class="st">Código pronto — ativar no Firebase</span><b>Contas simples, com código próprio</b><p>Login único por link de e-mail via Firebase Authentication — sem senha, sem campo de senha, sem opção de administrador na tela de login e sem senha mestre: a pessoa digita só o e-mail, recebe o link e entra ao tocar nele; toda conta nasce morador e recebe um código alfanumérico próprio, e o papel guardado na conta (morador, administrador ou dono) é que separa o que cada pessoa vê. O dono entra normal como morador e, na aba Dono — só dele — prepara contas (convites que já nascem com papel e código na primeira entrada pelo link) e dá acesso de administrador; o administrador libera a função de motorista pelo código da pessoa e lista os motoristas; o motorista autorizado alterna entre a função motorista e a função morador. Para funcionar de verdade, ative E-mail/senha com a opção Link de e-mail (login sem senha) em Authentication, confira o domínio do app em Authorized domains e marque a sua conta como dono uma única vez (papel dono em usuarios/{uid} ou config/donoEmail) — o passo a passo está na tela de login.</p></div>
+          <div><span class="st">Código pronto — ativar no Firebase</span><b>Contas simples, com código próprio</b><p>Login único por e-mail e senha via Firebase Authentication — sem ir à caixa de e-mail, sem link de confirmação, sem opção de administrador na tela de login e sem senha mestre: a pessoa digita e-mail e senha e entra direto; toda conta nasce morador e recebe um código alfanumérico próprio, e o papel guardado na conta (morador, administrador ou dono) é que separa o que cada pessoa vê. O dono entra normal como morador e, na aba Dono — só dele — cria contas já com papel e código e dá acesso de administrador; o administrador libera a função de motorista pelo código da pessoa e lista os motoristas; o motorista autorizado alterna entre a função motorista e a função morador. Para funcionar de verdade, ative o provedor E-mail/senha em Authentication → Sign-in method e marque a sua conta como dono uma única vez (papel dono em usuarios/{uid} ou config/donoEmail) — o passo a passo está na tela de login.</p></div>
         </li>
       </ul>
     </section>
@@ -1309,26 +1249,6 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     <button class="tab-btn" data-screen="vlt" aria-label="VLT Natal — horários do trem">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg>
       <span class="tab-label">VLT Natal</span>
-    </button>
-    <button class="tab-btn" data-screen="gas" aria-label="Gás e Água">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-      <span class="tab-label">Gás e Água</span>
-    </button>
-    <button class="tab-btn" data-screen="prestadores" aria-label="Prestadores">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-      <span class="tab-label">Prestadores</span>
-    </button>
-    <button class="tab-btn" data-screen="prefeitura" aria-label="Prefeitura">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
-      <span class="tab-label">Prefeitura</span>
-    </button>
-    <button class="tab-btn" data-screen="saneamento" aria-label="Saneamento">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
-      <span class="tab-label">Saneamento</span>
-    </button>
-    <button class="tab-btn" data-screen="urbanos" aria-label="Serviços Urbanos">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-      <span class="tab-label">Serviços Urbanos</span>
     </button>
   </div>
 </nav>
@@ -1348,7 +1268,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
   var unread = 0;
   function switchScreen(name){
-    /* Trava por papel — o link de e-mail de cada um já separou a função:
+    /* Trava por papel — o papel guardado na conta de cada um já separou a função:
        morador vê só morador; motorista autorizado vê morador + motorista;
        administrador vê também a área de motoristas; dono vê tudo,
        incluindo a aba Dono. Quem não tem o papel volta para a rota. */
@@ -1389,14 +1309,14 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 
   /* ───────── Acesso: um login só — o papel da conta separa tudo ─────────
      Modelo (pedido do dono):
-     • NÃO há senha em nenhum lugar: todo mundo entra pelo mesmo login,
-       só com o e-mail. O Firebase manda um link de acesso para o e-mail
-       da pessoa e ela entra ao tocar nele (login sem senha, por link).
+     • Todo mundo entra pelo mesmo login: e-mail e senha, direto no
+       Firebase Authentication — sem ir à caixa de e-mail e sem link
+       de confirmação. Quem não tem conta cria a sua na própria tela
+       (nome, e-mail e senha) e já entra.
      • Toda conta nasce MORADOR e ganha um código alfanumérico próprio
-       (usuarios/{uid}.codigo + índice codigos/{CODIGO}=uid). A conta é
-       criada na primeira entrada pelo link: se o dono já deixou um
-       convite para aquele e-mail (convites/), o perfil nasce com o
-       papel e o código do convite; senão, o app pede só o nome.
+       (usuarios/{uid}.codigo + índice codigos/{CODIGO}=uid). Se o dono
+       já deixou um convite para aquele e-mail (convites/), o perfil
+       nasce com o papel e o código do convite.
      • O papel fica na conta (usuarios/{uid}.papel): morador,
        administrador ou dono. É ele — e a liberação de motorista — que
        decide o que aparece para cada pessoa ao entrar:
@@ -1405,7 +1325,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
          administrador ...... morador + área de motoristas
          dono ............... tudo, incluindo a aba Dono
      • O DONO entra normal, como morador. Na aba Dono (só dele) ele
-       prepara contas (convites) e dá/tira o papel de administrador
+       cria contas já com papel e dá/tira o papel de administrador
        pelo código da pessoa.
      • O ADMINISTRADOR, na área dele, dá/tira o acesso de motorista pelo
        código (motoristas/{uid} {nome,email,codigo,caminhao,status}) e
@@ -1431,14 +1351,16 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   }
   function authErrorText(err){
     var code = err && err.code ? err.code : '';
-    if(code==='auth/operation-not-allowed') return 'O login por link de e-mail ainda NÃO está ativado no Firebase. Console → Authentication → Sign-in method → E-mail/senha → Ativar e, dentro dele, ativar também “Link de e-mail (login sem senha)”. Depois tente de novo — veja “Primeira configuração do Firebase” nesta tela.';
-    if(code==='auth/invalid-action-code' || code==='auth/expired-action-code') return 'Este link de acesso já foi usado ou expirou. Volte à tela de login e peça um link novo.';
+    if(code==='auth/operation-not-allowed') return 'O login por e-mail e senha ainda NÃO está ativado no Firebase. Console → Authentication → Sign-in method → E-mail/senha → Ativar → Salvar. Depois tente de novo — veja “Primeira configuração do Firebase” nesta tela.';
     if(code==='auth/invalid-email') return 'E-mail inválido. Confira o endereço digitado.';
     if(code==='auth/user-disabled') return 'Esta conta foi desativada no Firebase. Fale com o dono do sistema.';
     if(code==='auth/network-request-failed') return 'Sem conexão com o Firebase agora. Confira a internet e tente de novo.';
-    if(code==='auth/unauthorized-domain' || code==='auth/invalid-continue-uri' || code==='auth/missing-continue-uri' || code==='auth/unauthorized-continue-uri') return 'O domínio onde o app roda não está autorizado para o link de e-mail. Console → Authentication → Settings → Authorized domains → adicione o domínio do app.';
-    if(code==='auth/argument-error') return 'Não foi possível concluir a entrada por este link. Peça um link novo na tela de login e abra ele neste mesmo aparelho.';
-    return 'Não foi possível concluir: ' + (code || (err && err.message) || 'erro desconhecido') + '. Se for a primeira vez, confira se o login por link de e-mail está ativado no Firebase (veja “Primeira configuração do Firebase” nesta tela).';
+    if(code==='auth/user-not-found') return 'Não há conta com este e-mail. Toque em “Criar conta” para criar a sua — ou confira se o e-mail digitado está certo.';
+    if(code==='auth/wrong-password' || code==='auth/invalid-credential' || code==='auth/invalid-login-credentials') return 'Não foi possível entrar com este e-mail e senha. Confira os dados e tente de novo. Se a sua conta é da época do link de e-mail, ela ainda não tem senha — veja o aviso em “Primeira configuração do Firebase” nesta tela.';
+    if(code==='auth/email-already-in-use') return 'Este e-mail já tem conta. Toque em “Entrar” e use a sua senha. Se a conta é da época do link de e-mail e ainda não tem senha, veja o aviso em “Primeira configuração do Firebase” nesta tela.';
+    if(code==='auth/weak-password') return 'Senha muito fraca: use pelo menos 6 caracteres.';
+    if(code==='auth/too-many-requests') return 'Muitas tentativas seguidas foram bloqueadas por segurança. Aguarde um pouco e tente de novo.';
+    return 'Não foi possível concluir: ' + (code || (err && err.message) || 'erro desconhecido') + '. Confira se o login por e-mail e senha está ativado no Firebase (veja “Primeira configuração do Firebase” nesta tela).';
   }
   /* ── Código próprio da conta ──
      Formato NB-XXX-XXX, com letras/números sem caracteres confusos (sem
@@ -1469,50 +1391,35 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     };
     return attempt(4);
   }
-  /* ── Login por link de e-mail (sem senha) ──
+  /* ── Login por e-mail e senha ──
      Fluxo:
-     1) A pessoa digita o e-mail e toca em "Enviar link de acesso":
-        sendSignInLinkToEmail manda o link para o e-mail dela, com
-        retorno para o endereço do próprio app (handleCodeInApp).
-     2) Ao tocar no link, ela volta ao app com o código de acesso na
-        URL (isSignInWithEmailLink detecta isso no initFirebase). O app
-        não guarda o e-mail digitado neste aparelho, então a tela pede
-        a confirmação do mesmo e-mail e conclui com
-        signInWithEmailLink — funciona também se o link abrir em outro
-        aparelho/navegador.
-     3) Primeira entrada = conta criada na hora (ver loadProfileAndEnter:
-        convite do dono ou pedido de nome). */
-  var linkMode = false;          /* true quando a página abriu por um link de acesso */
-  var pendingLinkUser = null;    /* usuário autenticado pelo link, ainda sem perfil */
-  var pendingProfileDone = null; /* continuação após criar o perfil da 1ª entrada */
-  function linkActionSettings(){
-    return { url: window.location.href.split(/[?#]/)[0], handleCodeInApp: true };
+     1) "Entrar": signInWithEmailAndPassword com o e-mail e a senha
+        digitados — direto, sem abrir a caixa de e-mail.
+     2) "Criar conta": createUserWithEmailAndPassword com nome, e-mail
+        e senha; o perfil nasce em seguida (ver loadProfileAndEnter:
+        perfil de morador com código próprio, ou o convite que o dono
+        deixou para aquele e-mail).
+     3) Quem já está logado nem vê esta tela: o onAuthStateChanged
+        restaura a sessão e chama loadProfileAndEnter direto. */
+  var authMode = 'entrar';       /* 'entrar' | 'criar' */
+  var pendingUser = null;        /* usuário autenticado, ainda sem perfil */
+  var pendingProfileDone = null; /* continuação após criar o perfil */
+  var signupName = '';           /* nome digitado na aba "Criar conta" */
+  function setAuthMode(mode){
+    authMode = mode;
+    var ts=$('tabSignIn'), tc=$('tabSignUp');
+    if(ts) ts.classList.toggle('active', mode==='entrar');
+    if(tc) tc.classList.toggle('active', mode==='criar');
+    var nf=$('nameField'); if(nf) nf.style.display = mode==='criar' ? '' : 'none';
+    var pw=$('loginPassword'); if(pw) pw.setAttribute('autocomplete', mode==='criar' ? 'new-password' : 'current-password');
+    var lb=$('loginBtn'); if(lb) lb.textContent = mode==='criar' ? 'Criar conta e entrar' : 'Entrar';
+    var le=$('loginErr'); if(le) le.classList.remove('show');
+    setAuthStatus(mode==='criar'
+      ? 'Primeira vez aqui? Preencha nome, e-mail e escolha uma senha (mínimo 6 caracteres). Sua conta é criada e você já entra — nas próximas vezes é só e-mail e senha, sem abrir a caixa de e-mail.'
+      : 'Digite seu e-mail e sua senha e toque em “Entrar” — direto, sem precisar abrir a caixa de e-mail. Ainda não tem conta? Toque em “Criar conta”.', '');
   }
-  function enterLinkCompletionMode(){
-    linkMode = true;
-    var lb=$('loginBtn'); if(lb) lb.style.display='none';
-    var cb=$('completeLinkBtn'); if(cb) cb.style.display='';
-    setAuthStatus('Você abriu o link de acesso do seu e-mail. Confirme o mesmo e-mail no campo acima e toque em “Concluir entrada” para entrar — sem senha.','warn');
-    var em=$('loginEmail'); if(em) em.focus();
-  }
-  function completeEmailLink(){
-    var email=$('loginEmail').value.trim();
-    if(!email){ $('loginErr').textContent='Confirme o e-mail que recebeu o link para concluir a entrada.'; $('loginErr').classList.add('show'); return; }
-    $('loginErr').classList.remove('show');
-    var auth=ensureAuth();
-    if(!auth){ setAuthStatus('Firebase Authentication não iniciou. Ative o login por link de e-mail no console (veja “Primeira configuração do Firebase” nesta tela) e peça um link novo.','err'); return; }
-    setAuthStatus('Concluindo sua entrada…','warn');
-    auth.signInWithEmailLink(email, window.location.href).then(function(cred){
-      /* O código do link é de uso único: limpa a URL para um recarregar
-         da página não disparar uma nova tentativa com o mesmo código. */
-      try{ window.history.replaceState(null, '', window.location.href.split(/[?#]/)[0]); }catch(e){}
-      linkMode=false;
-      setAuthStatus('Entrada confirmada! Carregando seu perfil…','ok');
-      loadProfileAndEnter(cred.user, null);
-    }).catch(function(err){ setAuthStatus(authErrorText(err),'err'); });
-  }
-  var completeLinkBtnEl=$('completeLinkBtn');
-  if(completeLinkBtnEl) completeLinkBtnEl.addEventListener('click', completeEmailLink);
+  var tabSignInEl=$('tabSignIn'); if(tabSignInEl) tabSignInEl.addEventListener('click', function(){ setAuthMode('entrar'); });
+  var tabSignUpEl=$('tabSignUp'); if(tabSignUpEl) tabSignUpEl.addEventListener('click', function(){ setAuthMode('criar'); });
   function isDriverAuthorized(){ return session.driverStatus==='autorizado'; }
   function updateDriverAuthBanner(){
     var b=$('driverAuthBanner'); if(!b) return;
@@ -1669,11 +1576,12 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       var as=$('adminStatus'); if(as) as.textContent='Não foi possível ler motoristas/ ('+(err && err.code ? err.code : 'erro')+'). Confira as regras do Realtime Database para o administrador.';
     });
   }
-  /* ── Dono: papéis das contas (preparar conta, dar/tirar administrador) ──
-     Só roda para quem tem papel 'dono'. Como o login é por link de
-     e-mail (sem senha), o dono não cria a conta pronta: ele deixa um
-     convite em convites/ e a conta nasce dele na primeira entrada da
-     pessoa; e promove/rebaixa contas gravando usuarios/{uid}.papel. */
+  /* ── Dono: papéis das contas (criar conta, dar/tirar administrador) ──
+     Só roda para quem tem papel 'dono'. O dono cria a conta pronta no
+     Authentication (app secundário descartável, sem deslogar ele),
+     com o perfil — papel e código — gravado em usuarios/{uid}; e
+     promove/rebaixa contas gravando usuarios/{uid}.papel. Convites
+     antigos em convites/ continuam valendo na primeira entrada. */
   function setOwnerStatus(id, text, mode){
     var el=$(id); if(!el) return;
     el.textContent=text;
@@ -1763,7 +1671,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       if(!f){ setOwnerStatus('ownerAdminStatus','Nenhuma conta encontrada com este código — nada foi promovido.','err'); return; }
       if(f.uid===session.uid){ setOwnerStatus('ownerAdminStatus','Este é o seu próprio código — você já é o dono e vê tudo.','warn'); return; }
       setUserPapel(f.uid,'administrador').then(function(ok){
-        setOwnerStatus('ownerAdminStatus', ok ? ('Pronto! '+(f.nome||'A conta')+' agora é administrador: ao entrar pelo link de e-mail, a área de motoristas aparece para ela.') : 'O Firebase recusou a promoção. Confira as regras de usuarios/.', ok?'ok':'err');
+        setOwnerStatus('ownerAdminStatus', ok ? ('Pronto! '+(f.nome||'A conta')+' agora é administrador: ao entrar com e-mail e senha, a área de motoristas aparece para ela.') : 'O Firebase recusou a promoção. Confira as regras de usuarios/.', ok?'ok':'err');
       });
     });
   });
@@ -1780,23 +1688,44 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   });
   var ownerCreateBtnEl=$('ownerCreateBtn');
   if(ownerCreateBtnEl) ownerCreateBtnEl.addEventListener('click', function(){
-    if(!session.isOwner){ setOwnerStatus('ownerCreateStatus','Só o dono prepara contas por aqui.','err'); return; }
+    if(!session.isOwner){ setOwnerStatus('ownerCreateStatus','Só o dono cria contas por aqui.','err'); return; }
     var name=($('ownerNewName').value||'').trim();
     var email=($('ownerNewEmail').value||'').trim().toLowerCase();
+    var senha=($('ownerNewPassword').value||'');
     var papel=$('ownerNewRole').value||'morador';
-    if(!name || !email){ setOwnerStatus('ownerCreateStatus','Preencha nome e e-mail para preparar a conta.','warn'); return; }
-    if(!fbDb){ setOwnerStatus('ownerCreateStatus','O Firebase não conectou neste aparelho. Confira a internet e recarregue a página.','err'); return; }
-    setOwnerStatus('ownerCreateStatus','Preparando a conta de '+name+'…','warn');
-    /* Sem senha, não há como "criar a conta" pronta no Authentication:
-       o dono deixa um CONVITE (convites/) com nome, papel e código.
-       Quando a pessoa entrar pelo link de e-mail com esse e-mail, o
-       perfil dela nasce do convite (ver loadProfileAndEnter). */
+    if(!name || !email || !senha){ setOwnerStatus('ownerCreateStatus','Preencha nome, e-mail e a senha inicial para criar a conta.','warn'); return; }
+    if(senha.length<6){ setOwnerStatus('ownerCreateStatus','A senha inicial precisa ter pelo menos 6 caracteres.','warn'); return; }
+    if(!fbDb || !window.firebase || !window.firebase.auth){ setOwnerStatus('ownerCreateStatus','O Firebase não conectou neste aparelho. Confira a internet e recarregue a página.','err'); return; }
+    setOwnerStatus('ownerCreateStatus','Criando a conta de '+name+'…','warn');
+    /* Criar a conta SEM deslogar o dono: um app Firebase secundário e
+       descartável cria o usuário no Authentication com a senha inicial;
+       o perfil (papel e código) é gravado em seguida com a sessão do
+       dono, e o app secundário é encerrado e apagado. */
     var codigo=genCodigo();
-    fbDb.ref('convites').push({ nome:name, email:email, papel:papel, codigo:codigo, criadoEm:Date.now(), criadoPor:'dono' }).then(function(){
-      setOwnerStatus('ownerCreateStatus','Conta preparada! Quando '+name+' entrar pelo link de e-mail com '+email+', a conta nasce como '+papel+', com o código '+codigo+'. Avise a pessoa para usar exatamente esse e-mail — não há senha nenhuma.','ok');
-      $('ownerNewName').value=''; $('ownerNewEmail').value='';
+    var secApp=null;
+    try{ secApp=window.firebase.initializeApp(firebaseConfig, 'ownerCreate'+Date.now()); }catch(e){ secApp=null; }
+    if(!secApp){ setOwnerStatus('ownerCreateStatus','Não foi possível iniciar a criação da conta neste aparelho. Recarregue a página e tente de novo.','err'); return; }
+    var secAuth=window.firebase.auth(secApp);
+    secAuth.createUserWithEmailAndPassword(email, senha).then(function(cred){
+      var uid=cred.user.uid;
+      var profile={ nome:name, email:email, papel:papel, codigo:codigo, criadoEm:Date.now(), criadoPor:'dono' };
+      return Promise.all([
+        fbDb.ref('usuarios/'+uid).set(profile),
+        fbDb.ref('codigos/'+normalizeCodigo(codigo)).set(uid)
+      ]);
+    }).then(function(){
+      return secAuth.signOut().catch(function(){}).then(function(){ try{ return secApp.delete(); }catch(e){ return null; } });
+    }).then(function(){
+      setOwnerStatus('ownerCreateStatus','Conta criada! '+name+' já pode entrar com '+email+' e a senha inicial que você definiu — a conta nasceu como '+papel+', com o código '+codigo+'. Passe o e-mail e a senha inicial para a pessoa.','ok');
+      $('ownerNewName').value=''; $('ownerNewEmail').value=''; $('ownerNewPassword').value='';
     }).catch(function(err){
-      setOwnerStatus('ownerCreateStatus','O Firebase recusou o convite ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de convites/ no Realtime Database.','err');
+      try{ secApp.delete(); }catch(e){}
+      var code=err && err.code ? err.code : '';
+      if(code==='auth/email-already-in-use') setOwnerStatus('ownerCreateStatus','Este e-mail já tem conta no noBairru — nada foi criado. Se a conta ainda não tem o papel certo, promova pelo código, no painel abaixo.','err');
+      else if(code==='auth/weak-password') setOwnerStatus('ownerCreateStatus','Senha inicial muito fraca: use pelo menos 6 caracteres.','err');
+      else if(code==='auth/invalid-email') setOwnerStatus('ownerCreateStatus','E-mail inválido. Confira o endereço digitado.','err');
+      else if(code==='auth/operation-not-allowed') setOwnerStatus('ownerCreateStatus','O Firebase recusou: ative o login por E-mail/senha em Authentication → Sign-in method (veja a configuração na tela de login).','err');
+      else setOwnerStatus('ownerCreateStatus','Não foi possível criar a conta ('+(code||'erro')+'). Confira a internet e as regras de usuarios/ no Realtime Database.','err');
     });
   });
 
@@ -1885,7 +1814,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     listenOwnerUsers();
     if(firstTime){
       var hello='Olá, ' + (session.name||'').split(' ')[0] + '!';
-      if(session.isOwner) addNotif('check', hello, 'Você entrou pelo link de e-mail e é o dono do sistema: além de morador, você vê a área de motoristas e a aba Dono, onde prepara contas e dá acesso de administrador.');
+      if(session.isOwner) addNotif('check', hello, 'Você entrou com e-mail e senha e é o dono do sistema: além de morador, você vê a área de motoristas e a aba Dono, onde cria contas e dá acesso de administrador.');
       else if(session.isAdmin) addNotif('check', hello, 'Você é administrador: além de morador, a área “Gerenciar motoristas” está liberada para você — autorize os motoristas pelo código noBairru de cada um.');
       else if(session.driverStatus==='autorizado') addNotif('truck', hello, 'Você é motorista autorizado do caminhão '+session.truck+': toque em “Função motorista” para trabalhar, ou continue aqui como morador.');
       else addNotif('home', hello, 'Você entrou como morador. Seu código noBairru é '+(session.codigo||'—')+' — ele fica em Minha Casa → Minha conta.');
@@ -1904,13 +1833,16 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     }catch(e){ fbAuth=null; }
     return fbAuth;
   }
-  /* ── Primeira entrada pelo link: a conta nasce aqui ──
-     Quem entra pelo link e ainda não tem perfil em usuarios/{uid}:
+  /* ── Primeira entrada: o perfil nasce aqui ──
+     Quem entra com e-mail e senha e ainda não tem perfil em
+     usuarios/{uid}:
      1) Se o dono deixou um convite para este e-mail (convites/), o
         perfil nasce com o nome, o papel e o código do convite, e o
         convite é marcado como usado.
-     2) Senão, o app pede só o nome (painel na tela de login) e cria o
-        perfil de morador, com código próprio gerado na hora. */
+     2) Se a conta foi criada na aba "Criar conta", o perfil nasce com
+        o nome digitado ali, como morador, com código próprio.
+     3) Senão (conta criada direto no console, por exemplo), o app
+        pede só o nome (painel na tela de login) e cria o perfil. */
   function findConvite(email){
     if(!fbDb || !email) return Promise.resolve(null);
     return fbDb.ref('convites').orderByChild('email').equalTo(String(email).toLowerCase()).once('value').then(function(snap){
@@ -1926,15 +1858,15 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     document.body.classList.add('locked');
     switchScreen('login');
     var lb=$('loginBtn'); if(lb) lb.style.display='none';
-    var cb=$('completeLinkBtn'); if(cb) cb.style.display='none';
     var em=$('loginEmail'); if(em) em.disabled=true;
+    var pw=$('loginPassword'); if(pw) pw.disabled=true;
     var panel=$('completeProfilePanel'); if(panel) panel.style.display='';
-    setAuthStatus('É a sua primeira vez no noBairru! Sua conta é criada agora, sem senha: diga só o seu nome e toque em “Criar minha conta e entrar”. Você já recebe o seu código noBairru.','warn');
+    setAuthStatus('Sua conta de acesso já existe, mas ainda falta o seu nome no perfil do noBairru. Diga só o seu nome e toque em “Salvar meu nome e entrar” — você já recebe o seu código noBairru.','warn');
     var nm=$('profileName'); if(nm) nm.focus();
   }
   var completeProfileBtnEl=$('completeProfileBtn');
   if(completeProfileBtnEl) completeProfileBtnEl.addEventListener('click', function(){
-    var user=pendingLinkUser; if(!user) return;
+    var user=pendingUser; if(!user) return;
     var name=($('profileName').value||'').trim() || (user.email||'').split('@')[0];
     var codigo=genCodigo();
     var profile={ nome:name, email:user.email||'', papel:'morador', codigo:codigo, criadoEm:Date.now() };
@@ -1945,9 +1877,11 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     }
     Promise.all(writes).then(function(){
       setAuthStatus('Conta criada! Seu código noBairru é '+codigo+' — ele fica salvo em Minha Casa → Minha conta.','ok');
-      var done=pendingProfileDone; pendingLinkUser=null; pendingProfileDone=null;
+      var done=pendingProfileDone; pendingUser=null; pendingProfileDone=null;
       var panel=$('completeProfilePanel'); if(panel) panel.style.display='none';
       var em=$('loginEmail'); if(em) em.disabled=false;
+      var pw=$('loginPassword'); if(pw) pw.disabled=false;
+      var lb=$('loginBtn'); if(lb) lb.style.display='';
       if(done) done(profile);
     }).catch(function(){ setAuthStatus('Não foi possível salvar a sua conta agora. Confira a internet e toque de novo.','err'); });
   });
@@ -1997,7 +1931,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     };
     var resolveProfile=function(profile){
       if(profile){ loadWithDonoCheck(profile); return; }
-      /* Sem perfil: primeira entrada desta conta pelo link. */
+      /* Sem perfil: primeira entrada desta conta. */
       findConvite(user.email).then(function(conv){
         if(conv){
           var novo={ nome:conv.nome||(user.email||'').split('@')[0], email:user.email||conv.email||'', papel:conv.papel||'morador', codigo:conv.codigo||genCodigo(), criadoEm:Date.now(), criadoPor:'convite-do-dono' };
@@ -2006,8 +1940,18 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
           writes.push(fbDb.ref('codigos/'+normalizeCodigo(novo.codigo)).set(user.uid));
           if(conv._key) writes.push(fbDb.ref('convites/'+conv._key).update({ usadoEm:Date.now(), uid:user.uid }));
           Promise.all(writes).then(function(){ loadWithDonoCheck(novo); }).catch(function(){ loadWithDonoCheck(novo); });
+        } else if(signupName){
+          /* Conta criada agora na aba "Criar conta": usa o nome digitado. */
+          var novo2={ nome:signupName, email:user.email||'', papel:'morador', codigo:genCodigo(), criadoEm:Date.now() };
+          signupName='';
+          var writes2=[];
+          if(fbDb){
+            writes2.push(fbDb.ref('usuarios/'+user.uid).set(novo2));
+            writes2.push(fbDb.ref('codigos/'+normalizeCodigo(novo2.codigo)).set(user.uid));
+          }
+          Promise.all(writes2).then(function(){ loadWithDonoCheck(novo2); }).catch(function(){ loadWithDonoCheck(novo2); });
         } else {
-          pendingLinkUser=user;
+          pendingUser=user;
           pendingProfileDone=function(p){ loadWithDonoCheck(p); };
           showNameStep();
         }
@@ -2019,21 +1963,37 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   }
   $('loginBtn').addEventListener('click', function(){
     var email=$('loginEmail').value.trim();
-    if(!email){ $('loginErr').textContent='Digite seu e-mail para receber o link de acesso.'; $('loginErr').classList.add('show'); return; }
+    var senha=$('loginPassword').value;
+    if(!email || !senha){ $('loginErr').textContent='Digite seu e-mail e sua senha para continuar.'; $('loginErr').classList.add('show'); return; }
+    if(authMode==='criar' && senha.length<6){ $('loginErr').textContent='A senha precisa ter pelo menos 6 caracteres.'; $('loginErr').classList.add('show'); return; }
     $('loginErr').classList.remove('show');
     var auth=ensureAuth();
-    if(!auth){ setAuthStatus('Firebase Authentication não iniciou. Ative o login por link de e-mail no console (veja “Primeira configuração do Firebase” nesta tela) e recarregue a página.','err'); return; }
-    setAuthStatus('Enviando o link de acesso para '+email+'…','warn');
-    auth.sendSignInLinkToEmail(email, linkActionSettings()).then(function(){
-      setAuthStatus('Link enviado para '+email+'! Abra o e-mail do noBairru (confira também o spam) e toque no link — você entra direto, sem senha. O link é de uso único e vale por algumas horas; se abrir neste mesmo aparelho, é só confirmar o e-mail para concluir.','ok');
-    }).catch(function(err){ setAuthStatus(authErrorText(err),'err'); });
+    if(!auth){ setAuthStatus('Firebase Authentication não iniciou. Ative o login por e-mail e senha no console (veja “Primeira configuração do Firebase” nesta tela) e recarregue a página.','err'); return; }
+    var btn=$('loginBtn'); btn.disabled=true;
+    if(authMode==='criar'){
+      var nome=($('loginName').value||'').trim();
+      if(!nome){ $('loginErr').textContent='Digite seu nome para criar a conta.'; $('loginErr').classList.add('show'); btn.disabled=false; return; }
+      signupName=nome;
+      setAuthStatus('Criando sua conta…','warn');
+      auth.createUserWithEmailAndPassword(email, senha).then(function(cred){
+        btn.disabled=false;
+        setAuthStatus('Conta criada! Carregando seu perfil…','ok');
+        loadProfileAndEnter(cred.user, null);
+      }).catch(function(err){ btn.disabled=false; signupName=''; setAuthStatus(authErrorText(err),'err'); });
+    } else {
+      setAuthStatus('Entrando…','warn');
+      auth.signInWithEmailAndPassword(email, senha).then(function(cred){
+        btn.disabled=false;
+        setAuthStatus('Entrada confirmada! Carregando seu perfil…','ok');
+        loadProfileAndEnter(cred.user, null);
+      }).catch(function(err){ btn.disabled=false; setAuthStatus(authErrorText(err),'err'); });
+    }
   });
-  ['loginEmail','profileName'].forEach(function(id){
+  ['loginEmail','loginPassword','loginName','profileName'].forEach(function(id){
     var el=$(id); if(el) el.addEventListener('keydown', function(ev){
       if(ev.key!=='Enter') return;
       ev.preventDefault();
       if(id==='profileName'){ var b=$('completeProfileBtn'); if(b) b.click(); }
-      else if(linkMode){ completeEmailLink(); }
       else { $('loginBtn').click(); }
     });
   });
@@ -2053,7 +2013,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 
   var startBtn=$('startBtn'), resetBtn=$('resetBtn');
   var startLabel = startBtn.childNodes[startBtn.childNodes.length-1];
-  var distVal=$('distVal'), etaVal=$('etaVal'), updatedVal=$('updatedVal'), locText=$('locText');
+  var distVal=$('distVal'), updatedVal=$('updatedVal'), locText=$('locText');
   var chip=$('statusChip'), statusText=$('statusText'), banner=$('alertBanner');
   var mapCard=$('mapCard'), progressFill=$('progressFill'), trackProgress=$('trackProgress');
   var stepGarage=$('stepGarage'), stepRoute=$('stepRoute'), stepNear=$('stepNear'), stepDone=$('stepDone');
@@ -2089,6 +2049,11 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   var LIVE_STALE_MS=45000;
 
   function liveFresh(){ return !!(live.ts && (Date.now()-live.ts) < LIVE_STALE_MS); }
+  /* Última posição conhecida com a rota aberta: é ela que o morador vê
+     (pino no mapa, distância e estado "perto") mesmo quando o sinal do
+     GPS pausa por mais de 45 s — a notificação de proximidade disparava,
+     mas a tela apagava tudo assim que a posição envelhecia. */
+  function hasTruckPos(){ return live.lat!=null && live.lng!=null && live.status==='em_rota'; }
   function haversineM(lat1,lng1,lat2,lng2){
     var R=6371000, p=Math.PI/180;
     var x=(lat2-lat1)*p, y=(lng2-lng1)*p;
@@ -2113,6 +2078,9 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     if(isLive){
       $('sourceTitle').textContent='AO VIVO — GPS DO MOTORISTA';
       $('sourceDesc').textContent='Posição real enviada pelo celular do motorista via Firebase, andando no mapa real.';
+    } else if(hasTruckPos()){
+      $('sourceTitle').textContent='EM ROTA — ÚLTIMA POSIÇÃO DO GPS';
+      $('sourceDesc').textContent='O sinal do GPS pausou, mas a rota continua: o mapa, a distância e o alerta de proximidade usam a última posição recebida do motorista.';
     } else if(!fbOk){
       $('sourceTitle').textContent='SEM CONEXÃO COM O GPS';
       $('sourceDesc').textContent='O Firebase não respondeu neste aparelho. Quando a conexão voltar, a posição ao vivo do motorista aparece aqui.';
@@ -2128,10 +2096,9 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     }
   }
   function syncDash(){
-    var dStatus=$('dashStatus'), dDist=$('dashDist'), dEta=$('dashEta'), dFill=$('dashProgressFill');
+    var dStatus=$('dashStatus'), dDist=$('dashDist'), dFill=$('dashProgressFill');
     if(dStatus) dStatus.textContent=statusText.textContent;
     if(dDist) dDist.textContent=distVal.textContent;
-    if(dEta) dEta.textContent=etaVal.textContent;
     if(dFill) dFill.style.width=progressFill.style.width;
   }
   function renderIdle(){
@@ -2139,7 +2106,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     mapCard.classList.remove('is-near');
     trackProgress.classList.toggle('is-near', false);
     $('liveLine').style.display='none';
-    distVal.textContent='—'; etaVal.textContent='—'; updatedVal.textContent='—';
+    distVal.textContent='—'; updatedVal.textContent='—';
     progressFill.style.width='0%';
     stepGarage.classList.toggle('active', true);
     stepRoute.classList.toggle('active', live.status==='em_rota');
@@ -2161,7 +2128,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     if(live.lat==null || live.lng==null) return;
     var ago = live.ts ? Math.max(0, Math.round((Date.now()-live.ts)/1000)) : 0;
     var ll=$('liveLine'); ll.style.display='';
-    locText.textContent='Posição GPS ao vivo do motorista';
+    locText.textContent = liveFresh() ? 'Posição GPS ao vivo do motorista' : 'Última posição GPS do motorista';
     var near=false, distM=null;
     if(state.geo){
       distM=haversineM(state.geo.lat, state.geo.lng, live.lat, live.lng);
@@ -2179,12 +2146,11 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       : '50%';
     if(distM!=null){
       distVal.textContent=fmt(distM);
-      etaVal.textContent = state.passed ? 'Já passou' : (distM<60 ? 'Agora' : '± '+Math.max(1, Math.round(distM/180))+' min');
-    } else { distVal.textContent='—'; etaVal.textContent='—'; }
+    } else { distVal.textContent='—'; }
     var d=new Date(live.ts||Date.now());
     updatedVal.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
     if(state.passed) locText.textContent='Sua rua — coleta feita';
-    setStatus(near ? 'near' : 'on', near ? 'Perto de você' : 'Ao vivo • em rota');
+    setStatus(near ? 'near' : 'on', near ? 'Perto de você' : (liveFresh() ? 'Ao vivo • em rota' : 'Em rota • última posição'));
     if(near && !state.alerted){
       state.alerted=true; state.wasNear=true; banner.classList.add('show');
       addNotif('bell','Caminhão perto de você (GPS ao vivo)','Ele entrou no raio de '+state.radius+' m do seu endereço. Coloque o lixo para fora.');
@@ -2244,8 +2210,13 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     }
     live.lat=v.posicao.lat; live.lng=v.posicao.lng;
     live.ts=v.posicao.atualizadoEm || v.atualizadoEm || 0;
-    if(liveFresh()) activateLive();
-    else if(live.active) deactivateLive(true);
+    /* Rota aberta com posição conhecida: o morador VÊ o caminhão (pino,
+       distância e, se for o caso, o estado "perto") a partir da última
+       posição — mesmo que ela tenha mais de 45 s. Antes, posição velha
+       caía direto no renderIdle(): a notificação de proximidade chegava,
+       mas o app não mostrava nada para o morador. */
+    if(status==='em_rota') activateLive();
+    else if(live.active) deactivateLive(false);
     else { setSourceUI(); renderIdle(); }
     fbInitDone=true;
   }
@@ -2275,15 +2246,8 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
             document.body.classList.add('locked'); switchScreen('welcome');
           }
         });
-        /* A página abriu pelo link de acesso do e-mail? Então mostra a
-           tela de login em modo de conclusão: a pessoa confirma o
-           e-mail e o signInWithEmailLink conclui a entrada. */
-        if(auth0.isSignInWithEmailLink && auth0.isSignInWithEmailLink(window.location.href)){
-          switchScreen('login');
-          enterLinkCompletionMode();
-        }
       } else {
-        setAuthStatus('Firebase Authentication não carregou. Confira se o login por link de e-mail está ativado e recarregue a página.','warn');
+        setAuthStatus('Firebase Authentication não carregou. Confira se o login por e-mail e senha está ativado e recarregue a página.','warn');
       }
     }catch(e){
       fbOk=false; setFbState('falhou ao conectar'); setSourceUI();
@@ -2583,7 +2547,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       if(radiusMountTimer) clearTimeout(radiusMountTimer);
       radiusMountTimer=setTimeout(function(){ radiusMountTimer=null; mountRealMap(); },220);
     }
-    if(live.active && liveFresh()) updateLiveCard(); else renderIdle();
+    if(hasTruckPos()) updateLiveCard(); else renderIdle();
   }
   radiusRange.addEventListener('input',applyRadius);
 
@@ -2821,12 +2785,17 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   function placeTruckPins(){
     var rp=$('truckPinReal');
     if(rp){
-      var showR = !!(live.active && liveFresh() && live.lat!=null && realView.center && !realView.userMoved);
+      /* Com a rota aberta, o pino aparece na última posição conhecida —
+         não some quando o sinal passa de 45 s; nesse caso ele só ganha o
+         estilo "stale" (mais apagado), para o morador saber que é a
+         última posição recebida, e volta ao normal quando o GPS volta. */
+      var showR = !!(live.active && hasTruckPos() && realView.center && !realView.userMoved);
       if(showR){
+        rp.classList.toggle('stale', !liveFresh());
         /* Só desliza o pino sobre a moldura fixa — sem recentralizar,
            sem remontar, por mais longe que o caminhão vá. */
         setPin(rp, realView, live.lat, live.lng, $('realMap'));
-      } else { rp.style.display='none'; realView.placed=false; }
+      } else { rp.style.display='none'; rp.classList.remove('stale'); realView.placed=false; }
     }
     var dp=$('truckPinDriver');
     if(dp){
@@ -2923,8 +2892,8 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       showGeoMsg('O mapa real não carregou neste navegador. Tente recarregar a página.', true);
     }
     var mode, center, zoom, sceneKey, places=[], overlays=null;
-    if(!state.geo && !(live.active && liveFresh())){
-      /* Prévia travada: sem localização e sem GPS ao vivo, o mapa real fica visível
+    if(!state.geo && !hasTruckPos()){
+      /* Prévia travada: sem localização e sem posição do caminhão, o mapa real fica visível
          numa vista ampla do Brasil, sem pinos — a camada de aviso por cima bloqueia
          mover, tocar e dar zoom até a pessoa definir onde mora. */
       mode='preview'; center={lat:-14.235,lng:-51.925}; zoom=4; sceneKey='preview';
@@ -3325,8 +3294,16 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
      motorista: "Pausar localização" e "Encerrar rota", este com
      confirmação — ver os controles da rota acima.) */
   setInterval(function(){
-    if(live.active && !liveFresh()) deactivateLive(true);
-    else if(live.active) updateLiveCard();
+    if(!live.active) return;
+    if(hasTruckPos()){
+      /* Sinal fresco ou pausado, a tela do morador continua mostrando o
+         caminhão a partir da última posição (o selo muda para "ÚLTIMA
+         POSIÇÃO" e a linha mostra há quanto tempo ela chegou). Antes,
+         passar de 45 s apagava pino, distância e estado "perto" — era o
+         "a notificação avisou, mas não mostrava nada". */
+      setSourceUI(); updateLiveCard();
+    }
+    else deactivateLive(true);
   }, 5000);
   var enablePushBtnEl=$('enablePushBtn'); if(enablePushBtnEl) enablePushBtnEl.addEventListener('click', enablePush);
   var testPushBtnEl=$('testPushBtn'); if(testPushBtnEl) testPushBtnEl.addEventListener('click', function(){
