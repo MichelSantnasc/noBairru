@@ -102,6 +102,10 @@ button{min-height:44px}
 .map-card.is-near #realMap{animation:radiusPulse 1.1s ease-in-out infinite}
 @keyframes radiusPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}50%{box-shadow:0 0 0 5px rgba(37,99,235,.28)}}
 #realMap{height:380px;border-radius:16px;overflow:hidden;background:var(--surface2)}
+/* ——— Mapa do motorista: a própria posição ao vivo ——— */
+.driver-map-wrap{position:relative;margin-top:12px}
+#driverMap{height:300px;border-radius:16px;overflow:hidden;background:var(--surface2)}
+.driver-map-empty{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:var(--surface2);border:1.5px dashed var(--line);border-radius:16px;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.6}
 .real-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:9px 2px 0;line-height:1.5}
 .map-stage{position:relative}
 .map-stage.locked #realMap{pointer-events:none}
@@ -285,8 +289,10 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   #dashProgressFill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),#2ED39A);border-radius:999px;transition:width .45s ease}
   .alert-banner{margin-bottom:16px}
   .screen.active{background:#F7F9F7;border-radius:30px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-  #screen-rota.active{display:grid;grid-template-columns:minmax(360px,430px) 1fr;grid-template-areas:"track map" "how map" "quick map";gap:16px;align-items:start}
+  #screen-rota.active{display:grid;grid-template-columns:minmax(360px,430px) 1fr;grid-template-areas:"track map" "push map" "test map" "how map" "quick map";gap:16px;align-items:start}
   #screen-rota .track-card{grid-area:track;position:static;width:auto;max-width:none}
+  #screen-rota .push-cta{grid-area:push;margin-top:0}
+  #screen-rota .test-panel{grid-area:test;margin-top:0}
   #screen-rota .map-card{grid-area:map;margin-top:0;position:relative}
   #screen-rota .accordion{grid-area:how;margin-top:0;align-self:start}
   #screen-rota .how-steps{grid-template-columns:1fr}
@@ -307,6 +313,25 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .source-txt b{font-size:12px;letter-spacing:.07em;display:block}
 .source-txt span{font-size:12.5px;color:var(--ink-muted);line-height:1.45;display:block;margin-top:1px}
 .live-line{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-muted);margin-top:9px;position:relative;z-index:1;word-break:break-all;line-height:1.5}
+/* ——— Modo de teste online ——— */
+.test-panel{margin-top:14px;padding:18px;border:1.5px dashed #7C3AED;background:linear-gradient(180deg,#F5F0FF,var(--surface))}
+@media(prefers-color-scheme:dark){.test-panel{background:linear-gradient(180deg,#241640,var(--surface))}}
+.test-panel-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.test-badge{display:inline-flex;align-items:center;gap:6px;background:#7C3AED;color:#fff;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.test-live-dot{width:10px;height:10px;border-radius:50%;background:#7C3AED;box-shadow:0 0 0 4px rgba(124,58,237,.22);animation:pulse 1.2s infinite}
+.test-panel h3{margin:0 0 5px;font-size:16.5px}
+.test-panel p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.test-panel p strong{color:var(--text)}
+.test-status{margin-top:12px;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.5}
+.test-status.is-running{border-color:#7C3AED;background:#EDE9FE;color:#3B1470}
+@media(prefers-color-scheme:dark){.test-status.is-running{background:#2E1A52;color:#E9E2FF}}
+.btn-test{background:#7C3AED;color:#fff;width:100%;margin-top:12px;min-height:52px;font-size:15px;box-shadow:0 10px 22px rgba(124,58,237,.32)}
+.btn-test:hover{background:#6D28D9}
+.btn-test:disabled{opacity:.55;cursor:default}
+.test-note{margin-top:10px!important;font-size:12.5px!important}
+.test-mode-banner{display:none;margin-top:12px;padding:11px 13px;border-radius:13px;background:#7C3AED;color:#fff;font-weight:800;font-size:13px;line-height:1.45;position:relative;z-index:1;align-items:flex-start;gap:9px}
+.test-mode-banner.show{display:flex}
+.test-mode-banner span{font-weight:600;opacity:.94}
 /* ——— Pinos do mapa real: casa e desenho do caminhão ——— */
 .nb-map-pin{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 .nb-map-pin-label{font-size:11px;font-weight:800;line-height:1.2;background:#fff;color:#0A1F16;padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(10,31,22,.22);white-space:nowrap}
@@ -315,6 +340,9 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .nb-map-pin--truck .nb-map-pin-badge{width:52px;height:52px;background:#FF8A00;animation:truckPinPulse 1.8s ease-in-out infinite}
 .nb-map-pin--truck .nb-map-pin-badge svg{width:28px;height:28px}
 .nb-map-pin--truck .nb-map-pin-label{background:#FF8A00;color:#1A1200}
+.nb-map-pin--test .nb-map-pin-badge{width:52px;height:52px;background:#7C3AED;animation:truckPinPulse 1.8s ease-in-out infinite}
+.nb-map-pin--test .nb-map-pin-badge svg{width:28px;height:28px}
+.nb-map-pin--test .nb-map-pin-label{background:#7C3AED;color:#fff}
 @keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 0 rgba(255,138,0,.45)}50%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 9px rgba(255,138,0,0)}}
 /* ——— Tela de acesso (login por perfil) ——— */
 body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .alert-banner{display:none!important}
@@ -345,6 +373,25 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 .session-line.driver .s-av{background:linear-gradient(135deg,#FF9F1C,var(--amber));color:#1A1200}
 .session-line b{display:block;font-size:14px}
 .session-line span{color:var(--muted);font-weight:600;font-size:12.5px}
+/* ——— Notificações push (FCM) ——— */
+.push-cta{display:flex;gap:12px;align-items:center;margin-top:14px;padding:15px 16px}
+.push-cta .p-ic{width:44px;height:44px;border-radius:14px;background:var(--amber-soft);display:grid;place-items:center;flex-shrink:0;color:#8A5A00}
+@media(prefers-color-scheme:dark){.push-cta .p-ic{color:var(--amber)}}
+.push-cta .p-ic svg{width:21px;height:21px}
+.push-cta b{font-size:14.5px;display:block;line-height:1.3}
+.push-cta p{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.45;font-weight:600}
+.push-cta .btn{flex-shrink:0;width:auto;min-height:44px;padding:0 14px;font-size:13.5px}
+.push-status{margin-top:12px;border:1px solid var(--line);background:var(--surface2);border-radius:13px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.5}
+.push-status.is-on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark)}
+@media(prefers-color-scheme:dark){.push-status.is-on{color:var(--primary)}}
+.push-status.is-warn{border-color:var(--amber);background:var(--amber-soft);color:#6B4400}
+@media(prefers-color-scheme:dark){.push-status.is-warn{color:var(--amber)}}
+.vapid-box{margin-top:12px;border:1.5px dashed var(--amber);background:var(--amber-soft);border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.6;color:var(--text)}
+.vapid-box b{font-size:13.5px}
+.vapid-box code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:2px 6px;word-break:break-all}
+.setup-list{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.65}
+.setup-list b{color:var(--text)}
+.setup-list code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-all}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -396,7 +443,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 
   <div class="alert-banner" id="alertBanner" role="status">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-    <div><b>O caminhão está perto da sua casa!</b><p>Coloque o lixo para fora agora — ele deve passar nos próximos minutos.</p></div>
+    <div><b id="alertBannerTitle">O caminhão está perto da sua casa!</b><p id="alertBannerText">Coloque o lixo para fora agora — ele deve passar nos próximos minutos.</p></div>
     <button class="btn btn-ghost" id="dismissAlert" style="background:#fff;color:#0F241B;border:0;min-height:44px">Entendi</button>
   </div>
 
@@ -445,6 +492,10 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
         <span class="source-dot" aria-hidden="true"></span>
         <div class="source-txt"><b id="sourceTitle">AGUARDANDO O MOTORISTA</b><span id="sourceDesc">O caminhão aparece aqui quando o motorista avisar a saída e enviar o GPS.</span></div>
       </div>
+      <div class="test-mode-banner" id="testModeBanner" role="status">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        <div>CAMINHÃO DE TESTE em andamento <span>— não é o caminhão real. É só uma simulação para testar o alerta.</span></div>
+      </div>
       <div class="live-line" id="liveLine" style="display:none"></div>
       <div class="track-loc">
         <span>Local atual do caminhão</span>
@@ -464,6 +515,29 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
           <span id="stepDone">Coletado</span>
         </div>
       </div>
+    </section>
+
+    <section class="card push-cta" aria-label="Notificações push">
+      <span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+      <div style="flex:1;min-width:0"><b>Aviso mesmo com o app fechado</b><p data-push-mini>Ative as notificações push para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.</p></div>
+      <button class="btn btn-amber" data-goto="alertas" style="width:auto">Ativar push</button>
+    </section>
+
+    <section class="card test-panel" id="testPanel" aria-label="Modo de teste online">
+      <div class="test-panel-head">
+        <span class="test-badge">Modo de teste • Online</span>
+        <span class="test-live-dot" id="testLiveDot" style="display:none" aria-hidden="true"></span>
+        <span id="testPhaseLabel" style="font-size:12.5px;font-weight:800;color:#7C3AED"></span>
+      </div>
+      <h3>Testar o alerta sem esperar o caminhão real</h3>
+      <p>Um <strong>caminhão de teste</strong> — identificado como <strong>TESTE</strong> no mapa e no card acima, e que <strong>não é o caminhão real</strong> — vai circular automaticamente pelas ruas perto da sua casa por alguns segundos e depois se aproximar até entrar no seu raio, para você ver o alerta de proximidade funcionando.</p>
+      <div class="test-status" id="testStatus" role="status">Nenhum teste em andamento. O GPS real do motorista (via Firebase) continua funcionando normalmente, separado deste teste.</div>
+      <button class="btn btn-test" id="startTestBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        Testar com caminhão de teste
+      </button>
+      <button class="btn btn-ghost" id="stopTestBtn" style="display:none;width:100%;margin-top:10px">Parar o teste</button>
+      <p class="test-note">Durante o teste, o card de rastreio e o mapa mostram só o caminhão de teste. Você pode parar a qualquer momento — ao parar, a tela volta a mostrar o caminhão real (garagem ou GPS ao vivo, como estiver).</p>
     </section>
 
     <section class="card map-card" id="mapCard" aria-label="Mapa">
@@ -491,6 +565,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       </div>
       <div class="map-legend">
         <span><i class="legend-dot" style="background:#FF9F1C"></i>Caminhão</span>
+        <span id="testLegend" style="display:none"><i class="legend-dot" style="background:#7C3AED"></i>Caminhão de TESTE</span>
         <span><i class="legend-dot" style="background:#2563EB"></i>Sua casa + raio</span>
       </div>
     </section>
@@ -546,6 +621,16 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       <button class="btn btn-ghost" id="stopGpsBtn" style="margin-top:12px" disabled>Parar envio de GPS</button>
       <div class="toast" id="gpsToast"></div>
     </section>
+    <section class="card panel" aria-label="Sua posição ao vivo no mapa">
+      <span class="who driver">Você no mapa</span>
+      <h3>Sua posição ao vivo</h3>
+      <p class="desc" id="driverMapNote">Você continua nesta tela ao iniciar a rota. Quando o GPS começar a enviar, o caminhão laranja neste mapa é você — ele acompanha a sua posição enquanto você dirige, e o mapa se atualiza sozinho, sem piscar.</p>
+      <div class="driver-map-wrap">
+        <div id="driverMap" role="img" aria-label="Mapa com a sua posição ao vivo durante a rota"></div>
+        <div class="driver-map-empty" id="driverMapEmpty">Você ainda não aparece no mapa.<br>Toque em “Avisar saída da garagem” e permita a localização — assim que o GPS pegar, o caminhão aparece aqui, na sua posição.</div>
+      </div>
+      <p class="field-hint" style="margin-top:10px">Pino laranja “Caminhão” = você, na posição GPS atual deste celular.</p>
+    </section>
     <section class="card panel">
       <span class="who driver">GPS real — ligado</span>
       <h3>Como funciona agora</h3>
@@ -596,8 +681,34 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   <!-- ══════════ TELA: ALERTAS ══════════ -->
   <main class="screen" id="screen-alertas">
     <h2 class="screen-title">Alertas</h2>
-    <p class="screen-sub">Os avisos da coleta, na ordem em que aconteceram.</p>
-    <section class="card card-pad">
+    <p class="screen-sub">Os avisos da coleta, na ordem em que aconteceram — dentro do app e, com o push ativado, também na barra de notificações e na tela de bloqueio, mesmo com o app fechado.</p>
+
+    <section class="card panel" style="margin-top:0" aria-label="Notificações push">
+      <span class="who">Push • Firebase Cloud Messaging</span>
+      <h3>Notificações no celular (push)</h3>
+      <p class="desc">Quando você permite, este aparelho recebe push do Firebase Cloud Messaging (FCM) em dois momentos: <b>1)</b> quando o caminhão <b>sai da garagem</b> e <b>2)</b> quando ele <b>entra no seu raio</b> e fica perto da sua casa. O aviso aparece na barra de notificações e na tela de bloqueio, mesmo com o app fechado — e o aviso dentro do app (banner + lista abaixo) continua funcionando como antes.</p>
+      <div class="push-status" id="pushStatus" role="status">Push: verificando suporte neste aparelho…</div>
+      <button class="btn btn-primary" id="enablePushBtn" style="margin-top:12px">Permitir e ativar notificações push</button>
+      <button class="btn btn-ghost" id="testPushBtn" style="width:100%;margin-top:10px" disabled>Enviar notificação de teste neste aparelho</button>
+      <div class="coords" id="pushTokenBox" aria-label="Token push deste aparelho"></div>
+      <div class="vapid-box" id="vapidBox" style="display:none">
+        <b>Chave VAPID configurada ✓</b><br>
+        A chave pública VAPID do Firebase já está no código desta página, em <code>FCM_VAPID_KEY</code> logo abaixo do <code>firebaseConfig</code>. Com ela, ao tocar em “Permitir e ativar notificações push” acima, o FCM gera o token deste aparelho e o app salva esse token em <code>pushTokens/</code> no Realtime Database.
+      </div>
+      <h3 style="margin-top:18px;font-size:15px">O que ainda precisa no console do Firebase</h3>
+      <p class="desc">O código do app já está pronto (permissão, token, service worker e avisos). Para o push funcionar <b>de verdade entre dois celulares</b>, falta esta parte do servidor — sem ela, nenhum serviço consegue “acordar” um app fechado:</p>
+      <ol class="setup-list">
+        <li><b>Chave VAPID configurada ✓</b> — a chave pública já está em <code>FCM_VAPID_KEY</code> nesta página, então o <code>getToken()</code> do FCM já consegue gerar o token deste aparelho.</li>
+        <li><b>Confirmar o Cloud Messaging ativo</b> no projeto <b>nobairru</b>: Console → Cloud Messaging — é o serviço que entrega o push ao Android/Chrome. No iPhone, push web exige o app <b>instalado na tela inicial</b> (iOS 16.4+) e a permissão concedida a partir do app instalado.</li>
+        <li><b>Quem envia o push:</b> o navegador <b>não</b> pode enviar FCM sozinho (a chave de servidor é secreta). É preciso um enviador: uma <b>Cloud Function</b> no Firebase que observa <code>caminhao/lixo01</code> no Realtime Database — quando <code>status</code> vira <code>em_rota</code>, envia “Caminhão saiu da garagem”; e, para o aviso de proximidade, a função compara a posição com o endereço/raio de cada morador e envia “Caminhão perto da sua casa”. Alternativa: um servidor seu chamando a <b>API HTTP v1 do FCM</b> com a conta de serviço do projeto.</li>
+        <li><b>Tokens dos moradores:</b> ao ativar, este app já salva o token deste aparelho em <code>pushTokens/</code> no Realtime Database (quando a VAPID existe). A Cloud Function lê esses tokens e envia para eles (ou para um tópico, ex.: <code>coletores-bairro</code>, se preferir assinar um tópico).</li>
+        <li><b>Service worker de fundo:</b> o arquivo <code>assets/firebase-messaging-sw.js</code> já está no projeto e o <code>assets/sw.js</code> já trata o evento <code>push</code> e o toque na notificação. Ao publicar no GitHub Pages, mantenha os dois arquivos junto do site e sirva tudo em <b>HTTPS</b> (o GitHub Pages já é) — push não funciona em HTTP nem com o app aberto por arquivo local.</li>
+        <li><b>Regras do banco:</b> ao sair do modo de teste do Realtime Database, libere leitura de <code>caminhao/lixo01</code> e escrita em <code>pushTokens/</code> só para o próprio token — sem regra, a gravação do token passa a ser recusada.</li>
+      </ol>
+      <p class="desc" style="margin-top:10px">Resumo honesto: <b>chave VAPID configurada + permissão + token + recebimento com app fechado já estão programados aqui</b>; o que falta para fechar o ciclo é <b>só a Cloud Function/servidor que dispara o envio</b>. Sem esse enviador, só há aviso com o app aberto.</p>
+    </section>
+
+    <section class="card card-pad" style="margin-top:14px">
       <div class="empty" id="notifEmpty">Nenhum aviso ainda.<br>Quando o caminhão sair da garagem, o aviso aparece aqui.</div>
       <ul class="notif" id="notifList"></ul>
     </section>
@@ -716,6 +827,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
         <div class="kv"><span>Conexão</span><b id="onlineState">—</b></div>
         <div class="kv"><span>Localização real</span><b id="geoState">Não ativada</b></div>
         <div class="kv"><span>Firebase • GPS ao vivo</span><b id="fbState2">Conectando…</b></div>
+        <div class="kv"><span>Notificações push (FCM)</span><b id="pushStateApp">Não ativadas</b></div>
       </div>
     </section>
 
@@ -739,9 +851,9 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
           <span class="rm-ic">4</span>
           <div><span class="st">Passo 1 ligado — em teste</span><b>GPS real do motorista</b><p>O Firebase está conectado: ao avisar a saída, o celular do motorista envia a posição ao Realtime Database e o app do morador ouve e move o caminhão com ela no mapa real. Sem posição ao vivo, a tela do morador mostra o caminhão na garagem ou aguardando o sinal.</p></div>
         </li>
-        <li>
+        <li class="next">
           <span class="rm-ic">5</span>
-          <div><span class="st">Depois</span><b>Aviso com o app fechado (push)</b><p>Notificação que chega mesmo sem o app aberto. Depende da etapa do servidor.</p></div>
+          <div><span class="st">Pronto no app — falta só o enviador</span><b>Aviso com o app fechado (push)</b><p>O app já pede a permissão, gera e salva o token FCM, recebe push em primeiro plano e o service worker mostra a notificação na barra e na tela de bloqueio com o app fechado — nos eventos de saída da garagem e de proximidade. A chave VAPID já está configurada em FCM_VAPID_KEY; falta só criar a Cloud Function/servidor que dispara o envio; sem esse enviador, só há aviso com o app aberto.</p></div>
         </li>
         <li>
           <span class="rm-ic">6</span>
@@ -786,6 +898,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 <script src="data:application/javascript;base64,dmFyIE1hcEhlbHBlcnMgPSAoKCkgPT4gewogIHZhciBfX2RlZlByb3AgPSBPYmplY3QuZGVmaW5lUHJvcGVydHk7CiAgdmFyIF9fZ2V0T3duUHJvcERlc2MgPSBPYmplY3QuZ2V0T3duUHJvcGVydHlEZXNjcmlwdG9yOwogIHZhciBfX2dldE93blByb3BOYW1lcyA9IE9iamVjdC5nZXRPd25Qcm9wZXJ0eU5hbWVzOwogIHZhciBfX2hhc093blByb3AgPSBPYmplY3QucHJvdG90eXBlLmhhc093blByb3BlcnR5OwogIHZhciBfX2V4cG9ydCA9ICh0YXJnZXQsIGFsbCkgPT4gewogICAgZm9yICh2YXIgbmFtZSBpbiBhbGwpCiAgICAgIF9fZGVmUHJvcCh0YXJnZXQsIG5hbWUsIHsgZ2V0OiBhbGxbbmFtZV0sIGVudW1lcmFibGU6IHRydWUgfSk7CiAgfTsKICB2YXIgX19jb3B5UHJvcHMgPSAodG8sIGZyb20sIGV4Y2VwdCwgZGVzYykgPT4gewogICAgaWYgKGZyb20gJiYgdHlwZW9mIGZyb20gPT09ICJvYmplY3QiIHx8IHR5cGVvZiBmcm9tID09PSAiZnVuY3Rpb24iKSB7CiAgICAgIGZvciAobGV0IGtleSBvZiBfX2dldE93blByb3BOYW1lcyhmcm9tKSkKICAgICAgICBpZiAoIV9faGFzT3duUHJvcC5jYWxsKHRvLCBrZXkpICYmIGtleSAhPT0gZXhjZXB0KQogICAgICAgICAgX19kZWZQcm9wKHRvLCBrZXksIHsgZ2V0OiAoKSA9PiBmcm9tW2tleV0sIGVudW1lcmFibGU6ICEoZGVzYyA9IF9fZ2V0T3duUHJvcERlc2MoZnJvbSwga2V5KSkgfHwgZGVzYy5lbnVtZXJhYmxlIH0pOwogICAgfQogICAgcmV0dXJuIHRvOwogIH07CiAgdmFyIF9fdG9Db21tb25KUyA9IChtb2QpID0+IF9fY29weVByb3BzKF9fZGVmUHJvcCh7fSwgIl9fZXNNb2R1bGUiLCB7IHZhbHVlOiB0cnVlIH0pLCBtb2QpOwoKICAvLyAuLi9zY3JpcHRzL21hcF9oZWxwZXJzLm1qcwogIHZhciBtYXBfaGVscGVyc19leHBvcnRzID0ge307CiAgX19leHBvcnQobWFwX2hlbHBlcnNfZXhwb3J0cywgewogICAgYnVpbGRTdGF0aWNNYXBVcmw6ICgpID0+IGJ1aWxkU3RhdGljTWFwVXJsLAogICAgaGVhdG1hcE92ZXJsYXk6ICgpID0+IGhlYXRtYXBPdmVybGF5LAogICAgbWFwc0RpcmVjdGlvbnNVcmw6ICgpID0+IG1hcHNEaXJlY3Rpb25zVXJsLAogICAgbWFwc1NlYXJjaFVybDogKCkgPT4gbWFwc1NlYXJjaFVybCwKICAgIG1vdW50Q2hvcm9wbGV0aDogKCkgPT4gbW91bnRDaG9yb3BsZXRoLAogICAgbW91bnRNYXA6ICgpID0+IG1vdW50TWFwLAogICAgbW91bnRQbGFjZUxpc3RNYXA6ICgpID0+IG1vdW50UGxhY2VMaXN0TWFwCiAgfSk7CiAgdmFyIFNUQVRJQ19NQVBfQkFTRSA9ICJodHRwczovL2V4dGVybmFsLnh4LmZiY2RuLm5ldC9zdGF0aWNfbWFwLnBocCI7CiAgZnVuY3Rpb24gYnVpbGRTdGF0aWNNYXBVcmwob3B0cykgewogICAgY29uc3QgcGFyYW1zID0gbmV3IFVSTFNlYXJjaFBhcmFtcygpOwogICAgcGFyYW1zLnNldCgidiIsICIyMDY3Iik7CiAgICBwYXJhbXMuc2V0KCJjY2IiLCAiNC00Iik7CiAgICBwYXJhbXMuc2V0KCJjZW50ZXIiLCBgJHtvcHRzLmNlbnRlclswXX0sJHtvcHRzLmNlbnRlclsxXX1gKTsKICAgIHBhcmFtcy5zZXQoInpvb20iLCBTdHJpbmcob3B0cy56b29tKSk7CiAgICBwYXJhbXMuc2V0KCJzaXplIiwgYCR7b3B0cy53aWR0aCA/PyA0MDB9eCR7b3B0cy5oZWlnaHQgPz8gNDAwfWApOwogICAgaWYgKG9wdHMuc2NhbGUgIT0gbnVsbCkgcGFyYW1zLnNldCgic2NhbGUiLCBTdHJpbmcob3B0cy5zY2FsZSkpOwogICAgaWYgKG9wdHMuZm9ybWF0KSBwYXJhbXMuc2V0KCJmb3JtYXQiLCBvcHRzLmZvcm1hdCk7CiAgICBpZiAob3B0cy50aGVtZSkgcGFyYW1zLnNldCgidGhlbWUiLCBvcHRzLnRoZW1lKTsKICAgIGlmIChvcHRzLmxhbmd1YWdlKSBwYXJhbXMuc2V0KCJsYW5ndWFnZSIsIG9wdHMubGFuZ3VhZ2UpOwogICAgaWYgKG9wdHMucmVnaW9uKSBwYXJhbXMuc2V0KCJyZWdpb24iLCBvcHRzLnJlZ2lvbik7CiAgICBwYXJhbXMuc2V0KCJzaG93X2F0dHJpYnV0aW9uIiwgIjEiKTsKICAgIHBhcmFtcy5zZXQoIl9uY19jbGllbnRfY2FsbGVyIiwgIk11c2VfQXJ0aWZhY3QiKTsKICAgIHBhcmFtcy5zZXQoIl9uY19jbGllbnRfaWQiLCAiYXJ0aWZhY3Rfc3RhdGljIik7CiAgICBpZiAob3B0cy5tYXJrZXJzPy5sZW5ndGgpIHsKICAgICAgcGFyYW1zLnNldCgibWFya2VycyIsIG9wdHMubWFya2Vycy5tYXAoKG0pID0+IFsKICAgICAgICAuLi5tLnNjYWxlICYmIG0uc2NhbGUgIT09IDEgPyBbYHNjYWxlOiR7bS5zY2FsZX1gXSA6IFtdLAogICAgICAgIGAke20ucG9zaXRpb25bMF19LCR7bS5wb3NpdGlvblsxXX1gCiAgICAgIF0uam9pbigifCIpKS5qb2luKCJ8IikpOwogICAgfQogICAgcmV0dXJuIGAke1NUQVRJQ19NQVBfQkFTRX0/JHtwYXJhbXMudG9TdHJpbmcoKX1gOwogIH0KICBmdW5jdGlvbiBwbGFjZVF1ZXJ5KHBsYWNlKSB7CiAgICBjb25zdCBwYXJ0cyA9IFtdOwogICAgY29uc3QgYWxyZWFkeVNhaWQgPSAoaGF5c3RhY2ssIG5lZWRsZSkgPT4gewogICAgICBjb25zdCBlc2NhcGVkID0gbmVlZGxlLnJlcGxhY2UoL1suKis/XiR7fSgpfFtcXVxcXS9nLCAiXFwkJiIpOwogICAgICByZXR1cm4gbmV3IFJlZ0V4cChgKF58W15hLXowLTldKSR7ZXNjYXBlZH0oW15hLXowLTldfCQpYCwgImkiKS50ZXN0KGhheXN0YWNrKTsKICAgIH07CiAgICBmb3IgKGNvbnN0IHJhdyBvZiBbCiAgICAgIHBsYWNlLnZlbnVlIHx8IHBsYWNlLmxhYmVsLAogICAgICBwbGFjZS5hZGRyZXNzLAogICAgICBwbGFjZS5sb2NhbGl0eSwKICAgICAgcGxhY2UucmVnaW9uLAogICAgICBwbGFjZS5jb3VudHJ5CiAgICBdKSB7CiAgICAgIGNvbnN0IHZhbHVlID0gKHJhdyB8fCAiIikudHJpbSgpOwogICAgICBpZiAoIXZhbHVlKSBjb250aW51ZTsKICAgICAgaWYgKGFscmVhZHlTYWlkKHBhcnRzLmpvaW4oIiwgIiksIHZhbHVlKSkgY29udGludWU7CiAgICAgIHBhcnRzLnB1c2godmFsdWUpOwogICAgfQogICAgcmV0dXJuIHBhcnRzLmpvaW4oIiwgIik7CiAgfQogIGZ1bmN0aW9uIHBsYWNlVGFyZ2V0KHBsYWNlKSB7CiAgICBjb25zdCBuYW1lID0gKHBsYWNlLnZlbnVlIHx8IHBsYWNlLmxhYmVsIHx8ICIiKS50cmltKCk7CiAgICBjb25zdCBoYXNMb2NhdG9yID0gQm9vbGVhbigKICAgICAgcGxhY2UuYWRkcmVzcyAmJiBwbGFjZS5hZGRyZXNzLnRyaW0oKSB8fCBwbGFjZS5sb2NhbGl0eSAmJiBwbGFjZS5sb2NhbGl0eS50cmltKCkKICAgICk7CiAgICBpZiAobmFtZSAmJiBoYXNMb2NhdG9yKSByZXR1cm4gcGxhY2VRdWVyeShwbGFjZSk7CiAgICBpZiAodHlwZW9mIHBsYWNlLmxhdCA9PT0gIm51bWJlciIgJiYgdHlwZW9mIHBsYWNlLmxuZyA9PT0gIm51bWJlciIpIHsKICAgICAgcmV0dXJuIGAke3BsYWNlLmxhdH0sJHtwbGFjZS5sbmd9YDsKICAgIH0KICAgIHJldHVybiBwbGFjZVF1ZXJ5KHBsYWNlKTsKICB9CiAgZnVuY3Rpb24gaXNDb29yZGluYXRlUGFpcih2YWx1ZSkgewogICAgcmV0dXJuIC9eLT9cZCsoPzpcLlxkKyk/LC0/XGQrKD86XC5cZCspPyQvLnRlc3QodmFsdWUudHJpbSgpKTsKICB9CiAgZnVuY3Rpb24gZW5jb2RlTWFwc1ZhbHVlKHZhbHVlKSB7CiAgICBjb25zdCB0cmltbWVkID0gdmFsdWUudHJpbSgpOwogICAgaWYgKGlzQ29vcmRpbmF0ZVBhaXIodHJpbW1lZCkpIHJldHVybiB0cmltbWVkOwogICAgcmV0dXJuIGVuY29kZVVSSUNvbXBvbmVudCh0cmltbWVkKTsKICB9CiAgZnVuY3Rpb24gbWFwc1VybChiYXNlLCBwYXJhbXMpIHsKICAgIGNvbnN0IHF1ZXJ5ID0gT2JqZWN0LmVudHJpZXMocGFyYW1zKS5maWx0ZXIoKGVudHJ5KSA9PiBCb29sZWFuKGVudHJ5WzFdKSkubWFwKChba2V5LCB2YWx1ZV0pID0+IGAke2VuY29kZVVSSUNvbXBvbmVudChrZXkpfT0ke2VuY29kZU1hcHNWYWx1ZSh2YWx1ZSl9YCkuam9pbigiJiIpOwogICAgcmV0dXJuIGAke2Jhc2V9PyR7cXVlcnl9YDsKICB9CiAgZnVuY3Rpb24gbWFwc1NlYXJjaFVybChwbGFjZSkgewogICAgY29uc3QgcXVlcnkgPSBwbGFjZVRhcmdldChwbGFjZSk7CiAgICBpZiAoIXF1ZXJ5KSByZXR1cm4gbnVsbDsKICAgIHJldHVybiBtYXBzVXJsKCJodHRwczovL3d3dy5nb29nbGUuY29tL21hcHMvc2VhcmNoLyIsIHsKICAgICAgYXBpOiAiMSIsCiAgICAgIHF1ZXJ5CiAgICB9KTsKICB9CiAgZnVuY3Rpb24gbWFwc0RpcmVjdGlvbnNVcmwoZGVzdGluYXRpb24sIG9wdGlvbnMgPSB7fSkgewogICAgY29uc3QgZGVzdGluYXRpb25WYWx1ZSA9IHBsYWNlVGFyZ2V0KGRlc3RpbmF0aW9uKTsKICAgIGlmICghZGVzdGluYXRpb25WYWx1ZSkgcmV0dXJuIG51bGw7CiAgICByZXR1cm4gbWFwc1VybCgiaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9tYXBzL2Rpci8iLCB7CiAgICAgIGFwaTogIjEiLAogICAgICBkZXN0aW5hdGlvbjogZGVzdGluYXRpb25WYWx1ZSwKICAgICAgb3JpZ2luOiBvcHRpb25zLm9yaWdpbiA/IGAke29wdGlvbnMub3JpZ2luLmxhdH0sJHtvcHRpb25zLm9yaWdpbi5sbmd9YCA6IHZvaWQgMCwKICAgICAgdHJhdmVsbW9kZTogb3B0aW9ucy50cmF2ZWxtb2RlCiAgICB9KTsKICB9CiAgZnVuY3Rpb24gbW91bnRNYXAoY29udGFpbmVyLCBvcHRpb25zLCBvblVuYXZhaWxhYmxlKSB7CiAgICBjb25zdCB7IHN1cHBvcnRlZCB9ID0gZ2xvYmFsVGhpcy5IYXRjaE1hcHMuaXNNZXRhTWFwU3VwcG9ydGVkKCk7CiAgICBpZiAoIXN1cHBvcnRlZCkgewogICAgICBvblVuYXZhaWxhYmxlKCk7CiAgICAgIHJldHVybiBudWxsOwogICAgfQogICAgcmV0dXJuIGdsb2JhbFRoaXMuSGF0Y2hNYXBzLm1vdW50TWFwKGNvbnRhaW5lciwgewogICAgICAuLi5vcHRpb25zLAogICAgICBjbGllbnRJZDogImFydGlmYWN0X3dlYiIsCiAgICAgIG9uRmF0YWxFcnJvcjogb25VbmF2YWlsYWJsZQogICAgfSk7CiAgfQogIGZ1bmN0aW9uIG1vdW50UGxhY2VMaXN0TWFwKGNvbnRhaW5lciwgb3B0aW9ucywgb25VbmF2YWlsYWJsZSkgewogICAgY29uc3QgeyByb3dzLCBzZWxlY3RlZENsYXNzID0gIm1hcC1zZWxlY3RlZCIsIC4uLm1hcE9wdGlvbnMgfSA9IG9wdGlvbnM7CiAgICBjb25zdCBoaWdobGlnaHQgPSAoaW5kZXgsIHNjcm9sbCkgPT4gewogICAgICByb3dzLmZvckVhY2goKHJvdywgaSkgPT4gcm93LmNsYXNzTGlzdC50b2dnbGUoc2VsZWN0ZWRDbGFzcywgaSA9PT0gaW5kZXgpKTsKICAgICAgaWYgKHNjcm9sbCAmJiBpbmRleCAhPT0gbnVsbCkgewogICAgICAgIHJvd3NbaW5kZXhdLnNjcm9sbEludG9WaWV3KHsgYmxvY2s6ICJuZWFyZXN0IiB9KTsKICAgICAgfQogICAgfTsKICAgIGNvbnN0IG1hcCA9IG1vdW50TWFwKGNvbnRhaW5lciwgewogICAgICAuLi5tYXBPcHRpb25zLAogICAgICBtYXJrZXI6IChfcGxhY2UsIGluZGV4LCBzZWxlY3RlZCkgPT4gYDxkaXYgY2xhc3M9InBpbiR7c2VsZWN0ZWQgPyAiIHBpbi0tb24iIDogIiJ9Ij4ke2luZGV4ICsgMX08L2Rpdj5gLAogICAgICBvblNlbGVjdFBsYWNlOiAoaW5kZXgpID0+IGhpZ2hsaWdodChpbmRleCwgdHJ1ZSkKICAgIH0sIG9uVW5hdmFpbGFibGUpOwogICAgaWYgKG1hcCA9PT0gbnVsbCkgcmV0dXJuIG51bGw7CiAgICByb3dzLmZvckVhY2goKHJvdywgaW5kZXgpID0+IHsKICAgICAgcm93LmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgKCkgPT4gewogICAgICAgIG1hcC5zZWxlY3RQbGFjZShpbmRleCk7CiAgICAgICAgaGlnaGxpZ2h0KGluZGV4LCBmYWxzZSk7CiAgICAgIH0pOwogICAgfSk7CiAgICByZXR1cm4gbWFwOwogIH0KICBmdW5jdGlvbiBoZWF0bWFwT3ZlcmxheShpZCwgZGF0YSwgY29sb3JTdG9wcywgcmFkaXVzID0gMjApIHsKICAgIHJldHVybiB7CiAgICAgIGlkLAogICAgICBkYXRhLAogICAgICBsYXllcnM6IFt7CiAgICAgICAgaWQ6IGAke2lkfS1kZW5zaXR5YCwKICAgICAgICB0eXBlOiAiaGVhdG1hcCIsCiAgICAgICAgc291cmNlOiBpZCwKICAgICAgICBwYWludDogewogICAgICAgICAgImhlYXRtYXAtcmFkaXVzIjogcmFkaXVzLAogICAgICAgICAgImhlYXRtYXAtY29sb3IiOiBbImludGVycG9sYXRlIiwgWyJsaW5lYXIiXSwgWyJoZWF0bWFwLWRlbnNpdHkiXSwgLi4uY29sb3JTdG9wc10KICAgICAgICB9CiAgICAgIH1dCiAgICB9OwogIH0KICBhc3luYyBmdW5jdGlvbiBtb3VudENob3JvcGxldGgoY29udGFpbmVyLCBvcHRpb25zLCBvblVuYXZhaWxhYmxlKSB7CiAgICBjb25zdCB7CiAgICAgIGJvdW5kYXJ5VXJsLAogICAgICByb3dzLAogICAgICBmZWF0dXJlS2V5LAogICAgICByb3dLZXksCiAgICAgIHZhbHVlS2V5LAogICAgICBjb2xvclN0b3BzLAogICAgICBvdXRsaW5lQ29sb3IsCiAgICAgIG1pc3NpbmdMYWJlbCA9ICJubyBkYXRhIiwKICAgICAgdG9vbHRpcCwKICAgICAgLi4ubWFwT3B0aW9ucwogICAgfSA9IG9wdGlvbnM7CiAgICBjb25zdCB7IHN1cHBvcnRlZCB9ID0gZ2xvYmFsVGhpcy5IYXRjaE1hcHMuaXNNZXRhTWFwU3VwcG9ydGVkKCk7CiAgICBpZiAoIXN1cHBvcnRlZCkgewogICAgICBvblVuYXZhaWxhYmxlKCk7CiAgICAgIHJldHVybiBudWxsOwogICAgfQogICAgbGV0IGdlb21ldHJ5OwogICAgdHJ5IHsKICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChib3VuZGFyeVVybCk7CiAgICAgIGlmICghcmVzcG9uc2Uub2spIHRocm93IG5ldyBFcnJvcihgQm91bmRhcnkgZmV0Y2ggZmFpbGVkOiAke3Jlc3BvbnNlLnN0YXR1c31gKTsKICAgICAgZ2VvbWV0cnkgPSBhd2FpdCByZXNwb25zZS5qc29uKCk7CiAgICB9IGNhdGNoIHsKICAgICAgb25VbmF2YWlsYWJsZSgpOwogICAgICByZXR1cm4gbnVsbDsKICAgIH0KICAgIGNvbnN0IHZhbHVlcyA9IG5ldyBNYXAocm93cy5tYXAoKHJvdykgPT4gW3Jvd1tyb3dLZXldLCByb3dbdmFsdWVLZXldXSkpOwogICAgZm9yIChjb25zdCBmZWF0dXJlIG9mIGdlb21ldHJ5LmZlYXR1cmVzKSB7CiAgICAgIGZlYXR1cmUucHJvcGVydGllcy52YWx1ZSA9IHZhbHVlcy5nZXQoZmVhdHVyZS5wcm9wZXJ0aWVzW2ZlYXR1cmVLZXldKSA/PyBudWxsOwogICAgfQogICAgcmV0dXJuIG1vdW50TWFwKGNvbnRhaW5lciwgewogICAgICAuLi5tYXBPcHRpb25zLAogICAgICBiYXNlU3R5bGU6ICJncmF5c2NhbGUiLAogICAgICB0b29sdGlwOiB0b29sdGlwID8/ICgoZmVhdHVyZSkgPT4gYCR7ZmVhdHVyZS5wcm9wZXJ0aWVzLm5hbWV9OiAke2ZlYXR1cmUucHJvcGVydGllcy52YWx1ZSA/PyBtaXNzaW5nTGFiZWx9YCksCiAgICAgIG92ZXJsYXlzOiBbewogICAgICAgIGlkOiAicmVnaW9ucyIsCiAgICAgICAgZGF0YTogZ2VvbWV0cnksCiAgICAgICAgbGF5ZXJzOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgIGlkOiAicmVnaW9ucy1maWxsIiwKICAgICAgICAgICAgdHlwZTogImZpbGwiLAogICAgICAgICAgICBzb3VyY2U6ICJyZWdpb25zIiwKICAgICAgICAgICAgZmlsdGVyOiBbIiE9IiwgWyJnZXQiLCAidmFsdWUiXSwgbnVsbF0sCiAgICAgICAgICAgIHBhaW50OiB7CiAgICAgICAgICAgICAgImZpbGwtY29sb3IiOiBbImludGVycG9sYXRlIiwgWyJsaW5lYXIiXSwgWyJnZXQiLCAidmFsdWUiXSwgLi4uY29sb3JTdG9wc10sCiAgICAgICAgICAgICAgImZpbGwtb3BhY2l0eSI6IDAuNDUKICAgICAgICAgICAgfQogICAgICAgICAgfSwKICAgICAgICAgIHsKICAgICAgICAgICAgaWQ6ICJyZWdpb25zLW91dGxpbmUiLAogICAgICAgICAgICB0eXBlOiAibGluZSIsCiAgICAgICAgICAgIHNvdXJjZTogInJlZ2lvbnMiLAogICAgICAgICAgICBwYWludDogeyAibGluZS1jb2xvciI6IG91dGxpbmVDb2xvciwgImxpbmUtd2lkdGgiOiAxIH0KICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH1dCiAgICB9LCBvblVuYXZhaWxhYmxlKTsKICB9CiAgcmV0dXJuIF9fdG9Db21tb25KUyhtYXBfaGVscGVyc19leHBvcnRzKTsKfSkoKTsK"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script>
 (function(){
   "use strict";
@@ -805,6 +918,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     document.querySelectorAll('.dash-pill[data-goto]').forEach(function(p){ p.classList.toggle('is-active', p.getAttribute('data-goto')===name); });
     if(name==='alertas'){ unread = 0; renderBadges(); }
     if(name==='rota') refreshMapVisibility(); /* remonta o mapa já com a tela visível, para a prévia/interativo sair no tamanho certo */
+    if(name==='motorista') mountDriverMap(); /* monta o mapa do motorista já com a tela visível, centrado na posição dele */
     window.scrollTo({top:0, behavior:'smooth'});
   }
   tabBtns.forEach(function(b){ b.addEventListener('click', function(){ switchScreen(b.getAttribute('data-screen')); }); });
@@ -877,6 +991,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   });
   $('loginName').addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); $('loginBtn').click(); } });
   $('logoutBtn').addEventListener('click', function(){
+    if(test.active) stopTest();
     if(driver.sending) stopDriverGps(true);
     session.role=null; session.name='';
     document.body.classList.add('locked');
@@ -885,6 +1000,10 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 
   /* ───────── Estado do rastreio (só GPS real — sem simulação) ───────── */
   var state = { radius:400, alerted:false, passed:false, wasNear:false, routeSeen:false, geo:null, homeFromGps:false };
+  /* ───────── Caminhão de TESTE (modo de teste online, só neste aparelho) ─────────
+     Não usa o Firebase e não interfere no GPS real do motorista. Circula ao
+     redor da casa do morador e depois se aproxima até entrar no raio. */
+  var test = { active:false, timer:null, lat:null, lng:null, phase:'idle', angle:0, orbitM:700, tick:0, circulateTicks:20, alerted:false, doneTicks:0 };
 
   var startBtn=$('startBtn'), resetBtn=$('resetBtn');
   var startLabel = startBtn.childNodes[startBtn.childNodes.length-1];
@@ -906,7 +1025,18 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     messagingSenderId: "841461828383",
     appId: "1:841461828383:web:7f90a7b3fac5df866f3e2a"
   };
-  var fbDb=null, truckRef=null, fbOk=false;
+  /* ════════════════════════════════════════════════════════════════
+     NOTIFICAÇÕES PUSH — CHAVE VAPID DO FIREBASE  ✓ CONFIGURADA
+     ────────────────────────────────────────────────────────────────
+     Chave pública VAPID do projeto nobairru (Console do Firebase →
+     Configurações do projeto → Cloud Messaging → Certificados push
+     da Web), colada abaixo em FCM_VAPID_KEY. Com ela preenchida, o
+     getToken() do FCM gera o token deste aparelho e o app salva esse
+     token em pushTokens/ no Realtime Database. É o único lugar da
+     página onde a chave entra; o service worker não precisa dela.
+     ════════════════════════════════════════════════════════════════ */
+  var FCM_VAPID_KEY = "BJP3ugzTDRbDtCzCapFp6NEkQC9yx0OjwIXqBu5g1rBX-Bi31C41BSLG4Ywvl7S2yoxMeCi4yg-usjTYNxo51bE";
+  var fbDb=null, truckRef=null, fbOk=false, fbApp=null;
   var live={ active:false, lat:null, lng:null, ts:0, status:null };
   var driver={ sending:false, watchId:null, lastPos:null, lastSentAt:0 };
   var lastLiveMapMount=0;
@@ -931,6 +1061,14 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   }
   function setSourceUI(){
     var pill=$('sourcePill'); if(!pill) return;
+    if(test.active){
+      pill.classList.remove('live');
+      pill.querySelector('.source-dot').style.background='#7C3AED';
+      $('sourceTitle').textContent='MODO DE TESTE — CAMINHÃO DE TESTE';
+      $('sourceDesc').textContent='Isto é um teste online: não é o caminhão real e não vem do GPS do motorista. Ao parar o teste, a tela volta ao caminhão real.';
+      return;
+    }
+    var sd=pill.querySelector('.source-dot'); if(sd) sd.style.background='';
     var isLive = live.active && liveFresh();
     pill.classList.toggle('live', isLive);
     if(isLive){
@@ -958,6 +1096,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     if(dFill) dFill.style.width=progressFill.style.width;
   }
   function renderIdle(){
+    if(test.active) return;
     /* Sem posição ao vivo: nada anda no mapa — o card mostra a garagem ou a espera pelo sinal. */
     mapCard.classList.remove('is-near');
     trackProgress.classList.toggle('is-near', false);
@@ -981,6 +1120,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     syncDash();
   }
   function updateLiveCard(){
+    if(test.active) return;
     if(live.lat==null || live.lng==null) return;
     var ago = live.ts ? Math.max(0, Math.round((Date.now()-live.ts)/1000)) : 0;
     var ll=$('liveLine'); ll.style.display='';
@@ -1011,6 +1151,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     if(near && !state.alerted){
       state.alerted=true; state.wasNear=true; banner.classList.add('show');
       addNotif('bell','Caminhão perto de você (GPS ao vivo)','Ele entrou no raio de '+state.radius+' m do seu endereço. Coloque o lixo para fora.');
+      notifyEvent('perto','Caminhão perto da sua casa!','Ele entrou no raio de '+state.radius+' m do seu endereço. Coloque o lixo para fora agora.');
       if(navigator.vibrate) navigator.vibrate(180);
     }
     if(near) state.wasNear=true;
@@ -1020,12 +1161,14 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       addNotif('check','Coleta feita na sua rua','O caminhão entrou no seu raio e já seguiu a rota. Até a próxima coleta!');
     }
     syncDash();
-    if(Date.now()-lastLiveMapMount>LIVE_STALE_MS){ lastLiveMapMount=Date.now(); mountRealMap(); }
+    refreshLiveMaps(); /* remonta os mapas no ritmo limitado (sem piscar) */
   }
   function activateLive(){
     live.active=true;
     setSourceUI(); updateLiveCard();
-    refreshMapVisibility();
+    /* Posição nova NÃO remonta o mapa na hora (era a causa da piscada):
+       só acerta a trava e agenda a remontagem limitada de refreshLiveMaps. */
+    syncMapLock(); refreshLiveMaps();
   }
   function deactivateLive(notify){
     if(!live.active) { setSourceUI(); renderIdle(); return; }
@@ -1044,6 +1187,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       if(fbInitDone){
         state.alerted=false; state.passed=false; state.wasNear=false; banner.classList.remove('show');
         addNotif('truck','Caminhão saiu da garagem','A coleta de hoje começou. Você será avisado quando ele estiver perto da sua casa.');
+        notifyEvent('saida','Caminhão saiu da garagem','A coleta de hoje começou no seu bairro. Você será avisado de novo quando ele estiver perto da sua casa.');
       }
     }
     if(status!=='em_rota' && routeActive){
@@ -1072,6 +1216,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     }
     try{
       var app = (window.firebase.apps && window.firebase.apps.length) ? window.firebase.apps[0] : window.firebase.initializeApp(firebaseConfig);
+      fbApp = app;
       fbDb = window.firebase.database(app);
       truckRef = fbDb.ref('caminhao/lixo01');
       fbOk=true; setFbState('conectado (projeto nobairru)');
@@ -1081,6 +1226,136 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     }catch(e){
       fbOk=false; setFbState('falhou ao conectar'); setSourceUI();
     }
+  }
+
+  /* ═════════ Notificações push — Firebase Cloud Messaging (FCM) ═════════
+     Fluxo neste aparelho:
+       1) A pessoa toca em "Permitir e ativar" (tela Alertas) → o navegador
+          pede a permissão de notificações.
+       2) Com a permissão e a FCM_VAPID_KEY preenchida, o FCM gera o token
+          deste aparelho (getToken) e o token é salvo em pushTokens/ no
+          Realtime Database, para a Cloud Function/servidor enviar depois.
+       3) Push recebido com o app aberto chega em onMessage → vira banner +
+          item na lista de Alertas + notificação do sistema.
+          Push recebido com o app fechado é mostrado pelo service worker
+          (data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHNlcnZpY2Ugd29ya2VyCiAgIEZheiBjYWNoZSBkb3MgYXJxdWl2b3MgZG8gYXBwIHF1ZSBlc3TDo28gbmVzdGEgcGFzdGEgKMOtY29uZXMsIG1hbmlmZXN0byBlIG8KICAgcnVudGltZSBkbyBtYXBhKSBwYXJhIGFicmlyIG1haXMgcsOhcGlkbyBuYXMgcHLDs3hpbWFzIHZpc2l0YXMuCiAgIFRhbWLDqW0gcmVjZWJlIGFzIG5vdGlmaWNhw6fDtWVzIFBVU0ggKEZpcmViYXNlIENsb3VkIE1lc3NhZ2luZyk6IG8gZXZlbnRvCiAgICJwdXNoIiBhYmFpeG8gw6kgbyBxdWUgbW9zdHJhIG8gYXZpc28gbmEgYmFycmEgZGUgbm90aWZpY2HDp8O1ZXMgZSBuYSB0ZWxhCiAgIGRlIGJsb3F1ZWlvIE1FU01PIENPTSBPIEFQUCBGRUNIQURPLiBUb2NhciBuYSBub3RpZmljYcOnw6NvIGFicmUgbyBhcHAuICovCnZhciBDQUNIRSA9ICdub2JhaXJydS1hc3NldHMtdjInOwp2YXIgRklMRVMgPSBbCiAgJ21hbmlmZXN0LndlYm1hbmlmZXN0JywKICAnaWNvbi0xOTIucG5nJywKICAnaWNvbi01MTIucG5nJywKICAnYXBwbGUtdG91Y2gtaWNvbi5wbmcnLAogICdoYXRjaC1tYXBzLmNzcycsCiAgJ21hcF9oZWxwZXJzLmpzJywKICAnZmlyZWJhc2UtbWVzc2FnaW5nLXN3LmpzJwpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChGSUxFUy5tYXAoZnVuY3Rpb24gKGYpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKGYpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogc2VndWUgc2VtIGVzdGUgYXJxdWl2byAqLyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIGlmIChrICE9PSBDQUNIRSkgcmV0dXJuIGNhY2hlcy5kZWxldGUoayk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgaWYgKGV2ZW50LnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICBpZiAoY2FjaGVkKSByZXR1cm4gY2FjaGVkOwogICAgICByZXR1cm4gZmV0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7CgovKiDilIDilIDilIDilIDilIDilIDilIDilIDilIAgUFVTSCAoRkNNKSBjb20gbyBhcHAgZmVjaGFkbyDilIDilIDilIDilIDilIDilIDilIDilIDilIAKICAgTyBGQ00gZW50cmVnYSBhIG1lbnNhZ2VtIG5lc3RlIGV2ZW50byAicHVzaCIuIE8gcGF5bG9hZCBwb2RlIHZpciBlbQogICBwYXlsb2FkLm5vdGlmaWNhdGlvbiAodMOtdHVsby9jb3JwbykgZS9vdSBwYXlsb2FkLmRhdGEuIFNlIG8gcmVjZXB0b3IKICAgRkNNIGRlIGZ1bmRvIChmaXJlYmFzZS1tZXNzYWdpbmctc3cuanMpIGrDoSB0aXZlciBtb3N0cmFkbyBhIG5vdGlmaWNhw6fDo28sCiAgIG8gbmF2ZWdhZG9yIHBvZGUgZW50cmVnYXIgbyBwdXNoIGFxdWkgdGFtYsOpbSDigJQgbyAidGFnIiBmaXhvIHBvciBldmVudG8KICAgZmF6IGEgc2VndW5kYSBleGliacOnw6NvIHN1YnN0aXR1aXIgYSBwcmltZWlyYSwgc2VtIGR1cGxpY2FyLiAqLwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ3B1c2gnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgdGl0bGUgPSAnbm9CYWlycnUnOwogIHZhciBib2R5ID0gJ0jDoSB1bSBhdmlzbyBub3ZvIGRhIGNvbGV0YS4nOwogIHZhciB0YWcgPSAnbm9iYWlycnUtcHVzaCc7CiAgdHJ5IHsKICAgIHZhciBwYXlsb2FkID0gZXZlbnQuZGF0YSA/IGV2ZW50LmRhdGEuanNvbigpIDogbnVsbDsKICAgIGlmIChwYXlsb2FkKSB7CiAgICAgIHZhciBuID0gcGF5bG9hZC5ub3RpZmljYXRpb24gfHwge307CiAgICAgIHZhciBkID0gcGF5bG9hZC5kYXRhIHx8IHt9OwogICAgICB0aXRsZSA9IG4udGl0bGUgfHwgZC50aXRsZSB8fCB0aXRsZTsKICAgICAgYm9keSA9IG4uYm9keSB8fCBkLmJvZHkgfHwgYm9keTsKICAgICAgaWYgKGQuZXZlbnRvID09PSAnc2FpZGEnKSB0YWcgPSAnbm9iYWlycnUtc2FpZGEnOwogICAgICBpZiAoZC5ldmVudG8gPT09ICdwZXJ0bycpIHRhZyA9ICdub2JhaXJydS1wZXJ0byc7CiAgICB9CiAgfSBjYXRjaCAoZSkgewogICAgdHJ5IHsgaWYgKGV2ZW50LmRhdGEpIGJvZHkgPSBldmVudC5kYXRhLnRleHQoKSB8fCBib2R5OyB9IGNhdGNoIChlMikge30KICB9CiAgdmFyIG9wdGlvbnMgPSB7CiAgICBib2R5OiBib2R5LAogICAgaWNvbjogJ2ljb24tMTkyLnBuZycsCiAgICBiYWRnZTogJ2ljb24tMTkyLnBuZycsCiAgICB0YWc6IHRhZywKICAgIHZpYnJhdGU6IFsxODAsIDgwLCAxODBdLAogICAgcmVub3RpZnk6IHRydWUsCiAgICBkYXRhOiB7IHVybDogJy4uL2luZGV4Lmh0bWwnIH0KICB9OwogIGV2ZW50LndhaXRVbnRpbChzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKHRpdGxlLCBvcHRpb25zKSk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdub3RpZmljYXRpb25jbGljaycsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50Lm5vdGlmaWNhdGlvbi5jbG9zZSgpOwogIHZhciB0YXJnZXQgPSAoZXZlbnQubm90aWZpY2F0aW9uLmRhdGEgJiYgZXZlbnQubm90aWZpY2F0aW9uLmRhdGEudXJsKSB8fCAnLi4vaW5kZXguaHRtbCc7CiAgZXZlbnQud2FpdFVudGlsKAogICAgc2VsZi5jbGllbnRzLm1hdGNoQWxsKHsgdHlwZTogJ3dpbmRvdycsIGluY2x1ZGVVbmNvbnRyb2xsZWQ6IHRydWUgfSkudGhlbihmdW5jdGlvbiAobGlzdCkgewogICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGxpc3QubGVuZ3RoOyBpKyspIHsKICAgICAgICBpZiAobGlzdFtpXS5mb2N1cykgcmV0dXJuIGxpc3RbaV0uZm9jdXMoKTsKICAgICAgfQogICAgICBpZiAoc2VsZi5jbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgfSkKICApOwp9KTsK trata o evento "push"; data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHJlY2VwdG9yIGRlIGZ1bmRvIGRvIEZpcmViYXNlIENsb3VkIE1lc3NhZ2luZyAoRkNNKQogICDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAKICAgRXN0ZSBhcnF1aXZvIMOpIG8gc2VydmljZSB3b3JrZXIgcXVlIG8gRkNNIHVzYSBwYXJhIGVudHJlZ2FyIG8gcHVzaAogICBxdWFuZG8gbyBhcHAgZXN0w6EgRkVDSEFETy4gRWxlIG1vc3RyYSBhIG5vdGlmaWNhw6fDo28gbmEgYmFycmEgZSBuYQogICB0ZWxhIGRlIGJsb3F1ZWlvIG5vcyBkb2lzIGV2ZW50b3MgZG8gbm9CYWlycnU6CiAgICAg4oCiIGRhdGEuZXZlbnRvID0gInNhaWRhIiAg4oaSIGNhbWluaMOjbyBzYWl1IGRhIGdhcmFnZW0KICAgICDigKIgZGF0YS5ldmVudG8gPSAicGVydG8iICDihpIgY2FtaW5ow6NvIHBlcnRvIGRhIGNhc2EgZG8gbW9yYWRvcgoKICAgT05ERSBFTlRSQSBBIENIQVZFIFZBUElEPyAgTsOjbyBhcXVpLiBBIGNoYXZlIFZBUElEIChjaGF2ZSBww7pibGljYSBkbwogICBwYXIgZGUgY2hhdmVzIGVtIENvbnNvbGUgZG8gRmlyZWJhc2Ug4oaSIENvbmZpZ3VyYcOnw7VlcyBkbyBwcm9qZXRvIOKGkgogICBDbG91ZCBNZXNzYWdpbmcg4oaSIENvbmZpZ3VyYcOnw6NvIGRhIFdlYikgZW50cmEgU8OTIG5hIHDDoWdpbmEsIG5hCiAgIGNvbnN0YW50ZSBGQ01fVkFQSURfS0VZIGxvZ28gYWJhaXhvIGRvIGZpcmViYXNlQ29uZmlnIGVtIGluZGV4Lmh0bWwuCiAgIEVzdGUgYXJxdWl2byBzw7MgcHJlY2lzYSBkYSBNRVNNQSBmaXJlYmFzZUNvbmZpZyBkbyBwcm9qZXRvLgoKICAgQU8gUFVCTElDQVIgTk8gR0lUSFVCIFBBR0VTOiBtYW50ZW5oYSBlc3RlIGFycXVpdm8gYWNlc3PDrXZlbCBwZWxvCiAgIHNpdGUgKGhvamUgZW0gYXNzZXRzL2ZpcmViYXNlLW1lc3NhZ2luZy1zdy5qczsgYSBww6FnaW5hIHBhc3NhIG8KICAgc2VydmljZSB3b3JrZXIgcmVnaXN0cmFkbyBleHBsaWNpdGFtZW50ZSBhbyBnZXRUb2tlbiwgZW50w6NvIGVsZSBuw6NvCiAgIHByZWNpc2EgZmljYXIgbmEgcmFpeiDigJQgbWFzLCBzZSB1bSBkaWEgbyBnZXRUb2tlbiBmb3IgY2hhbWFkbyBzZW0KICAgZXNzYSBvcMOnw6NvLCBvIEZDTSBwcm9jdXJhIGV4YXRhbWVudGUgIi9maXJlYmFzZS1tZXNzYWdpbmctc3cuanMiCiAgIG5hIHJhaXogZG8gc2l0ZTogbmVzc2UgY2FzbywgY29waWUgZXN0ZSBhcnF1aXZvIHBhcmEgYSByYWl6KS4KICAg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAICovCmltcG9ydFNjcmlwdHMoJ2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1hcHAtY29tcGF0LmpzJyk7CmltcG9ydFNjcmlwdHMoJ2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1tZXNzYWdpbmctY29tcGF0LmpzJyk7CgpmaXJlYmFzZS5pbml0aWFsaXplQXBwKHsKICBhcGlLZXk6ICJBSXphU3lETVo1SVduWUhMNjEzcGZZemtBTmQtOFJLcHFFM2NUb3MiLAogIGF1dGhEb21haW46ICJub2JhaXJydS5maXJlYmFzZWFwcC5jb20iLAogIGRhdGFiYXNlVVJMOiAiaHR0cHM6Ly9ub2JhaXJydS1kZWZhdWx0LXJ0ZGIuZmlyZWJhc2Vpby5jb20iLAogIHByb2plY3RJZDogIm5vYmFpcnJ1IiwKICBzdG9yYWdlQnVja2V0OiAibm9iYWlycnUuZmlyZWJhc2VzdG9yYWdlLmFwcCIsCiAgbWVzc2FnaW5nU2VuZGVySWQ6ICI4NDE0NjE4MjgzODMiLAogIGFwcElkOiAiMTo4NDE0NjE4MjgzODM6d2ViOjdmOTBhN2IzZmFjNWRmODY2ZjNlMmEiCn0pOwoKdHJ5IHsKICB2YXIgbWVzc2FnaW5nID0gZmlyZWJhc2UubWVzc2FnaW5nKCk7CiAgbWVzc2FnaW5nLm9uQmFja2dyb3VuZE1lc3NhZ2UoZnVuY3Rpb24gKHBheWxvYWQpIHsKICAgIHZhciBuID0gKHBheWxvYWQgJiYgcGF5bG9hZC5ub3RpZmljYXRpb24pIHx8IHt9OwogICAgdmFyIGQgPSAocGF5bG9hZCAmJiBwYXlsb2FkLmRhdGEpIHx8IHt9OwogICAgdmFyIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8ICdub0JhaXJydSc7CiAgICB2YXIgYm9keSA9IG4uYm9keSB8fCBkLmJvZHkgfHwgJ0jDoSB1bSBhdmlzbyBub3ZvIGRhIGNvbGV0YS4nOwogICAgdmFyIHRhZyA9IGQuZXZlbnRvID09PSAncGVydG8nID8gJ25vYmFpcnJ1LXBlcnRvJyA6IChkLmV2ZW50byA9PT0gJ3NhaWRhJyA/ICdub2JhaXJydS1zYWlkYScgOiAnbm9iYWlycnUtcHVzaCcpOwogICAgcmV0dXJuIHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIHsKICAgICAgYm9keTogYm9keSwKICAgICAgaWNvbjogJ2ljb24tMTkyLnBuZycsCiAgICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgICAgdGFnOiB0YWcsCiAgICAgIHZpYnJhdGU6IFsxODAsIDgwLCAxODBdLAogICAgICByZW5vdGlmeTogdHJ1ZSwKICAgICAgZGF0YTogeyB1cmw6ICcuLi9pbmRleC5odG1sJyB9CiAgICB9KTsKICB9KTsKfSBjYXRjaCAoZSkgewogIC8qIFNlIG8gRkNNIGRlIGZ1bmRvIG7Do28gaW5pY2lhciwgbyBldmVudG8gInB1c2giIGVtIGFzc2V0cy9zdy5qcwogICAgIGNvbnRpbnVhIG1vc3RyYW5kbyBhIG5vdGlmaWNhw6fDo28gY29tIG8gYXBwIGZlY2hhZG8uICovCn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignbm90aWZpY2F0aW9uY2xpY2snLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC5ub3RpZmljYXRpb24uY2xvc2UoKTsKICB2YXIgdGFyZ2V0ID0gKGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhICYmIGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhLnVybCkgfHwgJy4uL2luZGV4Lmh0bWwnOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICd3aW5kb3cnLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGxpc3QpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBsaXN0Lmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKGxpc3RbaV0uZm9jdXMpIHJldHVybiBsaXN0W2ldLmZvY3VzKCk7CiAgICAgIH0KICAgICAgaWYgKHNlbGYuY2xpZW50cy5vcGVuV2luZG93KSByZXR1cm4gc2VsZi5jbGllbnRzLm9wZW5XaW5kb3codGFyZ2V0KTsKICAgIH0pCiAgKTsKfSk7Cg==
+          traz o receptor FCM de fundo) na barra e na tela de bloqueio.
+     Sem VAPID ou sem o enviador no servidor, os eventos locais (saída da
+     garagem / proximidade) continuam gerando o aviso dentro do app e, com a
+     permissão dada, a notificação do sistema com o app aberto/em 2º plano. */
+  var fcmMessaging=null, pushToken=null, swRegistration=null, pushWanted=false;
+  function pushSupported(){
+    return ('Notification' in window) && ('serviceWorker' in navigator) && !!window.firebase && !!window.firebase.messaging;
+  }
+  function setPushStatus(text, mode){
+    var el=$('pushStatus'); if(el){ el.textContent=text; el.classList.toggle('is-on', mode==='on'); el.classList.toggle('is-warn', mode==='warn'); }
+    var appEl=$('pushStateApp'); if(appEl) appEl.textContent = mode==='on' ? 'Ativadas neste aparelho' : (mode==='warn' ? (FCM_VAPID_KEY ? 'Permissão dada — confira o status em Alertas' : 'Permissão dada — falta a chave VAPID') : text.replace(/^Push:\s*/,''));
+    document.querySelectorAll('[data-push-mini]').forEach(function(m){
+      m.textContent = mode==='on' ? 'Push ativado neste aparelho: você será avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.' : 'Ative as notificações push para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.';
+    });
+    var tb=$('testPushBtn'); if(tb) tb.disabled = !(('Notification' in window) && Notification.permission==='granted');
+    var eb=$('enablePushBtn'); if(eb && ('Notification' in window) && Notification.permission==='granted') eb.textContent='Notificações permitidas neste aparelho ✓';
+  }
+  function updatePushUI(){
+    var vb=$('vapidBox'); if(vb) vb.style.display = FCM_VAPID_KEY ? 'none' : '';
+    if(!('Notification' in window)){ setPushStatus('Push: este navegador não oferece notificações (no iPhone, instale o app na tela inicial primeiro). Os avisos dentro do app continuam funcionando.', 'warn'); return; }
+    if(Notification.permission==='denied'){ setPushStatus('Push: permissão negada neste navegador. Libere as notificações nas configurações do site/navegador para receber com o app fechado. Os avisos dentro do app continuam.', 'warn'); return; }
+    if(Notification.permission==='granted'){
+      if(pushToken){ setPushStatus('Push ATIVADO: token FCM gerado e salvo no Firebase. Com o enviador (Cloud Function) configurado, os avisos de saída e de proximidade chegam mesmo com o app fechado.', 'on'); }
+      else if(!FCM_VAPID_KEY){ setPushStatus('Permissão dada, mas falta a chave VAPID (veja o aviso abaixo): o token FCM ainda não foi gerado, então por enquanto o aviso do sistema só aparece com o app aberto/em segundo plano.', 'warn'); }
+      else { setPushStatus('Permissão dada. Toque em "Permitir e ativar" de novo para gerar o token FCM deste aparelho.', 'warn'); }
+      return;
+    }
+    setPushStatus('Push ainda não ativado: toque no botão abaixo e escolha "Permitir" para receber na barra de notificações e na tela de bloqueio, mesmo com o app fechado.', '');
+  }
+  function showSystemNotification(title, body, tag){
+    if(!('Notification' in window) || Notification.permission!=='granted') return;
+    var opts={ body:body, icon:'data:image/png;base64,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', badge:'data:image/png;base64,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', tag:tag||'nobairru', vibrate:[180,80,180], data:{ url:'./index.html' } };
+    try{
+      if(swRegistration && swRegistration.showNotification){ swRegistration.showNotification(title, opts); return; }
+      if(navigator.serviceWorker && navigator.serviceWorker.ready){
+        navigator.serviceWorker.ready.then(function(reg){ if(reg && reg.showNotification) reg.showNotification(title, opts); else { try{ new Notification(title, opts); }catch(e){} } });
+        return;
+      }
+      new Notification(title, opts);
+    }catch(e){ /* navegador sem permissão de exibir agora — o aviso dentro do app já foi dado */ }
+  }
+  function notifyEvent(kind, title, body){
+    /* Ponto único dos dois eventos do push: mantém o aviso dentro do app
+       (banner/lista, feito por quem chama) + a notificação do sistema. */
+    showSystemNotification(title, body, 'nobairru-'+kind);
+  }
+  function savePushToken(token){
+    if(!token || !fbDb) return;
+    try{
+      var key = token.replace(/[^A-Za-z0-9_-]/g,'').slice(-60) || ('t'+Date.now());
+      fbDb.ref('pushTokens/'+key).set({
+        token: token,
+        papel: session.role || 'morador',
+        nome: session.name || '',
+        atualizadoEm: Date.now(),
+        userAgent: (navigator.userAgent||'').slice(0,180)
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function initMessaging(){
+    if(fcmMessaging || !fbApp || !window.firebase || !window.firebase.messaging) return fcmMessaging;
+    try{
+      fcmMessaging = window.firebase.messaging(fbApp);
+      /* App aberto: o FCM entrega aqui em vez de mostrar sozinho — nós
+         mostramos o aviso dentro do app e a notificação do sistema. */
+      fcmMessaging.onMessage(function(payload){
+        var n = (payload && payload.notification) || {};
+        var d = (payload && payload.data) || {};
+        var title = n.title || d.title || 'noBairru';
+        var body = n.body || d.body || 'Há um aviso novo da coleta.';
+        addNotif('bell', title, body);
+        if(/perto/i.test(title+body)) banner.classList.add('show');
+        showSystemNotification(title, body, 'nobairru-fcm');
+        if(navigator.vibrate) navigator.vibrate(180);
+      });
+    }catch(e){ fcmMessaging=null; }
+    return fcmMessaging;
+  }
+  function enablePush(){
+    if(!('Notification' in window)){
+      setPushStatus('Push: este navegador não oferece notificações. No iPhone, abra pelo app instalado na tela inicial (iOS 16.4+) e tente de novo.', 'warn');
+      addNotif('bell','Push não disponível neste navegador','Os avisos dentro do app continuam funcionando normalmente.');
+      return;
+    }
+    Notification.requestPermission().then(function(perm){
+      if(perm!=='granted'){
+        updatePushUI();
+        addNotif('bell','Permissão de notificações não concedida','Sem a permissão, não há aviso na barra nem na tela de bloqueio — só dentro do app.');
+        return;
+      }
+      pushWanted=true;
+      addNotif('bell','Notificações permitidas','Este aparelho pode receber avisos do noBairru na barra de notificações e na tela de bloqueio.');
+      if(!FCM_VAPID_KEY){
+        updatePushUI();
+        showSystemNotification('noBairru: notificações ativadas neste aparelho','Falta só a chave VAPID no código para o push chegar também com o app fechado.','nobairru-push-local');
+        return;
+      }
+      var msg = initMessaging();
+      if(!msg){ setPushStatus('Permissão dada, mas o Firebase Messaging não iniciou neste navegador. Os avisos dentro do app continuam.', 'warn'); return; }
+      var getTok = function(reg){
+        msg.getToken({ vapidKey:FCM_VAPID_KEY, serviceWorkerRegistration: reg || swRegistration || undefined }).then(function(token){
+          if(token){
+            pushToken=token; savePushToken(token);
+            var box=$('pushTokenBox'); if(box){ box.textContent='Token FCM deste aparelho (salvo em pushTokens/ no Firebase): '+token.slice(0,28)+'…'; box.classList.add('show'); }
+            updatePushUI();
+            showSystemNotification('noBairru: push ativado','Você será avisado quando o caminhão sair da garagem e quando estiver perto da sua casa.','nobairru-push-on');
+          } else {
+            setPushStatus('Permissão dada, mas o FCM não devolveu token. Confira a chave VAPID e o Cloud Messaging no console do Firebase.', 'warn');
+          }
+        }).catch(function(){
+          setPushStatus('Não foi possível gerar o token FCM. Causas comuns: chave VAPID errada, Cloud Messaging desligado ou site fora de HTTPS. Os avisos dentro do app continuam.', 'warn');
+        });
+      };
+      if(swRegistration) getTok(swRegistration);
+      else if(navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(getTok);
+      else getTok(null);
+    }).catch(function(){ updatePushUI(); });
   }
   /* ——— Motorista: envio do GPS real ——— */
   function driverRouteUI(running){
@@ -1135,6 +1410,149 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     var sb=$('stopGpsBtn'); if(sb) sb.disabled=true;
     if(writeGarage && truckRef) truckRef.update({ status:'garagem', posicao:null, atualizadoEm: Date.now() }).catch(function(){});
     setGpsBox('Status: envio parado.<br>Firebase: '+(fbOk ? 'conectado (projeto nobairru)' : 'indisponível'));
+    mountDriverMap(); /* sem posição, o mapa do motorista volta ao aviso de "você ainda não aparece" */
+  }
+
+  /* ───────── Modo de teste online: circulação + aproximação ───────── */
+  function offsetFromHome(northM, eastM){
+    var lat = state.geo.lat + northM/111320;
+    var lng = state.geo.lng + eastM/(111320*Math.cos(state.geo.lat*Math.PI/180));
+    return { lat:lat, lng:lng };
+  }
+  function setTestStatus(text, running){
+    var el=$('testStatus'); if(!el) return;
+    el.textContent=text;
+    el.classList.toggle('is-running', !!running);
+  }
+  function restoreRealBanner(){
+    var t=$('alertBannerTitle'), p=$('alertBannerText');
+    if(t) t.textContent='O caminhão está perto da sua casa!';
+    if(p) p.textContent='Coloque o lixo para fora agora — ele deve passar nos próximos minutos.';
+  }
+  function renderTestCard(){
+    if(!test.active || test.lat==null || !state.geo) return;
+    var distM=haversineM(state.geo.lat, state.geo.lng, test.lat, test.lng);
+    var near = distM <= state.radius;
+    var ll=$('liveLine'); if(ll){ ll.style.display=''; ll.textContent='TESTE • posição simulada do caminhão de teste: '+test.lat.toFixed(5)+', '+test.lng.toFixed(5)+' • não é GPS real'; }
+    locText.textContent = test.phase==='circulating' ? 'Caminhão de TESTE circulando pelo bairro' : (near ? 'Caminhão de TESTE perto da sua casa' : 'Caminhão de TESTE se aproximando da sua casa');
+    mapCard.classList.toggle('is-near', near);
+    trackProgress.classList.toggle('is-near', near);
+    stepGarage.classList.toggle('active', true);
+    stepRoute.classList.toggle('active', true);
+    stepNear.classList.toggle('active', near || test.alerted);
+    stepDone.classList.toggle('active', false);
+    var prog;
+    if(test.phase==='circulating') prog = 18 + Math.round((test.tick/Math.max(1,test.circulateTicks))*22);
+    else prog = Math.max(42, Math.min(96, Math.round((1-Math.min(distM,test.orbitM)/test.orbitM)*100)));
+    progressFill.style.width = prog+'%';
+    distVal.textContent=fmt(distM);
+    etaVal.textContent = test.phase==='circulating' ? 'Circulando' : (distM<60 ? 'Agora (teste)' : '± '+Math.max(1, Math.round(distM/180))+' min');
+    var d=new Date();
+    updatedVal.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    setStatus(near ? 'near' : 'on', near ? 'TESTE • Perto de você' : 'TESTE • Em circulação');
+    var phaseEl=$('testPhaseLabel');
+    if(phaseEl) phaseEl.textContent = test.phase==='circulating' ? 'Circulando pelo bairro…' : 'Aproximando da sua casa…';
+    setTestStatus(test.phase==='circulating'
+      ? 'TESTE em andamento: o caminhão de teste está circulando pelas ruas perto da sua casa ('+fmt(distM)+' de distância). Em instantes ele começa a se aproximar.'
+      : 'TESTE em andamento: o caminhão de teste está se aproximando — '+fmt(distM)+' da sua casa, raio de alerta de '+state.radius+' m.'+(near ? ' Ele já entrou no seu raio!' : ''), true);
+    syncDash();
+  }
+  function triggerTestAlert(distM){
+    test.alerted=true;
+    var t=$('alertBannerTitle'), p=$('alertBannerText');
+    if(t) t.textContent='TESTE: o caminhão de teste está perto da sua casa!';
+    if(p) p.textContent='É só um teste — não é o caminhão real. Num dia de coleta de verdade, este é o aviso para colocar o lixo para fora.';
+    banner.classList.add('show');
+    addNotif('bell','TESTE: caminhão de teste perto de você','O caminhão de teste entrou no raio de '+state.radius+' m do seu endereço. O alerta de proximidade funcionou — isto não é o caminhão real.');
+    notifyEvent('teste','TESTE: caminhão de teste perto da sua casa','É só um teste — não é o caminhão real. O alerta de proximidade funcionou.');
+    if(navigator.vibrate) navigator.vibrate(180);
+  }
+  function tickTest(){
+    if(!test.active || !state.geo) return;
+    test.tick++;
+    if(test.phase==='circulating'){
+      test.angle += 0.42;
+      var pos=offsetFromHome(Math.sin(test.angle)*test.orbitM, Math.cos(test.angle)*test.orbitM);
+      test.lat=pos.lat; test.lng=pos.lng;
+      if(test.tick>=test.circulateTicks){ test.phase='approaching'; addNotif('truck','TESTE: caminhão de teste a caminho','Depois de circular pelo bairro, o caminhão de teste começou a se aproximar da sua casa.'); }
+    } else if(test.phase==='approaching'){
+      var dNow=haversineM(state.geo.lat, state.geo.lng, test.lat, test.lng);
+      var step=Math.max(55, dNow*0.24);
+      var frac = dNow>0 ? Math.min(1, step/dNow) : 1;
+      test.lat = test.lat + (state.geo.lat-test.lat)*frac;
+      test.lng = test.lng + (state.geo.lng-test.lng)*frac;
+      var dAfter=haversineM(state.geo.lat, state.geo.lng, test.lat, test.lng);
+      if(dAfter<=state.radius && !test.alerted) triggerTestAlert(dAfter);
+      if(dAfter<55){
+        if(!test.alerted) triggerTestAlert(dAfter);
+        finishTest(true);
+        return;
+      }
+    }
+    renderTestCard();
+    mountRealMap();
+  }
+  function finishTest(completed){
+    if(test.timer) clearInterval(test.timer);
+    test.timer=null; test.active=false; test.phase='idle';
+    var startB=$('startTestBtn'), stopB=$('stopTestBtn');
+    if(startB){ startB.disabled=false; startB.style.display=''; }
+    if(stopB) stopB.style.display='none';
+    var dot=$('testLiveDot'); if(dot) dot.style.display='none';
+    var phaseEl=$('testPhaseLabel'); if(phaseEl) phaseEl.textContent='';
+    var mb=$('testModeBanner'); if(mb) mb.classList.remove('show');
+    var lg=$('testLegend'); if(lg) lg.style.display='none';
+    stepDone.classList.toggle('active', !!completed);
+    if(completed){
+      setTestStatus('Teste concluído: o caminhão de teste chegou perto da sua casa e o alerta disparou. Isto foi só um teste — o caminhão real não passou. Toque em “Testar com caminhão de teste” para testar de novo.', false);
+      addNotif('check','TESTE concluído','O caminhão de teste completou a aproximação e o alerta funcionou. Nenhuma coleta real aconteceu.');
+      /* Mantém o banner de teste visível para a pessoa ler; ela fecha em “Entendi”. */
+      setTimeout(function(){ if(!test.active){ setSourceUI(); if(live.active && liveFresh()) updateLiveCard(); else renderIdle(); mountRealMap(); } }, 6000);
+    } else {
+      banner.classList.remove('show'); restoreRealBanner();
+      setTestStatus('Teste parado por você. Nenhum teste em andamento — o GPS real do motorista continua como estava.', false);
+      setSourceUI();
+      if(live.active && liveFresh()) updateLiveCard(); else renderIdle();
+      mountRealMap();
+    }
+    syncDash();
+  }
+  function stopTest(){
+    if(!test.active) return;
+    addNotif('flag','TESTE parado','Você parou o caminhão de teste. A tela voltou a mostrar o caminhão real.');
+    finishTest(false);
+  }
+  function startTest(){
+    if(test.active) return;
+    if(!state.geo){
+      setTestStatus('Para testar, primeiro defina onde você mora: toque em “Usar minha localização” no mapa acima ou informe seu endereço em Minha Casa. Sem a sua localização, o caminhão de teste não sabe de onde se aproximar.', false);
+      addNotif('pin','TESTE precisa da sua localização','Ative a localização ou informe seu endereço para o caminhão de teste poder circular perto da sua casa e se aproximar.');
+      var mc=$('mapCard'); if(mc && mc.scrollIntoView) mc.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    /* Se um alerta real estava na tela, ele volta depois do teste */
+    banner.classList.remove('show'); restoreRealBanner();
+    test.active=true; test.alerted=false; test.tick=0; test.doneTicks=0;
+    test.orbitM=Math.max(state.radius+280, 620);
+    if(test.orbitM>950) test.orbitM=950;
+    test.circulateTicks=20;
+    test.angle=-0.9;
+    test.phase='circulating';
+    var startPos=offsetFromHome(Math.sin(test.angle)*test.orbitM, Math.cos(test.angle)*test.orbitM);
+    test.lat=startPos.lat; test.lng=startPos.lng;
+    var startB=$('startTestBtn'), stopB=$('stopTestBtn');
+    if(startB){ startB.disabled=true; startB.style.display='none'; }
+    if(stopB) stopB.style.display='';
+    var dot=$('testLiveDot'); if(dot) dot.style.display='';
+    var mb=$('testModeBanner'); if(mb) mb.classList.add('show');
+    var lg=$('testLegend'); if(lg) lg.style.display='';
+    setSourceUI();
+    addNotif('truck','TESTE iniciado: caminhão de teste circulando','Um caminhão de teste (não é o real) está circulando perto da sua casa e depois vai se aproximar para testar o alerta.');
+    renderTestCard();
+    mountRealMap();
+    if(test.timer) clearInterval(test.timer);
+    test.timer=setInterval(tickTest, 900);
+    var tp=$('testPanel'); if(tp && tp.scrollIntoView) tp.scrollIntoView({behavior:'smooth', block:'nearest'});
   }
 
   function pad(n){ return String(n).padStart(2,'0'); }
@@ -1165,7 +1583,11 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   /* ───────── Controles da rota (motorista) ───────── */
   startBtn.addEventListener('click',function(){
     startDriverGps(); /* GPS real via Firebase — sem GPS autorizado, nada é enviado */
-    if(driver.sending) switchScreen('rota');
+    /* O motorista FICA na área do motorista: antes este toque jogava ele para
+       a tela de rastreio do morador ('rota'), que é a versão de quem acompanha.
+       Agora ele acompanha a própria posição no mapa "Sua posição ao vivo",
+       aqui mesmo, sem trocar de tela. */
+    if(driver.sending) gpsToastMsg('Rota iniciada — enviando seu GPS. Você aparece no mapa “Sua posição ao vivo” aqui embaixo, sem sair da área do motorista.');
   });
   resetBtn.addEventListener('click',function(){
     stopDriverGps(true); /* para o GPS e marca "garagem" no Firebase */
@@ -1175,7 +1597,9 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     setSourceUI(); renderIdle(); refreshMapVisibility();
     gpsToastMsg('Rota encerrada. Os moradores veem o caminhão na garagem.');
   });
-  $('dismissAlert').addEventListener('click',function(){ banner.classList.remove('show'); });
+  $('dismissAlert').addEventListener('click',function(){ banner.classList.remove('show'); if(!test.active) restoreRealBanner(); else if(test.alerted) restoreRealBanner(); });
+  var startTestBtnEl=$('startTestBtn'); if(startTestBtnEl) startTestBtnEl.addEventListener('click', startTest);
+  var stopTestBtnEl=$('stopTestBtn'); if(stopTestBtnEl) stopTestBtnEl.addEventListener('click', stopTest);
 
   /* ───────── Minha casa: endereço + raio ───────── */
   var radiusRange=$('radiusRange'), radiusVal=$('radiusVal');
@@ -1184,6 +1608,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     radiusVal.textContent=state.radius+' m da sua casa';
     var dr=$('dashRadius'); if(dr) dr.textContent=state.radius+' m';
     if(state.geo) mountRealMap();
+    if(test.active){ renderTestCard(); return; }
     if(live.active && liveFresh()) updateLiveCard(); else renderIdle();
   }
   radiusRange.addEventListener('input',applyRadius);
@@ -1344,18 +1769,70 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 
   /* ───────── Mapa real + geolocalização ───────── */
   var realHandle=null;
-  function refreshMapVisibility(){
-    /* O mapa real fica SEMPRE visível. Sem a localização do morador, ele é só
-       uma prévia travada: a camada #mapLock por cima bloqueia mover, tocar e
-       dar zoom, com o aviso para ativar a localização ou informar o endereço.
-       Quando state.geo existe (localização automática ou rua escolhida no
-       endereço manual), a camada some e o mapa libera a interação. */
+  function syncMapLock(){
+    /* Só a trava/avisos do mapa do morador — sem remontar o mapa. */
     var unlocked = !!state.geo;
     $('realMap').style.display='';
     $('realNote').style.display = unlocked ? '' : 'none';
     var stage=$('mapStage'); if(stage) stage.classList.toggle('locked', !unlocked);
     var lock=$('mapLock'); if(lock) lock.classList.toggle('show', !unlocked);
+  }
+  function refreshMapVisibility(){
+    syncMapLock();
     mountRealMap();
+  }
+
+  /* ───────── Mapas ao vivo sem piscar ─────────
+     O mapa (HatchMaps) não tem como só mover o pino: atualizar a posição
+     exige destruir e recriar o mapa inteiro. Antes, CADA posição nova do
+     GPS (a cada poucos segundos, mais o eco do Firebase no próprio celular
+     do motorista) remontava o mapa — era isso que fazia a tela piscar sem
+     parar. Agora a remontagem por posição nova acontece no máximo a cada
+     10 s, com uma remontagem final agendada para a última posição entrar. */
+  var liveMapTimer=null;
+  var LIVE_MAP_REMOUNT_MS=10000;
+  function refreshLiveMaps(){
+    if(test.active) return; /* durante o teste, o tick do teste cuida do mapa */
+    var now=Date.now();
+    var elapsed=now-lastLiveMapMount;
+    if(elapsed>=LIVE_MAP_REMOUNT_MS){
+      lastLiveMapMount=now;
+      mountRealMap(); mountDriverMap();
+      return;
+    }
+    if(!liveMapTimer){
+      liveMapTimer=setTimeout(function(){
+        liveMapTimer=null; lastLiveMapMount=Date.now();
+        if(!test.active){ mountRealMap(); mountDriverMap(); }
+      }, LIVE_MAP_REMOUNT_MS-elapsed);
+    }
+  }
+  /* ───────── Mapa do motorista: ele se vê dirigindo ─────────
+     Fica na área do motorista e mostra o caminhão (ele) na posição GPS
+     atual deste celular. Antes não havia mapa nenhum na tela do motorista:
+     ao avisar a saída ele era jogado para a tela do morador, onde o mapa
+     ficava coberto pela trava de endereço — por isso ele não se via. */
+  var driverHandle=null;
+  function mountDriverMap(){
+    var el=$('driverMap'); if(!el) return;
+    var pos=null;
+    if(driver.lastPos) pos={ lat:driver.lastPos.coords.latitude, lng:driver.lastPos.coords.longitude };
+    else if(live.lat!=null && liveFresh()) pos={ lat:live.lat, lng:live.lng };
+    var empty=$('driverMapEmpty');
+    if(empty) empty.style.display = pos ? 'none' : '';
+    if(!pos){
+      if(driverHandle){ try{ driverHandle.destroy(); }catch(e){} driverHandle=null; el.innerHTML=''; }
+      return;
+    }
+    if(!window.MapHelpers) return;
+    var scr=$('screen-motorista');
+    if(!scr || !scr.classList.contains('active')) return; /* monta quando a área do motorista estiver aberta (switchScreen chama de novo) */
+    if(driverHandle){ try{ driverHandle.destroy(); }catch(e){} driverHandle=null; el.innerHTML=''; }
+    driverHandle = MapHelpers.mountMap(el, {
+      places:[{label:'Caminhão', kind:'truck', lat:pos.lat, lng:pos.lng}],
+      marker:realMapMarker,
+      center:{lat:pos.lat, lng:pos.lng}, zoom:16, baseStyle:'light'
+    }, function(){ driverHandle=null; });
   }
 
   function circleCoords(lat,lng,rMeters){
@@ -1364,6 +1841,9 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     return pts;
   }
   function realMapMarker(place){
+    if(place && place.kind==='testTruck'){
+      return '<div class="nb-map-pin nb-map-pin--test"><span class="nb-map-pin-label">Caminhão de TESTE</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div>';
+    }
     if(place && place.kind==='truck'){
       return '<div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div>';
     }
@@ -1379,7 +1859,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       var lk=$('mapLock'); if(lk) lk.classList.add('show');
       showGeoMsg('O mapa real não carregou neste navegador. Tente recarregar a página.', true);
     }
-    if(!state.geo && !(live.active && liveFresh())){
+    if(!state.geo && !(live.active && liveFresh()) && !test.active){
       /* Prévia travada: sem localização e sem GPS ao vivo, o mapa real fica visível
          numa vista ampla do Brasil, sem pinos — a camada de aviso por cima bloqueia
          mover, tocar e dar zoom até a pessoa definir onde mora. */
@@ -1402,7 +1882,10 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       ]}
     ];
     var places=[home];
-    if(live.active && liveFresh()) places.push({label:'Caminhão', kind:'truck', lat:live.lat, lng:live.lng});
+    if(test.active && test.lat!=null){
+      /* No teste, só o caminhão de TESTE aparece — o caminhão real fica fora do mapa para não confundir. */
+      places.push({label:'Caminhão de TESTE', kind:'testTruck', lat:test.lat, lng:test.lng});
+    } else if(live.active && liveFresh()) places.push({label:'Caminhão', kind:'truck', lat:live.lat, lng:live.lng});
     realHandle = MapHelpers.mountMap(el, { places:places, marker:realMapMarker, overlays:overlays, center:{lat:home.lat,lng:home.lng}, zoom:14, baseStyle:'light' }, onFail);
   }
   function showGeoMsg(text, isError){
@@ -1460,6 +1943,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   /* Service worker: registra e mostra o estado real na tela App */
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('./sw.js').then(function(reg){
+      swRegistration = reg; /* usado pelo FCM (getToken) e para mostrar a notificação com o app em 2º plano/fechado */
       var sw = reg.active || reg.installing || reg.waiting;
       $('swState').textContent = sw ? 'Registrado' : 'Registrando…';
       if(reg.installing) reg.installing.addEventListener('statechange', function(){
@@ -1490,10 +1974,27 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     gpsToastMsg('Envio de GPS parado. Os moradores veem o caminhão na garagem.');
   });
   setInterval(function(){
+    if(test.active) return; /* durante o teste, o card e o mapa são do caminhão de teste */
     if(live.active && !liveFresh()) deactivateLive(true);
     else if(live.active) updateLiveCard();
   }, 5000);
+  var enablePushBtnEl=$('enablePushBtn'); if(enablePushBtnEl) enablePushBtnEl.addEventListener('click', enablePush);
+  var testPushBtnEl=$('testPushBtn'); if(testPushBtnEl) testPushBtnEl.addEventListener('click', function(){
+    showSystemNotification('noBairru: notificação de teste','Se você está vendo isto na barra ou na tela de bloqueio, o aviso do sistema funciona neste aparelho. O push com o app fechado ainda depende do enviador (Cloud Function) no Firebase.','nobairru-teste-push');
+    addNotif('bell','Notificação de teste enviada','Confira a barra de notificações / tela de bloqueio deste aparelho. Se nada aparecer, verifique a permissão de notificações do navegador.');
+  });
   initFirebase(); setSourceUI();
+  initMessaging(); updatePushUI();
+  /* Se a permissão já tinha sido dada e há VAPID, renova o token em silêncio */
+  if(FCM_VAPID_KEY && ('Notification' in window) && Notification.permission==='granted'){
+    var msg0=initMessaging();
+    if(msg0 && navigator.serviceWorker && navigator.serviceWorker.ready){
+      navigator.serviceWorker.ready.then(function(reg){
+        swRegistration = swRegistration || reg;
+        msg0.getToken({ vapidKey:FCM_VAPID_KEY, serviceWorkerRegistration: swRegistration }).then(function(t){ if(t){ pushToken=t; savePushToken(t); updatePushUI(); } }).catch(function(){});
+      });
+    }
+  }
 
   applyRadius(); refreshMapVisibility(); renderBadges();
 })();
