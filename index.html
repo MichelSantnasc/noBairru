@@ -173,6 +173,23 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .btn-primary:disabled{opacity:.55;cursor:default}
 .btn-start{min-height:60px;font-size:16.5px;border-radius:16px;background:linear-gradient(135deg,#0A9A6C,#056B4A);color:#fff;width:100%;box-shadow:0 12px 26px rgba(7,135,94,.38),inset 0 1px 0 rgba(255,255,255,.25)}
 .btn-start:disabled{opacity:.75}
+/* ——— Botões do motorista: pilha de ações, uma cor por ação ——— */
+.driver-actions{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.btn-pause{background:linear-gradient(135deg,#FF9F1C,var(--amber));color:#1A1200;width:100%;min-height:56px;font-size:15.5px;border-radius:16px;box-shadow:0 8px 20px rgba(255,138,0,.30)}
+.btn-pause:disabled{opacity:.45;box-shadow:none;cursor:default}
+.btn-endroute{background:#FDECEA;color:#B3261E;border:1.5px solid #F0B8B2;width:100%;min-height:56px;font-size:15.5px;border-radius:16px}
+.btn-endroute:disabled{opacity:.45;cursor:default}
+.btn-endroute.armed{border-color:#B3261E;box-shadow:0 0 0 2px rgba(179,38,30,.25)}
+.end-confirm{border:1.5px solid #F0B8B2;background:#FDECEA;border-radius:16px;padding:14px}
+.end-confirm p{margin:0;font-size:14px;line-height:1.55;color:#7A1F1A}
+.end-confirm p b{color:#B3261E}
+.btn-confirm-end{background:#B3261E;color:#fff}
+@media(prefers-color-scheme:dark){
+  .btn-endroute{background:#3A1712;border-color:#6E2A22;color:#FF9D94}
+  .end-confirm{background:#2A130E;border-color:#6E2A22}
+  .end-confirm p{color:#E8B4AE}
+  .end-confirm p b{color:#FF9D94}
+}
 .btn-amber{background:linear-gradient(135deg,#FF9F1C,var(--amber));color:#1A1200;width:100%;box-shadow:0 8px 20px rgba(255,138,0,.30);min-height:52px;font-size:15px}
 .btn-ghost{background:var(--surface2);border:1.5px solid var(--line);color:var(--text)}
 .btn-ghost:disabled{opacity:.5;cursor:default}
@@ -567,20 +584,35 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     <section class="card panel" style="margin-top:0">
       <span class="who driver">Motorista</span>
       <h3>Controle da rota</h3>
-      <p class="desc">Ao tocar em “Avisar saída”, este celular começa a enviar o GPS e todos os moradores do bairro passam a acompanhar o caminhão no mapa real.</p>
-      <button class="btn-start" id="startBtn" style="margin-top:10px;border:0;cursor:pointer;font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
-        Avisar saída da garagem
-      </button>
-      <button class="btn btn-ghost" id="resetBtn" style="width:100%;margin-top:10px" disabled>Encerrar rota — voltar à garagem</button>
+      <p class="desc">Os três botões abaixo são os controles da rota, um embaixo do outro: avisar a saída (verde), pausar a localização (laranja) e encerrar a rota (vermelho). O encerramento pede confirmação, para não encerrar sem querer com um toque acidental.</p>
+      <div class="driver-actions">
+        <button class="btn-start" id="startBtn" style="border:0;cursor:pointer;font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          Avisar saída da garagem
+        </button>
+        <button class="btn btn-pause" id="pauseBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <span id="pauseLabel">Pausar localização</span>
+        </button>
+        <button class="btn btn-endroute" id="resetBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+          Encerrar rota
+        </button>
+        <div class="end-confirm" id="endConfirm" style="display:none" role="alertdialog" aria-label="Confirmar encerramento da rota">
+          <p><b>Encerrar a rota?</b> O envio do GPS para na hora e os moradores passam a ver o caminhão de volta à garagem. Toque em “Sim, encerrar” só se a coleta de hoje terminou.</p>
+          <div class="btn-row">
+            <button class="btn btn-confirm-end" id="confirmEndBtn">Sim, encerrar</button>
+            <button class="btn btn-ghost" id="cancelEndBtn">Cancelar</button>
+          </div>
+        </div>
+      </div>
       <div class="toast" id="driverToast"></div>
     </section>
     <section class="card panel">
       <span class="who driver">GPS real • Firebase</span>
       <h3>Envio da posição ao vivo</h3>
-      <p class="desc">Ao tocar em “Avisar saída”, este celular pede a sua localização e passa a enviar a posição para o Firebase (Realtime Database) a cada poucos segundos. O app dos moradores ouve essa posição e move o desenho do caminhão no mapa real. Se o GPS for negado ou falhar, nada é enviado e os moradores continuam vendo o caminhão na garagem.</p>
+      <p class="desc">Ao tocar em “Avisar saída”, este celular pede a sua localização e passa a enviar a posição para o Firebase (Realtime Database) a cada poucos segundos. O app dos moradores ouve essa posição e move o desenho do caminhão no mapa real. Se o GPS for negado ou falhar, nada é enviado e os moradores continuam vendo o caminhão na garagem. Para pausar o envio sem encerrar a rota, use o botão laranja “Pausar localização” no Controle da rota, acima — tocando nele de novo, o envio volta.</p>
       <div class="coords show" id="gpsBox">Status: parado — nenhum envio ativo.<br>Firebase: <span id="fbState">conectando…</span></div>
-      <button class="btn btn-ghost" id="stopGpsBtn" style="margin-top:12px" disabled>Parar envio de GPS</button>
       <div class="toast" id="gpsToast"></div>
     </section>
     <section class="card panel" aria-label="Sua posição ao vivo no mapa">
@@ -872,6 +904,10 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
   var unread = 0;
   function switchScreen(name){
+    /* Trava de perfil: a área do motorista só abre para quem entrou como
+       motorista. Morador que chegar aqui por qualquer caminho volta para
+       a rota — nenhum botão dele aponta para cá, isto é só a garantia. */
+    if(name==='motorista' && session.role!=='motorista') name='rota';
     document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
     var el = $('screen-'+name); if(el) el.classList.add('active');
     tabBtns.forEach(function(b){
@@ -934,6 +970,13 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       $('residentAvatar').textContent = session.name.trim().charAt(0).toUpperCase();
       $('residentNameLine').textContent = session.name;
     }
+    /* Logado como morador, nenhum botão leva ao modo motorista: os atalhos
+       "Modo motorista" (topo do PC) e "Motorista" (acesso rápido da rota)
+       somem da tela. Quem entrou como motorista continua vendo os dois —
+       e trocar de perfil é sempre pelo botão "Sair". */
+    document.querySelectorAll('[data-goto="motorista"]').forEach(function(el){
+      el.style.display = session.role==='motorista' ? '' : 'none';
+    });
   }
   $('loginBtn').addEventListener('click', function(){
     var name = $('loginName').value.trim();
@@ -997,7 +1040,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   var FCM_VAPID_KEY = "BJP3ugzTDRbDtCzCapFp6NEkQC9yx0OjwIXqBu5g1rBX-Bi31C41BSLG4Ywvl7S2yoxMeCi4yg-usjTYNxo51bE";
   var fbDb=null, truckRef=null, fbOk=false, fbApp=null;
   var live={ active:false, lat:null, lng:null, ts:0, status:null };
-  var driver={ sending:false, watchId:null, lastPos:null, lastSentAt:0 };
+  var driver={ sending:false, paused:false, watchId:null, lastPos:null, lastSentAt:0 };
   var LIVE_STALE_MS=45000;
 
   function liveFresh(){ return !!(live.ts && (Date.now()-live.ts) < LIVE_STALE_MS); }
@@ -1309,10 +1352,22 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     }).catch(function(){ updatePushUI(); });
   }
   /* ——— Motorista: envio do GPS real ——— */
-  function driverRouteUI(running){
-    startBtn.disabled = running;
-    startLabel.textContent = running ? ' Em rota — enviando GPS…' : ' Avisar saída da garagem';
-    resetBtn.disabled = !running;
+  var pauseBtn=$('pauseBtn'), pauseLabel=$('pauseLabel'), endConfirm=$('endConfirm');
+  function hideEndConfirm(){
+    if(endConfirm) endConfirm.style.display='none';
+    resetBtn.classList.remove('armed');
+  }
+  /* Pilha de ações do motorista: os três botões se habilitam pela fase da
+     rota — parado: só "Avisar saída"; enviando ou pausado: "Pausar/Retomar
+     localização" e "Encerrar rota" liberados. */
+  function driverRouteUI(){
+    var active = driver.sending || driver.paused;
+    startBtn.disabled = active;
+    startLabel.textContent = driver.sending ? ' Em rota — enviando GPS…' : (driver.paused ? ' Rota em andamento — localização pausada' : ' Avisar saída da garagem');
+    if(pauseBtn) pauseBtn.disabled = !active;
+    if(pauseLabel) pauseLabel.textContent = driver.paused ? 'Retomar localização' : 'Pausar localização';
+    resetBtn.disabled = !active;
+    if(!active) hideEndConfirm();
   }
   function sendDriverPos(pos){
     driver.lastPos=pos; driver.lastSentAt=Date.now();
@@ -1337,28 +1392,36 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       setGpsBox('Status: aparelho sem geolocalização — nada será enviado.<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
       return;
     }
-    driver.sending=true;
-    driverRouteUI(true);
-    var sb=$('stopGpsBtn'); if(sb) sb.disabled=false;
+    driver.sending=true; driver.paused=false;
+    driverRouteUI();
     setGpsBox('Status: pedindo permissão de localização…<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
     driver.watchId = navigator.geolocation.watchPosition(function(pos){
       if(Date.now()-driver.lastSentAt>=3500 || !driver.lastPos) sendDriverPos(pos);
       else driver.lastPos=pos;
     }, function(err){
-      driver.sending=false;
-      driverRouteUI(false);
-      var sb2=$('stopGpsBtn'); if(sb2) sb2.disabled=true;
+      driver.sending=false; driver.paused=false;
+      driverRouteUI();
       setGpsBox('Status: localização '+(err && err.code===1 ? 'negada' : 'indisponível')+' — nada foi enviado ao Firebase. Os moradores continuam vendo o caminhão na garagem.<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
       gpsToastMsg('GPS não autorizado — nada foi enviado aos moradores.');
     }, { enableHighAccuracy:true, maximumAge:3000, timeout:15000 });
     navigator.geolocation.getCurrentPosition(function(pos){ if(driver.sending) sendDriverPos(pos); }, function(){}, { enableHighAccuracy:true, timeout:15000 });
     if(truckRef) truckRef.update({ status:'em_rota', atualizadoEm: Date.now() }).catch(function(){});
   }
+  /* Pausar localização: para de assistir ao GPS deste celular, mas a rota
+     continua aberta no Firebase como "em_rota" — os moradores veem a
+     última posição e o selo de aguardando GPS, sem o caminhão voltar à
+     garagem. Tocar de novo em "Retomar localização" recomeça o envio. */
+  function pauseDriverGps(){
+    if(driver.watchId!=null && navigator.geolocation) navigator.geolocation.clearWatch(driver.watchId);
+    driver.watchId=null; driver.sending=false; driver.paused=true;
+    driverRouteUI();
+    setGpsBox('Status: localização PAUSADA — nenhum envio novo. A rota continua aberta; os moradores veem a última posição até você retomar.<br>Firebase: '+(fbOk ? 'conectado (projeto nobairru)' : 'indisponível'));
+    gpsToastMsg('Localização pausada. Toque em “Retomar localização” para voltar a enviar o GPS.');
+  }
   function stopDriverGps(writeGarage){
     if(driver.watchId!=null && navigator.geolocation) navigator.geolocation.clearWatch(driver.watchId);
-    driver.watchId=null; driver.sending=false; driver.lastPos=null;
-    driverRouteUI(false);
-    var sb=$('stopGpsBtn'); if(sb) sb.disabled=true;
+    driver.watchId=null; driver.sending=false; driver.paused=false; driver.lastPos=null;
+    driverRouteUI();
     if(writeGarage && truckRef) truckRef.update({ status:'garagem', posicao:null, atualizadoEm: Date.now() }).catch(function(){});
     setGpsBox('Status: envio parado.<br>Firebase: '+(fbOk ? 'conectado (projeto nobairru)' : 'indisponível'));
     mountDriverMap(); /* sem posição, o mapa do motorista volta ao aviso de "você ainda não aparece" */
@@ -1404,7 +1467,27 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
        aqui mesmo, sem trocar de tela. */
     if(driver.sending) gpsToastMsg('Rota iniciada — enviando seu GPS. Você aparece no mapa “Sua posição ao vivo” aqui embaixo, sem sair da área do motorista.');
   });
+  if(pauseBtn) pauseBtn.addEventListener('click',function(){
+    if(driver.paused){
+      startDriverGps(); /* retoma o envio do GPS, sem reabrir a rota */
+      if(driver.sending) gpsToastMsg('Localização retomada — enviando seu GPS de novo.');
+    } else if(driver.sending){
+      pauseDriverGps();
+    }
+  });
+  /* Encerrar rota NÃO encerra no primeiro toque: o primeiro toque só abre
+     a confirmação (proteção contra toque acidental); a rota só termina no
+     "Sim, encerrar". "Cancelar" fecha a confirmação sem mudar nada. */
   resetBtn.addEventListener('click',function(){
+    if(endConfirm){
+      endConfirm.style.display='';
+      resetBtn.classList.add('armed');
+      endConfirm.scrollIntoView({block:'nearest', behavior:'smooth'});
+    }
+  });
+  $('cancelEndBtn').addEventListener('click', hideEndConfirm);
+  $('confirmEndBtn').addEventListener('click',function(){
+    hideEndConfirm();
     stopDriverGps(true); /* para o GPS e marca "garagem" no Firebase */
     live.active=false; live.lat=null; live.lng=null; live.ts=0; live.status='garagem'; routeActive=false;
     state.alerted=false; state.passed=false; state.wasNear=false;
@@ -1884,14 +1967,10 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   window.addEventListener('offline', refreshAppState);
   refreshAppState();
 
-  /* ───────── GPS ao vivo: parar envio + vigia de sinal velho ───────── */
-  var stopBtn=$('stopGpsBtn');
-  if(stopBtn) stopBtn.addEventListener('click',function(){
-    stopDriverGps(true);
-    live.active=false; live.lat=null; live.lng=null; live.ts=0; live.status='garagem'; routeActive=false;
-    setSourceUI(); renderIdle(); refreshMapVisibility();
-    gpsToastMsg('Envio de GPS parado. Os moradores veem o caminhão na garagem.');
-  });
+  /* ───────── GPS ao vivo: vigia de sinal velho ─────────
+     (Pausar e encerrar a rota ficam na pilha de botões da área do
+     motorista: "Pausar localização" e "Encerrar rota", este com
+     confirmação — ver os controles da rota acima.) */
   setInterval(function(){
     if(live.active && !liveFresh()) deactivateLive(true);
     else if(live.active) updateLiveCard();
