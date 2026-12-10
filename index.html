@@ -567,6 +567,98 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .vlt-warn b{display:block;font-size:14px;margin-bottom:3px}
 .vlt-source{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:12px}
 .vlt-source a{color:var(--blue);font-weight:700}
+/* ══════════ Redesign limpo (dashboards + pós-login) ══════════
+   Inspiração: dashboards minimalistas — fundo neutro, UMA cor de acento
+   (o verde do app), poucos cards, número grande + rótulo pequeno em cinza,
+   respiro generoso e cantos bem arredondados. O essencial fica à vista;
+   o resto mora em acordeões recolhidos. Nenhuma função muda. */
+@media (prefers-color-scheme: light){
+  :root{--bg:#F2F4F2;--bg2:#E8ECE9;--surface2:#F5F7F5;--line:#DDE3DD;--shadow:0 10px 28px rgba(10,31,22,.07);--shadow-sm:0 3px 12px rgba(10,31,22,.05)}
+}
+/* ——— Resumo limpo: número grande, rótulo pequeno ——— */
+.clean-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
+.clean-stat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow-sm);min-width:0}
+.clean-stat b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1;font-weight:800}
+.clean-stat span{display:block;margin-top:7px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.35}
+@media(max-width:560px){.clean-summary{grid-template-columns:1fr;gap:10px}.clean-stat{padding:16px;border-radius:18px}.clean-stat b{font-size:30px}.clean-stat span{font-size:12px}}
+/* ——— Pós-login (rota): card de rastreio claro e enxuto ——— */
+.track-card{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow-sm);border-radius:26px;padding:22px}
+.track-card::after{display:none}
+.track-top small{color:var(--muted)}
+.chip{background:var(--surface2);border-color:var(--line);color:var(--text)}
+.chip .dot{background:#B9C4BB}
+.chip.on .dot{background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+.chip.near{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
+@media(prefers-color-scheme:dark){.chip.near{color:var(--primary)}}
+.chip.near .dot{background:var(--primary)}
+.source-pill{background:var(--surface2);border-color:var(--line)}
+.source-pill .source-dot{background:#C3CCC4}
+.source-pill.live .source-dot{background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+.source-txt span{color:var(--muted)}
+.live-line{color:var(--muted)}
+.track-loc span{color:var(--muted)}
+.track-stats{grid-template-columns:1fr 1fr;gap:12px}
+.tstat{background:var(--surface2);border-color:var(--line);border-radius:18px;padding:14px 16px}
+.tstat span{color:var(--muted)}
+.tstat b{color:var(--text);font-size:25px}
+.progress{background:var(--line)}
+.track-progress.is-near .progress-fill{background:linear-gradient(90deg,var(--primary),#2ED39A)}
+.track-steps{color:var(--muted)}
+.track-steps span.active{color:var(--text)}
+.track-steps span.active::before,.track-progress.is-near .track-steps span.active::before{color:var(--primary)}
+#screen-rota .card{box-shadow:var(--shadow-sm)}
+/* Acordeão “Mais opções”: push, funções e atalhos, fora da vista inicial */
+.rota-more{margin-top:14px}
+.rota-more .accordion-body{padding-top:14px}
+.rota-more .push-cta,.rota-more .mode-switch,.rota-more .quick-grid{margin-top:0}
+.rota-more .mode-switch{margin-top:10px}
+.rota-more .quick-grid{margin-top:12px}
+.rota-more .push-cta,.rota-more .mode-switch{box-shadow:none}
+#screen-rota .mode-switch .m-ic{background:var(--primary-soft)!important;color:var(--primary-dark)!important}
+@media(prefers-color-scheme:dark){#screen-rota .mode-switch .m-ic{color:var(--primary)!important}}
+#screen-rota .mode-switch .btn{background:var(--primary)!important;color:#fff!important;box-shadow:none!important}
+.push-cta .p-ic{background:var(--primary-soft);color:var(--primary-dark)}
+@media(prefers-color-scheme:dark){.push-cta .p-ic{color:var(--primary)}}
+.push-cta .btn{background:var(--primary);color:#fff;box-shadow:none}
+.quick .q-ic{background:var(--primary-soft)!important;color:var(--primary-dark)!important}
+@media(prefers-color-scheme:dark){.quick .q-ic{color:var(--primary)!important}}
+.accordion summary .acc-ic{background:var(--primary-soft)}
+.accordion summary .acc-ic svg{color:var(--primary-dark)}
+@media(prefers-color-scheme:dark){.accordion summary .acc-ic svg{color:var(--primary)}}
+/* ——— Dono e Administrador: painéis leves, um acento só ——— */
+#screen-admin .panel,#screen-dono .panel{border-radius:24px;box-shadow:var(--shadow-sm);padding:22px}
+#screen-admin .panel .who,#screen-dono .panel .who{background:transparent!important;color:var(--muted)!important;padding:0;margin-bottom:6px}
+#screen-admin .panel h3,#screen-dono .panel h3{font-size:18px;letter-spacing:-.01em}
+#screen-admin .screen-sub,#screen-dono .screen-sub{max-width:520px}
+.mgmt-grid{gap:16px}
+.mgmt-col{gap:16px}
+.mgmt-col .accordion{margin-top:0}
+.list-acc summary{padding:18px}
+.list-acc .accordion-body{padding-top:4px}
+.list-acc .accordion-body p.desc{margin:8px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.admin-counts{gap:12px;margin-top:14px}
+.admin-count{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:16px 8px}
+.admin-count b{font-size:32px;letter-spacing:-.03em;line-height:1}
+.admin-count span{margin-top:6px;display:block}
+#screen-dono #ownerCreateBtn,#screen-dono #ownerPromoteBtn{background:var(--primary)!important}
+#screen-dono .user-card .btn:not(.btn-revoke){background:var(--primary)!important;color:#fff!important}
+#screen-admin .status-pill.dono,#screen-admin .status-pill.administrador,#screen-dono .status-pill.dono,#screen-dono .status-pill.administrador{background:var(--primary-soft);color:var(--primary-dark);border-color:var(--primary)}
+@media(prefers-color-scheme:dark){#screen-admin .status-pill.dono,#screen-admin .status-pill.administrador,#screen-dono .status-pill.dono,#screen-dono .status-pill.administrador{color:var(--primary)}}
+#screen-admin .status-pill.pendente{background:var(--surface);color:var(--muted);border-color:var(--line)}
+.driver-card,.user-card{background:var(--surface);border-radius:18px;padding:16px}
+.role-chip.owner{background:var(--primary-soft);color:var(--primary-dark)}
+@media(prefers-color-scheme:dark){.role-chip.owner{color:var(--primary)}}
+#donoAvatar{background:linear-gradient(135deg,var(--primary),var(--primary-dark))!important}
+/* ——— PC: topo neutro e grade da rota sem blocos secundários ——— */
+@media(min-width:1024px){
+  body{background:#0F1210;background-image:radial-gradient(900px 480px at 85% -80px, rgba(46,211,154,.10), transparent 60%),linear-gradient(180deg,#131713,#0F1210)}
+  .dash-summary{grid-template-columns:repeat(3,1fr)}
+  .dash-stat b{font-size:26px}
+  #dashDonoCta,#dashAdminCta{background:var(--primary)!important;color:#fff!important}
+  #screen-rota.active{grid-template-areas:"track map" "more map" "how map"}
+  #screen-rota .rota-more{grid-area:more;margin-top:0;align-self:start}
+  #screen-rota .accordion#howItWorks{grid-area:how}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -717,6 +809,13 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       </div>
     </section>
 
+    <details class="card accordion rota-more" id="moreOptions">
+      <summary>
+        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg></span>
+        <span><b>Mais opções</b><small>Push, suas funções e atalhos do app</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="accordion-body">
     <section class="card push-cta" aria-label="Notificações push">
       <span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
       <div style="flex:1;min-width:0"><b>Aviso mesmo com o app fechado</b><p data-push-mini>Ative as notificações push para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.</p></div>
@@ -738,6 +837,18 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       <div style="flex:1;min-width:0"><b>Você é o dono do sistema</b><p>Só a sua conta vê isto: na aba Dono você cria contas e dá ou tira o acesso de administrador — além de ver tudo o que o administrador e o motorista veem.</p></div>
       <button class="btn" data-goto="dono" style="width:auto;background:#7E22CE;color:#fff">Aba do dono</button>
     </section>
+
+    <div class="quick-grid" aria-label="Acesso rápido">
+      <button class="quick" data-goto="vlt"><span class="q-ic" style="background:#F3E8FF;color:#7E22CE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>VLT Natal</button>
+      <button class="quick" data-goto="casa"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>Minha Casa</button>
+      <button class="quick" data-goto="motorista"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M3.5 16.5l2.8-1M20.5 16.5l-2.8-1"/></svg></span>Motorista</button>
+      <button class="quick" data-goto="admin" style="display:none"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>Motoristas</button>
+      <button class="quick" data-goto="dono" style="display:none"><span class="q-ic" style="background:#F3E8FF;color:#7E22CE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>Dono</button>
+      <button class="quick" data-goto="alertas"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>Alertas</button>
+      <button class="quick" data-goto="app"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>Instalar App</button>
+    </div>
+      </div>
+    </details>
 
     <section class="card map-card" id="mapCard" aria-label="Mapa">
       <div class="map-body">
@@ -786,15 +897,6 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       </div>
     </details>
 
-    <div class="quick-grid" aria-label="Acesso rápido">
-      <button class="quick" data-goto="vlt"><span class="q-ic" style="background:#F3E8FF;color:#7E22CE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>VLT Natal</button>
-      <button class="quick" data-goto="casa"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>Minha Casa</button>
-      <button class="quick" data-goto="motorista"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M3.5 16.5l2.8-1M20.5 16.5l-2.8-1"/></svg></span>Motorista</button>
-      <button class="quick" data-goto="admin" style="display:none"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>Motoristas</button>
-      <button class="quick" data-goto="dono" style="display:none"><span class="q-ic" style="background:#F3E8FF;color:#7E22CE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>Dono</button>
-      <button class="quick" data-goto="alertas"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>Alertas</button>
-      <button class="quick" data-goto="app"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>Instalar App</button>
-    </div>
   </main>
 
   <!-- ══════════ TELA: MOTORISTA ══════════ -->
@@ -870,7 +972,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   <!-- ══════════ TELA: GERENCIAR MOTORISTAS (RESPONSÁVEL) ══════════ -->
   <main class="screen" id="screen-admin">
     <h2 class="screen-title">Gerenciar motoristas</h2>
-    <p class="screen-sub">Área de quem tem papel de <b>administrador</b> (ou de dono) na conta. Você entrou com e-mail e senha — é o papel da sua conta que libera esta tela. Para autorizar um motorista, use o <b>código noBairru</b> que aparece na conta dele — sem código, não há liberação.</p>
+    <p class="screen-sub">Autorize ou revogue motoristas pelo <b>código noBairru</b> da conta deles e veja quem já está liberado.</p>
     <div class="session-line" id="adminSessionLine" style="display:none">
       <span class="s-av" id="adminAvatar">?</span>
       <div><b id="adminNameLine">Administrador</b><span>Administrador • gerenciamento de motoristas</span></div>
@@ -890,7 +992,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     <section class="card panel">
       <span class="who" style="background:var(--blue-soft);color:var(--blue)">Administrador</span>
       <h3>Liberar motorista pelo código</h3>
-      <p class="desc">Peça o código noBairru da pessoa (ele fica em <b>Minha Casa → Minha conta</b> no app dela), digite aqui e autorize. A liberação vale na hora: na próxima vez que ela entrar — ou na hora, se estiver com o app aberto — a função de motorista aparece para ela, junto da função de morador.</p>
+      <p class="desc">Peça o código noBairru da pessoa (em <b>Minha Casa → Minha conta</b> no app dela), digite aqui e autorize — a função de motorista aparece para ela na hora.</p>
       <label for="adminCodeInput">Código noBairru do motorista</label>
       <input type="text" id="adminCodeInput" autocomplete="off" placeholder="Ex.: NB-XXX-XXX" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:.05em">
       <label for="adminTruckInput">Caminhão dele</label>
@@ -904,21 +1006,27 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     </section>
     </div>
     <div class="mgmt-col">
-    <section class="card panel">
-      <h3>Pedidos pendentes</h3>
-      <p class="desc">Pedidos da versão anterior do login que ainda estão esperando. Novos motoristas não nascem mais aqui: eles são liberados pelo código, no painel acima.</p>
+    <details class="card accordion list-acc">
+      <summary><span><b>Pedidos pendentes</b><small>Toque para abrir a lista</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="accordion-body">
+      <p class="desc">Pedidos da versão anterior do login que ainda estão esperando. Novos motoristas são liberados pelo código, no painel ao lado.</p>
       <div id="listPendentes"><p class="empty">Nenhum pedido pendente.</p></div>
-    </section>
-    <section class="card panel">
-      <h3>Motoristas autorizados</h3>
-      <p class="desc">Quem já pode entrar no modo motorista e enviar a localização. “Revogar” tira a autorização na hora — se ele estiver em rota, o próximo envio deve ser bloqueado pelas regras do banco.</p>
+      </div>
+    </details>
+    <details class="card accordion list-acc">
+      <summary><span><b>Motoristas autorizados</b><small>Toque para abrir a lista</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="accordion-body">
+      <p class="desc">Quem já pode entrar no modo motorista e enviar a localização. “Revogar” tira a autorização na hora.</p>
       <div id="listAutorizados"><p class="empty">Nenhum motorista autorizado ainda.</p></div>
-    </section>
-    <section class="card panel">
-      <h3>Recusados</h3>
+      </div>
+    </details>
+    <details class="card accordion list-acc">
+      <summary><span><b>Recusados</b><small>Toque para abrir a lista</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="accordion-body">
       <p class="desc">Pedidos recusados. Você pode aprovar depois, se foi engano.</p>
       <div id="listRecusados"><p class="empty">Nenhum motorista recusado.</p></div>
-    </section>
+      </div>
+    </details>
     </div>
     </div>
     <details class="card accordion mgmt-how">
@@ -936,17 +1044,22 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   <!-- ══════════ TELA: DONO DO SISTEMA ══════════ -->
   <main class="screen" id="screen-dono">
     <h2 class="screen-title">Dono do sistema</h2>
-    <p class="screen-sub">Esta aba só aparece para a sua conta — você entrou com e-mail e senha, como morador. É o papel <b>dono</b> na sua conta que libera esta tela. Aqui você cria contas e dá ou tira o acesso de administrador; o administrador, por sua vez, libera os motoristas.</p>
+    <p class="screen-sub">Crie contas e dê ou tire o acesso de administrador pelo código. O administrador, por sua vez, libera os motoristas.</p>
     <div class="session-line" id="donoSessionLine" style="display:none">
       <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#9333EA,#7E22CE)">?</span>
       <div><b id="donoNameLine">Dono</b><span>Dono • vê tudo: morador, motorista, administrador e esta aba</span></div>
     </div>
+    <section class="clean-summary" aria-label="Resumo das contas">
+      <div class="clean-stat"><b id="ownerCountTotal">—</b><span>Contas no total</span></div>
+      <div class="clean-stat"><b id="ownerCountAdmins">—</b><span>Adm e dono</span></div>
+      <div class="clean-stat"><b id="ownerCountMoradores">—</b><span>Moradores</span></div>
+    </section>
     <div class="mgmt-grid">
     <div class="mgmt-col">
     <section class="card panel">
       <span class="who owner">Dono</span>
       <h3>Criar uma conta</h3>
-      <p class="desc">Crie a conta de uma pessoa direto daqui: nome, e-mail, uma <b>senha inicial</b> (que você passa para ela) e o papel. A conta é criada de verdade no Firebase Authentication, já com código noBairru próprio e o papel gravado — e você continua logado na sua conta de dono. A pessoa entra depois com esse e-mail e essa senha, sem precisar abrir a caixa de e-mail. Criar como <b>administrador</b> já libera a área de motoristas para ela; criar como <b>morador</b> é a conta comum.</p>
+      <p class="desc">Nome, e-mail, uma <b>senha inicial</b> (que você passa para a pessoa) e o papel. A conta nasce pronta no Firebase, com código próprio — e você continua logado na sua conta.</p>
       <label for="ownerNewName">Nome da pessoa</label>
       <input type="text" id="ownerNewName" autocomplete="off" placeholder="Ex.: Carlos — administrador do bairro">
       <label for="ownerNewEmail">E-mail da pessoa</label>
@@ -964,7 +1077,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     <section class="card panel">
       <span class="who owner">Dono</span>
       <h3>Dar acesso de administrador pelo código</h3>
-      <p class="desc">A pessoa cria a conta normal (ou você cria acima), pega o código dela em <b>Minha Casa → Minha conta</b> e te passa. Digite o código aqui, confira o nome e promova. Para tirar o acesso, use “Voltar para morador” — a conta e a casa dela continuam intactas, ela só perde a área de motoristas.</p>
+      <p class="desc">Digite o código da pessoa (em <b>Minha Casa → Minha conta</b> no app dela), confira o nome e promova. “Voltar para morador” tira só o acesso de administrador — a conta continua intacta.</p>
       <label for="ownerAdminCodeInput">Código noBairru da pessoa</label>
       <input type="text" id="ownerAdminCodeInput" autocomplete="off" placeholder="Ex.: NB-XXX-XXX" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:.05em">
       <div class="auth-status" id="ownerAdminStatus" role="status">Digite o código e toque em “Verificar código” para conferir de quem é antes de promover.</div>
@@ -983,11 +1096,13 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
       <div class="auth-status" id="ownerUsersStatus" role="status">Carregando contas do Firebase…</div>
       <div id="listAdmins"><p class="empty">Nenhum administrador ainda.</p></div>
     </section>
-    <section class="card panel">
-      <h3>Todas as contas</h3>
-      <p class="desc">Todo mundo que tem conta no noBairru, com o papel de cada um. É o papel — definido aqui e guardado em <code>usuarios/{uid}.papel</code> — que separa o que cada pessoa vê ao entrar com e-mail e senha.</p>
+    <details class="card accordion list-acc">
+      <summary><span><b>Todas as contas</b><small>Toque para abrir a lista completa</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="accordion-body">
+      <p class="desc">Todo mundo que tem conta no noBairru, com o papel de cada um — é o papel que separa o que cada pessoa vê ao entrar.</p>
       <div id="listUsers"><p class="empty">Nenhuma conta carregada ainda.</p></div>
-    </section>
+      </div>
+    </details>
     </div>
     </div>
     <details class="card accordion mgmt-how">
@@ -1633,6 +1748,9 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
     });
     var la=$('listAdmins'); if(la){ la.innerHTML=''; if(!admins.length) la.innerHTML='<p class="empty">Nenhum administrador ainda.</p>'; else admins.forEach(function(pair){ la.appendChild(userCard(pair[0], pair[1], true)); }); }
     var lu=$('listUsers'); if(lu){ lu.innerHTML=''; var allList=admins.concat(others); if(!allList.length) lu.innerHTML='<p class="empty">Nenhuma conta carregada ainda.</p>'; else allList.forEach(function(pair){ lu.appendChild(userCard(pair[0], pair[1], false)); }); }
+    var oct=$('ownerCountTotal'); if(oct) oct.textContent=String(admins.length+others.length);
+    var oca=$('ownerCountAdmins'); if(oca) oca.textContent=String(admins.length);
+    var ocm=$('ownerCountMoradores'); if(ocm) ocm.textContent=String(others.length);
     var ou=$('ownerUsersStatus'); if(ou){ ou.textContent='Contas atualizadas do Firebase (usuarios/): '+admins.length+' com acesso de administrador/dono, '+others.length+' moradores.'; ou.classList.remove('is-ok'); }
   }
   function listenOwnerUsers(){
