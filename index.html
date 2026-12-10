@@ -289,10 +289,9 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   #dashProgressFill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),#2ED39A);border-radius:999px;transition:width .45s ease}
   .alert-banner{margin-bottom:16px}
   .screen.active{background:#F7F9F7;border-radius:30px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-  #screen-rota.active{display:grid;grid-template-columns:minmax(360px,430px) 1fr;grid-template-areas:"track map" "push map" "test map" "how map" "quick map";gap:16px;align-items:start}
+  #screen-rota.active{display:grid;grid-template-columns:minmax(360px,430px) 1fr;grid-template-areas:"track map" "push map" "how map" "quick map";gap:16px;align-items:start}
   #screen-rota .track-card{grid-area:track;position:static;width:auto;max-width:none}
   #screen-rota .push-cta{grid-area:push;margin-top:0}
-  #screen-rota .test-panel{grid-area:test;margin-top:0}
   #screen-rota .map-card{grid-area:map;margin-top:0;position:relative}
   #screen-rota .accordion{grid-area:how;margin-top:0;align-self:start}
   #screen-rota .how-steps{grid-template-columns:1fr}
@@ -313,25 +312,6 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .source-txt b{font-size:12px;letter-spacing:.07em;display:block}
 .source-txt span{font-size:12.5px;color:var(--ink-muted);line-height:1.45;display:block;margin-top:1px}
 .live-line{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-muted);margin-top:9px;position:relative;z-index:1;word-break:break-all;line-height:1.5}
-/* ——— Modo de teste online ——— */
-.test-panel{margin-top:14px;padding:18px;border:1.5px dashed #7C3AED;background:linear-gradient(180deg,#F5F0FF,var(--surface))}
-@media(prefers-color-scheme:dark){.test-panel{background:linear-gradient(180deg,#241640,var(--surface))}}
-.test-panel-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
-.test-badge{display:inline-flex;align-items:center;gap:6px;background:#7C3AED;color:#fff;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
-.test-live-dot{width:10px;height:10px;border-radius:50%;background:#7C3AED;box-shadow:0 0 0 4px rgba(124,58,237,.22);animation:pulse 1.2s infinite}
-.test-panel h3{margin:0 0 5px;font-size:16.5px}
-.test-panel p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
-.test-panel p strong{color:var(--text)}
-.test-status{margin-top:12px;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.5}
-.test-status.is-running{border-color:#7C3AED;background:#EDE9FE;color:#3B1470}
-@media(prefers-color-scheme:dark){.test-status.is-running{background:#2E1A52;color:#E9E2FF}}
-.btn-test{background:#7C3AED;color:#fff;width:100%;margin-top:12px;min-height:52px;font-size:15px;box-shadow:0 10px 22px rgba(124,58,237,.32)}
-.btn-test:hover{background:#6D28D9}
-.btn-test:disabled{opacity:.55;cursor:default}
-.test-note{margin-top:10px!important;font-size:12.5px!important}
-.test-mode-banner{display:none;margin-top:12px;padding:11px 13px;border-radius:13px;background:#7C3AED;color:#fff;font-weight:800;font-size:13px;line-height:1.45;position:relative;z-index:1;align-items:flex-start;gap:9px}
-.test-mode-banner.show{display:flex}
-.test-mode-banner span{font-weight:600;opacity:.94}
 /* ——— Pinos do mapa real: casa e desenho do caminhão ——— */
 .nb-map-pin{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 .nb-map-pin-label{font-size:11px;font-weight:800;line-height:1.2;background:#fff;color:#0A1F16;padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(10,31,22,.22);white-space:nowrap}
@@ -340,9 +320,6 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .nb-map-pin--truck .nb-map-pin-badge{width:52px;height:52px;background:#FF8A00;animation:truckPinPulse 1.8s ease-in-out infinite}
 .nb-map-pin--truck .nb-map-pin-badge svg{width:28px;height:28px}
 .nb-map-pin--truck .nb-map-pin-label{background:#FF8A00;color:#1A1200}
-.nb-map-pin--test .nb-map-pin-badge{width:52px;height:52px;background:#7C3AED;animation:truckPinPulse 1.8s ease-in-out infinite}
-.nb-map-pin--test .nb-map-pin-badge svg{width:28px;height:28px}
-.nb-map-pin--test .nb-map-pin-label{background:#7C3AED;color:#fff}
 @keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 0 rgba(255,138,0,.45)}50%{box-shadow:0 8px 18px rgba(10,31,22,.30),0 0 0 9px rgba(255,138,0,0)}}
 /* ——— Tela de acesso (login por perfil) ——— */
 body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .alert-banner{display:none!important}
@@ -492,10 +469,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
         <span class="source-dot" aria-hidden="true"></span>
         <div class="source-txt"><b id="sourceTitle">AGUARDANDO O MOTORISTA</b><span id="sourceDesc">O caminhão aparece aqui quando o motorista avisar a saída e enviar o GPS.</span></div>
       </div>
-      <div class="test-mode-banner" id="testModeBanner" role="status">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
-        <div>CAMINHÃO DE TESTE em andamento <span>— não é o caminhão real. É só uma simulação para testar o alerta.</span></div>
-      </div>
       <div class="live-line" id="liveLine" style="display:none"></div>
       <div class="track-loc">
         <span>Local atual do caminhão</span>
@@ -523,23 +496,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       <button class="btn btn-amber" data-goto="alertas" style="width:auto">Ativar push</button>
     </section>
 
-    <section class="card test-panel" id="testPanel" aria-label="Modo de teste online">
-      <div class="test-panel-head">
-        <span class="test-badge">Modo de teste • Online</span>
-        <span class="test-live-dot" id="testLiveDot" style="display:none" aria-hidden="true"></span>
-        <span id="testPhaseLabel" style="font-size:12.5px;font-weight:800;color:#7C3AED"></span>
-      </div>
-      <h3>Testar o alerta sem esperar o caminhão real</h3>
-      <p>Um <strong>caminhão de teste</strong> — identificado como <strong>TESTE</strong> no mapa e no card acima, e que <strong>não é o caminhão real</strong> — vai circular automaticamente pelas ruas perto da sua casa por alguns segundos e depois se aproximar até entrar no seu raio, para você ver o alerta de proximidade funcionando.</p>
-      <div class="test-status" id="testStatus" role="status">Nenhum teste em andamento. O GPS real do motorista (via Firebase) continua funcionando normalmente, separado deste teste.</div>
-      <button class="btn btn-test" id="startTestBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
-        Testar com caminhão de teste
-      </button>
-      <button class="btn btn-ghost" id="stopTestBtn" style="display:none;width:100%;margin-top:10px">Parar o teste</button>
-      <p class="test-note">Durante o teste, o card de rastreio e o mapa mostram só o caminhão de teste. Você pode parar a qualquer momento — ao parar, a tela volta a mostrar o caminhão real (garagem ou GPS ao vivo, como estiver).</p>
-    </section>
-
     <section class="card map-card" id="mapCard" aria-label="Mapa">
       <div class="map-body">
         <div class="real-wrap" id="realWrap">
@@ -565,7 +521,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       </div>
       <div class="map-legend">
         <span><i class="legend-dot" style="background:#FF9F1C"></i>Caminhão</span>
-        <span id="testLegend" style="display:none"><i class="legend-dot" style="background:#7C3AED"></i>Caminhão de TESTE</span>
         <span><i class="legend-dot" style="background:#2563EB"></i>Sua casa + raio</span>
       </div>
     </section>
@@ -991,7 +946,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   });
   $('loginName').addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); $('loginBtn').click(); } });
   $('logoutBtn').addEventListener('click', function(){
-    if(test.active) stopTest();
     if(driver.sending) stopDriverGps(true);
     session.role=null; session.name='';
     document.body.classList.add('locked');
@@ -1000,10 +954,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 
   /* ───────── Estado do rastreio (só GPS real — sem simulação) ───────── */
   var state = { radius:400, alerted:false, passed:false, wasNear:false, routeSeen:false, geo:null, homeFromGps:false };
-  /* ───────── Caminhão de TESTE (modo de teste online, só neste aparelho) ─────────
-     Não usa o Firebase e não interfere no GPS real do motorista. Circula ao
-     redor da casa do morador e depois se aproxima até entrar no raio. */
-  var test = { active:false, timer:null, lat:null, lng:null, phase:'idle', angle:0, orbitM:700, tick:0, circulateTicks:20, alerted:false, doneTicks:0 };
 
   var startBtn=$('startBtn'), resetBtn=$('resetBtn');
   var startLabel = startBtn.childNodes[startBtn.childNodes.length-1];
@@ -1061,13 +1011,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   }
   function setSourceUI(){
     var pill=$('sourcePill'); if(!pill) return;
-    if(test.active){
-      pill.classList.remove('live');
-      pill.querySelector('.source-dot').style.background='#7C3AED';
-      $('sourceTitle').textContent='MODO DE TESTE — CAMINHÃO DE TESTE';
-      $('sourceDesc').textContent='Isto é um teste online: não é o caminhão real e não vem do GPS do motorista. Ao parar o teste, a tela volta ao caminhão real.';
-      return;
-    }
     var sd=pill.querySelector('.source-dot'); if(sd) sd.style.background='';
     var isLive = live.active && liveFresh();
     pill.classList.toggle('live', isLive);
@@ -1096,7 +1039,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     if(dFill) dFill.style.width=progressFill.style.width;
   }
   function renderIdle(){
-    if(test.active) return;
     /* Sem posição ao vivo: nada anda no mapa — o card mostra a garagem ou a espera pelo sinal. */
     mapCard.classList.remove('is-near');
     trackProgress.classList.toggle('is-near', false);
@@ -1120,7 +1062,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     syncDash();
   }
   function updateLiveCard(){
-    if(test.active) return;
     if(live.lat==null || live.lng==null) return;
     var ago = live.ts ? Math.max(0, Math.round((Date.now()-live.ts)/1000)) : 0;
     var ll=$('liveLine'); ll.style.display='';
@@ -1413,146 +1354,10 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     mountDriverMap(); /* sem posição, o mapa do motorista volta ao aviso de "você ainda não aparece" */
   }
 
-  /* ───────── Modo de teste online: circulação + aproximação ───────── */
-  function offsetFromHome(northM, eastM){
-    var lat = state.geo.lat + northM/111320;
-    var lng = state.geo.lng + eastM/(111320*Math.cos(state.geo.lat*Math.PI/180));
-    return { lat:lat, lng:lng };
-  }
-  function setTestStatus(text, running){
-    var el=$('testStatus'); if(!el) return;
-    el.textContent=text;
-    el.classList.toggle('is-running', !!running);
-  }
   function restoreRealBanner(){
     var t=$('alertBannerTitle'), p=$('alertBannerText');
     if(t) t.textContent='O caminhão está perto da sua casa!';
     if(p) p.textContent='Coloque o lixo para fora agora — ele deve passar nos próximos minutos.';
-  }
-  function renderTestCard(){
-    if(!test.active || test.lat==null || !state.geo) return;
-    var distM=haversineM(state.geo.lat, state.geo.lng, test.lat, test.lng);
-    var near = distM <= state.radius;
-    var ll=$('liveLine'); if(ll){ ll.style.display=''; ll.textContent='TESTE • posição simulada do caminhão de teste: '+test.lat.toFixed(5)+', '+test.lng.toFixed(5)+' • não é GPS real'; }
-    locText.textContent = test.phase==='circulating' ? 'Caminhão de TESTE circulando pelo bairro' : (near ? 'Caminhão de TESTE perto da sua casa' : 'Caminhão de TESTE se aproximando da sua casa');
-    mapCard.classList.toggle('is-near', near);
-    trackProgress.classList.toggle('is-near', near);
-    stepGarage.classList.toggle('active', true);
-    stepRoute.classList.toggle('active', true);
-    stepNear.classList.toggle('active', near || test.alerted);
-    stepDone.classList.toggle('active', false);
-    var prog;
-    if(test.phase==='circulating') prog = 18 + Math.round((test.tick/Math.max(1,test.circulateTicks))*22);
-    else prog = Math.max(42, Math.min(96, Math.round((1-Math.min(distM,test.orbitM)/test.orbitM)*100)));
-    progressFill.style.width = prog+'%';
-    distVal.textContent=fmt(distM);
-    etaVal.textContent = test.phase==='circulating' ? 'Circulando' : (distM<60 ? 'Agora (teste)' : '± '+Math.max(1, Math.round(distM/180))+' min');
-    var d=new Date();
-    updatedVal.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
-    setStatus(near ? 'near' : 'on', near ? 'TESTE • Perto de você' : 'TESTE • Em circulação');
-    var phaseEl=$('testPhaseLabel');
-    if(phaseEl) phaseEl.textContent = test.phase==='circulating' ? 'Circulando pelo bairro…' : 'Aproximando da sua casa…';
-    setTestStatus(test.phase==='circulating'
-      ? 'TESTE em andamento: o caminhão de teste está circulando pelas ruas perto da sua casa ('+fmt(distM)+' de distância). Em instantes ele começa a se aproximar.'
-      : 'TESTE em andamento: o caminhão de teste está se aproximando — '+fmt(distM)+' da sua casa, raio de alerta de '+state.radius+' m.'+(near ? ' Ele já entrou no seu raio!' : ''), true);
-    syncDash();
-  }
-  function triggerTestAlert(distM){
-    test.alerted=true;
-    var t=$('alertBannerTitle'), p=$('alertBannerText');
-    if(t) t.textContent='TESTE: o caminhão de teste está perto da sua casa!';
-    if(p) p.textContent='É só um teste — não é o caminhão real. Num dia de coleta de verdade, este é o aviso para colocar o lixo para fora.';
-    banner.classList.add('show');
-    addNotif('bell','TESTE: caminhão de teste perto de você','O caminhão de teste entrou no raio de '+state.radius+' m do seu endereço. O alerta de proximidade funcionou — isto não é o caminhão real.');
-    notifyEvent('teste','TESTE: caminhão de teste perto da sua casa','É só um teste — não é o caminhão real. O alerta de proximidade funcionou.');
-    if(navigator.vibrate) navigator.vibrate(180);
-  }
-  function tickTest(){
-    if(!test.active || !state.geo) return;
-    test.tick++;
-    if(test.phase==='circulating'){
-      test.angle += 0.42;
-      var pos=offsetFromHome(Math.sin(test.angle)*test.orbitM, Math.cos(test.angle)*test.orbitM);
-      test.lat=pos.lat; test.lng=pos.lng;
-      if(test.tick>=test.circulateTicks){ test.phase='approaching'; addNotif('truck','TESTE: caminhão de teste a caminho','Depois de circular pelo bairro, o caminhão de teste começou a se aproximar da sua casa.'); }
-    } else if(test.phase==='approaching'){
-      var dNow=haversineM(state.geo.lat, state.geo.lng, test.lat, test.lng);
-      var step=Math.max(55, dNow*0.24);
-      var frac = dNow>0 ? Math.min(1, step/dNow) : 1;
-      test.lat = test.lat + (state.geo.lat-test.lat)*frac;
-      test.lng = test.lng + (state.geo.lng-test.lng)*frac;
-      var dAfter=haversineM(state.geo.lat, state.geo.lng, test.lat, test.lng);
-      if(dAfter<=state.radius && !test.alerted) triggerTestAlert(dAfter);
-      if(dAfter<55){
-        if(!test.alerted) triggerTestAlert(dAfter);
-        finishTest(true);
-        return;
-      }
-    }
-    renderTestCard();
-    mountRealMap();
-  }
-  function finishTest(completed){
-    if(test.timer) clearInterval(test.timer);
-    test.timer=null; test.active=false; test.phase='idle';
-    var startB=$('startTestBtn'), stopB=$('stopTestBtn');
-    if(startB){ startB.disabled=false; startB.style.display=''; }
-    if(stopB) stopB.style.display='none';
-    var dot=$('testLiveDot'); if(dot) dot.style.display='none';
-    var phaseEl=$('testPhaseLabel'); if(phaseEl) phaseEl.textContent='';
-    var mb=$('testModeBanner'); if(mb) mb.classList.remove('show');
-    var lg=$('testLegend'); if(lg) lg.style.display='none';
-    stepDone.classList.toggle('active', !!completed);
-    if(completed){
-      setTestStatus('Teste concluído: o caminhão de teste chegou perto da sua casa e o alerta disparou. Isto foi só um teste — o caminhão real não passou. Toque em “Testar com caminhão de teste” para testar de novo.', false);
-      addNotif('check','TESTE concluído','O caminhão de teste completou a aproximação e o alerta funcionou. Nenhuma coleta real aconteceu.');
-      /* Mantém o banner de teste visível para a pessoa ler; ela fecha em “Entendi”. */
-      setTimeout(function(){ if(!test.active){ setSourceUI(); if(live.active && liveFresh()) updateLiveCard(); else renderIdle(); mountRealMap(); } }, 6000);
-    } else {
-      banner.classList.remove('show'); restoreRealBanner();
-      setTestStatus('Teste parado por você. Nenhum teste em andamento — o GPS real do motorista continua como estava.', false);
-      setSourceUI();
-      if(live.active && liveFresh()) updateLiveCard(); else renderIdle();
-      mountRealMap();
-    }
-    syncDash();
-  }
-  function stopTest(){
-    if(!test.active) return;
-    addNotif('flag','TESTE parado','Você parou o caminhão de teste. A tela voltou a mostrar o caminhão real.');
-    finishTest(false);
-  }
-  function startTest(){
-    if(test.active) return;
-    if(!state.geo){
-      setTestStatus('Para testar, primeiro defina onde você mora: toque em “Usar minha localização” no mapa acima ou informe seu endereço em Minha Casa. Sem a sua localização, o caminhão de teste não sabe de onde se aproximar.', false);
-      addNotif('pin','TESTE precisa da sua localização','Ative a localização ou informe seu endereço para o caminhão de teste poder circular perto da sua casa e se aproximar.');
-      var mc=$('mapCard'); if(mc && mc.scrollIntoView) mc.scrollIntoView({behavior:'smooth', block:'center'});
-      return;
-    }
-    /* Se um alerta real estava na tela, ele volta depois do teste */
-    banner.classList.remove('show'); restoreRealBanner();
-    test.active=true; test.alerted=false; test.tick=0; test.doneTicks=0;
-    test.orbitM=Math.max(state.radius+280, 620);
-    if(test.orbitM>950) test.orbitM=950;
-    test.circulateTicks=20;
-    test.angle=-0.9;
-    test.phase='circulating';
-    var startPos=offsetFromHome(Math.sin(test.angle)*test.orbitM, Math.cos(test.angle)*test.orbitM);
-    test.lat=startPos.lat; test.lng=startPos.lng;
-    var startB=$('startTestBtn'), stopB=$('stopTestBtn');
-    if(startB){ startB.disabled=true; startB.style.display='none'; }
-    if(stopB) stopB.style.display='';
-    var dot=$('testLiveDot'); if(dot) dot.style.display='';
-    var mb=$('testModeBanner'); if(mb) mb.classList.add('show');
-    var lg=$('testLegend'); if(lg) lg.style.display='';
-    setSourceUI();
-    addNotif('truck','TESTE iniciado: caminhão de teste circulando','Um caminhão de teste (não é o real) está circulando perto da sua casa e depois vai se aproximar para testar o alerta.');
-    renderTestCard();
-    mountRealMap();
-    if(test.timer) clearInterval(test.timer);
-    test.timer=setInterval(tickTest, 900);
-    var tp=$('testPanel'); if(tp && tp.scrollIntoView) tp.scrollIntoView({behavior:'smooth', block:'nearest'});
   }
 
   function pad(n){ return String(n).padStart(2,'0'); }
@@ -1597,9 +1402,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     setSourceUI(); renderIdle(); refreshMapVisibility();
     gpsToastMsg('Rota encerrada. Os moradores veem o caminhão na garagem.');
   });
-  $('dismissAlert').addEventListener('click',function(){ banner.classList.remove('show'); if(!test.active) restoreRealBanner(); else if(test.alerted) restoreRealBanner(); });
-  var startTestBtnEl=$('startTestBtn'); if(startTestBtnEl) startTestBtnEl.addEventListener('click', startTest);
-  var stopTestBtnEl=$('stopTestBtn'); if(stopTestBtnEl) stopTestBtnEl.addEventListener('click', stopTest);
+  $('dismissAlert').addEventListener('click',function(){ banner.classList.remove('show'); restoreRealBanner(); });
 
   /* ───────── Minha casa: endereço + raio ───────── */
   var radiusRange=$('radiusRange'), radiusVal=$('radiusVal');
@@ -1608,7 +1411,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     radiusVal.textContent=state.radius+' m da sua casa';
     var dr=$('dashRadius'); if(dr) dr.textContent=state.radius+' m';
     if(state.geo) mountRealMap();
-    if(test.active){ renderTestCard(); return; }
     if(live.active && liveFresh()) updateLiveCard(); else renderIdle();
   }
   radiusRange.addEventListener('input',applyRadius);
@@ -1792,7 +1594,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
   var liveMapTimer=null;
   var LIVE_MAP_REMOUNT_MS=10000;
   function refreshLiveMaps(){
-    if(test.active) return; /* durante o teste, o tick do teste cuida do mapa */
     var now=Date.now();
     var elapsed=now-lastLiveMapMount;
     if(elapsed>=LIVE_MAP_REMOUNT_MS){
@@ -1803,7 +1604,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     if(!liveMapTimer){
       liveMapTimer=setTimeout(function(){
         liveMapTimer=null; lastLiveMapMount=Date.now();
-        if(!test.active){ mountRealMap(); mountDriverMap(); }
+        mountRealMap(); mountDriverMap();
       }, LIVE_MAP_REMOUNT_MS-elapsed);
     }
   }
@@ -1841,9 +1642,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     return pts;
   }
   function realMapMarker(place){
-    if(place && place.kind==='testTruck'){
-      return '<div class="nb-map-pin nb-map-pin--test"><span class="nb-map-pin-label">Caminhão de TESTE</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div>';
-    }
     if(place && place.kind==='truck'){
       return '<div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div>';
     }
@@ -1859,7 +1657,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       var lk=$('mapLock'); if(lk) lk.classList.add('show');
       showGeoMsg('O mapa real não carregou neste navegador. Tente recarregar a página.', true);
     }
-    if(!state.geo && !(live.active && liveFresh()) && !test.active){
+    if(!state.geo && !(live.active && liveFresh())){
       /* Prévia travada: sem localização e sem GPS ao vivo, o mapa real fica visível
          numa vista ampla do Brasil, sem pinos — a camada de aviso por cima bloqueia
          mover, tocar e dar zoom até a pessoa definir onde mora. */
@@ -1882,10 +1680,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
       ]}
     ];
     var places=[home];
-    if(test.active && test.lat!=null){
-      /* No teste, só o caminhão de TESTE aparece — o caminhão real fica fora do mapa para não confundir. */
-      places.push({label:'Caminhão de TESTE', kind:'testTruck', lat:test.lat, lng:test.lng});
-    } else if(live.active && liveFresh()) places.push({label:'Caminhão', kind:'truck', lat:live.lat, lng:live.lng});
+    if(live.active && liveFresh()) places.push({label:'Caminhão', kind:'truck', lat:live.lat, lng:live.lng});
     realHandle = MapHelpers.mountMap(el, { places:places, marker:realMapMarker, overlays:overlays, center:{lat:home.lat,lng:home.lng}, zoom:14, baseStyle:'light' }, onFail);
   }
   function showGeoMsg(text, isError){
@@ -1974,7 +1769,6 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
     gpsToastMsg('Envio de GPS parado. Os moradores veem o caminhão na garagem.');
   });
   setInterval(function(){
-    if(test.active) return; /* durante o teste, o card e o mapa são do caminhão de teste */
     if(live.active && !liveFresh()) deactivateLive(true);
     else if(live.active) updateLiveCard();
   }, 5000);
