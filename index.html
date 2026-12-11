@@ -4,8 +4,8 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0E6B74"/>
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08141A"/>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#03211B"/>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#030506"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -20,32 +20,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Obsidian & Deep Teal (Pinterest): #08141A preto obsidiana de fundo,
-     #092830 azul petróleo profundo nos cartões e no VLT Natal,
-     #0E6B74 verde-água profundo nos botões e destaques da Rota do Lixo,
-     #1B3D4F azul escuro nas superfícies secundárias e #68A2BD só como
-     acento claro (texto de destaque, ícones e seleções). Paleta escura
-     nos dois modos do sistema, com texto branco sobre os fundos escuros
-     e nenhum tom claro ou apagado como fundo. Os poucos tons derivados
-     (#24506A bordas, #9FBECF texto secundário, #0B3640 fundo suave da
-     rota, #5FB8BE texto de destaque da rota, #12808A hover) são variações dessas cinco cores, só para
-     manter contraste e leitura. Âmbar e vermelho ficam apenas nas ações
-     funcionais de pausar/encerrar e nos avisos. */
-  --obsidian:#08141A; --petrol:#092830; --deep-teal:#0E6B74; --deep-blue:#1B3D4F; --accent-light:#68A2BD;
-  --bg:#08141A; --bg2:#092830; --surface:#092830; --surface2:#1B3D4F; --line:#24506A;
-  --text:#FFFFFF; --muted:#9FBECF;
-  --primary:#0E6B74; --primary-hover:#12808A; --primary-dark:#5FB8BE; --primary-soft:#0B3640; --on-primary:#FFFFFF;
-  --accent:#5FB8BE; --accent-soft:#0B3640; --on-accent:#08141A;
+  /* Verde-floresta do pin (Pinterest 1114992820278786797), SÓ na Rota
+     do Lixo e na moldura fora do VLT: #030506 preto quase absoluto de
+     fundo/base, #03211B verde-floresta quase preto nos cartões e no
+     cabeçalho de rastreio, #22453F nas superfícies secundárias,
+     #26544B verde-azulado médio-escuro nos botões e destaques da rota,
+     #91D0BD verde-menta como acento vivo (texto de destaque, ícones,
+     seleções) e #9AB6A7 / #C0D9CB só em detalhes claros (texto
+     secundário). Texto principal branco sobre os fundos escuros.
+     Derivados mínimos: #173A33 fundo suave da rota e #2E665B hover.
+     O VLT Natal NÃO usa estas variáveis: body.on-vlt (mais abaixo)
+     sobrescreve todas elas com o azul atual do trem, sem alteração.
+     Âmbar e vermelho ficam apenas nas ações funcionais. */
+  --forest-black:#030506; --forest:#03211B; --forest-mid:#22453F; --route-green:#26544B; --mint:#91D0BD;
+  --bg:#030506; --bg2:#03211B; --surface:#03211B; --surface2:#22453F; --line:#26544B;
+  --text:#FFFFFF; --muted:#9AB6A7;
+  --primary:#26544B; --primary-hover:#2E665B; --primary-dark:#91D0BD; --primary-soft:#173A33; --on-primary:#FFFFFF;
+  --accent:#91D0BD; --accent-soft:#173A33; --on-accent:#030506;
   --pink-soft:#33270E; --pink-text:#F2D492;
-  --brand-gradient:linear-gradient(135deg,#0E6B74,#092830);
+  --brand-gradient:linear-gradient(135deg,#26544B,#03211B);
   --amber:#D9930D; --amber-dark:#B97A08; --amber-soft:#33270E;
-  --blue:#68A2BD; --blue-soft:#1B3D4F;
-  --ink:#08141A; --ink2:#092830; --ink-text:#FFFFFF; --ink-muted:#9FBECF;
+  --blue:#91D0BD; --blue-soft:#22453F;
+  --ink:#030506; --ink2:#03211B; --ink-text:#FFFFFF; --ink-muted:#C0D9CB;
   --radius:22px; --shadow:0 12px 32px rgba(0,0,0,.45); --shadow-sm:0 4px 14px rgba(0,0,0,.35);
   --nav-h:76px;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#08141A; --bg2:#092830; --surface:#092830; --surface2:#1B3D4F; --line:#24506A; --text:#FFFFFF; --muted:#9FBECF; --primary:#0E6B74; --primary-hover:#12808A; --primary-dark:#5FB8BE; --primary-soft:#0B3640; --on-primary:#FFFFFF; --accent:#5FB8BE; --accent-soft:#0B3640; --on-accent:#08141A; --pink-soft:#33270E; --pink-text:#F2D492; --amber-soft:#33270E; --blue:#68A2BD; --blue-soft:#1B3D4F; --ink:#08141A; --ink2:#092830; --shadow:0 12px 32px rgba(0,0,0,.45); --shadow-sm:0 4px 14px rgba(0,0,0,.35);}
+  :root{ --bg:#030506; --bg2:#03211B; --surface:#03211B; --surface2:#22453F; --line:#26544B; --text:#FFFFFF; --muted:#9AB6A7; --primary:#26544B; --primary-hover:#2E665B; --primary-dark:#91D0BD; --primary-soft:#173A33; --on-primary:#FFFFFF; --accent:#91D0BD; --accent-soft:#173A33; --on-accent:#030506; --pink-soft:#33270E; --pink-text:#F2D492; --amber-soft:#33270E; --blue:#91D0BD; --blue-soft:#22453F; --ink:#030506; --ink2:#03211B; --shadow:0 12px 32px rgba(0,0,0,.45); --shadow-sm:0 4px 14px rgba(0,0,0,.35);}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -604,7 +605,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
    respiro generoso e cantos bem arredondados. O essencial fica à vista;
    o resto mora em acordeões recolhidos. Nenhuma função muda. */
 @media (prefers-color-scheme: light){
-  :root{--bg:#08141A;--bg2:#092830;--surface2:#1B3D4F;--line:#24506A;--shadow:0 12px 32px rgba(0,0,0,.45);--shadow-sm:0 4px 14px rgba(0,0,0,.35)}
+  :root{--bg:#030506;--bg2:#03211B;--surface2:#22453F;--line:#26544B;--shadow:0 12px 32px rgba(0,0,0,.45);--shadow-sm:0 4px 14px rgba(0,0,0,.35)}
 }
 /* ——— Resumo limpo: número grande, rótulo pequeno ——— */
 .clean-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
@@ -1159,6 +1160,58 @@ input::placeholder{color:#8FB0C2}
   .dash-cta:hover{background:#12808A;color:#FFFFFF}
   body.on-vlt .dash-pill.is-active{background:#68A2BD;color:#08141A}
 }
+/* ══════════ Verde-floresta do pin — só Rota do Lixo (fora do VLT) ══════════
+   As variáveis da rota já estão no :root; este bloco troca apenas as
+   cores fixas antigas (sombras, PC, pinos do caminhão, selos) e é
+   escopado em body:not(.on-vlt): com o VLT aberto, NENHUMA regra daqui
+   se aplica e o trem fica exatamente como estava, no azul atual. */
+body:not(.on-vlt) .avatar{box-shadow:0 6px 16px rgba(38,84,75,.40)}
+body:not(.on-vlt) .alert-banner{box-shadow:0 14px 30px rgba(38,84,75,.40)}
+body:not(.on-vlt) .btn-start{box-shadow:0 12px 26px rgba(38,84,75,.42),inset 0 1px 0 rgba(255,255,255,.25)}
+body:not(.on-vlt) .btn-pause,body:not(.on-vlt) .btn-amber{color:#030506;box-shadow:0 8px 20px rgba(38,84,75,.35)}
+body:not(.on-vlt) .session-line.driver .s-av{color:#030506}
+body:not(.on-vlt) .login-hero .login-mark{box-shadow:0 12px 26px rgba(38,84,75,.40)}
+body:not(.on-vlt) .welcome-mark{box-shadow:0 16px 32px rgba(38,84,75,.42)}
+body:not(.on-vlt) .welcome-login-btn{box-shadow:0 12px 26px rgba(38,84,75,.38)}
+body:not(.on-vlt) .tabbar-inner{box-shadow:0 18px 40px rgba(3,5,6,.50)}
+body:not(.on-vlt) .tab-btn{color:#9AB6A7}
+body:not(.on-vlt) .tab-btn.active{box-shadow:0 6px 16px rgba(38,84,75,.50)}
+body:not(.on-vlt) .map-lock{background:linear-gradient(180deg,rgba(3,5,6,.05) 42%,rgba(3,5,6,.40))}
+body:not(.on-vlt) .map-card.is-near{animation:radiusPulseMint 1.1s ease-in-out infinite}
+@keyframes radiusPulseMint{0%,100%{box-shadow:0 0 0 0 rgba(145,208,189,0)}50%{box-shadow:0 0 0 5px rgba(145,208,189,.30)}}
+body:not(.on-vlt) .nb-map-pin-label{background:#030506;color:#FFFFFF}
+body:not(.on-vlt) .nb-map-pin-badge{background:#26544B;box-shadow:0 8px 18px rgba(3,5,6,.35)}
+body:not(.on-vlt) .nb-map-pin--truck .nb-map-pin-badge{background:#26544B;color:#FFFFFF;animation:truckPinPulseMint 1.8s ease-in-out infinite}
+body:not(.on-vlt) .nb-map-pin--truck .nb-map-pin-label{background:#26544B;color:#FFFFFF}
+@keyframes truckPinPulseMint{0%,100%{box-shadow:0 8px 18px rgba(3,5,6,.35),0 0 0 0 rgba(145,208,189,.45)}50%{box-shadow:0 8px 18px rgba(3,5,6,.35),0 0 0 9px rgba(145,208,189,0)}}
+body:not(.on-vlt) .svc-choice .svc-meta .dot{background:#9AB6A7}
+body:not(.on-vlt) .svc-choice .svc-meta.live .dot{background:#91D0BD;box-shadow:0 0 0 4px #173A33}
+body:not(.on-vlt) .svc-choice .svc-meta .dot.train-dot{background:#68A2BD}
+body:not(.on-vlt) .co-row.sel{border-color:#26544B;background:#173A33;box-shadow:0 0 0 1px #26544B}
+body:not(.on-vlt) .d-av.owner{background:#173A33;color:#91D0BD}
+body:not(.on-vlt) .hub-btn .hub-ic.purple{background:#173A33;color:#91D0BD}
+body:not(.on-vlt) .status-pill.empresa{background:#173A33;color:#91D0BD;border-color:#26544B}
+body:not(.on-vlt) .status-pill.dono{background:#173A33;color:#91D0BD;border-color:#26544B}
+body:not(.on-vlt) .role-chip.empresa{background:#173A33;color:#91D0BD}
+body:not(.on-vlt) .panel .who.empresa{background:#173A33;color:#91D0BD}
+body:not(.on-vlt) .route-line .rl-dot{box-shadow:0 0 0 4px rgba(145,208,189,.28)}
+body:not(.on-vlt) input::placeholder{color:#9AB6A7}
+body:not(.on-vlt) .toast{background:#22453F;color:#FFFFFF;border:1px solid #26544B}
+body:not(.on-vlt) .btn-dark{background:#22453F;color:#FFFFFF;border:1px solid #26544B}
+body:not(.on-vlt) .status-pill.administrador{color:#C0D9CB}
+@media(min-width:1024px){
+  body:not(.on-vlt){background:#030506;background-image:radial-gradient(900px 480px at 85% -80px, rgba(38,84,75,.28), transparent 60%),linear-gradient(180deg,#030506,#030506)}
+  body:not(.on-vlt) .app-head .who span{color:#9AB6A7}
+  body:not(.on-vlt) .badge{border-color:#030506}
+  body:not(.on-vlt) .dash-pill{color:#9AB6A7}
+  body:not(.on-vlt) .dash-pill.is-active{background:#26544B;color:#FFFFFF;box-shadow:0 6px 16px rgba(38,84,75,.45)}
+  body:not(.on-vlt) .dash-sub{color:#9AB6A7}
+  body:not(.on-vlt) .dash-cta{background:#26544B;color:#FFFFFF}
+  body:not(.on-vlt) .dash-cta:hover{background:#2E665B;color:#FFFFFF}
+  body:not(.on-vlt) .dash-stat>span{color:#91D0BD}
+  body:not(.on-vlt) .screen.active{background:#030506;border:1px solid #22453F}
+  body:not(.on-vlt) .map-legend{background:rgba(3,33,27,.94)}
+}
 </style>
 </head>
 <!-- Login ATIVO: o app abre na tela de carregamento neutro (classe
@@ -1201,7 +1254,7 @@ input::placeholder{color:#8FB0C2}
         <h1 class="dash-title">Coleta de lixo</h1>
         <p class="dash-sub"><b id="dashAddr">Rua das Flores, 248 • Centro</b> — o caminhão, a distância e o alerta de proximidade em um painel só.</p>
       </div>
-      <button class="dash-cta" data-goto="dono" id="dashDonoCta" style="display:none;background:#0E6B74;color:#fff">Área do dono</button>
+      <button class="dash-cta" data-goto="dono" id="dashDonoCta" style="display:none;background:#26544B;color:#fff">Área do dono</button>
     </div>
     <div class="dash-summary" aria-label="Resumo da coleta de hoje">
       <div class="dash-stat"><span>Status da coleta</span><b id="dashStatus">Na garagem</b></div>
@@ -1213,7 +1266,7 @@ input::placeholder{color:#8FB0C2}
   <div class="alert-banner" id="alertBanner" role="status">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
     <div><b id="alertBannerTitle">O caminhão está perto da sua casa!</b><p id="alertBannerText">Coloque o lixo para fora agora — ele deve passar nos próximos minutos.</p></div>
-    <button class="btn btn-ghost" id="dismissAlert" style="background:#08141A;color:#FFFFFF;border:0;min-height:44px">Entendi</button>
+    <button class="btn btn-ghost" id="dismissAlert" style="background:#030506;color:#FFFFFF;border:0;min-height:44px">Entendi</button>
   </div>
 
   <!-- ══════════ TELA: ABERTURA (carregamento neutro) ══════════ -->
@@ -1374,15 +1427,15 @@ input::placeholder{color:#8FB0C2}
       <button class="btn btn-amber" data-goto="motorista" style="width:auto">Função motorista</button>
     </section>
     <section class="card mode-switch" id="donoModeCard" style="display:none" aria-label="Ir para a área do dono">
-      <span class="m-ic" style="background:#0B3640;color:#5FB8BE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
+      <span class="m-ic" style="background:#173A33;color:#91D0BD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
       <div style="flex:1;min-width:0"><b>Área do dono</b><p>Só a sua conta vê isto: aqui você cria contas, gerencia administradores e empresas e acompanha os motoristas.</p></div>
-      <button class="btn" data-goto="dono" style="width:auto;background:#0E6B74;color:#fff">Aba do dono</button>
+      <button class="btn" data-goto="dono" style="width:auto;background:#26544B;color:#fff">Aba do dono</button>
     </section>
 
     <div class="quick-grid" aria-label="Acesso rápido">
       <button class="quick" data-goto="vlt"><span class="q-ic" style="background:#1B3D4F;color:#68A2BD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>VLT Natal</button>
       <button class="quick" data-goto="casa"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>Minha Casa</button>
-      <button class="quick" data-goto="dono" style="display:none"><span class="q-ic" style="background:#0B3640;color:#5FB8BE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>Dono</button>
+      <button class="quick" data-goto="dono" style="display:none"><span class="q-ic" style="background:#173A33;color:#91D0BD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>Dono</button>
       <button class="quick" data-goto="alertas"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>Alertas</button>
       <button class="quick" data-goto="app"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>Instalar App</button>
     </div>
@@ -1415,8 +1468,8 @@ input::placeholder{color:#8FB0C2}
         </div>
       </div>
       <div class="map-legend">
-        <span><i class="legend-dot" style="background:#0E6B74"></i>Caminhão</span>
-        <span><i class="legend-dot" style="background:#0E6B74"></i>Sua casa + raio</span>
+        <span><i class="legend-dot" style="background:#26544B"></i>Caminhão</span>
+        <span><i class="legend-dot" style="background:#91D0BD"></i>Sua casa + raio</span>
       </div>
     </section>
 
@@ -1621,7 +1674,7 @@ input::placeholder{color:#8FB0C2}
     <h2 class="screen-title">Painel do dono</h2>
     <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cadastrar ou pesquisar — é na Pesquisa, com filtros, que você lista e gerencia moradores, empresas, administradores, motoristas e unidades.</p>
     <div class="session-line" id="donoSessionLine" style="display:none">
-      <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#0E6B74,#092830)">?</span>
+      <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#26544B,#03211B)">?</span>
       <div><b id="donoNameLine">Dono</b><span>Dono • este painel é a sua tela ao entrar — a área do morador não aparece para você</span></div>
     </div>
     <section class="owner-summary" aria-label="Resumo geral">
@@ -1678,7 +1731,7 @@ input::placeholder{color:#8FB0C2}
         <option value="administrador">Administrador — cai direto no gerenciamento dele</option>
       </select>
       <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome, e-mail e a senha inicial, escolha o papel e toque em “Criar conta”. Depois é só passar o e-mail e a senha inicial para a pessoa entrar.</div>
-      <button class="btn btn-primary" id="ownerCreateBtn" style="margin-top:12px;background:#0E6B74">Criar conta</button>
+      <button class="btn btn-primary" id="ownerCreateBtn" style="margin-top:12px;background:#26544B">Criar conta</button>
     </section>
   </main>
 
@@ -1747,7 +1800,7 @@ input::placeholder{color:#8FB0C2}
     <h2 class="screen-title">Painel da empresa</h2>
     <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cadastrar ou pesquisar — é na Pesquisa, com filtros, que você lista e gerencia administradores, motoristas e unidades da empresa.</p>
     <div class="session-line" id="empresaSessionLine" style="display:none">
-      <span class="s-av" id="empresaAvatar" style="background:linear-gradient(135deg,#0E6B74,#092830)">?</span>
+      <span class="s-av" id="empresaAvatar" style="background:linear-gradient(135deg,#26544B,#03211B)">?</span>
       <div><b id="empresaNameLine">Empresa</b><span>Empresa • este painel é a sua tela ao entrar — a área do morador não aparece para você</span></div>
     </div>
     <section class="owner-summary" aria-label="Resumo da empresa">
@@ -2190,8 +2243,8 @@ input::placeholder{color:#8FB0C2}
        continuaria verde-água dentro do VLT. */
     var tcLight=document.querySelector('meta[name="theme-color"][media*="light"]');
     var tcDark=document.querySelector('meta[name="theme-color"][media*="dark"]');
-    if(tcLight) tcLight.setAttribute('content', name==='vlt' ? '#092830' : '#0E6B74');
-    if(tcDark) tcDark.setAttribute('content', name==='vlt' ? '#092830' : '#08141A');
+    if(tcLight) tcLight.setAttribute('content', name==='vlt' ? '#092830' : '#03211B');
+    if(tcDark) tcDark.setAttribute('content', name==='vlt' ? '#092830' : '#030506');
     tabBtns.forEach(function(b){
       var on = b.getAttribute('data-screen')===name;
       b.classList.toggle('active', on);
@@ -2856,7 +2909,7 @@ input::placeholder{color:#8FB0C2}
             });
           };
         } else {
-          btn.className='btn'; btn.style.cssText='display:block;width:100%;margin-top:12px;background:#0E6B74;color:#fff'; btn.textContent='Dar acesso de administrador';
+          btn.className='btn'; btn.style.cssText='display:block;width:100%;margin-top:12px;background:#26544B;color:#fff'; btn.textContent='Dar acesso de administrador';
           btn.onclick=function(){
             setUserPapel(uid,'administrador').then(function(ok){
               var s2=$('ownerDetailStatus'); if(s2){ s2.style.display=''; s2.textContent = ok ? 'Pronto: a conta agora é administrador e, ao entrar, cai direto no painel de gerenciamento dela.' : 'Não foi possível concluir agora. Confira sua conexão e tente novamente.'; s2.classList.toggle('is-ok', ok); s2.classList.toggle('is-err', !ok); }
@@ -4859,8 +4912,8 @@ input::placeholder{color:#8FB0C2}
       var circ={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circleCoords(center.lat,center.lng,state.radius)]}}]};
       overlays=[
         {id:'nx-radius', data:circ, layers:[
-          {id:'nx-radius-fill', type:'fill', source:'nx-radius', paint:{'fill-color':'#0E6B74','fill-opacity':0.16}},
-          {id:'nx-radius-line', type:'line', source:'nx-radius', paint:{'line-color':'#0E6B74','line-width':2}}
+          {id:'nx-radius-fill', type:'fill', source:'nx-radius', paint:{'fill-color':'#91D0BD','fill-opacity':0.16}},
+          {id:'nx-radius-line', type:'line', source:'nx-radius', paint:{'line-color':'#91D0BD','line-width':2}}
         ]}
       ];
       sceneKey='home:'+center.lat.toFixed(5)+','+center.lng.toFixed(5)+':'+state.radius;

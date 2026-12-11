@@ -10,7 +10,7 @@
    Também recebe as notificações PUSH (Firebase Cloud Messaging): o evento
    "push" abaixo é o que mostra o aviso na barra de notificações e na tela
    de bloqueio MESMO COM O APP FECHADO. Tocar na notificação abre o app. */
-var CACHE = 'nobairru-assets-v6';
+var CACHE = 'nobairru-assets-v7';
 var FILES = [
   'manifest.webmanifest',
   'icon-192.png',

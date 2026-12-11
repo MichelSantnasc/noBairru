@@ -37,6 +37,6 @@ O PWA precisa de HTTPS para instalar de verdade. A forma mais simples é publica
 ## Arquivos
 
 - `index.html` — o app inteiro (HTML + CSS + JS num só arquivo; mapa e ícones embutidos, só a fonte vem da internet).
-- `manifest.webmanifest` — nome, cor Obsidian & Deep Teal (#092830) e tela cheia (`standalone`) do PWA.
+- `manifest.webmanifest` — nome, cor verde-escuro da rota (#03211B) e tela cheia (`standalone`) do PWA.
 - `sw.js` — service worker: guarda em cache os arquivos do próprio app.
 - `icon.svg`, `icon-192.png`, `icon-512.png` — ícone do noBairru (pin com trem e caminhão).
