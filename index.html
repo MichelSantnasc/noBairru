@@ -2960,6 +2960,11 @@ body.owner-mode .wrap{padding-bottom:34px}
     listenAdminDrivers();
     listenOwnerUsers();
     if(firstTime){
+      /* Nova sessão, lista nova: apaga qualquer aviso deixado pela
+         conta anterior neste aparelho (ex.: o aviso de login do dono)
+         ANTES de adicionar as boas-vindas desta conta. Avisos de
+         login/administração nunca vazam para outra conta. */
+      clearNotifs();
       var hello='Olá, ' + (session.name||'').split(' ')[0] + '!';
       if(session.isOwner) addNotif('check', hello, 'Este é o seu painel: os números e os motoristas, mais as empresas e administradores cadastrados, tudo num lugar só.');
       else if(session.isAdmin) addNotif('check', hello, 'Você é administrador: o painel de gerenciamento é a sua tela — cadastre e exclua motoristas pelo código noBairru de cada um e acompanhe quem está em rota.');
@@ -3184,6 +3189,10 @@ body.owner-mode .wrap{padding-bottom:34px}
     var auth=ensureAuth(); if(auth) auth.signOut().catch(function(){});
     if(ownerUsersRef){ try{ ownerUsersRef.off(); }catch(e){} ownerUsersRef=null; }
     session.role=null; session.papel='morador'; session.name=''; session.uid=null; session.email=''; session.driverStatus=null; session.codigo=''; session.isAdmin=false; session.isOwner=false;
+    /* Ao sair, os avisos desta sessão somem junto: nada do que foi
+       gerado para esta conta (login, administração, rota) pode
+       aparecer para quem entrar depois neste aparelho. */
+    clearNotifs();
     document.body.classList.remove('admin-mode');
     document.body.classList.remove('owner-mode');
     document.body.classList.add('locked');
@@ -3698,6 +3707,18 @@ body.owner-mode .wrap{padding-bottom:34px}
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>',
     flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>'
   };
+  /* Limpa TODOS os avisos da lista e zera o contador. A lista é do
+     aparelho/sessão, não da conta: sem esta limpeza, avisos gerados
+     numa sessão (boas-vindas do dono/adm, liberações, avisos da rota)
+     continuavam visíveis para a PRÓXIMA conta que entrasse no mesmo
+     aparelho — vazamento entre contas. Chamada ao sair (logout) e ao
+     iniciar cada sessão (enterApp), antes do aviso de boas-vindas da
+     conta que está entrando. */
+  function clearNotifs(){
+    var ul=$('notifList'); if(ul) ul.innerHTML='';
+    var empty=$('notifEmpty'); if(empty) empty.style.display='';
+    unread = 0; renderBadges();
+  }
   function addNotif(icon,title,desc){
     var empty=$('notifEmpty'); if(empty) empty.style.display='none';
     var ul=$('notifList');
