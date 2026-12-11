@@ -1,8 +1,8 @@
 // noBairru — service worker (PWA).
-// v3: rede primeiro para páginas (index.html), para a versão nova sempre chegar.
+// v4: inclui os ícones PNG no cache; rede primeiro para páginas (index.html), para a versão nova sempre chegar.
 // Arquivos estáticos do próprio app podem ir para o cache; cross-origin fica fora.
-const CACHE = 'nobairru-assets-v3';
-const CORE = ['./index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'nobairru-assets-v4';
+const CORE = ['./index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -56,7 +56,7 @@ self.addEventListener('push', (event) => {
   const title = (data.notification && data.notification.title) || data.title || 'noBairru';
   const body = (data.notification && data.notification.body) || data.body || 'O caminhão de lixo está a caminho.';
   event.waitUntil(
-    self.registration.showNotification(title, { body, icon: './icon.svg', tag: 'nobairru' })
+    self.registration.showNotification(title, { body, icon: './icon-192.png', tag: 'nobairru' })
   );
 });
 
