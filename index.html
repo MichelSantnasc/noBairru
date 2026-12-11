@@ -640,7 +640,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .admin-count{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:16px 8px}
 .admin-count b{font-size:32px;letter-spacing:-.03em;line-height:1}
 .admin-count span{margin-top:6px;display:block}
-#screen-dono #ownerCreateBtn,#screen-dono #ownerPromoteBtn{background:var(--primary)!important}
+#screen-dono #ownerCreateBtn{background:var(--primary)!important}
 #screen-dono .user-card .btn:not(.btn-revoke){background:var(--primary)!important;color:#fff!important}
 #screen-admin .status-pill.dono,#screen-admin .status-pill.administrador,#screen-dono .status-pill.dono,#screen-dono .status-pill.administrador{background:var(--primary-soft);color:var(--primary-dark);border-color:var(--primary)}
 @media(prefers-color-scheme:dark){#screen-admin .status-pill.dono,#screen-admin .status-pill.administrador,#screen-dono .status-pill.dono,#screen-dono .status-pill.administrador{color:var(--primary)}}
@@ -972,6 +972,44 @@ body.admin-mode .wrap{padding-bottom:34px}
 /* ——— Mapa do administrador: mapa grande + folha de dados embaixo ——— */
 #adminMap{height:min(52vh,470px);border-radius:16px;overflow:hidden;background:var(--surface2)}
 .adm-back{margin-bottom:12px}
+/* ══════════ PARTE 2 — Painel do dono (dashboard geral) ══════════
+   Mesmo padrão moderno do painel do administrador: números no topo,
+   listas em cartões-linha, cada ação num lugar só — nada duplicado.
+   Quem entra como dono (papel "dono") cai DIRETO neste painel e não
+   vê nada da área do morador: a classe "owner-mode" no <body> esconde
+   o carrossel inferior, o topo de dashboard do PC, o sino de alertas
+   da coleta e o endereço de morador do cabeçalho — igual ao adm.
+   O acento do dono é o roxo que ele já usa no app. */
+body.owner-mode .tabbar{display:none}
+body.owner-mode .dash-top{display:none}
+body.owner-mode #bellBtn{display:none}
+body.owner-mode .app-head .who>span{display:none}
+body.owner-mode .wrap{padding-bottom:34px}
+@media(min-width:1024px){
+  body.owner-mode .wrap{padding-bottom:46px}
+  #screen-dono .screen-title{font-size:30px}
+}
+/* Faixa de números do dono: os mesmos 3 do administrador + empresas/adm */
+.owner-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 16px}
+@media(min-width:1024px){.owner-summary{grid-template-columns:repeat(4,1fr)}}
+/* Colunas do painel do dono (dentro da .adm-grid compartilhada) */
+.own-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.own-col .panel{margin-top:0}
+.own-col .accordion{margin-top:0}
+/* Linha selecionável de empresa/adm/conta: avatar, nome, código, papel.
+   Um toque seleciona e os detalhes abrem no painel "Selecionado" —
+   a linha em si não tem botão nenhum (nada duplicado). */
+.co-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;cursor:pointer;font:inherit;color:inherit}
+.co-row:hover{border-color:var(--muted)}
+.co-row.sel{border-color:#7E22CE;background:#FAF5FF;box-shadow:0 0 0 1px #7E22CE}
+@media(prefers-color-scheme:dark){.co-row.sel{background:#221133}}
+.co-row .co-main{flex:1;min-width:0}
+.co-row .co-main b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.co-row .co-main span{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;font-weight:600}
+.d-av.plain{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.d-av.owner{background:#F3E8FF;color:#7E22CE}
+@media(prefers-color-scheme:dark){.d-av.owner{background:#2E1065;color:#C084FC}}
+#ownerDetailBody .kv:last-of-type{border-bottom:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1084,10 +1122,10 @@ body.admin-mode .wrap{padding-bottom:34px}
         <input type="text" id="profileName" autocomplete="name" placeholder="Ex.: Michel">
         <button class="btn btn-primary" id="completeProfileBtn" style="margin-top:14px">Salvar meu nome e entrar</button>
       </div>
-      <p class="login-note">Todo mundo entra pelo <b>mesmo login</b>: e-mail e senha, sem escolher papel e sem senha mestre. É a sua conta que define o que aparece para você: <b>morador</b> vê só a área de morador; <b>motorista autorizado</b> vê morador e motorista; <b>administrador</b> vê também a área de motoristas; e o <b>dono</b> vê tudo, incluindo a aba só dele. Ao criar a conta, você recebe um <b>código só seu</b> (ex.: NB-XXX-XXX) — é com ele que o administrador libera a função de motorista.</p>
+      <p class="login-note">Todo mundo entra pelo <b>mesmo login</b>: e-mail e senha, sem escolher papel e sem senha mestre. É a sua conta que define o que aparece para você: <b>morador</b> vê só a área de morador; <b>motorista autorizado</b> vê morador e motorista; <b>administrador</b> cai direto no painel de gerenciamento dele; e o <b>dono</b> cai direto no painel dele, com motoristas, empresas e administradores. Ao criar a conta, você recebe um <b>código só seu</b> (ex.: NB-XXX-XXX) — é com ele que o administrador libera a função de motorista.</p>
       <details class="login-details">
         <summary>Primeira configuração do Firebase (dono do sistema)</summary>
-        <p>Para o login por <b>e-mail e senha</b> funcionar, no console do projeto <b>nobairru</b>: <b>1)</b> abra <b>Authentication → Sign-in method (Método de login)</b>; <b>2)</b> clique em <b>E-mail/senha</b>, ative a opção <b>Ativar</b> e toque em <b>Salvar</b> — é só isso. Não precisa ativar o “Link de e-mail (login sem senha)” nem mexer em domínios autorizados para entrar com senha. Se o provedor E-mail/senha estiver desligado, o app mostra o erro <code>auth/operation-not-allowed</code> e ninguém consegue entrar nem criar conta. As contas ficam em <code>usuarios/{uid}</code> (nome, e-mail, código e <code>papel</code>: <code>morador</code>, <code>administrador</code> ou <code>dono</code>) e as liberações de motorista em <code>motoristas/{uid}</code>. <b>Para marcar a sua conta como dono:</b> crie sua conta normalmente nesta tela (ou entre com ela), depois no Realtime Database abra <code>usuarios</code> → sua conta e troque <code>papel</code> para <code>dono</code> (ou salve seu e-mail em <code>config/donoEmail</code>). Na próxima entrada, a aba <b>Dono</b> aparece só para você — e é por ela que você cria contas com papel e dá acesso de administrador, sem precisar voltar ao Firebase. <b>Conta da época do link de e-mail?</b> Ela ainda não tem senha: defina uma, uma única vez, em <b>Authentication → Usuários → menu da conta → Redefinir senha</b> (dessa vez a pessoa recebe o e-mail de definição); depois ela entra normal, com e-mail e senha, sem link nenhum.</p>
+        <p>Para o login por <b>e-mail e senha</b> funcionar, no console do projeto <b>nobairru</b>: <b>1)</b> abra <b>Authentication → Sign-in method (Método de login)</b>; <b>2)</b> clique em <b>E-mail/senha</b>, ative a opção <b>Ativar</b> e toque em <b>Salvar</b> — é só isso. Não precisa ativar o “Link de e-mail (login sem senha)” nem mexer em domínios autorizados para entrar com senha. Se o provedor E-mail/senha estiver desligado, o app mostra o erro <code>auth/operation-not-allowed</code> e ninguém consegue entrar nem criar conta. As contas ficam em <code>usuarios/{uid}</code> (nome, e-mail, código e <code>papel</code>: <code>morador</code>, <code>administrador</code> ou <code>dono</code>) e as liberações de motorista em <code>motoristas/{uid}</code>. <b>Para marcar a sua conta como dono:</b> crie sua conta normalmente nesta tela (ou entre com ela), depois no Realtime Database abra <code>usuarios</code> → sua conta e troque <code>papel</code> para <code>dono</code> (ou salve seu e-mail em <code>config/donoEmail</code>). Na próxima entrada, você cai direto no <b>Painel do dono</b> — é por ele que você cria contas com papel e dá acesso de administrador, sem precisar voltar ao Firebase. <b>Conta da época do link de e-mail?</b> Ela ainda não tem senha: defina uma, uma única vez, em <b>Authentication → Usuários → menu da conta → Redefinir senha</b> (dessa vez a pessoa recebe o e-mail de definição); depois ela entra normal, com e-mail e senha, sem link nenhum.</p>
       </details>
     </section>
     <div class="welcome-back"><button type="button" id="loginBackBtn">← Voltar para a tela inicial</button></div>
@@ -1413,25 +1451,92 @@ body.admin-mode .wrap{padding-bottom:34px}
     </section>
   </main>
 
-  <!-- ══════════ TELA: DONO DO SISTEMA ══════════ -->
+  <!-- ══════════ TELA: PAINEL DO DONO (PARTE 2) ══════════
+       Painel único do dono, no mesmo padrão moderno do painel do
+       administrador: os MESMOS números e o MESMO gerenciamento de
+       motoristas do adm (cadastrar, excluir, localização no mapa e
+       início da rota de cada um), MAIS a lista de empresas e
+       administradores cadastrados — um toque seleciona e as
+       informações daquela empresa/adm (conta, motoristas e rota)
+       abrem no painel "Selecionado". Cada ação aparece UMA vez só:
+       dar/tirar administrador só acontece dentro do "Selecionado".
+       Quem entra como dono cai direto aqui e não vê a área do
+       morador (classe "owner-mode" no <body> + trava em switchScreen).
+       Privacidade: o painel mostra só o necessário para gerenciar —
+       nome, código e papel. Nada de e-mail, endereço ou telefone de
+       moradores e motoristas. -->
   <main class="screen" id="screen-dono">
-    <h2 class="screen-title">Dono do sistema</h2>
-    <p class="screen-sub">Crie contas e dê ou tire o acesso de administrador pelo código. O administrador, por sua vez, libera os motoristas.</p>
+    <h2 class="screen-title">Painel do dono</h2>
+    <p class="screen-sub">Gerenciamento geral do noBairru: motoristas, empresas e administradores — tudo num lugar só, sem botão repetido.</p>
     <div class="session-line" id="donoSessionLine" style="display:none">
       <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#9333EA,#7E22CE)">?</span>
-      <div><b id="donoNameLine">Dono</b><span>Dono • vê tudo: morador, motorista, administrador e esta aba</span></div>
+      <div><b id="donoNameLine">Dono</b><span>Dono • este painel é a sua tela ao entrar — a área do morador não aparece para você</span></div>
     </div>
-    <button class="btn btn-ghost" data-goto="admin" style="width:100%;margin-bottom:14px">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-      Gerenciar motoristas
-    </button>
-    <section class="clean-summary" aria-label="Resumo das contas">
-      <div class="clean-stat"><b id="ownerCountTotal">—</b><span>Contas no total</span></div>
-      <div class="clean-stat"><b id="ownerCountAdmins">—</b><span>Adm e dono</span></div>
-      <div class="clean-stat"><b id="ownerCountMoradores">—</b><span>Moradores</span></div>
+    <section class="owner-summary" aria-label="Resumo geral">
+      <div class="clean-stat"><b id="ownerCountAutorizado">0</b><span>Motoristas autorizados</span></div>
+      <div class="clean-stat"><b id="ownerCountEmRota">0</b><span>Em rota agora</span></div>
+      <div class="clean-stat"><b id="ownerCountPendente">0</b><span>Pedidos pendentes</span></div>
+      <div class="clean-stat"><b id="ownerCountAdmins">—</b><span>Empresas e adm</span></div>
     </section>
-    <div class="mgmt-grid">
-    <div class="mgmt-col">
+    <div class="auth-status" id="ownerDriversStatus" role="status" style="margin-top:0">Carregando motoristas do Firebase…</div>
+    <div class="adm-grid">
+    <div class="own-col">
+    <section class="card panel">
+      <span class="who owner">Dono</span>
+      <h3>Motoristas</h3>
+      <p class="desc">O mesmo gerenciamento do administrador: quem está liberado para dirigir o caminhão. Quem está em rota mostra o horário em que a rota começou e o botão para ver a localização no mapa — a localização só aparece durante a rota, enquanto o motorista está em serviço.</p>
+      <div id="ownerListAutorizados"><p class="empty">Nenhum motorista autorizado ainda.</p></div>
+    </section>
+    <section class="card panel">
+      <span class="who owner">Dono</span>
+      <h3>Empresas e administradores</h3>
+      <p class="desc">Quem está cadastrado para gerenciar os motoristas. Toque numa empresa ou num administrador para ver as informações dele no painel “Selecionado”, ao lado — é lá que você dá ou tira o acesso de administrador. Por privacidade, a lista mostra só nome, código e papel: nada de e-mail, endereço ou telefone de ninguém.</p>
+      <div class="auth-status" id="ownerUsersStatus" role="status">Carregando contas do Firebase…</div>
+      <div id="ownerCoList"><p class="empty">Nenhuma empresa ou administrador ainda.</p></div>
+    </section>
+    <details class="card accordion list-acc">
+      <summary><span><b>Todas as contas</b><small>Toque para abrir — moradores, motoristas, adm e dono</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="accordion-body">
+      <p class="desc">Todo mundo que tem conta no noBairru, com o papel de cada um — é o papel que separa o que cada pessoa vê ao entrar. Toque numa conta para selecioná-la e ver as informações no painel “Selecionado”.</p>
+      <div id="ownerAllList"><p class="empty">Nenhuma conta carregada ainda.</p></div>
+      </div>
+    </details>
+    </div>
+    <div class="own-col">
+    <section class="card panel" id="ownerDetailPanel">
+      <span class="who owner">Selecionado</span>
+      <h3>Empresa / administrador</h3>
+      <p class="empty" id="ownerDetailEmpty">Toque numa empresa, num administrador ou numa conta da lista para ver aqui as informações: a conta, a função de motorista e a rota — só o necessário para gerenciar.</p>
+      <div id="ownerDetailBody" style="display:none">
+        <div class="driver-card-head">
+          <span class="d-av owner" id="ownerDetailAvatar">?</span>
+          <div style="flex:1;min-width:0"><b id="ownerDetailName">—</b><p id="ownerDetailMeta" style="margin:3px 0 0;color:var(--muted);font-size:13px">—</p></div>
+          <span class="status-pill" id="ownerDetailPill">—</span>
+        </div>
+        <div class="kv"><span>Código noBairru</span><b id="ownerDetailCodigo" style="font-family:'JetBrains Mono',monospace;font-size:13px">—</b></div>
+        <div class="kv"><span>Conta criada em</span><b id="ownerDetailCriada">—</b></div>
+        <div class="kv"><span>Função de motorista</span><b id="ownerDetailDriver">Não cadastrada</b></div>
+        <div class="kv"><span>Caminhão</span><b id="ownerDetailTruck">—</b></div>
+        <div id="ownerDetailRoute"></div>
+        <div class="auth-status" id="ownerDetailStatus" role="status" style="display:none"></div>
+        <button class="btn" id="ownerDetailPapelBtn" style="display:none;width:100%;margin-top:12px"></button>
+      </div>
+    </section>
+    <section class="card panel">
+      <span class="who owner">Dono</span>
+      <h3>Cadastrar motorista pelo código</h3>
+      <p class="desc">Igual ao painel do administrador: peça o código noBairru da pessoa (em <b>Minha Casa → Minha conta</b> no app dela), confira o nome e cadastre — a função de motorista aparece para ela na hora. “Excluir” apaga o cadastro de motorista da conta; a conta de morador continua.</p>
+      <label for="ownerDrvCodeInput">Código noBairru do motorista</label>
+      <input type="text" id="ownerDrvCodeInput" autocomplete="off" placeholder="Ex.: NB-XXX-XXX" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:.05em">
+      <label for="ownerDrvTruckInput">Caminhão dele</label>
+      <input type="text" id="ownerDrvTruckInput" value="NB-LIXO-01" placeholder="Ex.: NB-LIXO-01">
+      <div class="auth-status" id="ownerDrvCodeStatus" role="status">Digite o código e toque em “Verificar código” para conferir de quem é antes de cadastrar.</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="ownerDrvFindBtn" style="width:100%">Verificar código</button>
+        <button class="btn btn-approve" id="ownerDrvAuthorizeBtn" style="width:100%">Cadastrar motorista</button>
+      </div>
+      <button class="btn btn-revoke" id="ownerDrvRevokeBtn">Excluir motorista deste código</button>
+    </section>
     <section class="card panel">
       <span class="who owner">Dono</span>
       <h3>Criar uma conta</h3>
@@ -1445,50 +1550,34 @@ body.admin-mode .wrap{padding-bottom:34px}
       <label for="ownerNewRole">Papel desta conta</label>
       <select id="ownerNewRole">
         <option value="morador">Morador — só a área de morador</option>
-        <option value="administrador">Administrador — morador + área de motoristas</option>
+        <option value="administrador">Administrador — cai direto no gerenciamento dele</option>
       </select>
       <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome, e-mail e a senha inicial, escolha o papel e toque em “Criar conta”. A conta nasce pronta no Firebase, com o papel e o código — depois é só passar o e-mail e a senha inicial para a pessoa entrar.</div>
       <button class="btn btn-primary" id="ownerCreateBtn" style="margin-top:12px;background:#7E22CE">Criar conta</button>
     </section>
-    <section class="card panel">
-      <span class="who owner">Dono</span>
-      <h3>Dar acesso de administrador pelo código</h3>
-      <p class="desc">Digite o código da pessoa (em <b>Minha Casa → Minha conta</b> no app dela), confira o nome e promova. “Voltar para morador” tira só o acesso de administrador — a conta continua intacta.</p>
-      <label for="ownerAdminCodeInput">Código noBairru da pessoa</label>
-      <input type="text" id="ownerAdminCodeInput" autocomplete="off" placeholder="Ex.: NB-XXX-XXX" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:.05em">
-      <div class="auth-status" id="ownerAdminStatus" role="status">Digite o código e toque em “Verificar código” para conferir de quem é antes de promover.</div>
-      <div class="btn-row">
-        <button class="btn btn-ghost" id="ownerFindAdminBtn" style="width:100%">Verificar código</button>
-        <button class="btn" id="ownerPromoteBtn" style="width:100%;background:#7E22CE;color:#fff">Dar acesso de administrador</button>
-      </div>
-      <button class="btn btn-revoke" id="ownerDemoteBtn">Voltar esta conta para morador</button>
-    </section>
     </div>
-    <div class="mgmt-col">
-    <section class="card panel">
-      <span class="who owner">Dono</span>
-      <h3>Administradores</h3>
-      <p class="desc">Quem hoje tem a área de motoristas liberada. “Voltar para morador” tira o acesso de administrador na hora.</p>
-      <div class="auth-status" id="ownerUsersStatus" role="status">Carregando contas do Firebase…</div>
-      <div id="listAdmins"><p class="empty">Nenhum administrador ainda.</p></div>
-    </section>
-    <details class="card accordion list-acc">
-      <summary><span><b>Todas as contas</b><small>Toque para abrir a lista completa</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+    </div>
+    <details class="card accordion list-acc" style="margin-top:16px">
+      <summary><span><b>Pedidos pendentes</b><small>Toque para abrir a lista</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="accordion-body">
-      <p class="desc">Todo mundo que tem conta no noBairru, com o papel de cada um — é o papel que separa o que cada pessoa vê ao entrar.</p>
-      <div id="listUsers"><p class="empty">Nenhuma conta carregada ainda.</p></div>
+      <p class="desc">Pedidos da versão anterior do login que ainda estão esperando. Novos motoristas são cadastrados pelo código, no painel acima.</p>
+      <div id="ownerListPendentes"><p class="empty">Nenhum pedido pendente.</p></div>
       </div>
     </details>
-    </div>
-    </div>
+    <details class="card accordion list-acc">
+      <summary><span><b>Recusados</b><small>Toque para abrir a lista</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="accordion-body">
+      <p class="desc">Pedidos recusados. Você pode aprovar depois, se foi engano.</p>
+      <div id="ownerListRecusados"><p class="empty">Nenhum motorista recusado.</p></div>
+      </div>
+    </details>
     <details class="card accordion mgmt-how">
       <summary>
         <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
         <span><b>Como a hierarquia funciona</b><small>Toque para ver quem vê o quê</small></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </summary>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="accordion-body">
-      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — e-mail e senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando um administrador libera pelo código dele — vê morador + motorista, e pode alternar entre as duas. 4) <b>Administrador</b> (acesso dado por você, nesta aba): vê morador + a área <b>Gerenciar motoristas</b>, onde autoriza e revoga motoristas pelo código e vê a lista de motoristas — e também entra na área do motorista, que morador comum nunca vê. 5) <b>Dono</b> (só a sua conta): vê tudo — morador, motorista, administrador e esta aba — e é o único que cria contas e dá ou tira o acesso de administrador.</p>
+      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — e-mail e senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando um administrador ou você libera pelo código dele. 4) <b>Administrador</b> (acesso dado por você): ao entrar, cai direto no painel de gerenciamento dele — cadastra e exclui motoristas, vê quem está em rota e a localização de quem está em serviço; não vê a área do morador. 5) <b>Dono</b> (só a sua conta): ao entrar, cai direto neste painel — os mesmos números e o mesmo gerenciamento de motoristas do administrador, mais as empresas e administradores cadastrados, a criação de contas e dar/tirar o acesso de administrador, tudo num lugar só. 6) <b>Privacidade:</b> a localização do motorista só aparece enquanto ele está em rota, em serviço; e este painel mostra só nome, código e papel das contas — nenhum dado pessoal além do necessário para gerenciar.</p>
       </div>
     </details>
   </main>
@@ -1743,7 +1832,7 @@ body.admin-mode .wrap{padding-bottom:34px}
         </li>
         <li>
           <span class="rm-ic">6</span>
-          <div><span class="st">Código pronto — ativar no Firebase</span><b>Contas simples, com código próprio</b><p>Login único por e-mail e senha via Firebase Authentication — sem ir à caixa de e-mail, sem link de confirmação, sem opção de administrador na tela de login e sem senha mestre: a pessoa digita e-mail e senha e entra direto; toda conta nasce morador e recebe um código alfanumérico próprio, e o papel guardado na conta (morador, administrador ou dono) é que separa o que cada pessoa vê. O dono entra normal como morador e, na aba Dono — só dele — cria contas já com papel e código e dá acesso de administrador; o administrador libera a função de motorista pelo código da pessoa e lista os motoristas; o motorista autorizado alterna entre a função motorista e a função morador. Para funcionar de verdade, ative o provedor E-mail/senha em Authentication → Sign-in method e marque a sua conta como dono uma única vez (papel dono em usuarios/{uid} ou config/donoEmail) — o passo a passo está na tela de login.</p></div>
+          <div><span class="st">Código pronto — ativar no Firebase</span><b>Contas simples, com código próprio</b><p>Login único por e-mail e senha via Firebase Authentication — sem ir à caixa de e-mail, sem link de confirmação, sem opção de administrador na tela de login e sem senha mestre: a pessoa digita e-mail e senha e entra direto; toda conta nasce morador e recebe um código alfanumérico próprio, e o papel guardado na conta (morador, administrador ou dono) é que separa o que cada pessoa vê. O dono, ao entrar, cai direto no painel dele — só dele — onde cria contas já com papel e código, dá acesso de administrador e gerencia os motoristas; o administrador, ao entrar, cai direto no painel de gerenciamento dele, onde libera a função de motorista pelo código da pessoa e lista os motoristas; o motorista autorizado alterna entre a função motorista e a função morador. Para funcionar de verdade, ative o provedor E-mail/senha em Authentication → Sign-in method e marque a sua conta como dono uma única vez (papel dono em usuarios/{uid} ou config/donoEmail) — o passo a passo está na tela de login.</p></div>
         </li>
       </ul>
     </section>
@@ -1785,7 +1874,10 @@ body.admin-mode .wrap{padding-bottom:34px}
      • motorista liberado . tela inicial + a função motorista
      • administrador ...... cai DIRETO no painel de gerenciamento e
                             não vê nada da área do morador (Parte 1)
-     • dono ............... tela inicial + tudo, incluindo a aba Dono
+     • dono ............... cai DIRETO no painel do dono — o mesmo
+                            gerenciamento do administrador, mais as
+                            empresas/adm cadastrados — e também não vê
+                            nada da área do morador (Parte 2)
      ════════════════════════════════════════════════════════════════ */
   var LOGIN_ENABLED = true;
 
@@ -1806,9 +1898,15 @@ body.admin-mode .wrap{padding-bottom:34px}
     if(name==='dono' && !session.isOwner) name='inicio';
     /* Administrador (papel puro) vive no gerenciamento: qualquer tela
        da área do morador pedida por ele volta para o painel — ele não
-       vê Início, Rota, VLT, Minha Casa, Alertas nem a área do motorista.
-       O dono NÃO entra nesta regra (a área dele é a Parte 2). */
+       vê Início, Rota, VLT, Minha Casa, Alertas nem a área do motorista. */
     if(session.papel==='administrador' && ['inicio','rota','vlt','casa','alertas','app','motorista'].indexOf(name)>=0) name='admin';
+    /* Dono (Parte 2) vive no painel dele: qualquer tela da área do
+       morador pedida por ele — e também a tela do administrador, que
+       para o dono é a mesma coisa dentro do painel dele — volta para
+       o painel do dono. Ele não vê Início, Rota, VLT, Minha Casa,
+       Alertas nem a área do motorista; só o painel e o mapa de
+       localização do motorista em rota (admmapa). */
+    if(session.papel==='dono' && ['inicio','rota','vlt','casa','alertas','app','motorista','admin'].indexOf(name)>=0) name='dono';
     document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
     var el = $('screen-'+name); if(el) el.classList.add('active');
     /* Separação total dos dois serviços: com a tela do VLT ativa, o
@@ -1871,11 +1969,14 @@ body.admin-mode .wrap{padding-bottom:34px}
        decide o que aparece para cada pessoa ao entrar:
          morador ............ só a área de morador
          motorista liberado . morador + motorista (alterna entre os dois)
-         administrador ...... morador + motorista + área de motoristas
-         dono ............... tudo, incluindo a aba Dono
-     • O DONO entra normal, como morador. Na aba Dono (só dele) ele
-       cria contas já com papel e dá/tira o papel de administrador
-       pelo código da pessoa.
+         administrador ...... cai direto no painel de gerenciamento
+         dono ............... cai direto no painel do dono (Parte 2)
+     • O DONO cai direto no painel dele ao entrar: os mesmos números e
+       o mesmo gerenciamento de motoristas do administrador, a lista de
+       empresas/administradores cadastrados (um toque seleciona e abre
+       as informações daquela conta), a criação de contas com papel e
+       dar/tirar o papel de administrador — tudo num lugar só, sem
+       passar pela área do morador.
      • O ADMINISTRADOR, na área dele, dá/tira o acesso de motorista pelo
        código (motoristas/{uid} {nome,email,codigo,caminhao,status}) e
        lista os motoristas. */
@@ -1981,9 +2082,11 @@ body.admin-mode .wrap{padding-bottom:34px}
   }
   function applySessionUI(){
     computeRoles();
-    /* Modo administrador: o <body> ganha a classe que esconde toda a
-       moldura do morador (carrossel, menu do PC, sino, endereço). */
+    /* Modo administrador / modo dono: o <body> ganha a classe que
+       esconde toda a moldura do morador (carrossel, menu do PC, sino,
+       endereço) — administrador e dono vivem nos painéis deles. */
     document.body.classList.toggle('admin-mode', session.papel==='administrador');
+    document.body.classList.toggle('owner-mode', session.papel==='dono');
     var first = session.name ? session.name.trim().split(' ')[0] : '';
     $('greeting').textContent = greetingPrefix() + (first ? ', ' + first : '');
     var hgEl=$('homeGreeting'); if(hgEl) hgEl.textContent = greetingPrefix() + (first ? ', ' + first : '') + '!';
@@ -2109,9 +2212,11 @@ body.admin-mode .wrap{padding-bottom:34px}
       fbDb.ref('usuarios/'+uid).update({ motoristaAutorizado:false })
     ]).then(function(){
       var as=$('adminStatus'); if(as){ as.textContent='Motorista excluído: '+(nome||'a conta')+' perdeu a função de motorista. A conta de morador continua intacta.'; as.classList.add('is-ok'); }
+      var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='Motorista excluído: '+(nome||'a conta')+' perdeu a função de motorista. A conta de morador continua intacta.'; ods.classList.add('is-ok'); }
       return true;
     }).catch(function(err){
       var as=$('adminStatus'); if(as){ as.textContent='O Firebase recusou a exclusão ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de motoristas/.'; as.classList.remove('is-ok'); }
+      var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='O Firebase recusou a exclusão ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de motoristas/.'; ods.classList.remove('is-ok'); }
       return false;
     });
   }
@@ -2194,6 +2299,10 @@ body.admin-mode .wrap{padding-bottom:34px}
     setCount('countAutorizado', groups.autorizado.length);
     setCount('countRecusado', groups.recusado.length);
     setCount('countEmRota', emRota);
+    /* Painel do dono (Parte 2): os MESMOS números do administrador. */
+    setCount('ownerCountPendente', groups.pendente.length);
+    setCount('ownerCountAutorizado', groups.autorizado.length);
+    setCount('ownerCountEmRota', emRota);
     adminRenderedEmRota=emRota;
     function fill(id, list, group, emptyText){
       var box=$(id); if(!box) return; box.innerHTML='';
@@ -2203,7 +2312,14 @@ body.admin-mode .wrap{padding-bottom:34px}
     fill('listPendentes', groups.pendente, 'pendentes', 'Nenhum pedido pendente.');
     fill('listAutorizados', groups.autorizado, 'autorizados', 'Nenhum motorista autorizado ainda.');
     fill('listRecusados', groups.recusado, 'recusados', 'Nenhum motorista recusado.');
+    /* Painel do dono: a mesma lista, com os mesmos cartões do adm
+       (início da rota, botão do mapa e excluir com confirmação). */
+    fill('ownerListPendentes', groups.pendente, 'pendentes', 'Nenhum pedido pendente.');
+    fill('ownerListAutorizados', groups.autorizado, 'autorizados', 'Nenhum motorista autorizado ainda.');
+    fill('ownerListRecusados', groups.recusado, 'recusados', 'Nenhum motorista recusado.');
     var as=$('adminStatus'); if(as){ as.textContent='Lista atualizada do Firebase (motoristas/). Aprovações e revogações valem na hora.'; as.classList.remove('is-ok'); }
+    var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='Lista atualizada do Firebase (motoristas/). Cadastros e exclusões valem na hora.'; ods.classList.remove('is-ok'); }
+    renderOwnerDetail();
   }
   function listenAdminDrivers(){
     if(adminDriversRef){ try{ adminDriversRef.off(); }catch(e){} adminDriversRef=null; }
@@ -2230,50 +2346,122 @@ body.admin-mode .wrap{padding-bottom:34px}
     if(!fbDb || !session.isOwner) return Promise.resolve(false);
     return fbDb.ref('usuarios/'+uid).update({ papel:papel }).then(function(){ return true; }).catch(function(){ return false; });
   }
-  function userCard(uid, u, isAdminList){
-    var wrap=document.createElement('div'); wrap.className='user-card';
+  /* ── Painel do dono (Parte 2): empresas/adm e contas ──
+     As listas do dono são LINHAS SELECIONÁVEIS, sem botão nenhum:
+     um toque numa empresa, num administrador ou numa conta abre as
+     informações dela no painel "Selecionado" (renderOwnerDetail) —
+     e é só lá, num lugar só, que o dono dá ou tira o acesso de
+     administrador. Privacidade: as linhas e o detalhe mostram só
+     nome, código e papel — nenhum e-mail, endereço ou telefone. */
+  var ownerUsersCache={}, ownerSelUid=null;
+  function coRow(uid, u){
     var papel=(u && u.papel) || 'morador';
-    var head=document.createElement('div'); head.className='user-card-head';
-    var left=document.createElement('div');
+    var row=document.createElement('button');
+    row.type='button';
+    row.className='co-row'+(uid===ownerSelUid ? ' sel' : '');
+    row.setAttribute('data-uid', uid);
+    row.setAttribute('aria-label', 'Ver informações de '+((u && u.nome) || 'conta'));
+    var av=document.createElement('span');
+    av.className='d-av'+(papel==='morador' ? ' plain' : ' owner');
+    av.textContent=((u && u.nome) || 'C').trim().charAt(0).toUpperCase();
+    var main=document.createElement('span'); main.className='co-main';
     var b=document.createElement('b'); b.textContent=(u && u.nome) || 'Conta sem nome';
-    var pp=document.createElement('p'); pp.textContent=((u && u.email)||'')+((u && u.codigo)?' • Código '+u.codigo:'');
-    left.appendChild(b); left.appendChild(pp);
+    var s=document.createElement('span'); s.textContent=(u && u.codigo) ? ('Código '+u.codigo) : 'Sem código';
+    main.appendChild(b); main.appendChild(s);
     var pill=document.createElement('span'); pill.className='status-pill '+papel; pill.textContent=papel;
-    head.appendChild(left); head.appendChild(pill); wrap.appendChild(head);
-    if(uid!==session.uid && papel!=='dono'){
-      var btn=document.createElement('button');
-      if(papel==='administrador'){
-        btn.className='btn btn-revoke'; btn.textContent='Voltar para morador';
-        btn.addEventListener('click', function(){
-          setUserPapel(uid,'morador').then(function(ok){
-            setOwnerStatus('ownerUsersStatus', ok ? 'Pronto: a conta voltou para morador e perdeu a área de motoristas.' : 'O Firebase recusou a mudança. Confira as regras de usuarios/.', ok?'ok':'err');
-          });
-        });
-      } else {
-        btn.className='btn'; btn.style.cssText='background:#7E22CE;color:#fff;width:100%;margin-top:10px'; btn.textContent='Dar acesso de administrador';
-        btn.addEventListener('click', function(){
-          setUserPapel(uid,'administrador').then(function(ok){
-            setOwnerStatus('ownerUsersStatus', ok ? 'Pronto: a conta agora é administrador e vê a área de motoristas ao entrar.' : 'O Firebase recusou a mudança. Confira as regras de usuarios/.', ok?'ok':'err');
-          });
-        });
-      }
-      wrap.appendChild(btn);
-    }
-    return wrap;
+    row.appendChild(av); row.appendChild(main); row.appendChild(pill);
+    row.addEventListener('click', function(){
+      ownerSelUid=uid;
+      document.querySelectorAll('.co-row').forEach(function(r){ r.classList.toggle('sel', r.getAttribute('data-uid')===uid); });
+      renderOwnerDetail();
+      var dp=$('ownerDetailPanel'); if(dp) dp.scrollIntoView({block:'nearest', behavior:'smooth'});
+    });
+    return row;
   }
   function renderOwnerUsers(all){
+    ownerUsersCache=all||{};
     var admins=[], others=[];
     Object.keys(all||{}).forEach(function(uid){
       var u=all[uid]||{};
       if(u.papel==='administrador' || u.papel==='dono') admins.push([uid,u]);
       else others.push([uid,u]);
     });
-    var la=$('listAdmins'); if(la){ la.innerHTML=''; if(!admins.length) la.innerHTML='<p class="empty">Nenhum administrador ainda.</p>'; else admins.forEach(function(pair){ la.appendChild(userCard(pair[0], pair[1], true)); }); }
-    var lu=$('listUsers'); if(lu){ lu.innerHTML=''; var allList=admins.concat(others); if(!allList.length) lu.innerHTML='<p class="empty">Nenhuma conta carregada ainda.</p>'; else allList.forEach(function(pair){ lu.appendChild(userCard(pair[0], pair[1], false)); }); }
-    var oct=$('ownerCountTotal'); if(oct) oct.textContent=String(admins.length+others.length);
     var oca=$('ownerCountAdmins'); if(oca) oca.textContent=String(admins.length);
-    var ocm=$('ownerCountMoradores'); if(ocm) ocm.textContent=String(others.length);
-    var ou=$('ownerUsersStatus'); if(ou){ ou.textContent='Contas atualizadas do Firebase (usuarios/): '+admins.length+' com acesso de administrador/dono, '+others.length+' moradores.'; ou.classList.remove('is-ok'); }
+    var lc=$('ownerCoList');
+    if(lc){ lc.innerHTML=''; if(!admins.length) lc.innerHTML='<p class="empty">Nenhuma empresa ou administrador ainda.</p>'; else admins.forEach(function(pair){ lc.appendChild(coRow(pair[0], pair[1])); }); }
+    var la=$('ownerAllList');
+    if(la){ la.innerHTML=''; var allList=admins.concat(others); if(!allList.length) la.innerHTML='<p class="empty">Nenhuma conta carregada ainda.</p>'; else allList.forEach(function(pair){ la.appendChild(coRow(pair[0], pair[1])); }); }
+    var ou=$('ownerUsersStatus'); if(ou){ ou.textContent='Contas atualizadas do Firebase (usuarios/): '+admins.length+' empresa(s)/administrador(es) e '+others.length+' morador(es). Toque numa linha para ver os detalhes.'; ou.classList.remove('is-ok'); }
+    if(ownerSelUid && !ownerUsersCache[ownerSelUid]) ownerSelUid=null;
+    renderOwnerDetail();
+  }
+  /* ── Painel "Selecionado" do dono ──
+     Mostra as informações da empresa/adm/conta escolhida na lista:
+     a conta (nome, código, papel, desde quando), a função de
+     motorista dela (status e caminhão) e a rota (início e, durante a
+     rota, o botão do mapa — a localização só existe em serviço).
+     Dar/tirar administrador acontece SÓ aqui: um botão, um lugar. */
+  function renderOwnerDetail(){
+    var body=$('ownerDetailBody'), empty=$('ownerDetailEmpty');
+    if(!body || !empty) return;
+    var uid=ownerSelUid;
+    var u=uid ? ownerUsersCache[uid] : null;
+    if(!u){ body.style.display='none'; empty.style.display=''; return; }
+    empty.style.display='none'; body.style.display='';
+    var papel=u.papel||'morador';
+    var av=$('ownerDetailAvatar'); if(av){ av.textContent=(u.nome||'C').trim().charAt(0).toUpperCase(); av.className='d-av'+(papel==='morador' ? ' plain' : ' owner'); }
+    var nm=$('ownerDetailName'); if(nm) nm.textContent=u.nome || 'Conta sem nome';
+    var mt=$('ownerDetailMeta'); if(mt) mt.textContent = uid===session.uid ? 'Esta é a sua conta' : 'Toque em outra conta da lista para trocar';
+    var pl=$('ownerDetailPill'); if(pl){ pl.className='status-pill '+papel; pl.textContent=papel; }
+    var cd=$('ownerDetailCodigo'); if(cd) cd.textContent=u.codigo || '—';
+    var cr=$('ownerDetailCriada'); if(cr) cr.textContent = u.criadoEm ? new Date(u.criadoEm).toLocaleDateString('pt-BR') : '—';
+    var d = (typeof adminAllCache!=='undefined' && adminAllCache) ? adminAllCache[uid] : null;
+    var dv=$('ownerDetailDriver'), tk=$('ownerDetailTruck'), rt=$('ownerDetailRoute');
+    if(rt) rt.innerHTML='';
+    if(d){
+      if(dv) dv.textContent = d.status==='autorizado' ? 'Autorizado' : (d.status==='recusado' ? 'Recusado' : 'Pendente');
+      if(tk) tk.textContent = d.caminhao || 'NB-LIXO-01';
+      var ri = d.status==='autorizado' ? driverRouteInfo(uid, d) : null;
+      if(ri && rt){
+        var rl=document.createElement('div'); rl.className='route-line';
+        var dot=document.createElement('span'); dot.className='rl-dot'; dot.setAttribute('aria-hidden','true');
+        var tx=document.createElement('span'); tx.className='js-route-age'; tx.setAttribute('data-ts', String(ri.since||0));
+        tx.textContent = ri.since ? routeAgeText(ri.since) : 'Em rota agora';
+        rl.appendChild(dot); rl.appendChild(tx); rt.appendChild(rl);
+        if(ri.canMap){
+          var mp=document.createElement('button'); mp.className='btn btn-mapview'; mp.style.cssText='width:100%;margin-top:10px'; mp.textContent='Ver localização no mapa';
+          mp.addEventListener('click', function(){ adminMapUid=uid; switchScreen('admmapa'); });
+          rt.appendChild(mp);
+        }
+      }
+    } else {
+      if(dv) dv.textContent='Não cadastrada';
+      if(tk) tk.textContent='—';
+    }
+    var st=$('ownerDetailStatus'); if(st){ st.style.display='none'; st.textContent=''; }
+    var btn=$('ownerDetailPapelBtn');
+    if(btn){
+      if(uid!==session.uid && papel!=='dono'){
+        btn.style.display='';
+        if(papel==='administrador'){
+          btn.className='btn btn-revoke'; btn.style.cssText='display:block;width:100%;margin-top:12px'; btn.textContent='Voltar esta conta para morador';
+          btn.onclick=function(){
+            setUserPapel(uid,'morador').then(function(ok){
+              var s2=$('ownerDetailStatus'); if(s2){ s2.style.display=''; s2.textContent = ok ? 'Pronto: a conta voltou para morador e perdeu o acesso de administrador. A conta continua intacta.' : 'O Firebase recusou a mudança. Confira as regras de usuarios/.'; s2.classList.toggle('is-ok', ok); s2.classList.toggle('is-err', !ok); }
+            });
+          };
+        } else {
+          btn.className='btn'; btn.style.cssText='display:block;width:100%;margin-top:12px;background:#7E22CE;color:#fff'; btn.textContent='Dar acesso de administrador';
+          btn.onclick=function(){
+            setUserPapel(uid,'administrador').then(function(ok){
+              var s2=$('ownerDetailStatus'); if(s2){ s2.style.display=''; s2.textContent = ok ? 'Pronto: a conta agora é administrador e, ao entrar, cai direto no painel de gerenciamento dela.' : 'O Firebase recusou a mudança. Confira as regras de usuarios/.'; s2.classList.toggle('is-ok', ok); s2.classList.toggle('is-err', !ok); }
+            });
+          };
+        }
+      } else {
+        btn.style.display='none'; btn.onclick=null;
+      }
+    }
   }
   function listenOwnerUsers(){
     if(ownerUsersRef){ try{ ownerUsersRef.off(); }catch(e){} ownerUsersRef=null; }
@@ -2295,34 +2483,72 @@ body.admin-mode .wrap{padding-bottom:34px}
       });
     }).catch(function(){ return null; });
   }
-  var ownerFindAdminBtnEl=$('ownerFindAdminBtn');
-  if(ownerFindAdminBtnEl) ownerFindAdminBtnEl.addEventListener('click', function(){
-    if(!($('ownerAdminCodeInput').value||'').trim()){ setOwnerStatus('ownerAdminStatus','Digite o código noBairru da pessoa primeiro.','warn'); return; }
-    setOwnerStatus('ownerAdminStatus','Procurando a conta deste código…','warn');
-    findUserByCodigoRaw($('ownerAdminCodeInput').value).then(function(f){
-      if(!f){ setOwnerStatus('ownerAdminStatus','Nenhuma conta encontrada com este código. Confira se a pessoa te passou o código certo — ele fica em Minha Casa → Minha conta no app dela.','err'); return; }
-      setOwnerStatus('ownerAdminStatus','Código de '+(f.nome||'conta sem nome')+(f.email?' ('+f.email+')':'')+' • Papel hoje: '+(f.papel||'morador')+'. Confira o nome e toque em “Dar acesso de administrador”.','ok');
+  /* ── Dono: cadastrar/excluir motorista pelo código ──
+     O mesmo gerenciamento do administrador, dentro do painel do
+     dono — o registro nasce com liberadoPor "dono" para ficar claro
+     quem liberou. Excluir usa o mesmo deleteDriver do administrador.
+     A busca por código é a mesma do adm (conta + status de motorista),
+     só que lendo o campo do painel do dono. */
+  function findByCodigoFor(codeStr){
+    var key=normalizeCodigo(codeStr);
+    if(!key || !fbDb) return Promise.resolve(null);
+    return fbDb.ref('codigos/'+key).once('value').then(function(snap){
+      var uid=snap.val();
+      if(uid){
+        return fbDb.ref('usuarios/'+uid).once('value').then(function(usnap){
+          var u=usnap.val()||{};
+          return fbDb.ref('motoristas/'+uid).once('value').then(function(msnap){
+            var m=msnap.val()||{};
+            return { uid:uid, nome:u.nome||m.nome||'', email:u.email||m.email||'', codigo:u.codigo||m.codigo||'', papel:u.papel||'morador', status:m.status||null };
+          });
+        });
+      }
+      return fbDb.ref('motoristas').once('value').then(function(allSnap){
+        var all=allSnap.val()||{}, found=null;
+        Object.keys(all).forEach(function(k){ if(!found && all[k] && normalizeCodigo(all[k].codigo)===key) found={ uid:k, nome:all[k].nome||'', email:all[k].email||'', codigo:all[k].codigo||'', papel:'morador', status:all[k].status||null }; });
+        return found;
+      });
+    }).catch(function(){ return null; });
+  }
+  function setOwnerDrvStatus(text, mode){ setOwnerStatus('ownerDrvCodeStatus', text, mode); }
+  var ownerDrvFindBtnEl=$('ownerDrvFindBtn');
+  if(ownerDrvFindBtnEl) ownerDrvFindBtnEl.addEventListener('click', function(){
+    if(!normalizeCodigo($('ownerDrvCodeInput').value)){ setOwnerDrvStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
+    setOwnerDrvStatus('Procurando a conta deste código…','warn');
+    findByCodigoFor($('ownerDrvCodeInput').value).then(function(f){
+      if(!f){ setOwnerDrvStatus('Nenhuma conta encontrada com este código. Confira se a pessoa digitou o código certo — ele fica em Minha Casa → Minha conta no app dela.','err'); return; }
+      setOwnerDrvStatus('Código de '+(f.nome||'conta sem nome')+' • Função de motorista hoje: '+(f.status==='autorizado' ? 'CADASTRADA' : 'não cadastrada')+'. Confira o nome e toque em “Cadastrar motorista”.','ok');
     });
   });
-  var ownerPromoteBtnEl=$('ownerPromoteBtn');
-  if(ownerPromoteBtnEl) ownerPromoteBtnEl.addEventListener('click', function(){
-    if(!session.isOwner){ setOwnerStatus('ownerAdminStatus','Só o dono dá acesso de administrador.','err'); return; }
-    findUserByCodigoRaw($('ownerAdminCodeInput').value).then(function(f){
-      if(!f){ setOwnerStatus('ownerAdminStatus','Nenhuma conta encontrada com este código — nada foi promovido.','err'); return; }
-      if(f.uid===session.uid){ setOwnerStatus('ownerAdminStatus','Este é o seu próprio código — você já é o dono e vê tudo.','warn'); return; }
-      setUserPapel(f.uid,'administrador').then(function(ok){
-        setOwnerStatus('ownerAdminStatus', ok ? ('Pronto! '+(f.nome||'A conta')+' agora é administrador: ao entrar com e-mail e senha, a área de motoristas aparece para ela.') : 'O Firebase recusou a promoção. Confira as regras de usuarios/.', ok?'ok':'err');
+  var ownerDrvAuthorizeBtnEl=$('ownerDrvAuthorizeBtn');
+  if(ownerDrvAuthorizeBtnEl) ownerDrvAuthorizeBtnEl.addEventListener('click', function(){
+    if(!session.isOwner){ setOwnerDrvStatus('Só o dono cadastra motoristas por aqui.','err'); return; }
+    if(!normalizeCodigo($('ownerDrvCodeInput').value)){ setOwnerDrvStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
+    setOwnerDrvStatus('Procurando a conta deste código…','warn');
+    findByCodigoFor($('ownerDrvCodeInput').value).then(function(f){
+      if(!f){ setOwnerDrvStatus('Nenhuma conta encontrada com este código — nada foi liberado.','err'); return; }
+      var truck=($('ownerDrvTruckInput').value.trim().toUpperCase())||'NB-LIXO-01';
+      var rec={ nome:f.nome||'', email:f.email||'', codigo:f.codigo||'', caminhao:truck, status:'autorizado', atualizadoEm:Date.now(), liberadoPor:'dono' };
+      Promise.all([
+        fbDb.ref('motoristas/'+f.uid).set(rec),
+        fbDb.ref('usuarios/'+f.uid).update({ motoristaAutorizado:true })
+      ]).then(function(){
+        setOwnerDrvStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado do caminhão '+truck+'. A função de motorista já aparece para ela — sem perder a função de morador.','ok');
+      }).catch(function(err){
+        setOwnerDrvStatus('O Firebase recusou a liberação ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de motoristas/.','err');
       });
     });
   });
-  var ownerDemoteBtnEl=$('ownerDemoteBtn');
-  if(ownerDemoteBtnEl) ownerDemoteBtnEl.addEventListener('click', function(){
-    if(!session.isOwner){ setOwnerStatus('ownerAdminStatus','Só o dono tira o acesso de administrador.','err'); return; }
-    findUserByCodigoRaw($('ownerAdminCodeInput').value).then(function(f){
-      if(!f){ setOwnerStatus('ownerAdminStatus','Nenhuma conta encontrada com este código — nada foi alterado.','err'); return; }
-      if(f.uid===session.uid){ setOwnerStatus('ownerAdminStatus','Você não pode rebaixar a sua própria conta de dono por aqui.','warn'); return; }
-      setUserPapel(f.uid,'morador').then(function(ok){
-        setOwnerStatus('ownerAdminStatus', ok ? ('Pronto: '+(f.nome||'a conta')+' voltou a ser só morador e perdeu a área de motoristas. A conta e a casa continuam intactas.') : 'O Firebase recusou a mudança. Confira as regras de usuarios/.', ok?'ok':'err');
+  var ownerDrvRevokeBtnEl=$('ownerDrvRevokeBtn');
+  if(ownerDrvRevokeBtnEl) ownerDrvRevokeBtnEl.addEventListener('click', function(){
+    if(!session.isOwner){ setOwnerDrvStatus('Só o dono exclui motoristas por aqui.','err'); return; }
+    if(!normalizeCodigo($('ownerDrvCodeInput').value)){ setOwnerDrvStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
+    setOwnerDrvStatus('Procurando a conta deste código…','warn');
+    findByCodigoFor($('ownerDrvCodeInput').value).then(function(f){
+      if(!f){ setOwnerDrvStatus('Nenhuma conta encontrada com este código — nada foi excluído.','err'); return; }
+      setOwnerDrvStatus('Excluindo o cadastro de motorista de '+(f.nome||'esta conta')+'…','warn');
+      deleteDriver(f.uid, f.nome||'').then(function(ok){
+        setOwnerDrvStatus(ok ? ('Pronto: o cadastro de motorista de '+(f.nome||'a conta')+' foi excluído. A conta de morador continua intacta.') : 'O Firebase recusou a exclusão. Confira as regras de motoristas/.', ok?'ok':'err');
       });
     });
   });
@@ -2361,7 +2587,7 @@ body.admin-mode .wrap{padding-bottom:34px}
     }).catch(function(err){
       try{ secApp.delete(); }catch(e){}
       var code=err && err.code ? err.code : '';
-      if(code==='auth/email-already-in-use') setOwnerStatus('ownerCreateStatus','Este e-mail já tem conta no noBairru — nada foi criado. Se a conta ainda não tem o papel certo, promova pelo código, no painel abaixo.','err');
+      if(code==='auth/email-already-in-use') setOwnerStatus('ownerCreateStatus','Este e-mail já tem conta no noBairru — nada foi criado. Se a conta ainda não tem o papel certo, selecione ela na lista de contas do painel e mude o papel no painel “Selecionado”.','err');
       else if(code==='auth/weak-password') setOwnerStatus('ownerCreateStatus','Senha inicial muito fraca: use pelo menos 6 caracteres.','err');
       else if(code==='auth/invalid-email') setOwnerStatus('ownerCreateStatus','E-mail inválido. Confira o endereço digitado.','err');
       else if(code==='auth/operation-not-allowed') setOwnerStatus('ownerCreateStatus','O Firebase recusou: ative o login por E-mail/senha em Authentication → Sign-in method (veja a configuração na tela de login).','err');
@@ -2450,7 +2676,7 @@ body.admin-mode .wrap{padding-bottom:34px}
     listenOwnerUsers();
     if(firstTime){
       var hello='Olá, ' + (session.name||'').split(' ')[0] + '!';
-      if(session.isOwner) addNotif('check', hello, 'Você entrou com e-mail e senha e é o dono do sistema: além de morador, você vê a área de motoristas e a aba Dono, onde cria contas e dá acesso de administrador.');
+      if(session.isOwner) addNotif('check', hello, 'Você é o dono do sistema: este painel de gerenciamento é a sua tela — os mesmos números e motoristas do administrador, mais as empresas e administradores cadastrados, tudo num lugar só.');
       else if(session.isAdmin) addNotif('check', hello, 'Você é administrador: o painel de gerenciamento é a sua tela — cadastre e exclua motoristas pelo código noBairru de cada um e acompanhe quem está em rota.');
       else if(session.driverStatus==='autorizado') addNotif('truck', hello, 'Você é motorista autorizado do caminhão '+session.truck+': toque em “Função motorista” para trabalhar, ou continue aqui como morador.');
       else addNotif('home', hello, 'Você entrou como morador. Seu código noBairru é '+(session.codigo||'—')+' — ele fica em Minha Casa → Minha conta.');
@@ -2458,10 +2684,13 @@ body.admin-mode .wrap{padding-bottom:34px}
     /* Quem cai onde ao entrar:
        • o ADMINISTRADOR cai direto no painel de gerenciamento — é a
          tela dele, sem passar pela área do morador (Parte 1);
-       • todo o resto (morador, motorista e dono) cai na TELA INICIAL:
-         a saudação pelo nome e os dois serviços (Rota do Lixo e VLT
-         Natal) como escolhas principais. */
-    switchScreen(session.papel==='administrador' ? 'admin' : 'inicio');
+       • o DONO cai direto no painel do dono — o mesmo gerenciamento,
+         mais as empresas/adm cadastrados — também sem ver a área do
+         morador (Parte 2);
+       • morador e motorista caem na TELA INICIAL: a saudação pelo nome
+         e os dois serviços (Rota do Lixo e VLT Natal) como escolhas
+         principais. */
+    switchScreen(session.papel==='administrador' ? 'admin' : (session.papel==='dono' ? 'dono' : 'inicio'));
   }
   /* ── Entrada SEM login (enquanto LOGIN_ENABLED = false) ──
      Abre o app como visitante/morador, direto na tela inicial:
@@ -2667,6 +2896,7 @@ body.admin-mode .wrap{padding-bottom:34px}
     if(ownerUsersRef){ try{ ownerUsersRef.off(); }catch(e){} ownerUsersRef=null; }
     session.role=null; session.papel='morador'; session.name=''; session.uid=null; session.email=''; session.driverStatus=null; session.codigo=''; session.isAdmin=false; session.isOwner=false;
     document.body.classList.remove('admin-mode');
+    document.body.classList.remove('owner-mode');
     document.body.classList.add('locked');
     switchScreen('welcome');
   });
