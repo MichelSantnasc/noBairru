@@ -4,8 +4,8 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#5B2A86"/>
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0F"/>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#2F9BB0"/>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071C30"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -20,21 +20,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --tokyo-navy:#130F40; --tokyo-purple:#5B2A86; --tokyo-magenta:#C724B1; --tokyo-pink:#FF7EE3; --tokyo-black:#0A0A0F;
-  --bg:#F7F2FB; --bg2:#EFE6F7; --surface:#FFFFFF; --surface2:#FBF8FD; --line:#E0D2EC;
-  --text:#130F40; --muted:#5F5473;
-  --primary:#5B2A86; --primary-hover:#C724B1; --primary-dark:#130F40; --primary-soft:#F3E3F8;
-  --accent:#C724B1; --accent-soft:#F9E1F5; --on-accent:#FFFFFF;
-  --pink-soft:#F9E1F5; --pink-text:#8F176F;
-  --brand-gradient:linear-gradient(135deg,#C724B1,#5B2A86);
-  --amber:#FF8A00; --amber-dark:#D96E00; --amber-soft:#FFE8C2;
-  --blue:#2563EB; --blue-soft:#DBEAFE;
-  --ink:#0A0A0F; --ink2:#130F40; --ink-text:#FFF7FC; --ink-muted:#C9B8D9;
-  --radius:22px; --shadow:0 12px 32px rgba(19,15,64,.14); --shadow-sm:0 4px 14px rgba(19,15,64,.09);
+  /* Ocean Blue (Pinterest): #071C30 azul-marinho profundo para texto
+     e cabeçalhos, #103954 e #176789 nos azuis do VLT Natal,
+     #2F9BB0 verde-água médio nos botões e destaques da Rota do Lixo
+     e #A2D7DC aqua claro nos fundos e cartões. Tons médios e
+     equilibrados: sobre o verde-água o texto vai no marinho
+     (--on-primary) e os textos de destaque usam o verde-água
+     profundo (--primary-dark), para manter contraste e leitura
+     nos modos claro e escuro. */
+  --ocean-900:#071C30; --ocean-700:#103954; --ocean-500:#176789; --ocean-teal:#2F9BB0; --ocean-aqua:#A2D7DC;
+  --bg:#E3F2F3; --bg2:#CDE7EA; --surface:#FAFEFE; --surface2:#D9EEF0; --line:#B4D6DB;
+  --text:#071C30; --muted:#3E5A6B;
+  --primary:#2F9BB0; --primary-hover:#27879B; --primary-dark:#146B7D; --primary-soft:#CBE8EB; --on-primary:#071C30;
+  --accent:#146B7D; --accent-soft:#EAF6F7; --on-accent:#FFFFFF;
+  --pink-soft:#F6E7C4; --pink-text:#7A5A14;
+  --brand-gradient:linear-gradient(135deg,#A2D7DC,#2F9BB0);
+  --amber:#D9930D; --amber-dark:#B97A08; --amber-soft:#F7E8C8;
+  --blue:#103954; --blue-soft:#E1F0F5;
+  --ink:#071C30; --ink2:#103954; --ink-text:#EAF6F7; --ink-muted:#A2D7DC;
+  --radius:22px; --shadow:0 12px 32px rgba(7,28,48,.14); --shadow-sm:0 4px 14px rgba(7,28,48,.09);
   --nav-h:76px;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0A0A0F; --bg2:#130F40; --surface:#17102B; --surface2:#21153D; --line:#3B2A63; --text:#FFF7FC; --muted:#CDBBDD; --primary:#C724B1; --primary-hover:#5B2A86; --primary-dark:#FF7EE3; --primary-soft:#2B1440; --accent:#FF7EE3; --accent-soft:#2B1440; --on-accent:#130F40; --pink-soft:#2B1440; --pink-text:#FF7EE3; --amber-soft:#3A2703; --blue-soft:#16294D; --ink:#0A0A0F; --ink2:#130F40; --shadow:0 12px 32px rgba(0,0,0,.45); --shadow-sm:0 4px 14px rgba(0,0,0,.35);}
+  :root{ --bg:#071C30; --bg2:#0A253D; --surface:#103954; --surface2:#154662; --line:#1E5673; --text:#EAF6F7; --muted:#A2D7DC; --primary:#2F9BB0; --primary-hover:#57B4C4; --primary-dark:#A2D7DC; --primary-soft:#14455C; --on-primary:#071C30; --accent:#A2D7DC; --accent-soft:#14455C; --on-accent:#071C30; --pink-soft:#3A2C10; --pink-text:#F2D492; --amber-soft:#3A2C10; --blue:#9CC8E4; --blue-soft:#123A56; --ink:#04121F; --ink2:#071C30; --shadow:0 12px 32px rgba(0,0,0,.45); --shadow-sm:0 4px 14px rgba(0,0,0,.35);}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -46,7 +54,7 @@ button{min-height:44px}
 
 /* ——— Cabeçalho estilo app ——— */
 .app-head{display:flex;align-items:center;gap:12px;padding:18px 2px 14px}
-.avatar{width:48px;height:48px;border-radius:50%;background:var(--brand-gradient);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex-shrink:0;box-shadow:0 6px 16px rgba(199,36,177,.35)}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--brand-gradient);color:var(--on-primary);display:grid;place-items:center;font-weight:800;font-size:19px;flex-shrink:0;box-shadow:0 6px 16px rgba(47,155,176,.35)}
 .app-head .who{min-width:0;flex:1}
 .app-head .who b{font-size:17.5px;letter-spacing:-.01em;display:block;line-height:1.15}
 .app-head .who span{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:13px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -66,14 +74,14 @@ button{min-height:44px}
 .card-pad{padding:18px}
 
 /* ——— Card escuro de rastreio (estilo shipping tracker) ——— */
-.track-card{background:linear-gradient(160deg,var(--ink2),var(--ink));color:var(--ink-text);border-radius:26px;padding:20px;box-shadow:0 18px 38px rgba(19,15,64,.35);position:relative;overflow:hidden}
-.track-card::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(199,36,177,.30),transparent 68%);pointer-events:none}
+.track-card{background:linear-gradient(160deg,var(--ink2),var(--ink));color:var(--ink-text);border-radius:26px;padding:20px;box-shadow:0 18px 38px rgba(7,28,48,.35);position:relative;overflow:hidden}
+.track-card::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(47,155,176,.30),transparent 68%);pointer-events:none}
 .track-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative;z-index:1}
 .track-code{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.92}
 .track-top small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;color:var(--ink-muted);font-weight:600;margin-top:3px;letter-spacing:0}
 .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap}
-.chip .dot{width:9px;height:9px;border-radius:50%;background:#A79BB5}
-.chip.on .dot{background:#FF7EE3;box-shadow:0 0 0 4px rgba(255,126,227,.24);animation:pulse 1.6s infinite}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:#8FA6B3}
+.chip.on .dot{background:#A2D7DC;box-shadow:0 0 0 4px rgba(162,215,220,.24);animation:pulse 1.6s infinite}
 .chip.near{background:var(--amber);border-color:var(--amber);color:#1A1200}
 .chip.near .dot{background:#1A1200;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
@@ -87,15 +95,15 @@ button{min-height:44px}
 .track-progress{margin-top:18px;position:relative;z-index:1}
 .progress{height:9px;border-radius:999px;background:rgba(255,255,255,.13);overflow:hidden}
 .progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .45s ease}
-.track-progress.is-near .progress-fill{background:linear-gradient(90deg,var(--amber),#FFB020)}
+.track-progress.is-near .progress-fill{background:linear-gradient(90deg,var(--amber),#E8BE6E)}
 .track-steps{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;font-weight:700;color:var(--ink-muted)}
 .track-steps span{opacity:.6;transition:all .3s}
-.track-steps span.active{opacity:1;color:#fff}
-.track-steps span.active::before{content:"● ";color:#FF7EE3;font-size:8.5px;vertical-align:2px}
+.track-steps span.active{opacity:1;color:var(--text)}
+.track-steps span.active::before{content:"● ";color:#A2D7DC;font-size:8.5px;vertical-align:2px}
 .track-progress.is-near .track-steps span.active::before{color:var(--amber)}
 
 /* ——— Banner de alerta ——— */
-.alert-banner{display:none;background:var(--brand-gradient);color:#fff;border-radius:20px;padding:16px;margin:0 0 14px;align-items:center;gap:12px;box-shadow:0 14px 30px rgba(199,36,177,.35)}
+.alert-banner{display:none;background:var(--brand-gradient);color:var(--on-primary);border-radius:20px;padding:16px;margin:0 0 14px;align-items:center;gap:12px;box-shadow:0 14px 30px rgba(47,155,176,.35)}
 .alert-banner.show{display:flex;animation:screenIn .35s ease}
 .alert-banner b{font-size:15.5px}.alert-banner p{margin:2px 0 0;opacity:.92;font-size:13.5px;line-height:1.4}
 .alert-banner .btn{flex-shrink:0}
@@ -104,7 +112,7 @@ button{min-height:44px}
 .map-card{margin-top:14px}
 .map-body{padding:12px}
 .map-card.is-near{animation:radiusPulse 1.1s ease-in-out infinite}
-@keyframes radiusPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}50%{box-shadow:0 0 0 5px rgba(37,99,235,.28)}}
+@keyframes radiusPulse{0%,100%{box-shadow:0 0 0 0 rgba(23,103,137,0)}50%{box-shadow:0 0 0 5px rgba(23,103,137,.28)}}
 #realMap{height:380px;border-radius:16px;overflow:hidden;background:var(--surface2)}
 /* ——— Mapa do motorista: a própria posição ao vivo ——— */
 .driver-map-wrap{position:relative;margin-top:12px}
@@ -113,7 +121,7 @@ button{min-height:44px}
 .real-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:9px 2px 0;line-height:1.5}
 .map-stage{position:relative}
 .map-stage.locked #realMap{pointer-events:none}
-.map-lock{display:none;position:absolute;inset:0;z-index:6;align-items:flex-end;justify-content:center;padding:14px;background:linear-gradient(180deg,rgba(19,15,64,.05) 42%,rgba(19,15,64,.34));border-radius:16px;touch-action:pan-y}
+.map-lock{display:none;position:absolute;inset:0;z-index:6;align-items:flex-end;justify-content:center;padding:14px;background:linear-gradient(180deg,rgba(7,28,48,.05) 42%,rgba(7,28,48,.34));border-radius:16px;touch-action:pan-y}
 .map-lock.show{display:flex}
 .map-lock-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;text-align:center;width:100%;max-width:460px}
 .map-lock-box b{font-size:15.5px;display:block;margin-bottom:5px}
@@ -139,7 +147,7 @@ button{min-height:44px}
 .how-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 @media(max-width:560px){.how-steps{grid-template-columns:1fr}}
 .how-step{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px}
-.how-step .n{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:8px}
+.how-step .n{width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:8px}
 .how-step b{font-size:14px;display:block;margin-bottom:3px}
 .how-step p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
 
@@ -172,19 +180,19 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .btn{border:0;border-radius:14px;padding:0 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;text-decoration:none}
 .btn:active{transform:scale(.98)}
 .btn svg{width:18px;height:18px;flex-shrink:0}
-.btn-primary{background:var(--primary);color:#fff;width:100%}
+.btn-primary{background:var(--primary);color:var(--on-primary);width:100%}
 .btn-primary:hover{background:var(--primary-hover)}
 .btn-primary:disabled{opacity:.55;cursor:default}
-.btn-start{min-height:60px;font-size:16.5px;border-radius:16px;background:var(--brand-gradient);color:#fff;width:100%;box-shadow:0 12px 26px rgba(199,36,177,.38),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-start{min-height:60px;font-size:16.5px;border-radius:16px;background:var(--brand-gradient);color:var(--on-primary);width:100%;box-shadow:0 12px 26px rgba(47,155,176,.38),inset 0 1px 0 rgba(255,255,255,.25)}
 .btn-start:disabled{opacity:.75}
 /* ——— Botões do motorista: pilha de ações, uma cor por ação ——— */
 .driver-actions{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-.btn-pause{background:linear-gradient(135deg,#FF7EE3,#FFB3EE);color:#130F40;width:100%;min-height:56px;font-size:15.5px;border-radius:16px;box-shadow:0 8px 20px rgba(199,36,177,.30)}
+.btn-pause{background:linear-gradient(135deg,#F2D492,#E8BE6E);color:#071C30;width:100%;min-height:56px;font-size:15.5px;border-radius:16px;box-shadow:0 8px 20px rgba(47,155,176,.30)}
 .btn-pause:disabled{opacity:.45;box-shadow:none;cursor:default}
-.btn-endroute{background:#FDECEA;color:#B3261E;border:1.5px solid #F0B8B2;width:100%;min-height:56px;font-size:15.5px;border-radius:16px}
+.btn-endroute{background:#F9E7E0;color:#B3261E;border:1.5px solid #F0B8B2;width:100%;min-height:56px;font-size:15.5px;border-radius:16px}
 .btn-endroute:disabled{opacity:.45;cursor:default}
 .btn-endroute.armed{border-color:#B3261E;box-shadow:0 0 0 2px rgba(179,38,30,.25)}
-.end-confirm{border:1.5px solid #F0B8B2;background:#FDECEA;border-radius:16px;padding:14px}
+.end-confirm{border:1.5px solid #F0B8B2;background:#F9E7E0;border-radius:16px;padding:14px}
 .end-confirm p{margin:0;font-size:14px;line-height:1.55;color:#7A1F1A}
 .end-confirm p b{color:#B3261E}
 .btn-confirm-end{background:#B3261E;color:#fff}
@@ -194,7 +202,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   .end-confirm p{color:#E8B4AE}
   .end-confirm p b{color:#FF9D94}
 }
-.btn-amber{background:linear-gradient(135deg,#FF7EE3,#FFB3EE);color:#130F40;width:100%;box-shadow:0 8px 20px rgba(199,36,177,.30);min-height:52px;font-size:15px}
+.btn-amber{background:linear-gradient(135deg,#F2D492,#E8BE6E);color:#071C30;width:100%;box-shadow:0 8px 20px rgba(47,155,176,.30);min-height:52px;font-size:15px}
 .btn-ghost{background:var(--surface2);border:1.5px solid var(--line);color:var(--text)}
 .btn-ghost:disabled{opacity:.5;cursor:default}
 .btn-dark{background:var(--ink);color:#fff;width:100%}
@@ -233,8 +241,8 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .quick .q-ic{width:42px;height:42px;border-radius:14px;background:var(--primary-soft);display:grid;place-items:center;color:var(--primary-dark)}
 @media(prefers-color-scheme:dark){.quick .q-ic{color:var(--primary-dark)}}
 .quick .q-ic svg{width:20px;height:20px}
-.quick[data-goto="vlt"] .q-ic{background:#DBEAFE!important;color:#1D4ED8!important}
-@media(prefers-color-scheme:dark){.quick[data-goto="vlt"] .q-ic{background:#16294D!important;color:#93C5FD!important}}
+.quick[data-goto="vlt"] .q-ic{background:#E1F0F5!important;color:#103954!important}
+@media(prefers-color-scheme:dark){.quick[data-goto="vlt"] .q-ic{background:#123A56!important;color:#9CC8E4!important}}
 
 /* ——— Tela App / PWA ——— */
 .kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -248,7 +256,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .roadmap li:last-child{border-bottom:0}
 .rm-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-weight:800;font-size:13px;background:var(--bg2);color:var(--muted)}
 .rm-ic svg{width:16px;height:16px}
-.roadmap li.done .rm-ic{background:var(--primary);color:#fff}
+.roadmap li.done .rm-ic{background:var(--primary);color:var(--on-primary)}
 .roadmap li.next .rm-ic{background:var(--accent);color:var(--on-accent)}
 .roadmap b{font-size:14.5px;display:block}
 .roadmap p{margin:2px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
@@ -259,46 +267,46 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 
 /* ——— Barra inferior em carrossel ——— */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 12px);z-index:60;width:min(94vw,520px)}
-.tabbar-inner{display:flex;gap:4px;justify-content:center;background:var(--ink);border-radius:999px;padding:6px;box-shadow:0 18px 40px rgba(10,10,15,.42);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabbar-inner{display:flex;gap:4px;justify-content:center;background:var(--ink);border-radius:999px;padding:6px;box-shadow:0 18px 40px rgba(7,28,48,.42);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabbar-inner::-webkit-scrollbar{display:none}
-.tab-btn{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#D8CBE8;border-radius:999px;padding:0 15px;min-height:52px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .2s ease,color .2s ease}
+.tab-btn{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#CBE8EB;border-radius:999px;padding:0 15px;min-height:52px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .2s ease,color .2s ease}
 .tab-btn svg{width:20px;height:20px;flex-shrink:0}
 .tab-btn .tab-label{display:none}
-.tab-btn.active{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(199,36,177,.45)}
+.tab-btn.active{background:var(--primary);color:var(--on-primary);box-shadow:0 6px 16px rgba(47,155,176,.45)}
 .tab-btn.active .tab-label{display:inline}
 .tab-btn .tb-badge{min-width:19px;height:19px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:10.5px;font-weight:800;display:none;place-items:center;padding:0 5px}
 .tab-btn .tb-badge.show{display:grid}
 /* ——— Topo de dashboard (só PC / tela grande) ——— */
 .dash-top{display:none}
 @media(min-width:1024px){
-  body{background:#0A0A0F;background-image:radial-gradient(900px 480px at 85% -80px, rgba(199,36,177,.20), transparent 60%),linear-gradient(180deg,#130F40,#0A0A0F)}
+  body{background:#051826;background-image:radial-gradient(900px 480px at 85% -80px, rgba(47,155,176,.20), transparent 60%),linear-gradient(180deg,#071C30,#051826)}
   .wrap{max-width:1400px;padding:0 30px 46px}
   .app-head{padding:24px 2px 18px}
-  .app-head .who b{color:#FFF7FC}
-  .app-head .who span{color:#C9B8D9}
-  .icon-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#FFF7FC;box-shadow:none}
-  .badge{border-color:#130F40}
+  .app-head .who b{color:#EAF6F7}
+  .app-head .who span{color:#A2D7DC}
+  .icon-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#EAF6F7;box-shadow:none}
+  .badge{border-color:#071C30}
   .dash-top{display:block;padding:4px 2px 26px}
   .dash-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:6px;width:fit-content;max-width:100%}
-  .dash-pill{border:0;background:transparent;color:#D8CBE8;border-radius:999px;padding:0 16px;min-height:40px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+  .dash-pill{border:0;background:transparent;color:#CBE8EB;border-radius:999px;padding:0 16px;min-height:40px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
   .dash-pill:hover{color:#fff}
-  .dash-pill.is-active{background:#FF7EE3;color:#130F40;box-shadow:0 6px 16px rgba(199,36,177,.40)}
+  .dash-pill.is-active{background:#A2D7DC;color:#071C30;box-shadow:0 6px 16px rgba(47,155,176,.40)}
   .dash-nav-spacer{width:8px;flex-shrink:0}
   .dash-pill.ghost{border:1px solid rgba(255,255,255,.18)}
   .dash-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:28px;flex-wrap:wrap}
-  .dash-title{margin:0;font-size:42px;letter-spacing:-.03em;color:#FFF7FC;line-height:1.05}
-  .dash-sub{margin:9px 0 0;color:#C9B8D9;font-size:15px;font-weight:600;line-height:1.5}
-  .dash-sub b{color:#F9E1F5}
-  .dash-cta{border:0;background:#FFF7FC;color:#130F40;border-radius:999px;padding:0 22px;min-height:48px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-  .dash-cta:hover{background:#FF7EE3;color:#130F40}
+  .dash-title{margin:0;font-size:42px;letter-spacing:-.03em;color:#EAF6F7;line-height:1.05}
+  .dash-sub{margin:9px 0 0;color:#A2D7DC;font-size:15px;font-weight:600;line-height:1.5}
+  .dash-sub b{color:#EAF6F7}
+  .dash-cta{border:0;background:#EAF6F7;color:#071C30;border-radius:999px;padding:0 22px;min-height:48px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .dash-cta:hover{background:#A2D7DC;color:#071C30}
   .dash-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
   .dash-stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:16px 18px;min-width:0}
-  .dash-stat>span{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#B9A6CC;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dash-stat b{font-size:23px;letter-spacing:-.02em;color:#FFF7FC;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dash-stat>span{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#A2D7DC;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dash-stat b{font-size:23px;letter-spacing:-.02em;color:#EAF6F7;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dash-progress{height:8px;border-radius:999px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:11px}
   #dashProgressFill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:999px;transition:width .45s ease}
   .alert-banner{margin-bottom:16px}
-  .screen.active{background:#FBF7FD;border-radius:30px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .screen.active{background:#EDF7F8;border-radius:30px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
   #screen-rota.active{display:grid;grid-template-columns:minmax(360px,430px) 1fr;grid-template-areas:"track map" "push map" "how map" "quick map";gap:16px;align-items:start}
   #screen-rota .track-card{grid-area:track;position:static;width:auto;max-width:none}
   #screen-rota .push-cta{grid-area:push;margin-top:0}
@@ -308,12 +316,12 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
   #screen-rota .quick-grid{grid-area:quick;margin-top:0;grid-template-columns:repeat(2,1fr);align-content:start}
   .map-body{padding:14px}
   #realMap{height:600px}
-  .map-legend{position:absolute;right:28px;bottom:28px;z-index:5;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:9px 15px;box-shadow:var(--shadow-sm)}
+  .map-legend{position:absolute;right:28px;bottom:28px;z-index:5;background:rgba(250,254,254,.94);border:1px solid var(--line);border-radius:999px;padding:9px 15px;box-shadow:var(--shadow-sm)}
   .tabbar{display:none}
 }
 @media(min-width:1024px) and (prefers-color-scheme:dark){
-  .screen.active{background:#17102B}
-  .map-legend{background:rgba(19,15,64,.94)}
+  .screen.active{background:#103954}
+  .map-legend{background:rgba(7,28,48,.94)}
 }
 /* ——— Boas-vindas no PC: landing page centrada, sem esticar ———
    No celular nada muda: continua a coluna simples de sempre. */
@@ -337,19 +345,19 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 /* ——— Selo de fonte do GPS (ao vivo / aguardando) ——— */
 .source-pill{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);position:relative;z-index:1}
 .source-pill .source-dot{width:10px;height:10px;border-radius:50%;background:var(--amber);flex-shrink:0;margin-top:4px}
-.source-pill.live .source-dot{background:#FF7EE3;box-shadow:0 0 0 4px rgba(255,126,227,.24);animation:pulse 1.6s infinite}
+.source-pill.live .source-dot{background:#A2D7DC;box-shadow:0 0 0 4px rgba(162,215,220,.24);animation:pulse 1.6s infinite}
 .source-txt b{font-size:12px;letter-spacing:.07em;display:block}
 .source-txt span{font-size:12.5px;color:var(--ink-muted);line-height:1.45;display:block;margin-top:1px}
 .live-line{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-muted);margin-top:9px;position:relative;z-index:1;word-break:break-all;line-height:1.5}
 /* ——— Pinos do mapa real: casa e desenho do caminhão ——— */
 .nb-map-pin{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-.nb-map-pin-label{font-size:11px;font-weight:800;line-height:1.2;background:#fff;color:#130F40;padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(19,15,64,.22);white-space:nowrap}
-.nb-map-pin-badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#5B2A86;border:3px solid #fff;box-shadow:0 8px 18px rgba(19,15,64,.30);color:#fff}
+.nb-map-pin-label{font-size:11px;font-weight:800;line-height:1.2;background:#FAFEFE;color:#071C30;padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(7,28,48,.22);white-space:nowrap}
+.nb-map-pin-badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#146B7D;border:3px solid #fff;box-shadow:0 8px 18px rgba(7,28,48,.30);color:#fff}
 .nb-map-pin-badge svg{width:23px;height:23px}
-.nb-map-pin--truck .nb-map-pin-badge{width:52px;height:52px;background:#C724B1;animation:truckPinPulse 1.8s ease-in-out infinite}
+.nb-map-pin--truck .nb-map-pin-badge{width:52px;height:52px;background:#2F9BB0;color:#071C30;animation:truckPinPulse 1.8s ease-in-out infinite}
 .nb-map-pin--truck .nb-map-pin-badge svg{width:28px;height:28px}
-.nb-map-pin--truck .nb-map-pin-label{background:#C724B1;color:#fff}
-@keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(19,15,64,.30),0 0 0 0 rgba(199,36,177,.45)}50%{box-shadow:0 8px 18px rgba(19,15,64,.30),0 0 0 9px rgba(199,36,177,0)}}
+.nb-map-pin--truck .nb-map-pin-label{background:#2F9BB0;color:#071C30}
+@keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(7,28,48,.30),0 0 0 0 rgba(47,155,176,.45)}50%{box-shadow:0 8px 18px rgba(7,28,48,.30),0 0 0 9px rgba(47,155,176,0)}}
 /* ——— Pino do caminhão sobre o mapa fixo: desliza sem remontar o mapa ——— */
 .truck-pin-overlay{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-100%);transition:left 2.6s linear,top 2.6s linear,opacity .3s ease;will-change:left,top}
 .truck-pin-overlay.stale{opacity:.72;filter:grayscale(.45)}
@@ -359,13 +367,13 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 /* ——— Tela de acesso (login por perfil) ——— */
 body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .alert-banner{display:none!important}
 .login-hero{padding:26px 2px 6px;text-align:center}
-.login-hero .login-mark{width:64px;height:64px;border-radius:20px;background:var(--brand-gradient);color:#fff;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 12px 26px rgba(199,36,177,.35)}
+.login-hero .login-mark{width:64px;height:64px;border-radius:20px;background:var(--brand-gradient);color:var(--on-primary);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 12px 26px rgba(47,155,176,.35)}
 .login-hero .login-mark svg{width:32px;height:32px}
 .login-hero h1{margin:0;font-size:27px;letter-spacing:-.02em}
 .login-hero p{margin:7px auto 0;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:420px}
 /* ——— Tela de boas-vindas (antes do login) ——— */
 .welcome-hero{padding:30px 2px 0;text-align:center}
-.welcome-mark{width:76px;height:76px;border-radius:24px;background:var(--brand-gradient);color:#fff;display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 16px 32px rgba(199,36,177,.36)}
+.welcome-mark{width:76px;height:76px;border-radius:24px;background:var(--brand-gradient);color:var(--on-primary);display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 16px 32px rgba(47,155,176,.36)}
 .welcome-mark svg{width:38px;height:38px}
 .welcome-hero h1{margin:0;font-size:36px;letter-spacing:-.03em;line-height:1.05}
 .welcome-hero h1 span{color:var(--accent)}
@@ -376,12 +384,12 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 .welcome-feat:last-child{border-bottom:1px solid var(--line)}
 .welcome-feat .wf-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
 .welcome-feat .wf-ic svg{width:21px;height:21px}
-.welcome-feat .wf-ic.amber{background:var(--pink-soft);color:var(--pink-text)}
+.welcome-feat .wf-ic.amber{background:var(--primary-soft);color:var(--primary-dark)}
 @media(prefers-color-scheme:dark){.welcome-feat .wf-ic.amber{color:var(--pink-text)}}
 .welcome-feat b{font-size:15.5px;display:block;line-height:1.25}
 .welcome-feat p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5;font-weight:600}
 .welcome-cta{margin-top:22px}
-.welcome-login-btn{min-height:58px;font-size:16.5px;border-radius:16px;box-shadow:0 12px 26px rgba(199,36,177,.32)}
+.welcome-login-btn{min-height:58px;font-size:16.5px;border-radius:16px;box-shadow:0 12px 26px rgba(47,155,176,.32)}
 .welcome-note{margin:12px 8px 0;color:var(--muted);font-size:13px;line-height:1.55;font-weight:600;text-align:center}
 .welcome-back{margin-top:14px;text-align:center}
 .welcome-back button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;cursor:pointer;padding:8px 10px;text-decoration:underline;text-underline-offset:3px}
@@ -412,8 +420,8 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 @media(prefers-color-scheme:dark){.role-chip{color:var(--primary-dark)}.role-chip.driver{color:var(--pink-text)}}
 .logout-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:0 14px;min-height:44px;font-weight:800;font-size:13px;cursor:pointer;flex-shrink:0;box-shadow:var(--shadow-sm)}
 .session-line{display:flex;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:13.5px}
-.session-line .s-av{width:36px;height:36px;border-radius:50%;background:var(--brand-gradient);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0}
-.session-line.driver .s-av{background:linear-gradient(135deg,#FF7EE3,#FFB3EE);color:#130F40}
+.session-line .s-av{width:36px;height:36px;border-radius:50%;background:var(--brand-gradient);color:var(--on-primary);display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0}
+.session-line.driver .s-av{background:linear-gradient(135deg,#F2D492,#E8BE6E);color:#071C30}
 .session-line b{display:block;font-size:14px}
 .session-line span{color:var(--muted);font-weight:600;font-size:12.5px}
 /* ——— Notificações push (FCM) ——— */
@@ -447,7 +455,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 .auth-status{border:1px solid var(--line);background:var(--surface2);border-radius:13px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.55;margin-top:12px}
 .auth-status.is-ok{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark)}
 .auth-status.is-warn{border-color:var(--amber);background:var(--amber-soft)}
-.auth-status.is-err{border-color:#E57373;background:#FDECEA;color:#7A1F1A}
+.auth-status.is-err{border-color:#E57373;background:#F9E7E0;color:#7A1F1A}
 @media(prefers-color-scheme:dark){.auth-status.is-ok{color:var(--primary-dark)}.auth-status.is-err{background:#2A130E;color:#FF9D94}}
 .setup-box{margin-top:14px;border:1.5px dashed var(--blue);background:var(--blue-soft);border-radius:16px;padding:14px;font-size:13.5px;line-height:1.6}
 .setup-box b.title{display:block;font-size:14.5px;margin-bottom:4px}
@@ -456,7 +464,7 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 .setup-box code{font-family:"JetBrains Mono",monospace;font-size:11.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-all}
 .driver-auth-banner{border-radius:16px;padding:14px;font-size:14px;line-height:1.55;margin-bottom:14px;border:1.5px solid var(--amber);background:var(--amber-soft)}
 .driver-auth-banner.ok{border-color:var(--primary);background:var(--primary-soft)}
-.driver-auth-banner.bad{border-color:#E57373;background:#FDECEA}
+.driver-auth-banner.bad{border-color:#E57373;background:#F9E7E0}
 .driver-card{border:1px solid var(--line);background:var(--surface2);border-radius:16px;padding:14px;margin-top:10px}
 .driver-card-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .driver-card b{font-size:15px}
@@ -464,12 +472,12 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 .status-pill{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap}
 .status-pill.pendente{background:var(--amber-soft);color:#8A5A00;border:1px solid var(--amber)}
 .status-pill.autorizado{background:var(--primary-soft);color:var(--primary-dark);border:1px solid var(--primary)}
-.status-pill.recusado{background:#FDECEA;color:#B3261E;border:1px solid #E57373}
+.status-pill.recusado{background:#F9E7E0;color:#B3261E;border:1px solid #E57373}
 @media(prefers-color-scheme:dark){.status-pill.autorizado{color:var(--primary-dark)}}
 .driver-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .driver-card-actions .btn{min-height:46px;font-size:13.5px;width:100%}
-.btn-approve{background:var(--primary);color:#fff}
-.btn-refuse{background:#FDECEA;color:#B3261E;border:1.5px solid #F0B8B2}
+.btn-approve{background:var(--primary);color:var(--on-primary)}
+.btn-refuse{background:#F9E7E0;color:#B3261E;border:1.5px solid #F0B8B2}
 .btn-revoke{background:var(--surface);color:#B3261E;border:1.5px solid #F0B8B2;width:100%;margin-top:10px}
 .admin-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .admin-count{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
@@ -498,15 +506,15 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 .mode-switch b{font-size:14.5px;display:block;line-height:1.3}
 .mode-switch p{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.45;font-weight:600}
 .mode-switch .btn{flex-shrink:0;width:auto;min-height:44px;padding:0 14px;font-size:13.5px}
-.role-chip.owner{background:#F9E1F5;color:#5B2A86}
-.panel .who.owner{background:#F9E1F5;color:#5B2A86}
+.role-chip.owner{background:#EAF6F7;color:#146B7D}
+.panel .who.owner{background:#EAF6F7;color:#146B7D}
 .panel .who.admin{background:var(--blue-soft);color:var(--blue)}
 select{width:100%;border:1.5px solid var(--line);background:var(--surface2);border-radius:12px;padding:0 12px;color:var(--text);min-height:48px}
 .user-card{border:1px solid var(--line);background:var(--surface2);border-radius:16px;padding:14px;margin-top:10px}
 .user-card-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .user-card b{font-size:15px}
 .user-card p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
-.status-pill.dono{background:#F9E1F5;color:#5B2A86;border:1px solid #FF7EE3}
+.status-pill.dono{background:#EAF6F7;color:#146B7D;border:1px solid #A2D7DC}
 .status-pill.administrador{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue)}
 .status-pill.morador{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
 /* ——— Gestão (dono e administrador): layout em colunas, sem acúmulo ———
@@ -524,39 +532,39 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   #screen-admin .mgmt-grid,#screen-dono .mgmt-grid{display:grid;grid-template-columns:minmax(350px,410px) minmax(0,1fr);gap:16px;align-items:start}
 }
 /* ——— VLT Natal (CBTU): próximo trem, mapa, diagrama e grades ——— */
-.vlt-next{background:linear-gradient(160deg,var(--ink2),var(--ink));color:var(--ink-text);border-radius:26px;padding:20px;box-shadow:0 18px 38px rgba(19,15,64,.35);position:relative;overflow:hidden;margin-bottom:14px}
-.vlt-next::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.30),transparent 68%);pointer-events:none}
+.vlt-next{background:linear-gradient(160deg,var(--ink2),var(--ink));color:var(--ink-text);border-radius:26px;padding:20px;box-shadow:0 18px 38px rgba(7,28,48,.35);position:relative;overflow:hidden;margin-bottom:14px}
+.vlt-next::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(23,103,137,.30),transparent 68%);pointer-events:none}
 .vlt-next h3{margin:0;font-size:16.5px;position:relative;z-index:1}
 .vlt-next .vn-sub{margin:4px 0 0;color:var(--ink-muted);font-size:13px;line-height:1.5;font-weight:600;position:relative;z-index:1}
 .vlt-next label{color:var(--ink-muted);margin-top:14px;position:relative;z-index:1}
 .vlt-next select{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:var(--ink-text);position:relative;z-index:1}
-.vlt-next select option{color:#0A2456}
+.vlt-next select option{color:#071C30}
 .vlt-result{margin-top:16px;position:relative;z-index:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px}
 .vlt-result .vr-when{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .vlt-result .vr-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);display:block;margin-bottom:5px}
 .vlt-result p{margin:7px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink-text)}
 .vlt-result p.dim{color:var(--ink-muted);font-size:12.5px}
 .vlt-trips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;position:relative;z-index:1}
-.vlt-trip{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 11px}
+.vlt-trip{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 11px}
 .vlt-trip.next{background:var(--amber);border-color:var(--amber);color:#1A1200}
 .vlt-trip.past{opacity:.42}
 .line-tag{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border-radius:999px;color:#fff}
-.line-tag .dot{width:9px;height:9px;border-radius:50%;background:#fff}
-.line-tag.norte{background:#2563EB}
-.line-tag.sul{background:#C2570B}
+.line-tag .dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+.line-tag.norte{background:#2E7FA8}
+.line-tag.sul{background:#103954}
 #vltMap{height:360px;border-radius:16px;overflow:hidden;background:var(--surface2)}
 .vlt-pin{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-.vlt-pin-label{font-size:10.5px;font-weight:800;line-height:1.15;background:#fff;color:#0A2456;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(10,36,86,.22);white-space:nowrap}
-.vlt-pin-badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 5px 12px rgba(10,36,86,.30);color:#fff}
+.vlt-pin-label{font-size:10.5px;font-weight:800;line-height:1.15;background:#FAFEFE;color:#071C30;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(7,28,48,.22);white-space:nowrap}
+.vlt-pin-badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 5px 12px rgba(7,28,48,.30);color:#fff}
 .vlt-pin-badge svg{width:15px;height:15px}
-.vlt-pin--norte .vlt-pin-badge{background:#2563EB}
-.vlt-pin--sul .vlt-pin-badge{background:#C2570B}
-.vlt-pin--hub .vlt-pin-badge{background:#0A2456;width:36px;height:36px}
+.vlt-pin--norte .vlt-pin-badge{background:#2E7FA8;color:#fff}
+.vlt-pin--sul .vlt-pin-badge{background:#103954}
+.vlt-pin--hub .vlt-pin-badge{background:#071C30;width:36px;height:36px}
 .vlt-pin--hub .vlt-pin-badge svg{width:18px;height:18px}
 .diagram{position:relative;margin:6px 0 2px;padding-left:6px}
 .diagram::before{content:"";position:absolute;left:20px;top:14px;bottom:14px;width:4px;border-radius:99px;background:var(--line)}
-.diagram.norte::before{background:#2563EB}
-.diagram.sul::before{background:#C2570B}
+.diagram.norte::before{background:#2E7FA8}
+.diagram.sul::before{background:#103954}
 .d-station{display:flex;gap:13px;align-items:flex-start;padding:8px 0;position:relative}
 /* O seletor precisa ser ".d-station .d-dot" (e não só ".d-dot"): a regra
    ".d-station span" logo abaixo tem especificidade maior que ".d-dot" e
@@ -564,10 +572,10 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
    bolinha. Com o seletor reforçado, o número fica no centro exato da
    bolinha nos modos claro e escuro. */
 .d-station .d-dot{width:32px;height:32px;border-radius:50%;background:var(--surface);border:3.5px solid var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;padding:0;flex-shrink:0;z-index:1;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted)}
-.diagram.norte .d-dot{border-color:#2563EB;color:#2563EB}
-.diagram.sul .d-dot{border-color:#C2570B;color:#9A4A08}
-.d-station.term .d-dot{background:#2563EB;color:#fff}
-.diagram.sul .d-station.term .d-dot{background:#C2570B}
+.diagram.norte .d-dot{border-color:#2E7FA8;color:#176789}
+.diagram.sul .d-dot{border-color:#103954;color:#103954}
+.d-station.term .d-dot{background:#2E7FA8;color:#fff}
+.diagram.sul .d-station.term .d-dot{background:#103954}
 .d-station b{font-size:14.5px;display:block;line-height:1.3;padding-top:2px}
 .d-station span{color:var(--muted);font-size:12.5px;font-weight:600;display:block;margin-top:1px}
 .d-station .d-badge{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--bg2);color:var(--muted);border-radius:999px;padding:3px 8px;margin-left:7px;vertical-align:2px;white-space:nowrap}
@@ -589,11 +597,11 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .vlt-source a{color:var(--blue);font-weight:700}
 /* ══════════ Redesign limpo (dashboards + pós-login) ══════════
    Inspiração: dashboards minimalistas — fundo neutro, UMA cor de acento
-   (roxo e magenta Tokyo Night), poucos cards, número grande + rótulo pequeno em cinza,
+   (verde-água na coleta, azul no trem), poucos cards, número grande + rótulo pequeno em cinza,
    respiro generoso e cantos bem arredondados. O essencial fica à vista;
    o resto mora em acordeões recolhidos. Nenhuma função muda. */
 @media (prefers-color-scheme: light){
-  :root{--bg:#F7F2FB;--bg2:#EFE6F7;--surface2:#FBF8FD;--line:#E0D2EC;--shadow:0 10px 28px rgba(19,15,64,.08);--shadow-sm:0 3px 12px rgba(19,15,64,.05)}
+  :root{--bg:#E3F2F3;--bg2:#CDE7EA;--surface2:#D9EEF0;--line:#B4D6DB;--shadow:0 10px 28px rgba(7,28,48,.10);--shadow-sm:0 3px 12px rgba(7,28,48,.06)}
 }
 /* ——— Resumo limpo: número grande, rótulo pequeno ——— */
 .clean-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
@@ -606,13 +614,13 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .track-card::after{display:none}
 .track-top small{color:var(--muted)}
 .chip{background:var(--surface2);border-color:var(--line);color:var(--text)}
-.chip .dot{background:#C4B8D1}
+.chip .dot{background:#8FA6B3}
 .chip.on .dot{background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
 .chip.near{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark)}
 @media(prefers-color-scheme:dark){.chip.near{color:var(--primary-dark)}}
 .chip.near .dot{background:var(--primary)}
 .source-pill{background:var(--surface2);border-color:var(--line)}
-.source-pill .source-dot{background:#CDBFD9}
+.source-pill .source-dot{background:#8FA6B3}
 .source-pill.live .source-dot{background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
 .source-txt span{color:var(--muted)}
 .live-line{color:var(--muted)}
@@ -636,10 +644,10 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .rota-more .push-cta,.rota-more .mode-switch{box-shadow:none}
 #screen-rota .mode-switch .m-ic{background:var(--primary-soft)!important;color:var(--primary-dark)!important}
 @media(prefers-color-scheme:dark){#screen-rota .mode-switch .m-ic{color:var(--primary-dark)!important}}
-#screen-rota .mode-switch .btn{background:var(--primary)!important;color:#fff!important;box-shadow:none!important}
+#screen-rota .mode-switch .btn{background:var(--primary)!important;color:var(--on-primary)!important;box-shadow:none!important}
 .push-cta .p-ic{background:var(--primary-soft);color:var(--primary-dark)}
 @media(prefers-color-scheme:dark){.push-cta .p-ic{color:var(--primary-dark)}}
-.push-cta .btn{background:var(--primary);color:#fff;box-shadow:none}
+.push-cta .btn{background:var(--primary);color:var(--on-primary);box-shadow:none}
 .quick .q-ic{background:var(--primary-soft)!important;color:var(--primary-dark)!important}
 @media(prefers-color-scheme:dark){.quick .q-ic{color:var(--primary-dark)!important}}
 .accordion summary .acc-ic{background:var(--primary-soft)}
@@ -661,7 +669,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .admin-count b{font-size:32px;letter-spacing:-.03em;line-height:1}
 .admin-count span{margin-top:6px;display:block}
 #screen-dono #ownerCreateBtn{background:var(--primary)!important}
-#screen-dono .user-card .btn:not(.btn-revoke){background:var(--primary)!important;color:#fff!important}
+#screen-dono .user-card .btn:not(.btn-revoke){background:var(--primary)!important;color:var(--on-primary)!important}
 #screen-admin .status-pill.dono,#screen-admin .status-pill.administrador,#screen-dono .status-pill.dono,#screen-dono .status-pill.administrador{background:var(--primary-soft);color:var(--primary-dark);border-color:var(--primary)}
 @media(prefers-color-scheme:dark){#screen-admin .status-pill.dono,#screen-admin .status-pill.administrador,#screen-dono .status-pill.dono,#screen-dono .status-pill.administrador{color:var(--primary-dark)}}
 #screen-admin .status-pill.pendente{background:var(--surface);color:var(--muted);border-color:var(--line)}
@@ -671,10 +679,10 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 #donoAvatar{background:var(--brand-gradient)!important}
 /* ——— PC: topo neutro e grade da rota sem blocos secundários ——— */
 @media(min-width:1024px){
-  body{background:#0A0A0F;background-image:radial-gradient(900px 480px at 85% -80px, rgba(199,36,177,.18), transparent 60%),linear-gradient(180deg,#130F40,#0A0A0F)}
+  body{background:#051826;background-image:radial-gradient(900px 480px at 85% -80px, rgba(47,155,176,.18), transparent 60%),linear-gradient(180deg,#071C30,#051826)}
   .dash-summary{grid-template-columns:repeat(3,1fr)}
   .dash-stat b{font-size:26px}
-  #dashDonoCta,#dashAdminCta{background:var(--primary)!important;color:#fff!important}
+  #dashDonoCta,#dashAdminCta{background:var(--primary)!important;color:var(--on-primary)!important}
   #screen-rota.active{grid-template-areas:"track map" "more map" "how map"}
   #screen-rota .rota-more{grid-area:more;margin-top:0;align-self:start}
   #screen-rota .accordion#howItWorks{grid-area:how}
@@ -694,14 +702,14 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .svc-choice .svc-ic svg{width:30px;height:30px}
 .svc-choice .svc-ic.green{background:var(--primary-soft);color:var(--primary-dark)}
 @media(prefers-color-scheme:dark){.svc-choice .svc-ic.green{color:var(--primary-dark)}}
-.svc-choice .svc-ic.train{background:#DBEAFE;color:#1D4ED8}
+.svc-choice .svc-ic.train{background:#E1F0F5;color:#103954}
 .svc-choice .svc-main{flex:1;min-width:0}
 .svc-choice .svc-main b{font-size:19.5px;display:block;letter-spacing:-.01em;line-height:1.2}
 .svc-choice .svc-main p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55;font-weight:600}
 .svc-choice .svc-meta{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:12.5px;font-weight:800;color:var(--muted)}
-.svc-choice .svc-meta .dot{width:9px;height:9px;border-radius:50%;background:#C4B8D1;flex-shrink:0}
+.svc-choice .svc-meta .dot{width:9px;height:9px;border-radius:50%;background:#8FA6B3;flex-shrink:0}
 .svc-choice .svc-meta.live .dot{background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft);animation:pulse 1.6s infinite}
-.svc-choice .svc-meta .dot.train-dot{background:#2563EB}
+.svc-choice .svc-meta .dot.train-dot{background:#2E7FA8}
 .svc-choice .svc-chev{margin-left:auto;color:var(--muted);flex-shrink:0;display:grid;place-items:center}
 .svc-choice .svc-chev svg{width:20px;height:20px}
 .home-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -714,49 +722,49 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   .svc-choice .svc-chev{top:26px;right:22px;margin-left:0}
 }
 /* ══════════ VLT Natal em tons de azul ══════════
-   O trem tem a cor dele: azul — separado do roxo/magenta da Rota do Lixo.
-   Azul-marinho nos cabeçalhos, azul royal nos destaques e ações,
-   azul-claro nos fundos e chips, azul-céu para diferenciar a Linha Sul.
+   O trem tem a cor dele: azul — separado do verde-água da Rota do Lixo.
+   Azul Ocean nos destaques e ações, tons claros de aqua nos
+   fundos e chips, azul profundo para diferenciar a Linha Sul.
    O MAPA não muda (pinos e traçados exatamente como estavam); o que
    muda é o layout dos horários e dos nomes: estações e horários
    grandes e em negrito, o secundário pequeno e cinza, cartões brancos
    arredondados com sombra suave e a estação do próximo trem destacada
    em azul na linha do tempo vertical das estações. */
-:root{--vlt-navy:#0B2A5E;--vlt-royal:#2563EB;--vlt-royal-dark:#1D4ED8;--vlt-sky:#0284C7;--vlt-soft:#E4EEFC;--vlt-line-soft:#BFDBFE}
-@media (prefers-color-scheme: dark){:root{--vlt-navy:#BFDBFE;--vlt-royal:#60A5FA;--vlt-royal-dark:#93C5FD;--vlt-sky:#38BDF8;--vlt-soft:#16294D;--vlt-line-soft:#1E3A5F}.svc-choice .svc-ic.train{background:#16294D;color:#93C5FD}}
+:root{--vlt-navy:#071C30;--vlt-royal:#176789;--vlt-royal-dark:#103954;--vlt-sky:#103954;--vlt-soft:#E1F0F5;--vlt-line-soft:#C9E2EC}
+@media (prefers-color-scheme: dark){:root{--vlt-navy:#E1F0F5;--vlt-royal:#2E7FA8;--vlt-royal-dark:#9CC8E4;--vlt-sky:#9CC8E4;--vlt-soft:#123A56;--vlt-line-soft:#2E5F7D}.svc-choice .svc-ic.train{background:#123A56;color:#9CC8E4}.diagram.sul .d-station.term .d-dot{color:#fff}.line-tag.sul{color:#fff}}
 /* Cabeçalho da tela e títulos dos cartões */
 #screen-vlt .svc-hero h2{color:var(--vlt-navy)}
 #screen-vlt .panel h3{color:var(--vlt-navy);font-size:18.5px;letter-spacing:-.01em}
 #screen-vlt .panel .who{background:var(--vlt-soft);color:var(--vlt-royal-dark)}
-#screen-vlt .svc-feats li svg{color:var(--vlt-royal)}
-.line-tag.norte{background:var(--vlt-royal)}
-.line-tag.sul{background:var(--vlt-sky)}
-/* Card do próximo trem: azul-marinho, com o horário em destaque */
-.vlt-next{background:linear-gradient(160deg,#16409C,#0A2456);box-shadow:0 18px 38px rgba(10,36,86,.35)}
-.vlt-next::after{background:radial-gradient(circle,rgba(96,165,250,.32),transparent 68%)}
+#screen-vlt .svc-feats li svg{color:var(--vlt-royal-dark)}
+.line-tag.norte{background:#2E7FA8}
+.line-tag.sul{background:var(--vlt-sky);color:#fff}
+/* Card do próximo trem: azul Ocean profundo, com o horário em destaque */
+.vlt-next{background:linear-gradient(160deg,#176789,#103954);color:#fff;box-shadow:0 18px 38px rgba(16,57,84,.30)}
+.vlt-next::after{background:radial-gradient(circle,rgba(255,255,255,.45),transparent 68%)}
 .vlt-next h3{font-size:19px;letter-spacing:-.01em}
-.vlt-next .vn-sub{color:#B9CFF5}
-.vlt-next label{color:#B9CFF5}
-.vlt-next select{background:rgba(255,255,255,.10);border-color:rgba(147,197,253,.45)}
-.vlt-result{background:rgba(255,255,255,.08);border-color:rgba(147,197,253,.28);border-radius:18px;padding:16px}
+.vlt-next .vn-sub{color:#A2D7DC}
+.vlt-next label{color:#A2D7DC}
+.vlt-next select{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.30);color:#fff}
+.vlt-result{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);border-radius:18px;padding:16px}.vlt-result p{color:#EAF6F7}
 .vlt-result .vr-when{font-size:34px}
-.vlt-result .vr-label{color:#A9C4F2}
-.vlt-result p.dim{color:#A9C0E8}
-.vlt-trip.next{background:#EFF6FF;border-color:#EFF6FF;color:#1D4ED8}
+.vlt-result .vr-label{color:#A2D7DC}
+.vlt-result p.dim{color:#C9E2EC}
+.vlt-trip.next{background:#A2D7DC;border-color:#A2D7DC;color:#071C30}
 /* Diagrama: linha do tempo vertical, nomes grandes e em negrito */
-.diagram.norte::before{background:var(--vlt-royal)}
+.diagram.norte::before{background:#2E7FA8}
 .diagram.sul::before{background:var(--vlt-sky)}
 .diagram .d-dot{font-size:11px}
-.diagram.norte .d-dot{border-color:var(--vlt-royal);color:var(--vlt-royal)}
+.diagram.norte .d-dot{border-color:#2E7FA8;color:var(--vlt-royal-dark)}
 .diagram.sul .d-dot{border-color:var(--vlt-sky);color:var(--vlt-sky)}
-.d-station.term .d-dot{background:var(--vlt-royal);border-color:var(--vlt-royal);color:#fff}
+.d-station.term .d-dot{background:#2E7FA8;border-color:#2E7FA8;color:#fff}
 .diagram.sul .d-station.term .d-dot{background:var(--vlt-sky);border-color:var(--vlt-sky)}
 .d-station{padding:10px 0}
 .d-station b{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--vlt-navy);padding-top:1px}
 .d-station span{font-size:12px}
 .d-station .d-badge{background:var(--vlt-soft);color:var(--vlt-royal-dark)}
 .d-station.is-next{background:var(--vlt-soft);border-radius:16px;margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}
-.d-station.is-next .d-dot{background:var(--vlt-royal);border-color:var(--vlt-royal);color:#fff;box-shadow:0 0 0 5px rgba(37,99,235,.18)}
+.d-station.is-next .d-dot{background:var(--vlt-royal);border-color:var(--vlt-royal);color:#fff;box-shadow:0 0 0 5px rgba(23,103,137,.18)}
 .d-station.is-next b{color:var(--vlt-royal-dark)}
 .d-station .d-next{display:none;margin-top:7px;background:var(--vlt-royal);color:#fff;font-size:11px;font-weight:800;letter-spacing:.03em;padding:4px 10px;border-radius:999px;width:fit-content}
 /* Grade de horários: saída grande e em negrito, o resto pequeno e cinza */
@@ -783,54 +791,54 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .vlt-stats{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
 .vlt-stats span{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--muted);box-shadow:var(--shadow-sm)}
 .vlt-stats b{color:var(--vlt-navy);font-size:13px}
-.vlt-stats .fare{background:var(--vlt-royal);border-color:var(--vlt-royal);color:#EAF2FF}
+.vlt-stats .fare{background:var(--vlt-royal);border-color:var(--vlt-royal);color:#fff}
 .vlt-stats .fare b{color:#fff}
 /* ——— Herói: próximo trem, com contagem regressiva ——— */
-.vlt-hero{background:linear-gradient(165deg,#17479E,#0A2456 78%);color:#EFF5FF;border-radius:28px;padding:22px;box-shadow:0 22px 44px rgba(10,36,86,.38);position:relative;overflow:hidden}
-.vlt-hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.35),transparent 68%);pointer-events:none}
-.vh-kicker{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#A9C4F2;position:relative;z-index:1}
-.vh-kicker .live-dot{width:9px;height:9px;border-radius:50%;background:#38BDF8;box-shadow:0 0 0 5px rgba(56,189,248,.25);animation:pulse 1.8s infinite;flex-shrink:0}
-.vh-lab{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#A9C4F2;margin:16px 0 7px;position:relative;z-index:1}
+.vlt-hero{background:linear-gradient(165deg,#176789,#103954 78%);color:#fff;border-radius:28px;padding:22px;box-shadow:0 22px 44px rgba(16,57,84,.32);position:relative;overflow:hidden}
+.vlt-hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.45),transparent 68%);pointer-events:none}
+.vh-kicker{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#A2D7DC;position:relative;z-index:1}
+.vh-kicker .live-dot{width:9px;height:9px;border-radius:50%;background:#A2D7DC;box-shadow:0 0 0 5px rgba(162,215,220,.35);animation:pulse 1.8s infinite;flex-shrink:0}
+.vh-lab{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#A2D7DC;margin:16px 0 7px;position:relative;z-index:1}
 /* Faixa horizontal de dias */
-.vlt-days{display:flex;gap:6px;margin-top:14px;background:rgba(255,255,255,.09);border:1px solid rgba(147,197,253,.25);border-radius:999px;padding:5px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vlt-days{display:flex;gap:6px;margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .vlt-days::-webkit-scrollbar{display:none}
-.vlt-days button{flex:1 0 auto;border:0;background:transparent;color:#C9DBF7;font-family:inherit;font-size:13px;font-weight:800;padding:9px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .18s ease,color .18s ease}
-.vlt-days button.on{background:#fff;color:#0A2456;box-shadow:0 4px 12px rgba(3,16,43,.35)}
+.vlt-days button{flex:1 0 auto;border:0;background:transparent;color:#EAF6F7;font-family:inherit;font-size:13px;font-weight:800;padding:9px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .18s ease,color .18s ease}
+.vlt-days button.on{background:#A2D7DC;color:#071C30;box-shadow:0 4px 12px rgba(7,28,48,.30)}
 /* Controle segmentado (linha e sentido) */
-.vlt-seg{display:flex;gap:6px;background:rgba(255,255,255,.09);border:1px solid rgba(147,197,253,.25);border-radius:16px;padding:5px;position:relative;z-index:1}
-.vlt-seg button{flex:1;border:0;background:transparent;color:#C9DBF7;font-family:inherit;font-size:13.5px;font-weight:800;padding:11px 8px;border-radius:11px;cursor:pointer;transition:background .18s ease,color .18s ease;line-height:1.25;min-width:0}
-.vlt-seg button.on{background:#fff;color:#0A2456;box-shadow:0 4px 12px rgba(3,16,43,.30)}
+.vlt-seg{display:flex;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:5px;position:relative;z-index:1}
+.vlt-seg button{flex:1;border:0;background:transparent;color:#EAF6F7;font-family:inherit;font-size:13.5px;font-weight:800;padding:11px 8px;border-radius:11px;cursor:pointer;transition:background .18s ease,color .18s ease;line-height:1.25;min-width:0}
+.vlt-seg button.on{background:#A2D7DC;color:#071C30;box-shadow:0 4px 12px rgba(7,28,48,.30)}
 .vlt-seg button small{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Campo da estação de embarque: fundo BRANCO sólido e nome em
    azul-marinho bem escuro — contraste alto garantido. Antes o campo
-   era translúcido sobre o cartão azul-marinho e a lista nativa abria
+   era translúcido sobre o cartão azul e a lista nativa abria
    com fundo escuro e texto escuro (ilegível, principalmente no modo
    escuro). O color-scheme:light força a lista suspensa do navegador
    a abrir clara nos dois modos, e cada option ganha fundo branco e
    texto azul-marinho explícitos. */
 .vlt-field{position:relative;z-index:1}
-.vlt-field select{width:100%;appearance:none;-webkit-appearance:none;background:#FFFFFF;border:1.5px solid #FFFFFF;color:#0A2456;color-scheme:light;border-radius:16px;padding:14px 44px 14px 16px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(3,16,43,.32)}
-.vlt-field select:focus-visible{outline:3px solid #7DD3FC;outline-offset:2px}
-.vlt-field select option{background:#FFFFFF;color:#0A2456;font-weight:600}
-.vlt-field>svg{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:#1D4ED8;pointer-events:none}
+.vlt-field select{width:100%;appearance:none;-webkit-appearance:none;background:#FAFEFE;border:1.5px solid #FAFEFE;color:#071C30;color-scheme:light;border-radius:16px;padding:14px 44px 14px 16px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(7,28,48,.25)}
+.vlt-field select:focus-visible{outline:3px solid #A2D7DC;outline-offset:2px}
+.vlt-field select option{background:#FAFEFE;color:#071C30;font-weight:600}
+.vlt-field>svg{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:#103954;pointer-events:none}
 /* Resultado do herói: contagem regressiva gigante */
-#screen-vlt .vlt-result{position:relative;z-index:1;margin-top:20px;background:rgba(255,255,255,.07);border:1px solid rgba(147,197,253,.28);border-radius:20px;padding:18px}
-.vh-label{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#A9C4F2;display:block}
+#screen-vlt .vlt-result{position:relative;z-index:1;margin-top:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:18px}
+.vh-label{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#A2D7DC;display:block}
 .vh-count{display:flex;align-items:baseline;gap:9px;margin-top:10px;line-height:1;flex-wrap:wrap}
 .vh-count .num{font-family:"JetBrains Mono",monospace;font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:.95}
-.vh-count .unit{font-size:16px;font-weight:800;color:#7DD3FC}
+.vh-count .unit{font-size:16px;font-weight:800;color:#A2D7DC}
 .vh-big{font-size:33px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin-top:10px}
-.vh-when{margin:12px 0 0;font-size:15.5px;line-height:1.5;color:#DCE9FC}
+.vh-when{margin:12px 0 0;font-size:15.5px;line-height:1.5;color:#EAF6F7}
 .vh-when b{color:#fff}
-.vh-sub{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:#A9C0E8}
+.vh-sub{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:#C9E2EC}
 /* Trilho horizontal dos próximos horários, com "em X min" */
 .vlt-rail{display:flex;gap:9px;margin-top:14px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:none;position:relative;z-index:1;-webkit-overflow-scrolling:touch}
 .vlt-rail::-webkit-scrollbar{display:none}
-#screen-vlt .vlt-trip{scroll-snap-align:start;flex:0 0 auto;min-width:98px;background:rgba(255,255,255,.08);border:1px solid rgba(147,197,253,.25);border-radius:16px;padding:11px 13px;color:#EFF5FF;font-family:inherit}
+#screen-vlt .vlt-trip{scroll-snap-align:start;flex:0 0 auto;min-width:98px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:11px 13px;color:#fff;font-family:inherit}
 #screen-vlt .vlt-trip b{display:block;font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:700;line-height:1.1}
-#screen-vlt .vlt-trip small{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:#A9C4F2}
-#screen-vlt .vlt-trip.next{background:#fff;border-color:#fff;color:#0A2456;box-shadow:0 8px 20px rgba(3,16,43,.35)}
-#screen-vlt .vlt-trip.next small{color:var(--vlt-royal-dark)}
+#screen-vlt .vlt-trip small{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:#C9E2EC}
+#screen-vlt .vlt-trip.next{background:#A2D7DC;border-color:#A2D7DC;color:#071C30;box-shadow:0 8px 20px rgba(7,28,48,.30)}
+#screen-vlt .vlt-trip.next small{color:#103954}
 #screen-vlt .vlt-trip.past{opacity:.38}
 @media(min-width:900px){
   .vlt-hero{padding:28px}
@@ -842,7 +850,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 /* ——— Mapa grande com bottom sheet branca por cima ——— */
 .vlt-mapwrap{margin-top:16px}
 #screen-vlt #vltMap{height:440px;border-radius:26px;box-shadow:var(--shadow)}
-.vlt-sheet{position:relative;z-index:6;margin:-86px 12px 0;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 44px rgba(10,36,86,.22);padding:12px 18px 16px}
+.vlt-sheet{position:relative;z-index:6;margin:-86px 12px 0;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 44px rgba(7,28,48,.22);padding:12px 18px 16px}
 .vlt-grab{display:block;width:44px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
 .vlt-sheet-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .vlt-sheet-top b{font-size:16.5px;color:var(--vlt-navy);letter-spacing:-.01em}
@@ -857,7 +865,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .vlt-st-head h3{margin:0;font-size:19px;color:var(--vlt-navy);letter-spacing:-.01em}
 .vlt-seg.light{margin-left:auto;background:var(--surface);border-color:var(--line);box-shadow:var(--shadow-sm)}
 .vlt-seg.light button{color:var(--muted)}
-.vlt-seg.light button.on{background:var(--vlt-royal);color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.30)}
+.vlt-seg.light button.on{background:var(--vlt-royal);color:#fff;box-shadow:0 6px 14px rgba(23,103,137,.30)}
 .vlt-line-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 2px;font-size:13px;color:var(--muted);font-weight:600}
 .vlt-line-meta b{color:var(--vlt-navy);font-size:14.5px}
 #screen-vlt .diagram{padding-left:2px;margin-top:8px}
@@ -879,7 +887,7 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
    VLT não aparece NADA da coleta — nem o banner de "caminhão perto",
    nem o contador de alertas de lixo no sino, nem o título "Coleta de
    lixo" e as estatísticas da coleta do topo de PC, nem o botão "Modo
-   motorista", nem as cores roxas/magenta da rota. A troca entre os serviços
+   motorista", nem as cores verde-água da rota. A troca entre os serviços
    acontece só pela tela inicial e pelo carrossel/menu. A classe
    "on-vlt" entra no <body> sempre que a tela do VLT está ativa.
    ── Moldura inteira azul no VLT ──
@@ -887,76 +895,76 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
    página, cabeçalho, carrossel inferior, menu do PC e qualquer botão
    ou selo que use a cor da rota) também troca para azul enquanto o
    VLT está ativo. Isso é feito trocando as variáveis de cor no
-   próprio <body class="on-vlt">: tudo o que na rota é roxo/magenta via
+   próprio <body class="on-vlt">: tudo o que na rota é verde-água via
    var(--primary), var(--bg), var(--line), var(--ink) etc. passa a
    resolver para a paleta azul do trem — sem tocar em nenhum elemento
-   quando a Rota (roxo/magenta) está ativa. Os poucos tons da rota escritos à mão
-   (sombras, fundo escuro do PC, texto lavanda do carrossel) ganham
+   quando a Rota (verde-água) está ativa. Os poucos tons da rota escritos à mão
+   (sombras, fundo escuro do PC, texto aqua do carrossel) ganham
    override próprio logo abaixo. */
 body.on-vlt{
-  --bg:#E8EEF7; --bg2:#D9E4F3;
-  --surface2:#EEF3FB; --line:#C3D2E8;
-  --text:#0A1E42; --muted:#4B6182;
-  --primary:#2563EB; --primary-hover:#1D4ED8; --primary-dark:#1D4ED8; --primary-soft:#DBEAFE;
-  --accent:#2563EB; --accent-soft:#DBEAFE; --on-accent:#FFFFFF;
-  --pink-soft:#DBEAFE; --pink-text:#1D4ED8;
-  --brand-gradient:linear-gradient(135deg,#2563EB,#1D4ED8);
-  --blue:#2563EB; --blue-soft:#DBEAFE;
-  --ink:#0A2456; --ink2:#12306B; --ink-text:#EFF5FF; --ink-muted:#9DB8E8;
-  --shadow:0 12px 32px rgba(10,36,86,.13); --shadow-sm:0 4px 14px rgba(10,36,86,.09);
+  --bg:#E1EEF4; --bg2:#CFE3EE;
+  --surface:#FAFEFE; --surface2:#E1F0F5; --line:#A9C9DA;
+  --text:#071C30; --muted:#3A5A70;
+  --primary:#176789; --primary-hover:#125373; --primary-dark:#103954; --primary-soft:#C9E2EC; --on-primary:#FFFFFF;
+  --accent:#103954; --accent-soft:#E1F0F5; --on-accent:#FFFFFF;
+  --pink-soft:#E1F0F5; --pink-text:#103954;
+  --brand-gradient:linear-gradient(135deg,#176789,#103954);
+  --blue:#103954; --blue-soft:#E1F0F5;
+  --ink:#071C30; --ink2:#103954; --ink-text:#E1F0F5; --ink-muted:#9CC8E4;
+  --shadow:0 12px 32px rgba(7,28,48,.13); --shadow-sm:0 4px 14px rgba(7,28,48,.09);
 }
 @media (prefers-color-scheme: dark){
   body.on-vlt{
-    --bg:#071224; --bg2:#0A1A36;
-    --surface:#102240; --surface2:#162E56; --line:#243A5E;
-    --text:#EAF2FF; --muted:#9FB6D9;
-    --primary:#60A5FA; --primary-hover:#2563EB; --primary-dark:#93C5FD; --primary-soft:#16294D;
-    --accent:#60A5FA; --accent-soft:#16294D; --on-accent:#0A2456;
-    --pink-soft:#16294D; --pink-text:#93C5FD;
-    --brand-gradient:linear-gradient(135deg,#2563EB,#0A2456);
-    --blue:#60A5FA; --blue-soft:#16294D;
-    --ink:#050F24; --ink2:#0A1E42; --ink-text:#EFF5FF; --ink-muted:#8FA8D0;
+    --bg:#071C30; --bg2:#0A253D;
+    --surface:#103954; --surface2:#123A56; --line:#2E5F7D;
+    --text:#E1F0F5; --muted:#9CC8E4;
+    --primary:#176789; --primary-hover:#2E7FA8; --primary-dark:#9CC8E4; --primary-soft:#123A56; --on-primary:#FFFFFF;
+    --accent:#9CC8E4; --accent-soft:#123A56; --on-accent:#071C30;
+    --pink-soft:#123A56; --pink-text:#9CC8E4;
+    --brand-gradient:linear-gradient(135deg,#176789,#103954);
+    --blue:#9CC8E4; --blue-soft:#123A56;
+    --ink:#04121F; --ink2:#071C30; --ink-text:#E1F0F5; --ink-muted:#9CC8E4;
     --shadow:0 12px 32px rgba(0,0,0,.50); --shadow-sm:0 4px 14px rgba(0,0,0,.40);
   }
 }
 body.on-vlt .alert-banner{display:none!important}
 body.on-vlt .badge{display:none!important}
 /* Cabeçalho: avatar, selo do papel e botões em azul */
-body.on-vlt .avatar{box-shadow:0 6px 16px rgba(37,99,235,.35)}
+body.on-vlt .avatar{box-shadow:0 6px 16px rgba(23,103,137,.35)}
 body.on-vlt .role-chip{background:var(--vlt-soft);color:var(--vlt-royal-dark)}
-body.on-vlt .session-line .s-av{box-shadow:0 6px 14px rgba(37,99,235,.30)}
-body.on-vlt .login-mark,body.on-vlt .welcome-mark{box-shadow:0 12px 26px rgba(37,99,235,.35)}
-/* Carrossel inferior: fundo azul-marinho, texto azul-claro, ativo royal */
-body.on-vlt .tabbar-inner{background:var(--ink);box-shadow:0 18px 40px rgba(10,36,86,.42)}
-body.on-vlt .tab-btn{color:#B9CFF5}
-body.on-vlt .tab-btn.active{background:var(--vlt-royal);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.45)}
-body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(10,36,86,.22)}
+body.on-vlt .session-line .s-av{box-shadow:0 6px 14px rgba(23,103,137,.30)}
+body.on-vlt .login-mark,body.on-vlt .welcome-mark{box-shadow:0 12px 26px rgba(23,103,137,.35)}
+/* Carrossel inferior: fundo azul-marinho, texto azul-claro, ativo azul Ocean */
+body.on-vlt .tabbar-inner{background:var(--ink);box-shadow:0 18px 40px rgba(7,28,48,.42)}
+body.on-vlt .tab-btn{color:#C9E2EC}
+body.on-vlt .tab-btn.active{background:var(--vlt-royal);color:#fff;box-shadow:0 6px 16px rgba(23,103,137,.45)}
+body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(7,28,48,.22)}
 body.on-vlt #screen-vlt .card,body.on-vlt #screen-vlt .panel{box-shadow:var(--shadow-sm)}
 /* Qualquer botão/realce que use a cor primária dentro da moldura */
-body.on-vlt .btn-primary:hover{background:var(--vlt-royal-dark)}
-body.on-vlt .btn-start{background:linear-gradient(135deg,#2563EB,#1D4ED8);box-shadow:0 12px 26px rgba(37,99,235,.38),inset 0 1px 0 rgba(255,255,255,.25)}
+body.on-vlt .btn-primary:hover{background:var(--primary-hover)}
+body.on-vlt .btn-start{background:linear-gradient(135deg,#176789,#103954);color:#fff;box-shadow:0 12px 26px rgba(23,103,137,.38),inset 0 1px 0 rgba(255,255,255,.25)}
 #screen-vlt .accordion summary .acc-ic{background:var(--vlt-soft)}
 #screen-vlt .accordion summary .acc-ic svg{color:var(--vlt-royal-dark)}
-#screen-vlt .btn-primary,#screen-vlt .btn-dark{background:var(--vlt-royal)}
+#screen-vlt .btn-primary,#screen-vlt .btn-dark{background:var(--vlt-royal);color:#fff}
 @media(min-width:1024px){
-  /* Fundo escuro do PC: sai o quase preto com brilho magenta, entra
+  /* Fundo escuro do PC: sai o fundo escuro da rota com brilho verde-água, entra
      o azul-marinho com brilho azul — é a moldura que aparece atrás
      e ao redor do cartão da tela. */
-  body.on-vlt{background:#0A1830;background-image:radial-gradient(900px 480px at 85% -80px, rgba(96,165,250,.20), transparent 60%),linear-gradient(180deg,#0E2148,#0A1830)}
-  body.on-vlt .app-head .who b{color:#F2F7FF}
-  body.on-vlt .app-head .who span{color:#9DB8E8}
-  body.on-vlt .icon-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#F2F7FF;box-shadow:none}
-  body.on-vlt .badge{border-color:#0E2148}
+  body.on-vlt{background:#071C30;background-image:radial-gradient(900px 480px at 85% -80px, rgba(162,215,220,.20), transparent 60%),linear-gradient(180deg,#071C30,#071C30)}
+  body.on-vlt .app-head .who b{color:#E1F0F5}
+  body.on-vlt .app-head .who span{color:#9CC8E4}
+  body.on-vlt .icon-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#E1F0F5;box-shadow:none}
+  body.on-vlt .badge{border-color:#071C30}
   body.on-vlt .dash-title-row,body.on-vlt .dash-summary{display:none}
-  body.on-vlt .dash-pill{color:#B9CFF5}
+  body.on-vlt .dash-pill{color:#C9E2EC}
   body.on-vlt .dash-pill:hover{color:#fff}
-  body.on-vlt .dash-pill.is-active{background:var(--vlt-royal);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.35)}
+  body.on-vlt .dash-pill.is-active{background:var(--vlt-royal);color:#fff;box-shadow:0 6px 16px rgba(23,103,137,.35)}
   body.on-vlt .dash-cta:hover{background:var(--vlt-royal);color:#fff}
-  body.on-vlt .screen.active{background:#F2F6FC}
-  body.on-vlt #dashProgressFill{background:linear-gradient(90deg,var(--vlt-royal),#60A5FA)}
+  body.on-vlt .screen.active{background:#EDF4F8}
+  body.on-vlt #dashProgressFill{background:linear-gradient(90deg,var(--vlt-royal),#A2D7DC)}
 }
 @media(min-width:1024px) and (prefers-color-scheme:dark){
-  body.on-vlt .screen.active{background:#102240}
+  body.on-vlt .screen.active{background:#103954}
 }
 /* ══════════ PARTE 1 — Painel do administrador (dashboard de gestão) ══════════
    Padrão dos dashboards modernos de gerenciamento (referências do
@@ -988,10 +996,10 @@ body.admin-mode .wrap{padding-bottom:34px}
 @media(prefers-color-scheme:dark){.status-pill.emrota{color:var(--primary-dark)}}
 .route-line{display:flex;align-items:center;gap:8px;margin-top:12px;background:var(--primary-soft);border:1px solid var(--primary);border-radius:13px;padding:10px 12px;font-size:13px;font-weight:700;color:var(--primary-dark);line-height:1.45}
 @media(prefers-color-scheme:dark){.route-line{color:var(--primary-dark)}}
-.route-line .rl-dot{width:9px;height:9px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px rgba(255,126,227,.28);animation:pulse 1.6s infinite;flex-shrink:0}
+.route-line .rl-dot{width:9px;height:9px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px rgba(162,215,220,.28);animation:pulse 1.6s infinite;flex-shrink:0}
 .driver-actions-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .driver-actions-row .btn{flex:1;min-width:130px;min-height:46px;font-size:13.5px}
-.btn-mapview{background:var(--blue);color:#fff}
+.btn-mapview{background:var(--blue);color:var(--on-accent)}
 .btn-delete{background:var(--surface);color:#B3261E;border:1.5px solid #F0B8B2}
 @media(prefers-color-scheme:dark){.btn-delete{background:#2A130E;border-color:#6E2A22;color:#FF9D94}}
 .driver-card .end-confirm{margin-top:12px}
@@ -1005,7 +1013,7 @@ body.admin-mode .wrap{padding-bottom:34px}
    vê nada da área do morador: a classe "owner-mode" no <body> esconde
    o carrossel inferior, o topo de dashboard do PC, o sino de alertas
    da coleta e o endereço de morador do cabeçalho — igual ao adm.
-   O acento do dono é o roxo que ele já usa no app. */
+   O acento do dono é o verde-água da coleta. */
 body.owner-mode .tabbar{display:none}
 body.owner-mode .dash-top{display:none}
 body.owner-mode #bellBtn{display:none}
@@ -1027,14 +1035,14 @@ body.owner-mode .wrap{padding-bottom:34px}
    a linha em si não tem botão nenhum (nada duplicado). */
 .co-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;cursor:pointer;font:inherit;color:inherit}
 .co-row:hover{border-color:var(--muted)}
-.co-row.sel{border-color:#5B2A86;background:#FDF2FB;box-shadow:0 0 0 1px #5B2A86}
-@media(prefers-color-scheme:dark){.co-row.sel{background:#1D1033}}
+.co-row.sel{border-color:#146B7D;background:#EAF6F7;box-shadow:0 0 0 1px #146B7D}
+@media(prefers-color-scheme:dark){.co-row.sel{background:#154662}}
 .co-row .co-main{flex:1;min-width:0}
 .co-row .co-main b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .co-row .co-main span{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;font-weight:600}
 .d-av.plain{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
-.d-av.owner{background:#F9E1F5;color:#5B2A86}
-@media(prefers-color-scheme:dark){.d-av.owner{background:#130F40;color:#FF7EE3}}
+.d-av.owner{background:#EAF6F7;color:#146B7D}
+@media(prefers-color-scheme:dark){.d-av.owner{background:#14455C;color:#A2D7DC}}
 #ownerDetailBody .kv:last-of-type{border-bottom:0}
 /* ══════════ REFEITO: painéis adm/dono em “menu de funções” + voltar ══════════
    Os painéis do administrador e do dono NÃO são mais uma pilha de
@@ -1064,8 +1072,8 @@ body.owner-mode .wrap{padding-bottom:34px}
 .hub-btn .hub-ic.blue{background:var(--blue-soft);color:var(--blue)}
 .hub-btn .hub-ic.green{background:var(--primary-soft);color:var(--primary-dark)}
 @media(prefers-color-scheme:dark){.hub-btn .hub-ic.green{color:var(--primary-dark)}}
-.hub-btn .hub-ic.purple{background:#F9E1F5;color:#5B2A86}
-@media(prefers-color-scheme:dark){.hub-btn .hub-ic.purple{background:#130F40;color:#FF7EE3}}
+.hub-btn .hub-ic.purple{background:#EAF6F7;color:#146B7D}
+@media(prefers-color-scheme:dark){.hub-btn .hub-ic.purple{background:#14455C;color:#A2D7DC}}
 .hub-btn .hub-ic.amber{background:var(--pink-soft);color:var(--pink-text)}
 @media(prefers-color-scheme:dark){.hub-btn .hub-ic.amber{color:var(--pink-text)}}
 /* ——— Telas de lista dos painéis: título de seção ——— */
@@ -1085,16 +1093,16 @@ body.empresa-mode #bellBtn{display:none}
 body.empresa-mode .app-head .who>span{display:none}
 body.empresa-mode .wrap{padding-bottom:34px}
 @media(min-width:1024px){body.empresa-mode .wrap{padding-bottom:46px}#screen-empresa .screen-title{font-size:30px}}
-.status-pill.empresa{background:#F9E1F5;color:#5B2A86;border:1px solid #FF7EE3}
-.role-chip.empresa{background:#F9E1F5;color:#5B2A86}
-.panel .who.empresa{background:#F9E1F5;color:#5B2A86}
+.status-pill.empresa{background:#EAF6F7;color:#146B7D;border:1px solid #A2D7DC}
+.role-chip.empresa{background:#EAF6F7;color:#146B7D}
+.panel .who.empresa{background:#EAF6F7;color:#146B7D}
 /* ——— Pesquisa com filtros (diretório único) ——— */
 .dir-search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:0 14px;box-shadow:var(--shadow-sm)}
 .dir-search svg{width:20px;height:20px;color:var(--muted);flex-shrink:0}
 .dir-search input{border:0;background:transparent;flex:1;min-width:0;min-height:52px;font:inherit;color:var(--text);outline:none}
 .dir-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .dir-chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:40px}
-.dir-chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.dir-chip.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .dir-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 @media(min-width:700px){.dir-quick{grid-template-columns:repeat(3,1fr)}}
 .dir-quick button{border:1.5px solid var(--line);background:var(--surface2);color:var(--text);border-radius:13px;padding:11px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:46px}
@@ -1156,7 +1164,7 @@ button.dir-row{cursor:pointer}
         <h1 class="dash-title">Coleta de lixo</h1>
         <p class="dash-sub"><b id="dashAddr">Rua das Flores, 248 • Centro</b> — o caminhão, a distância e o alerta de proximidade em um painel só.</p>
       </div>
-      <button class="dash-cta" data-goto="dono" id="dashDonoCta" style="display:none;background:#5B2A86;color:#fff">Área do dono</button>
+      <button class="dash-cta" data-goto="dono" id="dashDonoCta" style="display:none;background:#146B7D;color:#fff">Área do dono</button>
     </div>
     <div class="dash-summary" aria-label="Resumo da coleta de hoje">
       <div class="dash-stat"><span>Status da coleta</span><b id="dashStatus">Na garagem</b></div>
@@ -1168,7 +1176,7 @@ button.dir-row{cursor:pointer}
   <div class="alert-banner" id="alertBanner" role="status">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
     <div><b id="alertBannerTitle">O caminhão está perto da sua casa!</b><p id="alertBannerText">Coloque o lixo para fora agora — ele deve passar nos próximos minutos.</p></div>
-    <button class="btn btn-ghost" id="dismissAlert" style="background:#fff;color:#130F40;border:0;min-height:44px">Entendi</button>
+    <button class="btn btn-ghost" id="dismissAlert" style="background:#EAF6F7;color:#071C30;border:0;min-height:44px">Entendi</button>
   </div>
 
   <!-- ══════════ TELA: ABERTURA (carregamento neutro) ══════════ -->
@@ -1194,7 +1202,7 @@ button.dir-row{cursor:pointer}
         <div><b>Rota do lixo</b><p>Saiba quando o caminhão sai da garagem, acompanhe no mapa ao vivo e receba o alerta quando ele estiver perto da sua casa.</p></div>
       </div>
       <div class="welcome-feat">
-        <span class="wf-ic" style="background:#DBEAFE;color:#1D4ED8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
+        <span class="wf-ic" style="background:#E1F0F5;color:#103954"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
         <div><b>Horários do VLT Natal</b><p>Consulte os horários do trem da CBTU, todas as estações das linhas Norte e Sul e a estimativa do próximo trem.</p></div>
       </div>
     </div>
@@ -1329,15 +1337,15 @@ button.dir-row{cursor:pointer}
       <button class="btn btn-amber" data-goto="motorista" style="width:auto">Função motorista</button>
     </section>
     <section class="card mode-switch" id="donoModeCard" style="display:none" aria-label="Ir para a área do dono">
-      <span class="m-ic" style="background:#F9E1F5;color:#5B2A86"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
+      <span class="m-ic" style="background:#EAF6F7;color:#146B7D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
       <div style="flex:1;min-width:0"><b>Área do dono</b><p>Só a sua conta vê isto: aqui você cria contas, gerencia administradores e empresas e acompanha os motoristas.</p></div>
-      <button class="btn" data-goto="dono" style="width:auto;background:#5B2A86;color:#fff">Aba do dono</button>
+      <button class="btn" data-goto="dono" style="width:auto;background:#146B7D;color:#fff">Aba do dono</button>
     </section>
 
     <div class="quick-grid" aria-label="Acesso rápido">
-      <button class="quick" data-goto="vlt"><span class="q-ic" style="background:#F9E1F5;color:#5B2A86"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>VLT Natal</button>
+      <button class="quick" data-goto="vlt"><span class="q-ic" style="background:#EAF6F7;color:#146B7D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>VLT Natal</button>
       <button class="quick" data-goto="casa"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>Minha Casa</button>
-      <button class="quick" data-goto="dono" style="display:none"><span class="q-ic" style="background:#F9E1F5;color:#5B2A86"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>Dono</button>
+      <button class="quick" data-goto="dono" style="display:none"><span class="q-ic" style="background:#EAF6F7;color:#146B7D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>Dono</button>
       <button class="quick" data-goto="alertas"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>Alertas</button>
       <button class="quick" data-goto="app"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>Instalar App</button>
     </div>
@@ -1370,8 +1378,8 @@ button.dir-row{cursor:pointer}
         </div>
       </div>
       <div class="map-legend">
-        <span><i class="legend-dot" style="background:#C724B1"></i>Caminhão</span>
-        <span><i class="legend-dot" style="background:#5B2A86"></i>Sua casa + raio</span>
+        <span><i class="legend-dot" style="background:#2F9BB0"></i>Caminhão</span>
+        <span><i class="legend-dot" style="background:#146B7D"></i>Sua casa + raio</span>
       </div>
     </section>
 
@@ -1414,7 +1422,7 @@ button.dir-row{cursor:pointer}
     <section class="card panel" style="margin-top:0">
       <span class="who driver">Motorista</span>
       <h3>Controle da rota</h3>
-      <p class="desc">Os três botões abaixo são os controles da rota, um embaixo do outro: avisar a saída (magenta), pausar a localização (rosa) e encerrar a rota (vermelho). O encerramento pede confirmação, para não encerrar sem querer com um toque acidental.</p>
+      <p class="desc">Os três botões abaixo são os controles da rota, um embaixo do outro: avisar a saída (verde-água), pausar a localização (areia) e encerrar a rota (vermelho). O encerramento pede confirmação, para não encerrar sem querer com um toque acidental.</p>
       <div class="driver-actions">
         <button class="btn-start" id="startBtn" style="border:0;cursor:pointer;font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
@@ -1441,21 +1449,21 @@ button.dir-row{cursor:pointer}
     <section class="card panel">
       <span class="who driver">GPS ao vivo</span>
       <h3>Envio da posição ao vivo</h3>
-      <p class="desc">Ao tocar em “Avisar saída”, este celular pede a sua localização e passa a compartilhar a sua posição ao vivo durante a rota. É assim que os moradores acompanham o caminhão no mapa. Se a localização for negada ou falhar, os moradores continuam vendo o caminhão na garagem. Para pausar sem encerrar a rota, use o botão rosa “Pausar localização” no Controle da rota, acima — tocando nele de novo, o compartilhamento volta.</p>
+      <p class="desc">Ao tocar em “Avisar saída”, este celular pede a sua localização e passa a compartilhar a sua posição ao vivo durante a rota. É assim que os moradores acompanham o caminhão no mapa. Se a localização for negada ou falhar, os moradores continuam vendo o caminhão na garagem. Para pausar sem encerrar a rota, use o botão areia “Pausar localização” no Controle da rota, acima — tocando nele de novo, o compartilhamento volta.</p>
       <div class="coords show" id="gpsBox">Status: parado — nenhum envio ativo.<br>Conexão: <span id="fbState">conectando…</span></div>
       <div class="toast" id="gpsToast"></div>
     </section>
     <section class="card panel" aria-label="Sua posição ao vivo no mapa">
       <span class="who driver">Você no mapa</span>
       <h3>Sua posição ao vivo</h3>
-      <p class="desc" id="driverMapNote">Você continua nesta tela ao iniciar a rota. Quando o GPS começar a enviar, o caminhão magenta neste mapa é você — ele acompanha a sua posição enquanto você dirige, e o mapa se atualiza sozinho, sem piscar.</p>
+      <p class="desc" id="driverMapNote">Você continua nesta tela ao iniciar a rota. Quando o GPS começar a enviar, o caminhão verde-água neste mapa é você — ele acompanha a sua posição enquanto você dirige, e o mapa se atualiza sozinho, sem piscar.</p>
       <div class="driver-map-wrap">
         <div id="driverMap" role="img" aria-label="Mapa com a sua posição ao vivo durante a rota"></div>
         <div class="truck-pin-overlay" id="truckPinDriver" style="display:none" aria-hidden="true"><div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div></div>
         <button type="button" class="map-recenter" id="recenterDriver" style="display:none">Recentrar em mim</button>
         <div class="driver-map-empty" id="driverMapEmpty">Você ainda não aparece no mapa.<br>Toque em “Avisar saída da garagem” e permita a localização — assim que o GPS pegar, o caminhão aparece aqui, na sua posição.</div>
       </div>
-      <p class="field-hint" style="margin-top:10px">Pino magenta “Caminhão” = você, na posição GPS atual deste celular.</p>
+      <p class="field-hint" style="margin-top:10px">Pino verde-água “Caminhão” = você, na posição GPS atual deste celular.</p>
     </section>
     <section class="card panel">
       <span class="who driver">Durante a rota</span>
@@ -1576,7 +1584,7 @@ button.dir-row{cursor:pointer}
     <h2 class="screen-title">Painel do dono</h2>
     <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cadastrar ou pesquisar — é na Pesquisa, com filtros, que você lista e gerencia moradores, empresas, administradores, motoristas e unidades.</p>
     <div class="session-line" id="donoSessionLine" style="display:none">
-      <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#C724B1,#5B2A86)">?</span>
+      <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#A2D7DC,#2F9BB0)">?</span>
       <div><b id="donoNameLine">Dono</b><span>Dono • este painel é a sua tela ao entrar — a área do morador não aparece para você</span></div>
     </div>
     <section class="owner-summary" aria-label="Resumo geral">
@@ -1633,7 +1641,7 @@ button.dir-row{cursor:pointer}
         <option value="administrador">Administrador — cai direto no gerenciamento dele</option>
       </select>
       <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome, e-mail e a senha inicial, escolha o papel e toque em “Criar conta”. Depois é só passar o e-mail e a senha inicial para a pessoa entrar.</div>
-      <button class="btn btn-primary" id="ownerCreateBtn" style="margin-top:12px;background:#5B2A86">Criar conta</button>
+      <button class="btn btn-primary" id="ownerCreateBtn" style="margin-top:12px;background:#146B7D">Criar conta</button>
     </section>
   </main>
 
@@ -1702,7 +1710,7 @@ button.dir-row{cursor:pointer}
     <h2 class="screen-title">Painel da empresa</h2>
     <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cadastrar ou pesquisar — é na Pesquisa, com filtros, que você lista e gerencia administradores, motoristas e unidades da empresa.</p>
     <div class="session-line" id="empresaSessionLine" style="display:none">
-      <span class="s-av" id="empresaAvatar" style="background:linear-gradient(135deg,#C724B1,#5B2A86)">?</span>
+      <span class="s-av" id="empresaAvatar" style="background:linear-gradient(135deg,#A2D7DC,#2F9BB0)">?</span>
       <div><b id="empresaNameLine">Empresa</b><span>Empresa • este painel é a sua tela ao entrar — a área do morador não aparece para você</span></div>
     </div>
     <section class="owner-summary" aria-label="Resumo da empresa">
@@ -1899,7 +1907,7 @@ button.dir-row{cursor:pointer}
   <!-- ══════════ TELA: VLT NATAL (CBTU) ══════════ -->
   <main class="screen" id="screen-vlt">
     <div class="svc-hero">
-      <span class="ic" style="background:#DBEAFE;color:#1D4ED8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
+      <span class="ic" style="background:#E1F0F5;color:#103954"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
       <div><h2>VLT Natal</h2><p>Trens urbanos da CBTU • Linhas Norte e Sul</p></div>
     </div>
     <div class="vlt-stats" aria-label="Resumo do VLT Natal">
@@ -1944,9 +1952,9 @@ button.dir-row{cursor:pointer}
         <span class="vlt-grab" aria-hidden="true"></span>
         <div class="vlt-sheet-top"><b>Mapa das linhas</b><span class="vlt-fare">Passagem R$ 2,50</span></div>
         <div class="map-legend">
-          <span><i class="legend-dot" style="background:#2563EB"></i>Linha Norte</span>
-          <span><i class="legend-dot" style="background:#C2570B"></i>Linha Sul</span>
-          <span><i class="legend-dot" style="background:#0A2456"></i>Estação Natal (integração)</span>
+          <span><i class="legend-dot" style="background:#2E7FA8"></i>Linha Norte</span>
+          <span><i class="legend-dot" style="background:#103954"></i>Linha Sul</span>
+          <span><i class="legend-dot" style="background:#071C30"></i>Estação Natal (integração)</span>
         </div>
         <p class="real-note" id="vltMapNote">Mapa real da Grande Natal com as estações das duas linhas: azul é a <b>Linha Norte</b> (até Ceará-Mirim) e laranja é a <b>Linha Sul</b> (até Nísia Floresta). A Estação Natal, na Ribeira, é onde as duas linhas se encontram — é lá que se troca de linha. Todas as 28 estações estão no mapa, na ordem certa das linhas — a linha do tempo das estações, logo abaixo, mostra a mesma sequência.</p>
       </div>
@@ -2141,12 +2149,12 @@ button.dir-row{cursor:pointer}
        VLT só existe o trem. */
     document.body.classList.toggle('on-vlt', name==='vlt');
     /* A cor da moldura do navegador acompanha o serviço: azul no VLT,
-       roxo Tokyo Night na rota — sem isso a barra do navegador
-       continuaria roxa dentro do VLT. */
+       verde-água na rota — sem isso a barra do navegador
+       continuaria verde-água dentro do VLT. */
     var tcLight=document.querySelector('meta[name="theme-color"][media*="light"]');
     var tcDark=document.querySelector('meta[name="theme-color"][media*="dark"]');
-    if(tcLight) tcLight.setAttribute('content', name==='vlt' ? '#2563EB' : '#5B2A86');
-    if(tcDark) tcDark.setAttribute('content', name==='vlt' ? '#0A2456' : '#0A0A0F');
+    if(tcLight) tcLight.setAttribute('content', name==='vlt' ? '#176789' : '#2F9BB0');
+    if(tcDark) tcDark.setAttribute('content', name==='vlt' ? '#071C30' : '#071C30');
     tabBtns.forEach(function(b){
       var on = b.getAttribute('data-screen')===name;
       b.classList.toggle('active', on);
@@ -2811,7 +2819,7 @@ button.dir-row{cursor:pointer}
             });
           };
         } else {
-          btn.className='btn'; btn.style.cssText='display:block;width:100%;margin-top:12px;background:#5B2A86;color:#fff'; btn.textContent='Dar acesso de administrador';
+          btn.className='btn'; btn.style.cssText='display:block;width:100%;margin-top:12px;background:#146B7D;color:#fff'; btn.textContent='Dar acesso de administrador';
           btn.onclick=function(){
             setUserPapel(uid,'administrador').then(function(ok){
               var s2=$('ownerDetailStatus'); if(s2){ s2.style.display=''; s2.textContent = ok ? 'Pronto: a conta agora é administrador e, ao entrar, cai direto no painel de gerenciamento dela.' : 'Não foi possível concluir agora. Confira sua conexão e tente novamente.'; s2.classList.toggle('is-ok', ok); s2.classList.toggle('is-err', !ok); }
@@ -4078,7 +4086,7 @@ button.dir-row{cursor:pointer}
        3) Push recebido com o app aberto chega em onMessage → vira banner +
           item na lista de Alertas + notificação do sistema.
           Push recebido com o app fechado é mostrado pelo service worker
-          (data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHNlcnZpY2Ugd29ya2VyCiAgIENhY2hlIGRvcyBhcnF1aXZvcyBlc3TDoXRpY29zIGRvIGFwcCAow61jb25lcywgbWFuaWZlc3RvIGUgaGVscGVycykgcGFyYQogICBhYnJpciBtYWlzIHLDoXBpZG8gbmFzIHByw7N4aW1hcyB2aXNpdGFzLgogICBBIFDDgUdJTkEgKGluZGV4Lmh0bWwpIE7Dg08gZW50cmEgbm8gY2FjaGUtZmlyc3Q6IGVsYSDDqSBidXNjYWRhIGRhIHJlZGUKICAgcHJpbWVpcm8sIHNlbXByZS4gRm9pIG8gY2FjaGUtZmlyc3QgZGEgcMOhZ2luYSBxdWUgbWFudGV2ZSBvcyBjZWx1bGFyZXMKICAgcHJlc29zIG51bWEgdmVyc8OjbyBhbnRpZ2EgZG8gYXBwIOKAlCBhcyBjb3JyZcOnw7VlcyBwdWJsaWNhZGFzIChjb21vIGEgZG8KICAgbWFwYSBwaXNjYW5kbykgbnVuY2EgY2hlZ2F2YW0gYW8gYXBhcmVsaG8sIHBvcnF1ZSBvIG5hdmVnYWRvciBzZXJ2aWEKICAgbyBpbmRleC5odG1sIGd1YXJkYWRvLiBDb20gcmVkZS1wcmltZWlybyBwYXJhIGEgcMOhZ2luYSBlIGEgdHJvY2EgZG8KICAgbm9tZSBkbyBjYWNoZSBhIGNhZGEgdmVyc8OjbywgYSB2ZXJzw6NvIG5vdmEgZW50cmEgc296aW5oYS4KICAgVGFtYsOpbSByZWNlYmUgYXMgbm90aWZpY2HDp8O1ZXMgUFVTSCAoRmlyZWJhc2UgQ2xvdWQgTWVzc2FnaW5nKTogbyBldmVudG8KICAgInB1c2giIGFiYWl4byDDqSBvIHF1ZSBtb3N0cmEgbyBhdmlzbyBuYSBiYXJyYSBkZSBub3RpZmljYcOnw7VlcyBlIG5hIHRlbGEKICAgZGUgYmxvcXVlaW8gTUVTTU8gQ09NIE8gQVBQIEZFQ0hBRE8uIFRvY2FyIG5hIG5vdGlmaWNhw6fDo28gYWJyZSBvIGFwcC4gKi8KdmFyIENBQ0hFID0gJ25vYmFpcnJ1LWFzc2V0cy12NCc7CnZhciBGSUxFUyA9IFsKICAnbWFuaWZlc3Qud2VibWFuaWZlc3QnLAogICdpY29uLTE5Mi5wbmcnLAogICdpY29uLTUxMi5wbmcnLAogICdhcHBsZS10b3VjaC1pY29uLnBuZycsCiAgJ2hhdGNoLW1hcHMuY3NzJywKICAnbWFwX2hlbHBlcnMuanMnLAogICdmaXJlYmFzZS1tZXNzYWdpbmctc3cuanMnCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAoZikgewogICAgICAgIHJldHVybiBjYWNoZS5hZGQoZikuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBzZWd1ZSBzZW0gZXN0ZSBhcnF1aXZvICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignYWN0aXZhdGUnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICdHRVQnKSByZXR1cm47CiAgdmFyIHVybDsKICB0cnkgeyB1cmwgPSBuZXcgVVJMKGV2ZW50LnJlcXVlc3QudXJsKTsgfSBjYXRjaCAoZSkgeyByZXR1cm47IH0KICB2YXIgaXNQYWdlID0gZXZlbnQucmVxdWVzdC5tb2RlID09PSAnbmF2aWdhdGUnIHx8CiAgICB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJy8nKSB8fCB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJ2luZGV4Lmh0bWwnKTsKICBpZiAoaXNQYWdlKSB7CiAgICAvKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChjYWkgcGFyYSBvIGNhY2hlIHPDsyBzZSBlc3RpdmVyIG9mZmxpbmUpLgogICAgICAgTnVuY2Egc2VydmlyIHVtYSBjw7NwaWEgdmVsaGEgZGEgcMOhZ2luYSBwb3IgY2ltYSBkYSB2ZXJzw6NvIG5vdmEuICovCiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOyAvKiBtYXBhL0ZpcmViYXNlOiByZWRlIGRpcmV0YSwgc2VtIHBhc3NhciBwZWxvIGNhY2hlICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsKCi8qIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgCBQVVNIIChGQ00pIGNvbSBvIGFwcCBmZWNoYWRvIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgAogICBPIEZDTSBlbnRyZWdhIGEgbWVuc2FnZW0gbmVzdGUgZXZlbnRvICJwdXNoIi4gTyBwYXlsb2FkIHBvZGUgdmlyIGVtCiAgIHBheWxvYWQubm90aWZpY2F0aW9uICh0w610dWxvL2NvcnBvKSBlL291IHBheWxvYWQuZGF0YS4gU2UgbyByZWNlcHRvcgogICBGQ00gZGUgZnVuZG8gKGZpcmViYXNlLW1lc3NhZ2luZy1zdy5qcykgasOhIHRpdmVyIG1vc3RyYWRvIGEgbm90aWZpY2HDp8OjbywKICAgbyBuYXZlZ2Fkb3IgcG9kZSBlbnRyZWdhciBvIHB1c2ggYXF1aSB0YW1iw6ltIOKAlCBvICJ0YWciIGZpeG8gcG9yIGV2ZW50bwogICBmYXogYSBzZWd1bmRhIGV4aWJpw6fDo28gc3Vic3RpdHVpciBhIHByaW1laXJhLCBzZW0gZHVwbGljYXIuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigncHVzaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciB0aXRsZSA9ICdub0JhaXJydSc7CiAgdmFyIGJvZHkgPSAnSMOhIHVtIGF2aXNvIG5vdm8gZGEgY29sZXRhLic7CiAgdmFyIHRhZyA9ICdub2JhaXJydS1wdXNoJzsKICB0cnkgewogICAgdmFyIHBheWxvYWQgPSBldmVudC5kYXRhID8gZXZlbnQuZGF0YS5qc29uKCkgOiBudWxsOwogICAgaWYgKHBheWxvYWQpIHsKICAgICAgdmFyIG4gPSBwYXlsb2FkLm5vdGlmaWNhdGlvbiB8fCB7fTsKICAgICAgdmFyIGQgPSBwYXlsb2FkLmRhdGEgfHwge307CiAgICAgIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8IHRpdGxlOwogICAgICBib2R5ID0gbi5ib2R5IHx8IGQuYm9keSB8fCBib2R5OwogICAgICBpZiAoZC5ldmVudG8gPT09ICdzYWlkYScpIHRhZyA9ICdub2JhaXJydS1zYWlkYSc7CiAgICAgIGlmIChkLmV2ZW50byA9PT0gJ3BlcnRvJykgdGFnID0gJ25vYmFpcnJ1LXBlcnRvJzsKICAgIH0KICB9IGNhdGNoIChlKSB7CiAgICB0cnkgeyBpZiAoZXZlbnQuZGF0YSkgYm9keSA9IGV2ZW50LmRhdGEudGV4dCgpIHx8IGJvZHk7IH0gY2F0Y2ggKGUyKSB7fQogIH0KICB2YXIgb3B0aW9ucyA9IHsKICAgIGJvZHk6IGJvZHksCiAgICBpY29uOiAnaWNvbi0xOTIucG5nJywKICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgIHRhZzogdGFnLAogICAgdmlicmF0ZTogWzE4MCwgODAsIDE4MF0sCiAgICByZW5vdGlmeTogdHJ1ZSwKICAgIGRhdGE6IHsgdXJsOiAnLi4vaW5kZXguaHRtbCcgfQogIH07CiAgZXZlbnQud2FpdFVudGlsKHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIG9wdGlvbnMpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ25vdGlmaWNhdGlvbmNsaWNrJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8ICcuLi9pbmRleC5odG1sJzsKICBldmVudC53YWl0VW50aWwoCiAgICBzZWxmLmNsaWVudHMubWF0Y2hBbGwoeyB0eXBlOiAnd2luZG93JywgaW5jbHVkZVVuY29udHJvbGxlZDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChsaXN0KSB7CiAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgbGlzdC5sZW5ndGg7IGkrKykgewogICAgICAgIGlmIChsaXN0W2ldLmZvY3VzKSByZXR1cm4gbGlzdFtpXS5mb2N1cygpOwogICAgICB9CiAgICAgIGlmIChzZWxmLmNsaWVudHMub3BlbldpbmRvdykgcmV0dXJuIHNlbGYuY2xpZW50cy5vcGVuV2luZG93KHRhcmdldCk7CiAgICB9KQogICk7Cn0pOwo= trata o evento "push"; data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHJlY2VwdG9yIGRlIGZ1bmRvIGRvIEZpcmViYXNlIENsb3VkIE1lc3NhZ2luZyAoRkNNKQogICDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAKICAgRXN0ZSBhcnF1aXZvIMOpIG8gc2VydmljZSB3b3JrZXIgcXVlIG8gRkNNIHVzYSBwYXJhIGVudHJlZ2FyIG8gcHVzaAogICBxdWFuZG8gbyBhcHAgZXN0w6EgRkVDSEFETy4gRWxlIG1vc3RyYSBhIG5vdGlmaWNhw6fDo28gbmEgYmFycmEgZSBuYQogICB0ZWxhIGRlIGJsb3F1ZWlvIG5vcyBkb2lzIGV2ZW50b3MgZG8gbm9CYWlycnU6CiAgICAg4oCiIGRhdGEuZXZlbnRvID0gInNhaWRhIiAg4oaSIGNhbWluaMOjbyBzYWl1IGRhIGdhcmFnZW0KICAgICDigKIgZGF0YS5ldmVudG8gPSAicGVydG8iICDihpIgY2FtaW5ow6NvIHBlcnRvIGRhIGNhc2EgZG8gbW9yYWRvcgoKICAgT05ERSBFTlRSQSBBIENIQVZFIFZBUElEPyAgTsOjbyBhcXVpLiBBIGNoYXZlIFZBUElEIChjaGF2ZSBww7pibGljYSBkbwogICBwYXIgZGUgY2hhdmVzIGVtIENvbnNvbGUgZG8gRmlyZWJhc2Ug4oaSIENvbmZpZ3VyYcOnw7VlcyBkbyBwcm9qZXRvIOKGkgogICBDbG91ZCBNZXNzYWdpbmcg4oaSIENvbmZpZ3VyYcOnw6NvIGRhIFdlYikgZW50cmEgU8OTIG5hIHDDoWdpbmEsIG5hCiAgIGNvbnN0YW50ZSBGQ01fVkFQSURfS0VZIGxvZ28gYWJhaXhvIGRvIGZpcmViYXNlQ29uZmlnIGVtIGluZGV4Lmh0bWwuCiAgIEVzdGUgYXJxdWl2byBzw7MgcHJlY2lzYSBkYSBNRVNNQSBmaXJlYmFzZUNvbmZpZyBkbyBwcm9qZXRvLgoKICAgQU8gUFVCTElDQVIgTk8gR0lUSFVCIFBBR0VTOiBtYW50ZW5oYSBlc3RlIGFycXVpdm8gYWNlc3PDrXZlbCBwZWxvCiAgIHNpdGUgKGhvamUgZW0gYXNzZXRzL2ZpcmViYXNlLW1lc3NhZ2luZy1zdy5qczsgYSBww6FnaW5hIHBhc3NhIG8KICAgc2VydmljZSB3b3JrZXIgcmVnaXN0cmFkbyBleHBsaWNpdGFtZW50ZSBhbyBnZXRUb2tlbiwgZW50w6NvIGVsZSBuw6NvCiAgIHByZWNpc2EgZmljYXIgbmEgcmFpeiDigJQgbWFzLCBzZSB1bSBkaWEgbyBnZXRUb2tlbiBmb3IgY2hhbWFkbyBzZW0KICAgZXNzYSBvcMOnw6NvLCBvIEZDTSBwcm9jdXJhIGV4YXRhbWVudGUgIi9maXJlYmFzZS1tZXNzYWdpbmctc3cuanMiCiAgIG5hIHJhaXogZG8gc2l0ZTogbmVzc2UgY2FzbywgY29waWUgZXN0ZSBhcnF1aXZvIHBhcmEgYSByYWl6KS4KICAg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAICovCmltcG9ydFNjcmlwdHMoJ2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1hcHAtY29tcGF0LmpzJyk7CmltcG9ydFNjcmlwdHMoJ2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1tZXNzYWdpbmctY29tcGF0LmpzJyk7CgpmaXJlYmFzZS5pbml0aWFsaXplQXBwKHsKICBhcGlLZXk6ICJBSXphU3lETVo1SVduWUhMNjEzcGZZemtBTmQtOFJLcHFFM2NUb3MiLAogIGF1dGhEb21haW46ICJub2JhaXJydS5maXJlYmFzZWFwcC5jb20iLAogIGRhdGFiYXNlVVJMOiAiaHR0cHM6Ly9ub2JhaXJydS1kZWZhdWx0LXJ0ZGIuZmlyZWJhc2Vpby5jb20iLAogIHByb2plY3RJZDogIm5vYmFpcnJ1IiwKICBzdG9yYWdlQnVja2V0OiAibm9iYWlycnUuZmlyZWJhc2VzdG9yYWdlLmFwcCIsCiAgbWVzc2FnaW5nU2VuZGVySWQ6ICI4NDE0NjE4MjgzODMiLAogIGFwcElkOiAiMTo4NDE0NjE4MjgzODM6d2ViOjdmOTBhN2IzZmFjNWRmODY2ZjNlMmEiCn0pOwoKdHJ5IHsKICB2YXIgbWVzc2FnaW5nID0gZmlyZWJhc2UubWVzc2FnaW5nKCk7CiAgbWVzc2FnaW5nLm9uQmFja2dyb3VuZE1lc3NhZ2UoZnVuY3Rpb24gKHBheWxvYWQpIHsKICAgIHZhciBuID0gKHBheWxvYWQgJiYgcGF5bG9hZC5ub3RpZmljYXRpb24pIHx8IHt9OwogICAgdmFyIGQgPSAocGF5bG9hZCAmJiBwYXlsb2FkLmRhdGEpIHx8IHt9OwogICAgdmFyIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8ICdub0JhaXJydSc7CiAgICB2YXIgYm9keSA9IG4uYm9keSB8fCBkLmJvZHkgfHwgJ0jDoSB1bSBhdmlzbyBub3ZvIGRhIGNvbGV0YS4nOwogICAgdmFyIHRhZyA9IGQuZXZlbnRvID09PSAncGVydG8nID8gJ25vYmFpcnJ1LXBlcnRvJyA6IChkLmV2ZW50byA9PT0gJ3NhaWRhJyA/ICdub2JhaXJydS1zYWlkYScgOiAnbm9iYWlycnUtcHVzaCcpOwogICAgcmV0dXJuIHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIHsKICAgICAgYm9keTogYm9keSwKICAgICAgaWNvbjogJ2ljb24tMTkyLnBuZycsCiAgICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgICAgdGFnOiB0YWcsCiAgICAgIHZpYnJhdGU6IFsxODAsIDgwLCAxODBdLAogICAgICByZW5vdGlmeTogdHJ1ZSwKICAgICAgZGF0YTogeyB1cmw6ICcuLi9pbmRleC5odG1sJyB9CiAgICB9KTsKICB9KTsKfSBjYXRjaCAoZSkgewogIC8qIFNlIG8gRkNNIGRlIGZ1bmRvIG7Do28gaW5pY2lhciwgbyBldmVudG8gInB1c2giIGVtIGFzc2V0cy9zdy5qcwogICAgIGNvbnRpbnVhIG1vc3RyYW5kbyBhIG5vdGlmaWNhw6fDo28gY29tIG8gYXBwIGZlY2hhZG8uICovCn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignbm90aWZpY2F0aW9uY2xpY2snLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC5ub3RpZmljYXRpb24uY2xvc2UoKTsKICB2YXIgdGFyZ2V0ID0gKGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhICYmIGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhLnVybCkgfHwgJy4uL2luZGV4Lmh0bWwnOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICd3aW5kb3cnLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGxpc3QpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBsaXN0Lmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKGxpc3RbaV0uZm9jdXMpIHJldHVybiBsaXN0W2ldLmZvY3VzKCk7CiAgICAgIH0KICAgICAgaWYgKHNlbGYuY2xpZW50cy5vcGVuV2luZG93KSByZXR1cm4gc2VsZi5jbGllbnRzLm9wZW5XaW5kb3codGFyZ2V0KTsKICAgIH0pCiAgKTsKfSk7Cg==
+          (data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHNlcnZpY2Ugd29ya2VyCiAgIENhY2hlIGRvcyBhcnF1aXZvcyBlc3TDoXRpY29zIGRvIGFwcCAow61jb25lcywgbWFuaWZlc3RvIGUgaGVscGVycykgcGFyYQogICBhYnJpciBtYWlzIHLDoXBpZG8gbmFzIHByw7N4aW1hcyB2aXNpdGFzLgogICBBIFDDgUdJTkEgKGluZGV4Lmh0bWwpIE7Dg08gZW50cmEgbm8gY2FjaGUtZmlyc3Q6IGVsYSDDqSBidXNjYWRhIGRhIHJlZGUKICAgcHJpbWVpcm8sIHNlbXByZS4gRm9pIG8gY2FjaGUtZmlyc3QgZGEgcMOhZ2luYSBxdWUgbWFudGV2ZSBvcyBjZWx1bGFyZXMKICAgcHJlc29zIG51bWEgdmVyc8OjbyBhbnRpZ2EgZG8gYXBwIOKAlCBhcyBjb3JyZcOnw7VlcyBwdWJsaWNhZGFzIChjb21vIGEgZG8KICAgbWFwYSBwaXNjYW5kbykgbnVuY2EgY2hlZ2F2YW0gYW8gYXBhcmVsaG8sIHBvcnF1ZSBvIG5hdmVnYWRvciBzZXJ2aWEKICAgbyBpbmRleC5odG1sIGd1YXJkYWRvLiBDb20gcmVkZS1wcmltZWlybyBwYXJhIGEgcMOhZ2luYSBlIGEgdHJvY2EgZG8KICAgbm9tZSBkbyBjYWNoZSBhIGNhZGEgdmVyc8OjbywgYSB2ZXJzw6NvIG5vdmEgZW50cmEgc296aW5oYS4KICAgVGFtYsOpbSByZWNlYmUgYXMgbm90aWZpY2HDp8O1ZXMgUFVTSCAoRmlyZWJhc2UgQ2xvdWQgTWVzc2FnaW5nKTogbyBldmVudG8KICAgInB1c2giIGFiYWl4byDDqSBvIHF1ZSBtb3N0cmEgbyBhdmlzbyBuYSBiYXJyYSBkZSBub3RpZmljYcOnw7VlcyBlIG5hIHRlbGEKICAgZGUgYmxvcXVlaW8gTUVTTU8gQ09NIE8gQVBQIEZFQ0hBRE8uIFRvY2FyIG5hIG5vdGlmaWNhw6fDo28gYWJyZSBvIGFwcC4gKi8KdmFyIENBQ0hFID0gJ25vYmFpcnJ1LWFzc2V0cy12NSc7CnZhciBGSUxFUyA9IFsKICAnbWFuaWZlc3Qud2VibWFuaWZlc3QnLAogICdpY29uLTE5Mi5wbmcnLAogICdpY29uLTUxMi5wbmcnLAogICdhcHBsZS10b3VjaC1pY29uLnBuZycsCiAgJ2hhdGNoLW1hcHMuY3NzJywKICAnbWFwX2hlbHBlcnMuanMnLAogICdmaXJlYmFzZS1tZXNzYWdpbmctc3cuanMnCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAoZikgewogICAgICAgIHJldHVybiBjYWNoZS5hZGQoZikuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBzZWd1ZSBzZW0gZXN0ZSBhcnF1aXZvICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignYWN0aXZhdGUnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICdHRVQnKSByZXR1cm47CiAgdmFyIHVybDsKICB0cnkgeyB1cmwgPSBuZXcgVVJMKGV2ZW50LnJlcXVlc3QudXJsKTsgfSBjYXRjaCAoZSkgeyByZXR1cm47IH0KICB2YXIgaXNQYWdlID0gZXZlbnQucmVxdWVzdC5tb2RlID09PSAnbmF2aWdhdGUnIHx8CiAgICB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJy8nKSB8fCB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJ2luZGV4Lmh0bWwnKTsKICBpZiAoaXNQYWdlKSB7CiAgICAvKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChjYWkgcGFyYSBvIGNhY2hlIHPDsyBzZSBlc3RpdmVyIG9mZmxpbmUpLgogICAgICAgTnVuY2Egc2VydmlyIHVtYSBjw7NwaWEgdmVsaGEgZGEgcMOhZ2luYSBwb3IgY2ltYSBkYSB2ZXJzw6NvIG5vdmEuICovCiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOyAvKiBtYXBhL0ZpcmViYXNlOiByZWRlIGRpcmV0YSwgc2VtIHBhc3NhciBwZWxvIGNhY2hlICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsKCi8qIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgCBQVVNIIChGQ00pIGNvbSBvIGFwcCBmZWNoYWRvIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgAogICBPIEZDTSBlbnRyZWdhIGEgbWVuc2FnZW0gbmVzdGUgZXZlbnRvICJwdXNoIi4gTyBwYXlsb2FkIHBvZGUgdmlyIGVtCiAgIHBheWxvYWQubm90aWZpY2F0aW9uICh0w610dWxvL2NvcnBvKSBlL291IHBheWxvYWQuZGF0YS4gU2UgbyByZWNlcHRvcgogICBGQ00gZGUgZnVuZG8gKGZpcmViYXNlLW1lc3NhZ2luZy1zdy5qcykgasOhIHRpdmVyIG1vc3RyYWRvIGEgbm90aWZpY2HDp8OjbywKICAgbyBuYXZlZ2Fkb3IgcG9kZSBlbnRyZWdhciBvIHB1c2ggYXF1aSB0YW1iw6ltIOKAlCBvICJ0YWciIGZpeG8gcG9yIGV2ZW50bwogICBmYXogYSBzZWd1bmRhIGV4aWJpw6fDo28gc3Vic3RpdHVpciBhIHByaW1laXJhLCBzZW0gZHVwbGljYXIuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigncHVzaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciB0aXRsZSA9ICdub0JhaXJydSc7CiAgdmFyIGJvZHkgPSAnSMOhIHVtIGF2aXNvIG5vdm8gZGEgY29sZXRhLic7CiAgdmFyIHRhZyA9ICdub2JhaXJydS1wdXNoJzsKICB0cnkgewogICAgdmFyIHBheWxvYWQgPSBldmVudC5kYXRhID8gZXZlbnQuZGF0YS5qc29uKCkgOiBudWxsOwogICAgaWYgKHBheWxvYWQpIHsKICAgICAgdmFyIG4gPSBwYXlsb2FkLm5vdGlmaWNhdGlvbiB8fCB7fTsKICAgICAgdmFyIGQgPSBwYXlsb2FkLmRhdGEgfHwge307CiAgICAgIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8IHRpdGxlOwogICAgICBib2R5ID0gbi5ib2R5IHx8IGQuYm9keSB8fCBib2R5OwogICAgICBpZiAoZC5ldmVudG8gPT09ICdzYWlkYScpIHRhZyA9ICdub2JhaXJydS1zYWlkYSc7CiAgICAgIGlmIChkLmV2ZW50byA9PT0gJ3BlcnRvJykgdGFnID0gJ25vYmFpcnJ1LXBlcnRvJzsKICAgIH0KICB9IGNhdGNoIChlKSB7CiAgICB0cnkgeyBpZiAoZXZlbnQuZGF0YSkgYm9keSA9IGV2ZW50LmRhdGEudGV4dCgpIHx8IGJvZHk7IH0gY2F0Y2ggKGUyKSB7fQogIH0KICB2YXIgb3B0aW9ucyA9IHsKICAgIGJvZHk6IGJvZHksCiAgICBpY29uOiAnaWNvbi0xOTIucG5nJywKICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgIHRhZzogdGFnLAogICAgdmlicmF0ZTogWzE4MCwgODAsIDE4MF0sCiAgICByZW5vdGlmeTogdHJ1ZSwKICAgIGRhdGE6IHsgdXJsOiAnLi4vaW5kZXguaHRtbCcgfQogIH07CiAgZXZlbnQud2FpdFVudGlsKHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIG9wdGlvbnMpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ25vdGlmaWNhdGlvbmNsaWNrJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8ICcuLi9pbmRleC5odG1sJzsKICBldmVudC53YWl0VW50aWwoCiAgICBzZWxmLmNsaWVudHMubWF0Y2hBbGwoeyB0eXBlOiAnd2luZG93JywgaW5jbHVkZVVuY29udHJvbGxlZDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChsaXN0KSB7CiAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgbGlzdC5sZW5ndGg7IGkrKykgewogICAgICAgIGlmIChsaXN0W2ldLmZvY3VzKSByZXR1cm4gbGlzdFtpXS5mb2N1cygpOwogICAgICB9CiAgICAgIGlmIChzZWxmLmNsaWVudHMub3BlbldpbmRvdykgcmV0dXJuIHNlbGYuY2xpZW50cy5vcGVuV2luZG93KHRhcmdldCk7CiAgICB9KQogICk7Cn0pOwo= trata o evento "push"; data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHJlY2VwdG9yIGRlIGZ1bmRvIGRvIEZpcmViYXNlIENsb3VkIE1lc3NhZ2luZyAoRkNNKQogICDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAKICAgRXN0ZSBhcnF1aXZvIMOpIG8gc2VydmljZSB3b3JrZXIgcXVlIG8gRkNNIHVzYSBwYXJhIGVudHJlZ2FyIG8gcHVzaAogICBxdWFuZG8gbyBhcHAgZXN0w6EgRkVDSEFETy4gRWxlIG1vc3RyYSBhIG5vdGlmaWNhw6fDo28gbmEgYmFycmEgZSBuYQogICB0ZWxhIGRlIGJsb3F1ZWlvIG5vcyBkb2lzIGV2ZW50b3MgZG8gbm9CYWlycnU6CiAgICAg4oCiIGRhdGEuZXZlbnRvID0gInNhaWRhIiAg4oaSIGNhbWluaMOjbyBzYWl1IGRhIGdhcmFnZW0KICAgICDigKIgZGF0YS5ldmVudG8gPSAicGVydG8iICDihpIgY2FtaW5ow6NvIHBlcnRvIGRhIGNhc2EgZG8gbW9yYWRvcgoKICAgT05ERSBFTlRSQSBBIENIQVZFIFZBUElEPyAgTsOjbyBhcXVpLiBBIGNoYXZlIFZBUElEIChjaGF2ZSBww7pibGljYSBkbwogICBwYXIgZGUgY2hhdmVzIGVtIENvbnNvbGUgZG8gRmlyZWJhc2Ug4oaSIENvbmZpZ3VyYcOnw7VlcyBkbyBwcm9qZXRvIOKGkgogICBDbG91ZCBNZXNzYWdpbmcg4oaSIENvbmZpZ3VyYcOnw6NvIGRhIFdlYikgZW50cmEgU8OTIG5hIHDDoWdpbmEsIG5hCiAgIGNvbnN0YW50ZSBGQ01fVkFQSURfS0VZIGxvZ28gYWJhaXhvIGRvIGZpcmViYXNlQ29uZmlnIGVtIGluZGV4Lmh0bWwuCiAgIEVzdGUgYXJxdWl2byBzw7MgcHJlY2lzYSBkYSBNRVNNQSBmaXJlYmFzZUNvbmZpZyBkbyBwcm9qZXRvLgoKICAgQU8gUFVCTElDQVIgTk8gR0lUSFVCIFBBR0VTOiBtYW50ZW5oYSBlc3RlIGFycXVpdm8gYWNlc3PDrXZlbCBwZWxvCiAgIHNpdGUgKGhvamUgZW0gYXNzZXRzL2ZpcmViYXNlLW1lc3NhZ2luZy1zdy5qczsgYSBww6FnaW5hIHBhc3NhIG8KICAgc2VydmljZSB3b3JrZXIgcmVnaXN0cmFkbyBleHBsaWNpdGFtZW50ZSBhbyBnZXRUb2tlbiwgZW50w6NvIGVsZSBuw6NvCiAgIHByZWNpc2EgZmljYXIgbmEgcmFpeiDigJQgbWFzLCBzZSB1bSBkaWEgbyBnZXRUb2tlbiBmb3IgY2hhbWFkbyBzZW0KICAgZXNzYSBvcMOnw6NvLCBvIEZDTSBwcm9jdXJhIGV4YXRhbWVudGUgIi9maXJlYmFzZS1tZXNzYWdpbmctc3cuanMiCiAgIG5hIHJhaXogZG8gc2l0ZTogbmVzc2UgY2FzbywgY29waWUgZXN0ZSBhcnF1aXZvIHBhcmEgYSByYWl6KS4KICAg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAICovCmltcG9ydFNjcmlwdHMoJ2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1hcHAtY29tcGF0LmpzJyk7CmltcG9ydFNjcmlwdHMoJ2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1tZXNzYWdpbmctY29tcGF0LmpzJyk7CgpmaXJlYmFzZS5pbml0aWFsaXplQXBwKHsKICBhcGlLZXk6ICJBSXphU3lETVo1SVduWUhMNjEzcGZZemtBTmQtOFJLcHFFM2NUb3MiLAogIGF1dGhEb21haW46ICJub2JhaXJydS5maXJlYmFzZWFwcC5jb20iLAogIGRhdGFiYXNlVVJMOiAiaHR0cHM6Ly9ub2JhaXJydS1kZWZhdWx0LXJ0ZGIuZmlyZWJhc2Vpby5jb20iLAogIHByb2plY3RJZDogIm5vYmFpcnJ1IiwKICBzdG9yYWdlQnVja2V0OiAibm9iYWlycnUuZmlyZWJhc2VzdG9yYWdlLmFwcCIsCiAgbWVzc2FnaW5nU2VuZGVySWQ6ICI4NDE0NjE4MjgzODMiLAogIGFwcElkOiAiMTo4NDE0NjE4MjgzODM6d2ViOjdmOTBhN2IzZmFjNWRmODY2ZjNlMmEiCn0pOwoKdHJ5IHsKICB2YXIgbWVzc2FnaW5nID0gZmlyZWJhc2UubWVzc2FnaW5nKCk7CiAgbWVzc2FnaW5nLm9uQmFja2dyb3VuZE1lc3NhZ2UoZnVuY3Rpb24gKHBheWxvYWQpIHsKICAgIHZhciBuID0gKHBheWxvYWQgJiYgcGF5bG9hZC5ub3RpZmljYXRpb24pIHx8IHt9OwogICAgdmFyIGQgPSAocGF5bG9hZCAmJiBwYXlsb2FkLmRhdGEpIHx8IHt9OwogICAgdmFyIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8ICdub0JhaXJydSc7CiAgICB2YXIgYm9keSA9IG4uYm9keSB8fCBkLmJvZHkgfHwgJ0jDoSB1bSBhdmlzbyBub3ZvIGRhIGNvbGV0YS4nOwogICAgdmFyIHRhZyA9IGQuZXZlbnRvID09PSAncGVydG8nID8gJ25vYmFpcnJ1LXBlcnRvJyA6IChkLmV2ZW50byA9PT0gJ3NhaWRhJyA/ICdub2JhaXJydS1zYWlkYScgOiAnbm9iYWlycnUtcHVzaCcpOwogICAgcmV0dXJuIHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIHsKICAgICAgYm9keTogYm9keSwKICAgICAgaWNvbjogJ2ljb24tMTkyLnBuZycsCiAgICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgICAgdGFnOiB0YWcsCiAgICAgIHZpYnJhdGU6IFsxODAsIDgwLCAxODBdLAogICAgICByZW5vdGlmeTogdHJ1ZSwKICAgICAgZGF0YTogeyB1cmw6ICcuLi9pbmRleC5odG1sJyB9CiAgICB9KTsKICB9KTsKfSBjYXRjaCAoZSkgewogIC8qIFNlIG8gRkNNIGRlIGZ1bmRvIG7Do28gaW5pY2lhciwgbyBldmVudG8gInB1c2giIGVtIGFzc2V0cy9zdy5qcwogICAgIGNvbnRpbnVhIG1vc3RyYW5kbyBhIG5vdGlmaWNhw6fDo28gY29tIG8gYXBwIGZlY2hhZG8uICovCn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignbm90aWZpY2F0aW9uY2xpY2snLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC5ub3RpZmljYXRpb24uY2xvc2UoKTsKICB2YXIgdGFyZ2V0ID0gKGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhICYmIGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhLnVybCkgfHwgJy4uL2luZGV4Lmh0bWwnOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICd3aW5kb3cnLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGxpc3QpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBsaXN0Lmxlbmd0aDsgaSsrKSB7CiAgICAgICAgaWYgKGxpc3RbaV0uZm9jdXMpIHJldHVybiBsaXN0W2ldLmZvY3VzKCk7CiAgICAgIH0KICAgICAgaWYgKHNlbGYuY2xpZW50cy5vcGVuV2luZG93KSByZXR1cm4gc2VsZi5jbGllbnRzLm9wZW5XaW5kb3codGFyZ2V0KTsKICAgIH0pCiAgKTsKfSk7Cg==
           traz o receptor FCM de fundo) na barra e na tela de bloqueio.
      Sem VAPID ou sem o enviador no servidor, os eventos locais (saída da
      garagem / proximidade) continuam gerando o aviso dentro do app e, com a
@@ -4588,7 +4596,7 @@ button.dir-row{cursor:pointer}
      4) Se a pessoa arrastar ou der zoom, a projeção perde a referência:
         o pino some e aparece o botão "Recentrar" — o mapa só volta à
         moldura de rastreio quando a PESSOA toca nele, nunca sozinho.
-     5) O service worker busca a página da rede primeiro (data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHNlcnZpY2Ugd29ya2VyCiAgIENhY2hlIGRvcyBhcnF1aXZvcyBlc3TDoXRpY29zIGRvIGFwcCAow61jb25lcywgbWFuaWZlc3RvIGUgaGVscGVycykgcGFyYQogICBhYnJpciBtYWlzIHLDoXBpZG8gbmFzIHByw7N4aW1hcyB2aXNpdGFzLgogICBBIFDDgUdJTkEgKGluZGV4Lmh0bWwpIE7Dg08gZW50cmEgbm8gY2FjaGUtZmlyc3Q6IGVsYSDDqSBidXNjYWRhIGRhIHJlZGUKICAgcHJpbWVpcm8sIHNlbXByZS4gRm9pIG8gY2FjaGUtZmlyc3QgZGEgcMOhZ2luYSBxdWUgbWFudGV2ZSBvcyBjZWx1bGFyZXMKICAgcHJlc29zIG51bWEgdmVyc8OjbyBhbnRpZ2EgZG8gYXBwIOKAlCBhcyBjb3JyZcOnw7VlcyBwdWJsaWNhZGFzIChjb21vIGEgZG8KICAgbWFwYSBwaXNjYW5kbykgbnVuY2EgY2hlZ2F2YW0gYW8gYXBhcmVsaG8sIHBvcnF1ZSBvIG5hdmVnYWRvciBzZXJ2aWEKICAgbyBpbmRleC5odG1sIGd1YXJkYWRvLiBDb20gcmVkZS1wcmltZWlybyBwYXJhIGEgcMOhZ2luYSBlIGEgdHJvY2EgZG8KICAgbm9tZSBkbyBjYWNoZSBhIGNhZGEgdmVyc8OjbywgYSB2ZXJzw6NvIG5vdmEgZW50cmEgc296aW5oYS4KICAgVGFtYsOpbSByZWNlYmUgYXMgbm90aWZpY2HDp8O1ZXMgUFVTSCAoRmlyZWJhc2UgQ2xvdWQgTWVzc2FnaW5nKTogbyBldmVudG8KICAgInB1c2giIGFiYWl4byDDqSBvIHF1ZSBtb3N0cmEgbyBhdmlzbyBuYSBiYXJyYSBkZSBub3RpZmljYcOnw7VlcyBlIG5hIHRlbGEKICAgZGUgYmxvcXVlaW8gTUVTTU8gQ09NIE8gQVBQIEZFQ0hBRE8uIFRvY2FyIG5hIG5vdGlmaWNhw6fDo28gYWJyZSBvIGFwcC4gKi8KdmFyIENBQ0hFID0gJ25vYmFpcnJ1LWFzc2V0cy12NCc7CnZhciBGSUxFUyA9IFsKICAnbWFuaWZlc3Qud2VibWFuaWZlc3QnLAogICdpY29uLTE5Mi5wbmcnLAogICdpY29uLTUxMi5wbmcnLAogICdhcHBsZS10b3VjaC1pY29uLnBuZycsCiAgJ2hhdGNoLW1hcHMuY3NzJywKICAnbWFwX2hlbHBlcnMuanMnLAogICdmaXJlYmFzZS1tZXNzYWdpbmctc3cuanMnCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAoZikgewogICAgICAgIHJldHVybiBjYWNoZS5hZGQoZikuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBzZWd1ZSBzZW0gZXN0ZSBhcnF1aXZvICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignYWN0aXZhdGUnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICdHRVQnKSByZXR1cm47CiAgdmFyIHVybDsKICB0cnkgeyB1cmwgPSBuZXcgVVJMKGV2ZW50LnJlcXVlc3QudXJsKTsgfSBjYXRjaCAoZSkgeyByZXR1cm47IH0KICB2YXIgaXNQYWdlID0gZXZlbnQucmVxdWVzdC5tb2RlID09PSAnbmF2aWdhdGUnIHx8CiAgICB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJy8nKSB8fCB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJ2luZGV4Lmh0bWwnKTsKICBpZiAoaXNQYWdlKSB7CiAgICAvKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChjYWkgcGFyYSBvIGNhY2hlIHPDsyBzZSBlc3RpdmVyIG9mZmxpbmUpLgogICAgICAgTnVuY2Egc2VydmlyIHVtYSBjw7NwaWEgdmVsaGEgZGEgcMOhZ2luYSBwb3IgY2ltYSBkYSB2ZXJzw6NvIG5vdmEuICovCiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOyAvKiBtYXBhL0ZpcmViYXNlOiByZWRlIGRpcmV0YSwgc2VtIHBhc3NhciBwZWxvIGNhY2hlICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsKCi8qIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgCBQVVNIIChGQ00pIGNvbSBvIGFwcCBmZWNoYWRvIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgAogICBPIEZDTSBlbnRyZWdhIGEgbWVuc2FnZW0gbmVzdGUgZXZlbnRvICJwdXNoIi4gTyBwYXlsb2FkIHBvZGUgdmlyIGVtCiAgIHBheWxvYWQubm90aWZpY2F0aW9uICh0w610dWxvL2NvcnBvKSBlL291IHBheWxvYWQuZGF0YS4gU2UgbyByZWNlcHRvcgogICBGQ00gZGUgZnVuZG8gKGZpcmViYXNlLW1lc3NhZ2luZy1zdy5qcykgasOhIHRpdmVyIG1vc3RyYWRvIGEgbm90aWZpY2HDp8OjbywKICAgbyBuYXZlZ2Fkb3IgcG9kZSBlbnRyZWdhciBvIHB1c2ggYXF1aSB0YW1iw6ltIOKAlCBvICJ0YWciIGZpeG8gcG9yIGV2ZW50bwogICBmYXogYSBzZWd1bmRhIGV4aWJpw6fDo28gc3Vic3RpdHVpciBhIHByaW1laXJhLCBzZW0gZHVwbGljYXIuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigncHVzaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciB0aXRsZSA9ICdub0JhaXJydSc7CiAgdmFyIGJvZHkgPSAnSMOhIHVtIGF2aXNvIG5vdm8gZGEgY29sZXRhLic7CiAgdmFyIHRhZyA9ICdub2JhaXJydS1wdXNoJzsKICB0cnkgewogICAgdmFyIHBheWxvYWQgPSBldmVudC5kYXRhID8gZXZlbnQuZGF0YS5qc29uKCkgOiBudWxsOwogICAgaWYgKHBheWxvYWQpIHsKICAgICAgdmFyIG4gPSBwYXlsb2FkLm5vdGlmaWNhdGlvbiB8fCB7fTsKICAgICAgdmFyIGQgPSBwYXlsb2FkLmRhdGEgfHwge307CiAgICAgIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8IHRpdGxlOwogICAgICBib2R5ID0gbi5ib2R5IHx8IGQuYm9keSB8fCBib2R5OwogICAgICBpZiAoZC5ldmVudG8gPT09ICdzYWlkYScpIHRhZyA9ICdub2JhaXJydS1zYWlkYSc7CiAgICAgIGlmIChkLmV2ZW50byA9PT0gJ3BlcnRvJykgdGFnID0gJ25vYmFpcnJ1LXBlcnRvJzsKICAgIH0KICB9IGNhdGNoIChlKSB7CiAgICB0cnkgeyBpZiAoZXZlbnQuZGF0YSkgYm9keSA9IGV2ZW50LmRhdGEudGV4dCgpIHx8IGJvZHk7IH0gY2F0Y2ggKGUyKSB7fQogIH0KICB2YXIgb3B0aW9ucyA9IHsKICAgIGJvZHk6IGJvZHksCiAgICBpY29uOiAnaWNvbi0xOTIucG5nJywKICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgIHRhZzogdGFnLAogICAgdmlicmF0ZTogWzE4MCwgODAsIDE4MF0sCiAgICByZW5vdGlmeTogdHJ1ZSwKICAgIGRhdGE6IHsgdXJsOiAnLi4vaW5kZXguaHRtbCcgfQogIH07CiAgZXZlbnQud2FpdFVudGlsKHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIG9wdGlvbnMpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ25vdGlmaWNhdGlvbmNsaWNrJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8ICcuLi9pbmRleC5odG1sJzsKICBldmVudC53YWl0VW50aWwoCiAgICBzZWxmLmNsaWVudHMubWF0Y2hBbGwoeyB0eXBlOiAnd2luZG93JywgaW5jbHVkZVVuY29udHJvbGxlZDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChsaXN0KSB7CiAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgbGlzdC5sZW5ndGg7IGkrKykgewogICAgICAgIGlmIChsaXN0W2ldLmZvY3VzKSByZXR1cm4gbGlzdFtpXS5mb2N1cygpOwogICAgICB9CiAgICAgIGlmIChzZWxmLmNsaWVudHMub3BlbldpbmRvdykgcmV0dXJuIHNlbGYuY2xpZW50cy5vcGVuV2luZG93KHRhcmdldCk7CiAgICB9KQogICk7Cn0pOwo=),
+     5) O service worker busca a página da rede primeiro (data:application/javascript;base64,Lyogbm9CYWlycnUg4oCUIHNlcnZpY2Ugd29ya2VyCiAgIENhY2hlIGRvcyBhcnF1aXZvcyBlc3TDoXRpY29zIGRvIGFwcCAow61jb25lcywgbWFuaWZlc3RvIGUgaGVscGVycykgcGFyYQogICBhYnJpciBtYWlzIHLDoXBpZG8gbmFzIHByw7N4aW1hcyB2aXNpdGFzLgogICBBIFDDgUdJTkEgKGluZGV4Lmh0bWwpIE7Dg08gZW50cmEgbm8gY2FjaGUtZmlyc3Q6IGVsYSDDqSBidXNjYWRhIGRhIHJlZGUKICAgcHJpbWVpcm8sIHNlbXByZS4gRm9pIG8gY2FjaGUtZmlyc3QgZGEgcMOhZ2luYSBxdWUgbWFudGV2ZSBvcyBjZWx1bGFyZXMKICAgcHJlc29zIG51bWEgdmVyc8OjbyBhbnRpZ2EgZG8gYXBwIOKAlCBhcyBjb3JyZcOnw7VlcyBwdWJsaWNhZGFzIChjb21vIGEgZG8KICAgbWFwYSBwaXNjYW5kbykgbnVuY2EgY2hlZ2F2YW0gYW8gYXBhcmVsaG8sIHBvcnF1ZSBvIG5hdmVnYWRvciBzZXJ2aWEKICAgbyBpbmRleC5odG1sIGd1YXJkYWRvLiBDb20gcmVkZS1wcmltZWlybyBwYXJhIGEgcMOhZ2luYSBlIGEgdHJvY2EgZG8KICAgbm9tZSBkbyBjYWNoZSBhIGNhZGEgdmVyc8OjbywgYSB2ZXJzw6NvIG5vdmEgZW50cmEgc296aW5oYS4KICAgVGFtYsOpbSByZWNlYmUgYXMgbm90aWZpY2HDp8O1ZXMgUFVTSCAoRmlyZWJhc2UgQ2xvdWQgTWVzc2FnaW5nKTogbyBldmVudG8KICAgInB1c2giIGFiYWl4byDDqSBvIHF1ZSBtb3N0cmEgbyBhdmlzbyBuYSBiYXJyYSBkZSBub3RpZmljYcOnw7VlcyBlIG5hIHRlbGEKICAgZGUgYmxvcXVlaW8gTUVTTU8gQ09NIE8gQVBQIEZFQ0hBRE8uIFRvY2FyIG5hIG5vdGlmaWNhw6fDo28gYWJyZSBvIGFwcC4gKi8KdmFyIENBQ0hFID0gJ25vYmFpcnJ1LWFzc2V0cy12NSc7CnZhciBGSUxFUyA9IFsKICAnbWFuaWZlc3Qud2VibWFuaWZlc3QnLAogICdpY29uLTE5Mi5wbmcnLAogICdpY29uLTUxMi5wbmcnLAogICdhcHBsZS10b3VjaC1pY29uLnBuZycsCiAgJ2hhdGNoLW1hcHMuY3NzJywKICAnbWFwX2hlbHBlcnMuanMnLAogICdmaXJlYmFzZS1tZXNzYWdpbmctc3cuanMnCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAoZikgewogICAgICAgIHJldHVybiBjYWNoZS5hZGQoZikuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBzZWd1ZSBzZW0gZXN0ZSBhcnF1aXZvICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignYWN0aXZhdGUnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICdHRVQnKSByZXR1cm47CiAgdmFyIHVybDsKICB0cnkgeyB1cmwgPSBuZXcgVVJMKGV2ZW50LnJlcXVlc3QudXJsKTsgfSBjYXRjaCAoZSkgeyByZXR1cm47IH0KICB2YXIgaXNQYWdlID0gZXZlbnQucmVxdWVzdC5tb2RlID09PSAnbmF2aWdhdGUnIHx8CiAgICB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJy8nKSB8fCB1cmwucGF0aG5hbWUuZW5kc1dpdGgoJ2luZGV4Lmh0bWwnKTsKICBpZiAoaXNQYWdlKSB7CiAgICAvKiBQw6FnaW5hOiByZWRlIHByaW1laXJvIChjYWkgcGFyYSBvIGNhY2hlIHPDsyBzZSBlc3RpdmVyIG9mZmxpbmUpLgogICAgICAgTnVuY2Egc2VydmlyIHVtYSBjw7NwaWEgdmVsaGEgZGEgcMOhZ2luYSBwb3IgY2ltYSBkYSB2ZXJzw6NvIG5vdmEuICovCiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOyAvKiBtYXBhL0ZpcmViYXNlOiByZWRlIGRpcmV0YSwgc2VtIHBhc3NhciBwZWxvIGNhY2hlICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsKCi8qIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgCBQVVNIIChGQ00pIGNvbSBvIGFwcCBmZWNoYWRvIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgAogICBPIEZDTSBlbnRyZWdhIGEgbWVuc2FnZW0gbmVzdGUgZXZlbnRvICJwdXNoIi4gTyBwYXlsb2FkIHBvZGUgdmlyIGVtCiAgIHBheWxvYWQubm90aWZpY2F0aW9uICh0w610dWxvL2NvcnBvKSBlL291IHBheWxvYWQuZGF0YS4gU2UgbyByZWNlcHRvcgogICBGQ00gZGUgZnVuZG8gKGZpcmViYXNlLW1lc3NhZ2luZy1zdy5qcykgasOhIHRpdmVyIG1vc3RyYWRvIGEgbm90aWZpY2HDp8OjbywKICAgbyBuYXZlZ2Fkb3IgcG9kZSBlbnRyZWdhciBvIHB1c2ggYXF1aSB0YW1iw6ltIOKAlCBvICJ0YWciIGZpeG8gcG9yIGV2ZW50bwogICBmYXogYSBzZWd1bmRhIGV4aWJpw6fDo28gc3Vic3RpdHVpciBhIHByaW1laXJhLCBzZW0gZHVwbGljYXIuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigncHVzaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciB0aXRsZSA9ICdub0JhaXJydSc7CiAgdmFyIGJvZHkgPSAnSMOhIHVtIGF2aXNvIG5vdm8gZGEgY29sZXRhLic7CiAgdmFyIHRhZyA9ICdub2JhaXJydS1wdXNoJzsKICB0cnkgewogICAgdmFyIHBheWxvYWQgPSBldmVudC5kYXRhID8gZXZlbnQuZGF0YS5qc29uKCkgOiBudWxsOwogICAgaWYgKHBheWxvYWQpIHsKICAgICAgdmFyIG4gPSBwYXlsb2FkLm5vdGlmaWNhdGlvbiB8fCB7fTsKICAgICAgdmFyIGQgPSBwYXlsb2FkLmRhdGEgfHwge307CiAgICAgIHRpdGxlID0gbi50aXRsZSB8fCBkLnRpdGxlIHx8IHRpdGxlOwogICAgICBib2R5ID0gbi5ib2R5IHx8IGQuYm9keSB8fCBib2R5OwogICAgICBpZiAoZC5ldmVudG8gPT09ICdzYWlkYScpIHRhZyA9ICdub2JhaXJydS1zYWlkYSc7CiAgICAgIGlmIChkLmV2ZW50byA9PT0gJ3BlcnRvJykgdGFnID0gJ25vYmFpcnJ1LXBlcnRvJzsKICAgIH0KICB9IGNhdGNoIChlKSB7CiAgICB0cnkgeyBpZiAoZXZlbnQuZGF0YSkgYm9keSA9IGV2ZW50LmRhdGEudGV4dCgpIHx8IGJvZHk7IH0gY2F0Y2ggKGUyKSB7fQogIH0KICB2YXIgb3B0aW9ucyA9IHsKICAgIGJvZHk6IGJvZHksCiAgICBpY29uOiAnaWNvbi0xOTIucG5nJywKICAgIGJhZGdlOiAnaWNvbi0xOTIucG5nJywKICAgIHRhZzogdGFnLAogICAgdmlicmF0ZTogWzE4MCwgODAsIDE4MF0sCiAgICByZW5vdGlmeTogdHJ1ZSwKICAgIGRhdGE6IHsgdXJsOiAnLi4vaW5kZXguaHRtbCcgfQogIH07CiAgZXZlbnQud2FpdFVudGlsKHNlbGYucmVnaXN0cmF0aW9uLnNob3dOb3RpZmljYXRpb24odGl0bGUsIG9wdGlvbnMpKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ25vdGlmaWNhdGlvbmNsaWNrJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHRhcmdldCA9IChldmVudC5ub3RpZmljYXRpb24uZGF0YSAmJiBldmVudC5ub3RpZmljYXRpb24uZGF0YS51cmwpIHx8ICcuLi9pbmRleC5odG1sJzsKICBldmVudC53YWl0VW50aWwoCiAgICBzZWxmLmNsaWVudHMubWF0Y2hBbGwoeyB0eXBlOiAnd2luZG93JywgaW5jbHVkZVVuY29udHJvbGxlZDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChsaXN0KSB7CiAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgbGlzdC5sZW5ndGg7IGkrKykgewogICAgICAgIGlmIChsaXN0W2ldLmZvY3VzKSByZXR1cm4gbGlzdFtpXS5mb2N1cygpOwogICAgICB9CiAgICAgIGlmIChzZWxmLmNsaWVudHMub3BlbldpbmRvdykgcmV0dXJuIHNlbGYuY2xpZW50cy5vcGVuV2luZG93KHRhcmdldCk7CiAgICB9KQogICk7Cn0pOwo=),
         para a versão corrigida chegar de verdade ao celular. */
   /* Projeção de Mercator do pino sobre o mapa-base. ATENÇÃO À ESCALA: o
      HatchMaps/MapLibre desenha o mundo com tiles de 512 px — a largura do
@@ -4695,7 +4703,7 @@ button.dir-row{cursor:pointer}
   /* ───────── Mapa do motorista: ele se vê dirigindo ─────────
      Fica na área do motorista e mostra o caminhão (ele) na posição GPS
      atual deste celular. A base é montada uma vez; quem anda é só o
-     pino magenta sobre o mapa, sem remontar e sem piscar. */
+     pino verde-água sobre o mapa, sem remontar e sem piscar. */
   var driverHandle=null;
   function mountDriverMap(force){
     var el=$('driverMap'); if(!el) return;
@@ -4814,8 +4822,8 @@ button.dir-row{cursor:pointer}
       var circ={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circleCoords(center.lat,center.lng,state.radius)]}}]};
       overlays=[
         {id:'nx-radius', data:circ, layers:[
-          {id:'nx-radius-fill', type:'fill', source:'nx-radius', paint:{'fill-color':'#5B2A86','fill-opacity':0.14}},
-          {id:'nx-radius-line', type:'line', source:'nx-radius', paint:{'line-color':'#5B2A86','line-width':2}}
+          {id:'nx-radius-fill', type:'fill', source:'nx-radius', paint:{'fill-color':'#2F9BB0','fill-opacity':0.16}},
+          {id:'nx-radius-line', type:'line', source:'nx-radius', paint:{'line-color':'#146B7D','line-width':2}}
         ]}
       ];
       sceneKey='home:'+center.lat.toFixed(5)+','+center.lng.toFixed(5)+':'+state.radius;
@@ -5228,8 +5236,8 @@ button.dir-row{cursor:pointer}
     });
     places.unshift({ label:'Natal', kind:'hub', lat:-5.78028, lng:-35.20639 });
     var overlays=[
-      { id:'vlt-norte', data:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:nortePts}}]}, layers:[{id:'vlt-norte-line', type:'line', source:'vlt-norte', paint:{'line-color':'#2563EB','line-width':4,'line-opacity':0.85}}] },
-      { id:'vlt-sul', data:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:sulPts}}]}, layers:[{id:'vlt-sul-line', type:'line', source:'vlt-sul', paint:{'line-color':'#C2570B','line-width':4,'line-opacity':0.85}}] }
+      { id:'vlt-norte', data:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:nortePts}}]}, layers:[{id:'vlt-norte-line', type:'line', source:'vlt-norte', paint:{'line-color':'#2E7FA8','line-width':4,'line-opacity':0.85}}] },
+      { id:'vlt-sul', data:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:sulPts}}]}, layers:[{id:'vlt-sul-line', type:'line', source:'vlt-sul', paint:{'line-color':'#103954','line-width':4,'line-opacity':0.85}}] }
     ];
     vltHandle = MapHelpers.mountMap(el, { places:places, marker:vltMarker, center:{lat:-5.845, lng:-35.275}, zoom:10, baseStyle:'light', overlays:overlays }, function(){
       vltHandle=null;
