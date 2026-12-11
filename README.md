@@ -22,7 +22,7 @@ O PWA precisa de HTTPS para instalar de verdade. A forma mais simples é publica
 - **Mapa real**: ative a localização do celular ou digite o endereço para ver as ruas de verdade, com a sua casa e o círculo do raio de alerta. Sem rota desenhada e sem garagem marcada.
 - **Motorista**: botões empilhados e coloridos — "Avisar saída da garagem", "Pausar localização" e "Encerrar rota" (com confirmação). Só aparece para motorista autorizado, adm e dono.
 - **Morador**: salvar endereço e ajustar o raio de alerta. Se o sinal do GPS pausar, o morador continua vendo o caminhão na última posição recebida, com a idade da posição.
-- **VLT Natal**: próximo trem em destaque com contagem regressiva, faixa de dias, linhas Norte e Sul, estações em linha do tempo, mapa em tela cheia e grade oficial completa recolhida. Tudo em tons de azul, separado do verde-água da rota.
+- **VLT Natal**: próximo trem em destaque com contagem regressiva, faixa de dias, linhas Norte e Sul, estações em linha do tempo, mapa em tela cheia e grade oficial completa recolhida. Tudo em tons de azul, separado do verde-água profundo da rota.
 - **Login e papéis**: e-mail e senha. Morador vê só a rota e o VLT. Motorista autorizado vê também a área do motorista. Adm e dono caem direto no gerenciamento, sem ver a área do morador.
 - **Gerenciamento**: uma tela de **Pesquisar** com busca por nome ou código, filtros por tipo e botões "Ver todos" (morador, empresa, adm, motorista, unidade), e um botão único **Cadastrar** com seletor — o formulário muda conforme o tipo escolhido. O dono pode cadastrar qualquer um (empresa, adm, motorista, morador, unidade). A empresa tem dashboard próprio e cadastra o adm dela por unidade (ex.: Natal, Parnamirim); empresa e adm podem ver, editar, cadastrar e excluir motorista, adm e unidade do seu escopo. O número do veículo do motorista é opcional. A localização do motorista só aparece durante a rota, em serviço.
 - **Alertas**: lista só com os avisos que já aconteceram, limpa ao trocar de conta.
@@ -37,6 +37,6 @@ O PWA precisa de HTTPS para instalar de verdade. A forma mais simples é publica
 ## Arquivos
 
 - `index.html` — o app inteiro (HTML + CSS + JS num só arquivo; mapa e ícones embutidos, só a fonte vem da internet).
-- `manifest.webmanifest` — nome, cor Ocean Blue (#176789) e tela cheia (`standalone`) do PWA.
+- `manifest.webmanifest` — nome, cor Obsidian & Deep Teal (#092830) e tela cheia (`standalone`) do PWA.
 - `sw.js` — service worker: guarda em cache os arquivos do próprio app.
 - `icon.svg`, `icon-192.png`, `icon-512.png` — ícone do noBairru (pin com trem e caminhão).
