@@ -1212,6 +1212,110 @@ body:not(.on-vlt) .status-pill.administrador{color:#C0D9CB}
   body:not(.on-vlt) .screen.active{background:#030506;border:1px solid #22453F}
   body:not(.on-vlt) .map-legend{background:rgba(3,33,27,.94)}
 }
+
+/* ══════════ VLT Natal — azul-acinzentado dos botões do chat ══════════
+   Só o VLT muda: azul meio cinza, suave e legível (nada de azul vivo
+   nem royal), com branco por cima. Principal #5E7C9D / #54708F nos
+   botões, seleções e destaques; fundos em ardósia azul-acinzentada
+   (#131E2A, #1F2D3D, #2B3E52), bordas #3D546E e texto secundário
+   #B4C4D6. Linha Norte no tom mais claro (#8AA8C4 no diagrama,
+   #5E7C9D nos pinos/traçado) e Linha Sul no tom mais fechado
+   (#334E6B / #466482) — as duas na mesma família acinzentada.
+   A Rota do Lixo não é tocada: tudo aqui é escopado no VLT
+   (body.on-vlt, #screen-vlt e classes do trem). */
+:root{--vlt-navy:#FFFFFF;--vlt-royal:#54708F;--vlt-royal-dark:#B9C9D9;--vlt-sky:#466482;--vlt-soft:#2B3E52;--vlt-line-soft:#3D546E}
+@media (prefers-color-scheme: dark){:root{--vlt-navy:#FFFFFF;--vlt-royal:#54708F;--vlt-royal-dark:#B9C9D9;--vlt-sky:#466482;--vlt-soft:#2B3E52;--vlt-line-soft:#3D546E}}
+body.on-vlt{
+  --bg:#131E2A; --bg2:#1A2836;
+  --surface:#1F2D3D; --surface2:#2B3E52; --line:#3D546E;
+  --text:#FFFFFF; --muted:#B4C4D6;
+  --primary:#54708F; --primary-hover:#637F9E; --primary-dark:#B9C9D9; --primary-soft:#2B3E52; --on-primary:#FFFFFF;
+  --accent:#647F9E; --accent-soft:#2B3E52; --on-accent:#FFFFFF;
+  --pink-soft:#2B3E52; --pink-text:#B9C9D9;
+  --brand-gradient:linear-gradient(135deg,#54708F,#334E6B);
+  --blue:#B9C9D9; --blue-soft:#2B3E52;
+  --ink:#101922; --ink2:#1F2D3D; --ink-text:#FFFFFF; --ink-muted:#B4C4D6;
+}
+@media (prefers-color-scheme: dark){
+  body.on-vlt{
+    --bg:#131E2A; --bg2:#1A2836;
+    --surface:#1F2D3D; --surface2:#2B3E52; --line:#3D546E;
+    --text:#FFFFFF; --muted:#B4C4D6;
+    --primary:#54708F; --primary-hover:#637F9E; --primary-dark:#B9C9D9; --primary-soft:#2B3E52; --on-primary:#FFFFFF;
+    --accent:#647F9E; --accent-soft:#2B3E52; --on-accent:#FFFFFF;
+    --pink-soft:#2B3E52; --pink-text:#B9C9D9;
+    --brand-gradient:linear-gradient(135deg,#54708F,#334E6B);
+    --blue:#B9C9D9; --blue-soft:#2B3E52;
+    --ink:#101922; --ink2:#1F2D3D; --ink-text:#FFFFFF; --ink-muted:#B4C4D6;
+  }
+}
+/* Ícones do trem fora da aba (boas-vindas, início, atalho) */
+.quick[data-goto="vlt"] .q-ic{background:#2B3E52!important;color:#D7E1EB!important}
+.svc-choice .svc-ic.train{background:#2B3E52;color:#D7E1EB}
+.svc-choice .svc-meta .dot.train-dot{background:#8AA8C4}
+body:not(.on-vlt) .svc-choice .svc-meta .dot.train-dot{background:#8AA8C4}
+/* Cabeçalho e moldura com o VLT aberto */
+body.on-vlt .avatar{box-shadow:0 6px 16px rgba(94,124,157,.40)}
+body.on-vlt .app-head .who span{color:#B4C4D6}
+body.on-vlt .session-line .s-av,body.on-vlt .login-mark,body.on-vlt .welcome-mark{box-shadow:0 6px 14px rgba(94,124,157,.35)}
+body.on-vlt .tabbar-inner{background:#101922;box-shadow:0 18px 40px rgba(10,16,24,.45)}
+body.on-vlt .tab-btn{color:#B4C4D6}
+body.on-vlt .tab-btn.active{background:#54708F;color:#FFFFFF;box-shadow:0 6px 16px rgba(94,124,157,.45)}
+body.on-vlt .btn-start{background:linear-gradient(135deg,#54708F,#334E6B);color:#FFFFFF;box-shadow:0 12px 26px rgba(94,124,157,.38),inset 0 1px 0 rgba(255,255,255,.25)}
+body.on-vlt .toast{background:#2B3E52;color:#FFFFFF;border:1px solid #3D546E}
+body.on-vlt .btn-dark{background:#54708F;color:#FFFFFF;border:1px solid #3D546E}
+body.on-vlt input::placeholder{color:#9DB2C7}
+body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(10,16,24,.28)}
+/* Próximo trem (herói e cartão) */
+.vlt-hero{background:linear-gradient(165deg,#3E5A78,#1F2D3D 78%);color:#FFFFFF;box-shadow:0 22px 44px rgba(16,25,34,.38)}
+.vlt-hero::after{background:radial-gradient(circle,rgba(138,168,196,.30),transparent 68%)}
+.vlt-next{background:linear-gradient(160deg,#3E5A78,#1F2D3D);color:#FFFFFF;box-shadow:0 18px 38px rgba(16,25,34,.35)}
+.vlt-next::after{background:radial-gradient(circle,rgba(138,168,196,.30),transparent 68%)}
+.vlt-next .vn-sub,.vlt-next label,.vlt-result .vr-label{color:#B9C9D9}
+.vlt-next select option{background:#1F2D3D;color:#FFFFFF}
+.vh-kicker,.vh-lab,.vh-label,.vh-count .unit{color:#B9C9D9}
+.vh-kicker .live-dot{background:#8AA8C4;box-shadow:0 0 0 5px rgba(138,168,196,.32)}
+.vh-sub,#screen-vlt .vlt-trip small,.vlt-result p.dim{color:#B4C4D6}
+.vlt-days button.on,.vlt-seg button.on{background:#54708F;color:#FFFFFF;box-shadow:0 4px 12px rgba(16,25,34,.35)}
+.vlt-field select{background:#2B3E52;border-color:#415A73;color:#FFFFFF}
+.vlt-field select option{background:#1F2D3D;color:#FFFFFF}
+.vlt-field select:focus-visible{outline-color:#8AA8C4}
+.vlt-field>svg{color:#B9C9D9}
+#screen-vlt .vlt-trip.next,.vlt-trip.next{background:#5E7C9D;border-color:#54708F;color:#FFFFFF;box-shadow:0 8px 20px rgba(16,25,34,.35)}
+#screen-vlt .vlt-trip.next small{color:#E6EEF5}
+.vlt-seg.light button.on{background:#54708F;color:#FFFFFF;box-shadow:0 6px 14px rgba(94,124,157,.35)}
+#screen-vlt .btn-primary,#screen-vlt .btn-dark{background:#54708F;color:#FFFFFF}
+/* Linhas Norte e Sul: etiquetas, diagrama e estações */
+.line-tag.norte{background:#54708F;color:#FFFFFF}
+.line-tag.sul{background:#334E6B;color:#FFFFFF}
+.diagram.norte::before{background:#8AA8C4}
+.diagram.sul::before{background:#466482}
+.diagram.norte .d-dot,.diagram.sul .d-dot{background:#131E2A}
+.diagram.norte .d-dot{border-color:#8AA8C4;color:#D7E1EB}
+.diagram.sul .d-dot{border-color:#5E7C9D;color:#B9C9D9}
+.diagram.norte .d-station.term .d-dot,.d-station.term .d-dot{background:#5E7C9D;border-color:#54708F;color:#FFFFFF}
+.diagram.sul .d-station.term .d-dot{background:#334E6B;border-color:#8AA8C4;color:#FFFFFF}
+#screen-vlt .d-station.is-next .d-dot,.d-station.is-next .d-dot{background:#5E7C9D;border-color:#54708F;color:#FFFFFF;box-shadow:0 0 0 5px rgba(138,168,196,.22)}
+.d-station.is-next b{color:#D7E1EB}
+/* Pinos do mapa do VLT */
+.vlt-pin-label{background:#16202C;color:#FFFFFF;border:1px solid rgba(255,255,255,.28)}
+.vlt-pin--norte .vlt-pin-badge{background:#54708F;color:#FFFFFF}
+.vlt-pin--sul .vlt-pin-badge{background:#334E6B;color:#FFFFFF}
+.vlt-pin--hub .vlt-pin-badge{background:#16202C;color:#FFFFFF}
+@media(min-width:1024px){
+  body.on-vlt{background:#131E2A;background-image:radial-gradient(900px 480px at 85% -80px, rgba(94,124,157,.22), transparent 60%),linear-gradient(180deg,#131E2A,#131E2A)}
+  body.on-vlt .app-head .who span{color:#B9C9D9}
+  body.on-vlt .badge{border-color:#131E2A}
+  body.on-vlt .dash-pill{color:#B4C4D6}
+  body.on-vlt .dash-pill.is-active{background:#54708F;color:#FFFFFF;box-shadow:0 6px 16px rgba(94,124,157,.40)}
+  body.on-vlt .dash-cta:hover{background:#54708F;color:#FFFFFF}
+  body.on-vlt .screen.active{background:#131E2A;border:1px solid #2B3E52}
+  body.on-vlt #dashProgressFill{background:linear-gradient(90deg,#54708F,#8AA8C4)}
+  body.on-vlt .map-legend{background:rgba(22,32,44,.94)}
+}
+@media(min-width:1024px) and (prefers-color-scheme:dark){
+  body.on-vlt .screen.active{background:#131E2A}
+}
 </style>
 </head>
 <!-- Login ATIVO: o app abre na tela de carregamento neutro (classe
@@ -1292,7 +1396,7 @@ body:not(.on-vlt) .status-pill.administrador{color:#C0D9CB}
         <div><b>Rota do lixo</b><p>Saiba quando o caminhão sai da garagem, acompanhe no mapa ao vivo e receba o alerta quando ele estiver perto da sua casa.</p></div>
       </div>
       <div class="welcome-feat">
-        <span class="wf-ic" style="background:#1B3D4F;color:#68A2BD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
+        <span class="wf-ic" style="background:#2B3E52;color:#D7E1EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
         <div><b>Horários do VLT Natal</b><p>Consulte os horários do trem da CBTU, todas as estações das linhas Norte e Sul e a estimativa do próximo trem.</p></div>
       </div>
     </div>
@@ -1433,7 +1537,7 @@ body:not(.on-vlt) .status-pill.administrador{color:#C0D9CB}
     </section>
 
     <div class="quick-grid" aria-label="Acesso rápido">
-      <button class="quick" data-goto="vlt"><span class="q-ic" style="background:#1B3D4F;color:#68A2BD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>VLT Natal</button>
+      <button class="quick" data-goto="vlt"><span class="q-ic" style="background:#2B3E52;color:#D7E1EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>VLT Natal</button>
       <button class="quick" data-goto="casa"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>Minha Casa</button>
       <button class="quick" data-goto="dono" style="display:none"><span class="q-ic" style="background:#173A33;color:#91D0BD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>Dono</button>
       <button class="quick" data-goto="alertas"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>Alertas</button>
@@ -1997,7 +2101,7 @@ body:not(.on-vlt) .status-pill.administrador{color:#C0D9CB}
   <!-- ══════════ TELA: VLT NATAL (CBTU) ══════════ -->
   <main class="screen" id="screen-vlt">
     <div class="svc-hero">
-      <span class="ic" style="background:#1B3D4F;color:#68A2BD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
+      <span class="ic" style="background:#2B3E52;color:#D7E1EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
       <div><h2>VLT Natal</h2><p>Trens urbanos da CBTU • Linhas Norte e Sul</p></div>
     </div>
     <div class="vlt-stats" aria-label="Resumo do VLT Natal">
@@ -2042,8 +2146,8 @@ body:not(.on-vlt) .status-pill.administrador{color:#C0D9CB}
         <span class="vlt-grab" aria-hidden="true"></span>
         <div class="vlt-sheet-top"><b>Mapa das linhas</b><span class="vlt-fare">Passagem R$ 2,50</span></div>
         <div class="map-legend">
-          <span><i class="legend-dot" style="background:#68A2BD"></i>Linha Norte</span>
-          <span><i class="legend-dot" style="background:#1B3D4F"></i>Linha Sul</span>
+          <span><i class="legend-dot" style="background:#54708F"></i>Linha Norte</span>
+          <span><i class="legend-dot" style="background:#334E6B"></i>Linha Sul</span>
           <span><i class="legend-dot" style="background:#FFFFFF"></i>Estação Natal (integração)</span>
         </div>
         <p class="real-note" id="vltMapNote">Mapa real da Grande Natal com as estações das duas linhas: azul é a <b>Linha Norte</b> (até Ceará-Mirim) e laranja é a <b>Linha Sul</b> (até Nísia Floresta). A Estação Natal, na Ribeira, é onde as duas linhas se encontram — é lá que se troca de linha. Todas as 28 estações estão no mapa, na ordem certa das linhas — a linha do tempo das estações, logo abaixo, mostra a mesma sequência.</p>
@@ -2243,8 +2347,8 @@ body:not(.on-vlt) .status-pill.administrador{color:#C0D9CB}
        continuaria verde-água dentro do VLT. */
     var tcLight=document.querySelector('meta[name="theme-color"][media*="light"]');
     var tcDark=document.querySelector('meta[name="theme-color"][media*="dark"]');
-    if(tcLight) tcLight.setAttribute('content', name==='vlt' ? '#092830' : '#03211B');
-    if(tcDark) tcDark.setAttribute('content', name==='vlt' ? '#092830' : '#030506');
+    if(tcLight) tcLight.setAttribute('content', name==='vlt' ? '#1A2836' : '#03211B');
+    if(tcDark) tcDark.setAttribute('content', name==='vlt' ? '#1A2836' : '#030506');
     tabBtns.forEach(function(b){
       var on = b.getAttribute('data-screen')===name;
       b.classList.toggle('active', on);
@@ -5326,8 +5430,8 @@ body:not(.on-vlt) .status-pill.administrador{color:#C0D9CB}
     });
     places.unshift({ label:'Natal', kind:'hub', lat:-5.78028, lng:-35.20639 });
     var overlays=[
-      { id:'vlt-norte', data:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:nortePts}}]}, layers:[{id:'vlt-norte-line', type:'line', source:'vlt-norte', paint:{'line-color':'#68A2BD','line-width':4,'line-opacity':0.85}}] },
-      { id:'vlt-sul', data:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:sulPts}}]}, layers:[{id:'vlt-sul-line', type:'line', source:'vlt-sul', paint:{'line-color':'#092830','line-width':4,'line-opacity':0.85}}] }
+      { id:'vlt-norte', data:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:nortePts}}]}, layers:[{id:'vlt-norte-line', type:'line', source:'vlt-norte', paint:{'line-color':'#54708F','line-width':4,'line-opacity':0.85}}] },
+      { id:'vlt-sul', data:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:sulPts}}]}, layers:[{id:'vlt-sul-line', type:'line', source:'vlt-sul', paint:{'line-color':'#2F4A66','line-width':4,'line-opacity':0.85}}] }
     ];
     vltHandle = MapHelpers.mountMap(el, { places:places, marker:vltMarker, center:{lat:-5.845, lng:-35.275}, zoom:10, baseStyle:'light', overlays:overlays }, function(){
       vltHandle=null;
