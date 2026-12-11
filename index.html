@@ -626,8 +626,8 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .accordion summary .acc-ic svg{color:var(--primary-dark)}
 @media(prefers-color-scheme:dark){.accordion summary .acc-ic svg{color:var(--primary)}}
 /* ——— Dono e Administrador: painéis leves, um acento só ——— */
-#screen-admin .panel,#screen-dono .panel{border-radius:24px;box-shadow:var(--shadow-sm);padding:22px}
-#screen-admin .panel .who,#screen-dono .panel .who{background:transparent!important;color:var(--muted)!important;padding:0;margin-bottom:6px}
+#screen-admin .panel,#screen-dono .panel,#screen-admcad .panel,#screen-admlist .panel,#screen-donocad .panel,#screen-donocadmot .panel,#screen-donolistmot .panel,#screen-donolistadm .panel,#screen-donolistmor .panel,#screen-donodetalhe .panel{border-radius:24px;box-shadow:var(--shadow-sm);padding:22px}
+#screen-admin .panel .who,#screen-dono .panel .who,#screen-admcad .panel .who,#screen-admlist .panel .who,#screen-donocad .panel .who,#screen-donocadmot .panel .who,#screen-donolistmot .panel .who,#screen-donolistadm .panel .who,#screen-donolistmor .panel .who,#screen-donodetalhe .panel .who{background:transparent!important;color:var(--muted)!important;padding:0;margin-bottom:6px}
 #screen-admin .panel h3,#screen-dono .panel h3{font-size:18px;letter-spacing:-.01em}
 #screen-admin .screen-sub,#screen-dono .screen-sub{max-width:520px}
 .mgmt-grid{gap:16px}
@@ -1010,6 +1010,48 @@ body.owner-mode .wrap{padding-bottom:34px}
 .d-av.owner{background:#F3E8FF;color:#7E22CE}
 @media(prefers-color-scheme:dark){.d-av.owner{background:#2E1065;color:#C084FC}}
 #ownerDetailBody .kv:last-of-type{border-bottom:0}
+/* ══════════ REFEITO: painéis adm/dono em “menu de funções” + voltar ══════════
+   Os painéis do administrador e do dono NÃO são mais uma pilha de
+   informações uma embaixo da outra: a primeira tela de cada painel tem
+   só o essencial no topo (quem é, os números) e, embaixo, uma grade de
+   BOTÕES — cada botão abre a sua própria tela (cadastrar morador,
+   empresa, adm, motorista; lista de adm, de empresas, de motoristas,
+   de moradores). Nas listas, cada item tem Editar e Excluir.
+   E toda tela aberta ganha uma SETA DE VOLTAR no topo: ela volta para
+   a tela de onde a pessoa veio (pilha de navegação), sem precisar
+   caçar o botão da rota — e o botão de voltar do celular também anda
+   nessa pilha (history/popstate), em vez de fechar o app. */
+/* ——— Seta de voltar no topo das telas ——— */
+.back-arrow{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1.5px solid var(--line);color:var(--text);font:inherit;font-weight:800;font-size:14px;border-radius:999px;padding:9px 16px 9px 12px;cursor:pointer;margin:0 0 14px;box-shadow:var(--shadow-sm)}
+.back-arrow svg{width:18px;height:18px;flex-shrink:0}
+.back-arrow:active{transform:scale(.97)}
+/* ——— Grade de botões-função dos painéis ——— */
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2px}
+@media(min-width:760px){.hub-grid{grid-template-columns:repeat(3,1fr)}}
+.hub-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);padding:16px;cursor:pointer;font:inherit;color:var(--text);min-height:118px}
+.hub-btn:active{transform:scale(.98)}
+.hub-btn .hub-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.hub-btn .hub-ic svg{width:22px;height:22px}
+.hub-btn b{font-size:15.5px;line-height:1.25;letter-spacing:-.01em}
+.hub-btn small{display:block;color:var(--muted);font-size:12px;font-weight:600;line-height:1.45}
+.hub-btn .hub-count{position:absolute;top:12px;right:12px;background:var(--surface2);border:1px solid var(--line);color:var(--text);font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;line-height:1.2}
+.hub-btn .hub-ic.blue{background:var(--blue-soft);color:var(--blue)}
+.hub-btn .hub-ic.green{background:var(--primary-soft);color:var(--primary-dark)}
+@media(prefers-color-scheme:dark){.hub-btn .hub-ic.green{color:var(--primary)}}
+.hub-btn .hub-ic.purple{background:#F3E8FF;color:#7E22CE}
+@media(prefers-color-scheme:dark){.hub-btn .hub-ic.purple{background:#2E1065;color:#C084FC}}
+.hub-btn .hub-ic.amber{background:var(--amber-soft);color:#9A6206}
+@media(prefers-color-scheme:dark){.hub-btn .hub-ic.amber{color:#FBBF24}}
+/* ——— Telas de lista dos painéis: título de seção ——— */
+.list-sec{margin-top:16px}
+.list-sec:first-of-type{margin-top:0}
+.list-sec>h3{font-size:17px;margin:0 0 2px;letter-spacing:-.01em}
+.list-sec>p.desc{margin:0 0 4px}
+/* ——— Caixa de edição dentro do cartão (Editar caminhão / nome) ——— */
+.edit-box{margin-top:12px;background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.edit-box label{margin-top:0}
+.edit-box .btn-row{margin-top:10px}
+.btn-edit{background:var(--surface);color:var(--text);border:1.5px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1285,6 +1327,7 @@ body.owner-mode .wrap{padding-bottom:34px}
 
   <!-- ══════════ TELA: MOTORISTA ══════════ -->
   <main class="screen" id="screen-motorista">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">Área do motorista</h2>
     <p class="screen-sub">Os controles de quem dirige o caminhão: avisar a saída, enviar o GPS durante a rota e encerrar no fim da coleta.</p>
     <section class="card mode-switch" style="margin:0 0 14px" aria-label="Ir para a função morador">
@@ -1354,29 +1397,58 @@ body.owner-mode .wrap{padding-bottom:34px}
   </main>
 
   <!-- ══════════ TELA: GERENCIAMENTO (ADMINISTRADOR) ══════════
-       Painel único do administrador, no padrão dos dashboards de
-       gerenciamento: números no topo, a lista de motoristas à vista
-       (quem está em rota mostra o início da rota e o botão do mapa) e
-       o cadastro por código ao lado — cada ação aparece UMA vez só.
+       Painel do administrador em MENU DE FUNÇÕES (pedido do dono):
+       a primeira tela tem só os números no topo e, embaixo, BOTÕES —
+       Cadastrar motorista, Lista de motoristas e Pedidos pendentes —
+       e cada botão abre a tela daquela função (admcad / admlist),
+       com a seta de voltar no topo. Nada de informação empilhada.
        Quem entra como administrador cai direto aqui e não vê a área
        do morador (classe "admin-mode" no <body> + trava em switchScreen). -->
   <main class="screen" id="screen-admin">
     <h2 class="screen-title">Gerenciamento</h2>
-    <p class="screen-sub">Painel do administrador: cadastre e exclua motoristas, acompanhe quem está em rota e veja a localização de quem está em serviço.</p>
+    <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cada cadastro e cada lista têm a tela deles, com a seta de voltar no topo.</p>
     <section class="clean-summary" aria-label="Resumo dos motoristas">
       <div class="clean-stat"><b id="countAutorizado">0</b><span>Motoristas autorizados</span></div>
       <div class="clean-stat"><b id="countEmRota">0</b><span>Em rota agora</span></div>
       <div class="clean-stat"><b id="countPendente">0</b><span>Pedidos pendentes</span></div>
     </section>
-    <div class="auth-status" id="adminStatus" role="status" style="margin-top:0">Carregando motoristas do Firebase…</div>
-    <div class="adm-grid">
-    <section class="card panel">
-      <span class="who admin">Administrador</span>
-      <h3>Motoristas</h3>
-      <p class="desc">Quem está liberado para dirigir o caminhão. Quem está em rota mostra o horário em que a rota começou e o botão para ver a localização no mapa — a localização só aparece durante a rota, enquanto o motorista está em serviço.</p>
-      <div id="listAutorizados"><p class="empty">Nenhum motorista autorizado ainda.</p></div>
-    </section>
-    <section class="card panel">
+    <div class="hub-grid">
+      <button class="hub-btn" data-goto="admcad">
+        <span class="hub-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.3-5.1"/><circle cx="10" cy="8" r="5"/><path d="M16 19h6"/><path d="M19 16v6"/></svg></span>
+        <span><b>Cadastrar motorista</b><small>Libera a função de motorista pelo código noBairru da pessoa.</small></span>
+      </button>
+      <button class="hub-btn" data-goto="admlist">
+        <span class="hub-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+        <span><b>Lista de motoristas</b><small>Autorizados e em rota — editar, excluir e ver no mapa.</small></span>
+        <span class="hub-count" id="hubAdmMotCount">0</span>
+      </button>
+      <button class="hub-btn" id="admPendentesBtn">
+        <span class="hub-ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <span><b>Pedidos pendentes</b><small>Aprove ou recuse quem pediu a função de motorista.</small></span>
+        <span class="hub-count" id="hubAdmPendCount">0</span>
+      </button>
+    </div>
+    <details class="card accordion mgmt-how" style="margin-top:16px">
+      <summary>
+        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span><b>Como o gerenciamento funciona</b><small>Toque para ver o passo a passo</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="accordion-body">
+      <p class="desc">1) A pessoa cria a conta normal no noBairru — toda conta nasce <b>morador</b> e recebe um <b>código próprio</b> (em Minha Casa → Minha conta). 2) Ela passa esse código para você. 3) Você toca em “Cadastrar motorista”, digita o código, confere o nome e cadastra — o registro vai para <code>motoristas/{uid}</code> com <code>status: autorizado</code>. 4) Quando o motorista toca em “Avisar saída da garagem”, o cartão dele, na lista de motoristas, mostra <b>“Em rota desde HH:MM”</b> e o botão <b>“Ver localização no mapa”</b>. 5) <b>Privacidade:</b> a localização do motorista só aparece neste painel enquanto ele está em rota, em serviço — fora da rota, o mapa de localização não abre para ninguém. 6) “Excluir” apaga o cadastro de motorista da conta na hora, sem apagar a conta de morador dela. Só quem tem papel de administrador ou de dono vê este painel; quem entra como administrador cai direto aqui e não vê a área do morador.</p>
+      </div>
+    </details>
+  </main>
+
+  <!-- ══════════ TELA: CADASTRAR MOTORISTA (ADMINISTRADOR) ══════════
+       Função própria, aberta pelo botão “Cadastrar motorista” do
+       gerenciamento: o formulário de liberação pelo código, sozinho
+       na tela, com a seta de voltar no topo. -->
+  <main class="screen" id="screen-admcad">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Cadastrar motorista</h2>
+    <p class="screen-sub">Libere a função de motorista de uma conta pelo código noBairru dela.</p>
+    <section class="card panel" style="margin-top:0">
       <span class="who admin">Administrador</span>
       <h3>Cadastrar motorista pelo código</h3>
       <p class="desc">Peça o código noBairru da pessoa (em <b>Minha Casa → Minha conta</b> no app dela), confira o nome e cadastre — a função de motorista aparece para ela na hora. “Excluir” apaga o cadastro de motorista da conta; a conta de morador continua.</p>
@@ -1391,43 +1463,43 @@ body.owner-mode .wrap{padding-bottom:34px}
       </div>
       <button class="btn btn-revoke" id="adminRevokeBtn">Excluir motorista deste código</button>
     </section>
-    </div>
-    <details class="card accordion list-acc" style="margin-top:16px">
-      <summary><span><b>Pedidos pendentes</b><small>Toque para abrir a lista</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-      <div class="accordion-body">
-      <p class="desc">Pedidos da versão anterior do login que ainda estão esperando. Novos motoristas são cadastrados pelo código, no painel acima.</p>
-      <div id="listPendentes"><p class="empty">Nenhum pedido pendente.</p></div>
-      </div>
-    </details>
-    <details class="card accordion list-acc">
-      <summary><span><b>Recusados</b><small>Toque para abrir a lista</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-      <div class="accordion-body">
-      <p class="desc">Pedidos recusados. Você pode aprovar depois, se foi engano.</p>
-      <div id="listRecusados"><p class="empty">Nenhum motorista recusado.</p></div>
-      </div>
-    </details>
-    <details class="card accordion mgmt-how">
-      <summary>
-        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span><b>Como o gerenciamento funciona</b><small>Toque para ver o passo a passo</small></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </summary>
-      <div class="accordion-body">
-      <p class="desc">1) A pessoa cria a conta normal no noBairru — toda conta nasce <b>morador</b> e recebe um <b>código próprio</b> (em Minha Casa → Minha conta). 2) Ela passa esse código para você. 3) Você digita o código no painel “Cadastrar motorista pelo código”, confere o nome e cadastra — o registro vai para <code>motoristas/{uid}</code> com <code>status: autorizado</code>. 4) Quando o motorista toca em “Avisar saída da garagem”, o cartão dele, na lista Motoristas, mostra <b>“Em rota desde HH:MM”</b> e o botão <b>“Ver localização no mapa”</b>. 5) <b>Privacidade:</b> a localização do motorista só aparece neste painel enquanto ele está em rota, em serviço — fora da rota, o mapa de localização não abre para ninguém. 6) “Excluir” apaga o cadastro de motorista da conta na hora, sem apagar a conta de morador dela. Só quem tem papel de administrador ou de dono vê este painel; quem entra como administrador cai direto aqui e não vê a área do morador.</p>
-      </div>
-    </details>
   </main>
 
+  <!-- ══════════ TELA: LISTA DE MOTORISTAS (ADMINISTRADOR) ══════════
+       Aberta pelo botão “Lista de motoristas” (ou “Pedidos pendentes”)
+       do gerenciamento: autorizados, pendentes e recusados, cada um na
+       sua seção, com Editar e Excluir nos cartões dos autorizados. -->
+  <main class="screen" id="screen-admlist">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Motoristas</h2>
+    <p class="screen-sub">Quem está liberado, quem está em rota e os pedidos — com editar e excluir em cada cartão.</p>
+    <div class="auth-status" id="adminStatus" role="status" style="margin-top:0">Carregando motoristas do Firebase…</div>
+    <section class="card panel list-sec">
+      <span class="who admin">Administrador</span>
+      <h3>Autorizados</h3>
+      <p class="desc">Quem está liberado para dirigir o caminhão. Quem está em rota mostra o horário em que a rota começou e o botão para ver a localização no mapa — a localização só aparece durante a rota, enquanto o motorista está em serviço.</p>
+      <div id="listAutorizados"><p class="empty">Nenhum motorista autorizado ainda.</p></div>
+    </section>
+    <section class="card panel list-sec" id="admPendentesSec">
+      <span class="who admin">Administrador</span>
+      <h3>Pedidos pendentes</h3>
+      <p class="desc">Pedidos da versão anterior do login que ainda estão esperando. Novos motoristas são cadastrados pelo código, na tela “Cadastrar motorista”.</p>
+      <div id="listPendentes"><p class="empty">Nenhum pedido pendente.</p></div>
+    </section>
+    <section class="card panel list-sec">
+      <span class="who admin">Administrador</span>
+      <h3>Recusados</h3>
+      <p class="desc">Pedidos recusados. Você pode aprovar depois, se foi engano.</p>
+      <div id="listRecusados"><p class="empty">Nenhum motorista recusado.</p></div>
+    </section>
+  </main>
   <!-- ══════════ TELA: LOCALIZAÇÃO DO MOTORISTA (ADMINISTRADOR) ══════════
        Mapa grande com a folha de dados embaixo. Só mostra posição com
        um motorista EM ROTA: a localização de quem trabalha só aparece
        durante o serviço, para o administrador responsável — fora da
        rota, esta tela mostra apenas o aviso de que não há rota aberta. -->
   <main class="screen" id="screen-admmapa">
-    <button class="btn btn-ghost adm-back" data-goto="admin">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
-      Voltar ao gerenciamento
-    </button>
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">Localização do motorista</h2>
     <p class="screen-sub">A posição ao vivo de quem está em rota agora. Fora da rota, a localização do motorista não é mostrada.</p>
     <section class="card map-card" style="margin-top:0" aria-label="Mapa com a localização do motorista em rota">
@@ -1452,22 +1524,20 @@ body.owner-mode .wrap{padding-bottom:34px}
   </main>
 
   <!-- ══════════ TELA: PAINEL DO DONO (PARTE 2) ══════════
-       Painel único do dono, no mesmo padrão moderno do painel do
-       administrador: os MESMOS números e o MESMO gerenciamento de
-       motoristas do adm (cadastrar, excluir, localização no mapa e
-       início da rota de cada um), MAIS a lista de empresas e
-       administradores cadastrados — um toque seleciona e as
-       informações daquela empresa/adm (conta, motoristas e rota)
-       abrem no painel "Selecionado". Cada ação aparece UMA vez só:
-       dar/tirar administrador só acontece dentro do "Selecionado".
-       Quem entra como dono cai direto aqui e não vê a área do
-       morador (classe "owner-mode" no <body> + trava em switchScreen).
-       Privacidade: o painel mostra só o necessário para gerenciar —
-       nome, código e papel. Nada de e-mail, endereço ou telefone de
-       moradores e motoristas. -->
+       Painel do dono em MENU DE FUNÇÕES (pedido do dono): a primeira
+       tela tem só o essencial — quem é, os números — e uma grade de
+       BOTÕES; cada botão abre a tela da função: cadastrar morador,
+       empresa, administrador e motorista; lista de motoristas, de
+       empresas/administradores e de moradores. Tocar numa conta de
+       uma lista abre a tela de DETALHES dela (donodetalhe), onde
+       ficam editar, dar/tirar administrador e excluir a função de
+       motorista — cada ação num lugar só, nada empilhado nem
+       duplicado. Quem entra como dono cai direto aqui e não vê a
+       área do morador (classe "owner-mode" no <body> + trava em
+       switchScreen). Privacidade: só nome, código e papel. -->
   <main class="screen" id="screen-dono">
     <h2 class="screen-title">Painel do dono</h2>
-    <p class="screen-sub">Gerenciamento geral do noBairru: motoristas, empresas e administradores — tudo num lugar só, sem botão repetido.</p>
+    <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cada cadastro e cada lista têm a tela deles, com a seta de voltar no topo.</p>
     <div class="session-line" id="donoSessionLine" style="display:none">
       <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#9333EA,#7E22CE)">?</span>
       <div><b id="donoNameLine">Dono</b><span>Dono • este painel é a sua tela ao entrar — a área do morador não aparece para você</span></div>
@@ -1478,34 +1548,167 @@ body.owner-mode .wrap{padding-bottom:34px}
       <div class="clean-stat"><b id="ownerCountPendente">0</b><span>Pedidos pendentes</span></div>
       <div class="clean-stat"><b id="ownerCountAdmins">—</b><span>Empresas e adm</span></div>
     </section>
-    <div class="auth-status" id="ownerDriversStatus" role="status" style="margin-top:0">Carregando motoristas do Firebase…</div>
-    <div class="adm-grid">
-    <div class="own-col">
-    <section class="card panel">
+    <div class="hub-grid">
+      <button class="hub-btn" id="donoCadMoradorBtn">
+        <span class="hub-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <span><b>Cadastrar morador</b><small>Cria a conta de morador, com código próprio.</small></span>
+      </button>
+      <button class="hub-btn" id="donoCadEmpresaBtn">
+        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span>
+        <span><b>Cadastrar empresa</b><small>Cria a conta da empresa que gerencia os motoristas.</small></span>
+      </button>
+      <button class="hub-btn" id="donoCadAdmBtn">
+        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span><b>Cadastrar administrador</b><small>Cria a conta de adm — cai direto no gerenciamento dela.</small></span>
+      </button>
+      <button class="hub-btn" data-goto="donocadmot">
+        <span class="hub-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.3-5.1"/><circle cx="10" cy="8" r="5"/><path d="M16 19h6"/><path d="M19 16v6"/></svg></span>
+        <span><b>Cadastrar motorista</b><small>Libera a função de motorista pelo código da pessoa.</small></span>
+      </button>
+      <button class="hub-btn" data-goto="donolistmot">
+        <span class="hub-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+        <span><b>Lista de motoristas</b><small>Autorizados e em rota — editar, excluir e ver no mapa.</small></span>
+        <span class="hub-count" id="donoHubMotCount">0</span>
+      </button>
+      <button class="hub-btn" data-goto="donolistadm">
+        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
+        <span><b>Empresas e administradores</b><small>Quem gerencia os motoristas — toque numa conta para ver e editar.</small></span>
+        <span class="hub-count" id="donoHubAdmCount">0</span>
+      </button>
+      <button class="hub-btn" data-goto="donolistmor">
+        <span class="hub-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span><b>Lista de moradores</b><small>Todas as contas de morador — toque numa conta para ver e editar.</small></span>
+        <span class="hub-count" id="donoHubMorCount">0</span>
+      </button>
+    </div>
+    <details class="card accordion mgmt-how" style="margin-top:16px">
+      <summary>
+        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
+        <span><b>Como a hierarquia funciona</b><small>Toque para ver quem vê o quê</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="accordion-body">
+      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — e-mail e senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando um administrador ou você libera pelo código dele. 4) <b>Administrador</b> (acesso dado por você): ao entrar, cai direto no painel de gerenciamento dele — cadastra e exclui motoristas, vê quem está em rota e a localização de quem está em serviço; não vê a área do morador. 5) <b>Dono</b> (só a sua conta): ao entrar, cai direto neste painel — os mesmos números e o mesmo gerenciamento de motoristas do administrador, mais as empresas e administradores cadastrados, a criação de contas e dar/tirar o acesso de administrador, tudo atrás dos botões acima, cada função na tela dela. 6) <b>Privacidade:</b> a localização do motorista só aparece enquanto ele está em rota, em serviço; e este painel mostra só nome, código e papel das contas — nenhum dado pessoal além do necessário para gerenciar.</p>
+      </div>
+    </details>
+  </main>
+
+  <!-- ══════════ TELA: CRIAR CONTA (DONO) ══════════
+       Aberta pelos botões “Cadastrar morador”, “Cadastrar empresa” e
+       “Cadastrar administrador” do painel do dono: o mesmo formulário
+       de criar conta, com o papel já escolhido pelo botão que abriu —
+       a empresa entra como administrador (é ela que gerencia os
+       motoristas dela). -->
+  <main class="screen" id="screen-donocad">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title" id="ownerCreateTitle">Cadastrar morador</h2>
+    <p class="screen-sub" id="ownerCreateModeLine">A conta nasce pronta no Firebase, com código próprio — e você continua logado na sua conta.</p>
+    <section class="card panel" style="margin-top:0">
       <span class="who owner">Dono</span>
-      <h3>Motoristas</h3>
-      <p class="desc">O mesmo gerenciamento do administrador: quem está liberado para dirigir o caminhão. Quem está em rota mostra o horário em que a rota começou e o botão para ver a localização no mapa — a localização só aparece durante a rota, enquanto o motorista está em serviço.</p>
+      <h3>Criar a conta</h3>
+      <p class="desc">Nome, e-mail, uma <b>senha inicial</b> (que você passa para a pessoa) e o papel. A conta nasce pronta no Firebase, com código próprio — e você continua logado na sua conta.</p>
+      <label for="ownerNewName" id="ownerNewNameLabel">Nome da pessoa</label>
+      <input type="text" id="ownerNewName" autocomplete="off" placeholder="Ex.: Carlos — administrador do bairro">
+      <label for="ownerNewEmail">E-mail da pessoa</label>
+      <input type="email" id="ownerNewEmail" autocomplete="off" placeholder="pessoa@exemplo.com">
+      <label for="ownerNewPassword">Senha inicial da conta</label>
+      <input type="password" id="ownerNewPassword" autocomplete="off" placeholder="Mínimo 6 caracteres — você passa para a pessoa">
+      <label for="ownerNewRole">Papel desta conta</label>
+      <select id="ownerNewRole">
+        <option value="morador">Morador — só a área de morador</option>
+        <option value="administrador">Administrador — cai direto no gerenciamento dele</option>
+      </select>
+      <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome, e-mail e a senha inicial, escolha o papel e toque em “Criar conta”. A conta nasce pronta no Firebase, com o papel e o código — depois é só passar o e-mail e a senha inicial para a pessoa entrar.</div>
+      <button class="btn btn-primary" id="ownerCreateBtn" style="margin-top:12px;background:#7E22CE">Criar conta</button>
+    </section>
+  </main>
+
+  <!-- ══════════ TELA: CADASTRAR MOTORISTA (DONO) ══════════ -->
+  <main class="screen" id="screen-donocadmot">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Cadastrar motorista</h2>
+    <p class="screen-sub">Libere a função de motorista de uma conta pelo código noBairru dela — igual ao painel do administrador.</p>
+    <section class="card panel" style="margin-top:0">
+      <span class="who owner">Dono</span>
+      <h3>Cadastrar motorista pelo código</h3>
+      <p class="desc">Peça o código noBairru da pessoa (em <b>Minha Casa → Minha conta</b> no app dela), confira o nome e cadastre — a função de motorista aparece para ela na hora. “Excluir” apaga o cadastro de motorista da conta; a conta de morador continua.</p>
+      <label for="ownerDrvCodeInput">Código noBairru do motorista</label>
+      <input type="text" id="ownerDrvCodeInput" autocomplete="off" placeholder="Ex.: NB-XXX-XXX" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:.05em">
+      <label for="ownerDrvTruckInput">Caminhão dele</label>
+      <input type="text" id="ownerDrvTruckInput" value="NB-LIXO-01" placeholder="Ex.: NB-LIXO-01">
+      <div class="auth-status" id="ownerDrvCodeStatus" role="status">Digite o código e toque em “Verificar código” para conferir de quem é antes de cadastrar.</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="ownerDrvFindBtn" style="width:100%">Verificar código</button>
+        <button class="btn btn-approve" id="ownerDrvAuthorizeBtn" style="width:100%">Cadastrar motorista</button>
+      </div>
+      <button class="btn btn-revoke" id="ownerDrvRevokeBtn">Excluir motorista deste código</button>
+    </section>
+  </main>
+
+  <!-- ══════════ TELA: LISTA DE MOTORISTAS (DONO) ══════════ -->
+  <main class="screen" id="screen-donolistmot">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Motoristas</h2>
+    <p class="screen-sub">O mesmo gerenciamento do administrador: quem está liberado, quem está em rota e os pedidos — com editar e excluir em cada cartão.</p>
+    <div class="auth-status" id="ownerDriversStatus" role="status" style="margin-top:0">Carregando motoristas do Firebase…</div>
+    <section class="card panel list-sec">
+      <span class="who owner">Dono</span>
+      <h3>Autorizados</h3>
+      <p class="desc">Quem está liberado para dirigir o caminhão. Quem está em rota mostra o horário em que a rota começou e o botão para ver a localização no mapa — a localização só aparece durante a rota, enquanto o motorista está em serviço.</p>
       <div id="ownerListAutorizados"><p class="empty">Nenhum motorista autorizado ainda.</p></div>
     </section>
-    <section class="card panel">
+    <section class="card panel list-sec">
+      <span class="who owner">Dono</span>
+      <h3>Pedidos pendentes</h3>
+      <p class="desc">Pedidos da versão anterior do login que ainda estão esperando. Novos motoristas são cadastrados pelo código, na tela “Cadastrar motorista”.</p>
+      <div id="ownerListPendentes"><p class="empty">Nenhum pedido pendente.</p></div>
+    </section>
+    <section class="card panel list-sec">
+      <span class="who owner">Dono</span>
+      <h3>Recusados</h3>
+      <p class="desc">Pedidos recusados. Você pode aprovar depois, se foi engano.</p>
+      <div id="ownerListRecusados"><p class="empty">Nenhum motorista recusado.</p></div>
+    </section>
+  </main>
+
+  <!-- ══════════ TELA: EMPRESAS E ADMINISTRADORES (DONO) ══════════ -->
+  <main class="screen" id="screen-donolistadm">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Empresas e administradores</h2>
+    <p class="screen-sub">Toque numa empresa ou num administrador para abrir os detalhes da conta — é lá que você edita e dá ou tira o acesso de administrador.</p>
+    <section class="card panel" style="margin-top:0">
       <span class="who owner">Dono</span>
       <h3>Empresas e administradores</h3>
-      <p class="desc">Quem está cadastrado para gerenciar os motoristas. Toque numa empresa ou num administrador para ver as informações dele no painel “Selecionado”, ao lado — é lá que você dá ou tira o acesso de administrador. Por privacidade, a lista mostra só nome, código e papel: nada de e-mail, endereço ou telefone de ninguém.</p>
+      <p class="desc">Quem está cadastrado para gerenciar os motoristas. Por privacidade, a lista mostra só nome, código e papel: nada de e-mail, endereço ou telefone de ninguém.</p>
       <div class="auth-status" id="ownerUsersStatus" role="status">Carregando contas do Firebase…</div>
       <div id="ownerCoList"><p class="empty">Nenhuma empresa ou administrador ainda.</p></div>
     </section>
-    <details class="card accordion list-acc">
-      <summary><span><b>Todas as contas</b><small>Toque para abrir — moradores, motoristas, adm e dono</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-      <div class="accordion-body">
-      <p class="desc">Todo mundo que tem conta no noBairru, com o papel de cada um — é o papel que separa o que cada pessoa vê ao entrar. Toque numa conta para selecioná-la e ver as informações no painel “Selecionado”.</p>
-      <div id="ownerAllList"><p class="empty">Nenhuma conta carregada ainda.</p></div>
-      </div>
-    </details>
-    </div>
-    <div class="own-col">
-    <section class="card panel" id="ownerDetailPanel">
+  </main>
+
+  <!-- ══════════ TELA: LISTA DE MORADORES (DONO) ══════════ -->
+  <main class="screen" id="screen-donolistmor">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Moradores</h2>
+    <p class="screen-sub">Toque numa conta para abrir os detalhes — é lá que você edita o nome, dá acesso de administrador ou exclui a função de motorista.</p>
+    <section class="card panel" style="margin-top:0">
+      <span class="who owner">Dono</span>
+      <h3>Contas de morador</h3>
+      <p class="desc">Todo mundo com papel de morador, com o código de cada um — é o papel que separa o que cada pessoa vê ao entrar. Por privacidade, a lista mostra só nome, código e papel.</p>
+      <div id="ownerMoradorList"><p class="empty">Nenhum morador carregado ainda.</p></div>
+    </section>
+  </main>
+
+  <!-- ══════════ TELA: DETALHES DA CONTA (DONO) ══════════
+       Aberta ao tocar numa linha das listas de empresas/adm ou de
+       moradores: as informações da conta e TODAS as ações dela num
+       lugar só — editar o nome, dar/tirar administrador e excluir a
+       função de motorista. -->
+  <main class="screen" id="screen-donodetalhe">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Detalhes da conta</h2>
+    <p class="screen-sub">As informações desta conta e as ações dela — editar, dar ou tirar acesso e excluir a função de motorista.</p>
+    <section class="card panel" id="ownerDetailPanel" style="margin-top:0">
       <span class="who owner">Selecionado</span>
-      <h3>Empresa / administrador</h3>
+      <h3>Empresa / administrador / morador</h3>
       <p class="empty" id="ownerDetailEmpty">Toque numa empresa, num administrador ou numa conta da lista para ver aqui as informações: a conta, a função de motorista e a rota — só o necessário para gerenciar.</p>
       <div id="ownerDetailBody" style="display:none">
         <div class="driver-card-head">
@@ -1520,70 +1723,16 @@ body.owner-mode .wrap{padding-bottom:34px}
         <div id="ownerDetailRoute"></div>
         <div class="auth-status" id="ownerDetailStatus" role="status" style="display:none"></div>
         <button class="btn" id="ownerDetailPapelBtn" style="display:none;width:100%;margin-top:12px"></button>
+        <div id="ownerDetailActions"></div>
       </div>
     </section>
-    <section class="card panel">
-      <span class="who owner">Dono</span>
-      <h3>Cadastrar motorista pelo código</h3>
-      <p class="desc">Igual ao painel do administrador: peça o código noBairru da pessoa (em <b>Minha Casa → Minha conta</b> no app dela), confira o nome e cadastre — a função de motorista aparece para ela na hora. “Excluir” apaga o cadastro de motorista da conta; a conta de morador continua.</p>
-      <label for="ownerDrvCodeInput">Código noBairru do motorista</label>
-      <input type="text" id="ownerDrvCodeInput" autocomplete="off" placeholder="Ex.: NB-XXX-XXX" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:.05em">
-      <label for="ownerDrvTruckInput">Caminhão dele</label>
-      <input type="text" id="ownerDrvTruckInput" value="NB-LIXO-01" placeholder="Ex.: NB-LIXO-01">
-      <div class="auth-status" id="ownerDrvCodeStatus" role="status">Digite o código e toque em “Verificar código” para conferir de quem é antes de cadastrar.</div>
-      <div class="btn-row">
-        <button class="btn btn-ghost" id="ownerDrvFindBtn" style="width:100%">Verificar código</button>
-        <button class="btn btn-approve" id="ownerDrvAuthorizeBtn" style="width:100%">Cadastrar motorista</button>
-      </div>
-      <button class="btn btn-revoke" id="ownerDrvRevokeBtn">Excluir motorista deste código</button>
-    </section>
-    <section class="card panel">
-      <span class="who owner">Dono</span>
-      <h3>Criar uma conta</h3>
-      <p class="desc">Nome, e-mail, uma <b>senha inicial</b> (que você passa para a pessoa) e o papel. A conta nasce pronta no Firebase, com código próprio — e você continua logado na sua conta.</p>
-      <label for="ownerNewName">Nome da pessoa</label>
-      <input type="text" id="ownerNewName" autocomplete="off" placeholder="Ex.: Carlos — administrador do bairro">
-      <label for="ownerNewEmail">E-mail da pessoa</label>
-      <input type="email" id="ownerNewEmail" autocomplete="off" placeholder="pessoa@exemplo.com">
-      <label for="ownerNewPassword">Senha inicial da conta</label>
-      <input type="password" id="ownerNewPassword" autocomplete="off" placeholder="Mínimo 6 caracteres — você passa para a pessoa">
-      <label for="ownerNewRole">Papel desta conta</label>
-      <select id="ownerNewRole">
-        <option value="morador">Morador — só a área de morador</option>
-        <option value="administrador">Administrador — cai direto no gerenciamento dele</option>
-      </select>
-      <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome, e-mail e a senha inicial, escolha o papel e toque em “Criar conta”. A conta nasce pronta no Firebase, com o papel e o código — depois é só passar o e-mail e a senha inicial para a pessoa entrar.</div>
-      <button class="btn btn-primary" id="ownerCreateBtn" style="margin-top:12px;background:#7E22CE">Criar conta</button>
-    </section>
-    </div>
-    </div>
-    <details class="card accordion list-acc" style="margin-top:16px">
-      <summary><span><b>Pedidos pendentes</b><small>Toque para abrir a lista</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-      <div class="accordion-body">
-      <p class="desc">Pedidos da versão anterior do login que ainda estão esperando. Novos motoristas são cadastrados pelo código, no painel acima.</p>
-      <div id="ownerListPendentes"><p class="empty">Nenhum pedido pendente.</p></div>
-      </div>
-    </details>
-    <details class="card accordion list-acc">
-      <summary><span><b>Recusados</b><small>Toque para abrir a lista</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-      <div class="accordion-body">
-      <p class="desc">Pedidos recusados. Você pode aprovar depois, se foi engano.</p>
-      <div id="ownerListRecusados"><p class="empty">Nenhum motorista recusado.</p></div>
-      </div>
-    </details>
-    <details class="card accordion mgmt-how">
-      <summary>
-        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
-        <span><b>Como a hierarquia funciona</b><small>Toque para ver quem vê o quê</small></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-      <div class="accordion-body">
-      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — e-mail e senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando um administrador ou você libera pelo código dele. 4) <b>Administrador</b> (acesso dado por você): ao entrar, cai direto no painel de gerenciamento dele — cadastra e exclui motoristas, vê quem está em rota e a localização de quem está em serviço; não vê a área do morador. 5) <b>Dono</b> (só a sua conta): ao entrar, cai direto neste painel — os mesmos números e o mesmo gerenciamento de motoristas do administrador, mais as empresas e administradores cadastrados, a criação de contas e dar/tirar o acesso de administrador, tudo num lugar só. 6) <b>Privacidade:</b> a localização do motorista só aparece enquanto ele está em rota, em serviço; e este painel mostra só nome, código e papel das contas — nenhum dado pessoal além do necessário para gerenciar.</p>
-      </div>
-    </details>
   </main>
+
+
 
   <!-- ══════════ TELA: MINHA CASA ══════════ -->
   <main class="screen" id="screen-casa">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">Minha casa</h2>
     <p class="screen-sub">É para este endereço que o alerta de proximidade vale. Ajuste o raio: quando o caminhão entrar nele, você é avisado.</p>
     <section class="card panel" style="margin-top:0" aria-label="Minha conta">
@@ -1635,6 +1784,7 @@ body.owner-mode .wrap{padding-bottom:34px}
 
   <!-- ══════════ TELA: ALERTAS ══════════ -->
   <main class="screen" id="screen-alertas">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">Alertas</h2>
     <p class="screen-sub">Os avisos da coleta, na ordem em que aconteceram — dentro do app e, com o push ativado, também na barra de notificações e na tela de bloqueio, mesmo com o app fechado.</p>
 
@@ -1777,6 +1927,7 @@ body.owner-mode .wrap{padding-bottom:34px}
 
   <!-- ══════════ TELA: APP (PWA) ══════════ -->
   <main class="screen" id="screen-app">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">O app no seu celular</h2>
     <p class="screen-sub">O noBairru agora é um PWA: um app que se instala pela própria página, sem loja, e abre em tela cheia como um app comum.</p>
     <section class="card card-pad">
@@ -1881,9 +2032,21 @@ body.owner-mode .wrap{padding-bottom:34px}
      ════════════════════════════════════════════════════════════════ */
   var LOGIN_ENABLED = true;
 
-  /* ───────── Navegação entre telas ───────── */
+  /* ───────── Navegação entre telas ─────────
+     PILHA DE VOLTAR: cada troca de tela guarda a tela anterior em
+     navStack. A seta de voltar no topo das telas e o botão de voltar
+     do celular andam nessa pilha (goBack) — a pessoa volta para onde
+     estava, sem precisar caçar o botão da rota, e o voltar do celular
+     NÃO fecha mais o app: o popstate consome a pilha e uma entrada de
+     guarda é reposta no histórico a cada voltar. */
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
   var unread = 0;
+  var currentScreen = 'welcome';
+  var navStack = [];
+  var navGoingBack = false;
+  var navMute = false;
+  var navHistOk = false;
+  var DONO_SUBSCREENS = ['donocad','donocadmot','donolistmot','donolistadm','donolistmor','donodetalhe'];
   function switchScreen(name){
     /* Login desligado por enquanto: boas-vindas e login nunca são o
        caminho — qualquer tentativa de ir para elas cai na tela inicial. */
@@ -1895,7 +2058,9 @@ body.owner-mode .wrap{padding-bottom:34px}
     if(name==='motorista' && session.driverStatus!=='autorizado' && !session.isAdmin && !session.isOwner) name='inicio';
     if(name==='admin' && !session.isAdmin) name='inicio';
     if(name==='admmapa' && !session.isAdmin) name='inicio';
+    if((name==='admcad' || name==='admlist') && !session.isAdmin) name='inicio';
     if(name==='dono' && !session.isOwner) name='inicio';
+    if(DONO_SUBSCREENS.indexOf(name)>=0 && !session.isOwner) name='inicio';
     /* Administrador (papel puro) vive no gerenciamento: qualquer tela
        da área do morador pedida por ele volta para o painel — ele não
        vê Início, Rota, VLT, Minha Casa, Alertas nem a área do motorista. */
@@ -1906,7 +2071,14 @@ body.owner-mode .wrap{padding-bottom:34px}
        o painel do dono. Ele não vê Início, Rota, VLT, Minha Casa,
        Alertas nem a área do motorista; só o painel e o mapa de
        localização do motorista em rota (admmapa). */
-    if(session.papel==='dono' && ['inicio','rota','vlt','casa','alertas','app','motorista','admin'].indexOf(name)>=0) name='dono';
+    if(session.papel==='dono' && ['inicio','rota','vlt','casa','alertas','app','motorista','admin','admcad','admlist'].indexOf(name)>=0) name='dono';
+    /* Pilha de voltar: indo para uma tela DIFERENTE (e não é um voltar
+       nem uma entrada no app), a tela atual entra na pilha — é ela que
+       a seta de voltar e o botão de voltar do celular vão reabrir. */
+    if(name!==currentScreen){
+      if(!navGoingBack && !navMute && currentScreen) navStack.push(currentScreen);
+      currentScreen = name;
+    }
     document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
     var el = $('screen-'+name); if(el) el.classList.add('active');
     /* Separação total dos dois serviços: com a tela do VLT ativa, o
@@ -1937,6 +2109,48 @@ body.owner-mode .wrap{padding-bottom:34px}
   }
   tabBtns.forEach(function(b){ b.addEventListener('click', function(){ switchScreen(b.getAttribute('data-screen')); }); });
   $('bellBtn').addEventListener('click', function(){ switchScreen('alertas'); });
+  /* ───────── Voltar: seta no topo + botão de voltar do celular ─────────
+     goBack anda na pilha: reabre a tela de onde a pessoa veio. Pilha
+     vazia e pessoa logada → volta para a tela inicial do papel dela.
+     O botão de voltar do celular dispara popstate: em vez de fechar o
+     app, ele chama goBack e uma nova entrada de guarda é empurrada —
+     assim sempre existe um voltar “dentro do app” para consumir. */
+  function navHomeTarget(){
+    return session.papel==='administrador' ? 'admin' : (session.papel==='dono' ? 'dono' : 'inicio');
+  }
+  function goBack(){
+    while(navStack.length){
+      var t = navStack.pop();
+      if(!t || t===currentScreen) continue;
+      /* Logado, as telas de boas-vindas/login não são destino de voltar. */
+      if(session.uid && (t==='welcome' || t==='login')) continue;
+      /* Deslogado (app bloqueado), só boas-vindas/login são destino. */
+      if(document.body.classList.contains('locked') && t!=='welcome' && t!=='login') continue;
+      navGoingBack = true; switchScreen(t); navGoingBack = false;
+      return;
+    }
+    if(session.uid){
+      var home = navHomeTarget();
+      if(home!==currentScreen){ navGoingBack = true; switchScreen(home); navGoingBack = false; }
+    }
+  }
+  function onBackButton(){
+    /* Com histórico disponível, a seta usa o MESMO caminho do botão de
+       voltar do celular: history.back() dispara o popstate, que faz o
+       goBack — um caminho só, os dois nunca saem de sincronia. Sem
+       histórico (navegador sem suporte), a seta volta direto. */
+    if(navHistOk){ try{ history.back(); }catch(e){ goBack(); } }
+    else goBack();
+  }
+  window.addEventListener('popstate', function(){
+    goBack();
+    /* Repõe a entrada de guarda: sempre sobra um voltar “dentro do
+       app” para o próximo toque — o app não fecha pelo botão voltar. */
+    try{ history.pushState({nb:1}, ''); }catch(e){}
+  });
+  document.querySelectorAll('.back-arrow').forEach(function(b){
+    b.addEventListener('click', function(){ onBackButton(); });
+  });
   /* Boas-vindas → Login: a tela de boas-vindas é a primeira coisa que
      quem NÃO está logado vê. O login só aparece ao tocar em "Fazer login".
      Quem já está logado nem passa por aqui — o onAuthStateChanged chama
@@ -2255,6 +2469,34 @@ body.owner-mode .wrap{padding-bottom:34px}
         mp.addEventListener('click', function(){ adminMapUid=uid; switchScreen('admmapa'); });
         row.appendChild(mp);
       }
+      var ed=document.createElement('button'); ed.className='btn btn-edit'; ed.textContent='Editar';
+      ed.addEventListener('click', function(){
+        if(wrap.querySelector('.edit-box')) return;
+        var box=document.createElement('div'); box.className='edit-box';
+        var lb=document.createElement('label'); lb.textContent='Caminhão deste motorista'; lb.setAttribute('for','editTruck-'+uid);
+        var inp=document.createElement('input'); inp.type='text'; inp.id='editTruck-'+uid; inp.value=d.caminhao||'NB-LIXO-01'; inp.setAttribute('autocomplete','off');
+        box.appendChild(lb); box.appendChild(inp);
+        var brow2=document.createElement('div'); brow2.className='btn-row';
+        var sv=document.createElement('button'); sv.className='btn btn-approve'; sv.textContent='Salvar';
+        sv.addEventListener('click', function(){
+          var val=(inp.value||'').trim().toUpperCase()||'NB-LIXO-01';
+          if(!fbDb){ box.remove(); return; }
+          fbDb.ref('motoristas/'+uid).update({ caminhao:val, atualizadoEm:Date.now() }).then(function(){
+            var as2=$('adminStatus'); if(as2){ as2.textContent='Caminhão de '+(d.nome||'motorista')+' atualizado para '+val+'.'; as2.classList.add('is-ok'); }
+            var ods2=$('ownerDriversStatus'); if(ods2){ ods2.textContent='Caminhão de '+(d.nome||'motorista')+' atualizado para '+val+'.'; ods2.classList.add('is-ok'); }
+          }).catch(function(err){
+            var as3=$('adminStatus'); if(as3){ as3.textContent='O Firebase recusou a edição ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de motoristas/.'; as3.classList.remove('is-ok'); }
+          });
+          box.remove();
+        });
+        var cn=document.createElement('button'); cn.className='btn btn-ghost'; cn.textContent='Cancelar';
+        cn.addEventListener('click', function(){ box.remove(); });
+        brow2.appendChild(sv); brow2.appendChild(cn); box.appendChild(brow2);
+        wrap.appendChild(box);
+        box.scrollIntoView({block:'nearest', behavior:'smooth'});
+        try{ inp.focus(); inp.select(); }catch(e){}
+      });
+      row.appendChild(ed);
       var del=document.createElement('button'); del.className='btn btn-delete'; del.textContent='Excluir motorista';
       del.addEventListener('click', function(){
         if(wrap.querySelector('.end-confirm')) return;
@@ -2299,6 +2541,10 @@ body.owner-mode .wrap{padding-bottom:34px}
     setCount('countAutorizado', groups.autorizado.length);
     setCount('countRecusado', groups.recusado.length);
     setCount('countEmRota', emRota);
+    /* Contadores dos botões do menu de funções (adm e dono). */
+    setCount('hubAdmMotCount', groups.autorizado.length);
+    setCount('hubAdmPendCount', groups.pendente.length);
+    setCount('donoHubMotCount', groups.autorizado.length);
     /* Painel do dono (Parte 2): os MESMOS números do administrador. */
     setCount('ownerCountPendente', groups.pendente.length);
     setCount('ownerCountAutorizado', groups.autorizado.length);
@@ -2374,7 +2620,9 @@ body.owner-mode .wrap{padding-bottom:34px}
       ownerSelUid=uid;
       document.querySelectorAll('.co-row').forEach(function(r){ r.classList.toggle('sel', r.getAttribute('data-uid')===uid); });
       renderOwnerDetail();
-      var dp=$('ownerDetailPanel'); if(dp) dp.scrollIntoView({block:'nearest', behavior:'smooth'});
+      /* A conta abre na tela de DETALHES dela — é lá que ficam as
+         informações e as ações (editar, papel, excluir motorista). */
+      switchScreen('donodetalhe');
     });
     return row;
   }
@@ -2387,10 +2635,12 @@ body.owner-mode .wrap{padding-bottom:34px}
       else others.push([uid,u]);
     });
     var oca=$('ownerCountAdmins'); if(oca) oca.textContent=String(admins.length);
+    var hAdm=$('donoHubAdmCount'); if(hAdm) hAdm.textContent=String(admins.length);
+    var hMor=$('donoHubMorCount'); if(hMor) hMor.textContent=String(others.length);
     var lc=$('ownerCoList');
     if(lc){ lc.innerHTML=''; if(!admins.length) lc.innerHTML='<p class="empty">Nenhuma empresa ou administrador ainda.</p>'; else admins.forEach(function(pair){ lc.appendChild(coRow(pair[0], pair[1])); }); }
-    var la=$('ownerAllList');
-    if(la){ la.innerHTML=''; var allList=admins.concat(others); if(!allList.length) la.innerHTML='<p class="empty">Nenhuma conta carregada ainda.</p>'; else allList.forEach(function(pair){ la.appendChild(coRow(pair[0], pair[1])); }); }
+    var la=$('ownerMoradorList');
+    if(la){ la.innerHTML=''; if(!others.length) la.innerHTML='<p class="empty">Nenhum morador carregado ainda.</p>'; else others.forEach(function(pair){ la.appendChild(coRow(pair[0], pair[1])); }); }
     var ou=$('ownerUsersStatus'); if(ou){ ou.textContent='Contas atualizadas do Firebase (usuarios/): '+admins.length+' empresa(s)/administrador(es) e '+others.length+' morador(es). Toque numa linha para ver os detalhes.'; ou.classList.remove('is-ok'); }
     if(ownerSelUid && !ownerUsersCache[ownerSelUid]) ownerSelUid=null;
     renderOwnerDetail();
@@ -2461,6 +2711,66 @@ body.owner-mode .wrap{padding-bottom:34px}
       } else {
         btn.style.display='none'; btn.onclick=null;
       }
+    }
+    /* Ações da conta nesta tela de detalhes: EDITAR o nome e, quando a
+       pessoa tem a função de motorista cadastrada, EXCLUIR esse
+       cadastro (a conta de morador continua). Um lugar só para as
+       ações desta conta — nada duplicado nas listas. */
+    var acts=$('ownerDetailActions');
+    if(acts){
+      acts.innerHTML='';
+      var erow=document.createElement('div'); erow.className='driver-actions-row';
+      var eb=document.createElement('button'); eb.className='btn btn-edit'; eb.textContent='Editar nome';
+      eb.addEventListener('click', function(){
+        if(acts.querySelector('.edit-box')) return;
+        var box=document.createElement('div'); box.className='edit-box';
+        var lb=document.createElement('label'); lb.textContent='Nome da conta'; lb.setAttribute('for','ownerEditNameInput');
+        var inp=document.createElement('input'); inp.type='text'; inp.id='ownerEditNameInput'; inp.value=u.nome||''; inp.setAttribute('autocomplete','off');
+        box.appendChild(lb); box.appendChild(inp);
+        var brow=document.createElement('div'); brow.className='btn-row';
+        var sv=document.createElement('button'); sv.className='btn btn-approve'; sv.textContent='Salvar nome';
+        sv.addEventListener('click', function(){
+          var val=(inp.value||'').trim();
+          if(!val || !fbDb){ box.remove(); return; }
+          var writes=[ fbDb.ref('usuarios/'+uid).update({ nome:val }) ];
+          if(adminAllCache && adminAllCache[uid]) writes.push(fbDb.ref('motoristas/'+uid).update({ nome:val }));
+          Promise.all(writes).then(function(){
+            var s3=$('ownerDetailStatus'); if(s3){ s3.style.display=''; s3.textContent='Nome atualizado para '+val+'.'; s3.classList.add('is-ok'); s3.classList.remove('is-err'); }
+          }).catch(function(){
+            var s4=$('ownerDetailStatus'); if(s4){ s4.style.display=''; s4.textContent='O Firebase recusou a edição do nome. Confira as regras de usuarios/.'; s4.classList.remove('is-ok'); s4.classList.add('is-err'); }
+          });
+          box.remove();
+        });
+        var cn=document.createElement('button'); cn.className='btn btn-ghost'; cn.textContent='Cancelar';
+        cn.addEventListener('click', function(){ box.remove(); });
+        brow.appendChild(sv); brow.appendChild(cn); box.appendChild(brow);
+        acts.appendChild(box);
+        box.scrollIntoView({block:'nearest', behavior:'smooth'});
+        try{ inp.focus(); inp.select(); }catch(e){}
+      });
+      erow.appendChild(eb);
+      if(d){
+        var db=document.createElement('button'); db.className='btn btn-delete'; db.textContent='Excluir motorista';
+        db.addEventListener('click', function(){
+          if(acts.querySelector('.end-confirm')) return;
+          var cf=document.createElement('div'); cf.className='end-confirm'; cf.setAttribute('role','alertdialog');
+          var cp=document.createElement('p');
+          var cb=document.createElement('b'); cb.textContent='Excluir o cadastro de motorista de '+(u.nome||'esta conta')+'?';
+          cp.appendChild(cb);
+          cp.appendChild(document.createTextNode(' A função de motorista some da conta na hora. A conta de morador continua intacta.'));
+          cf.appendChild(cp);
+          var brow2=document.createElement('div'); brow2.className='btn-row';
+          var yes=document.createElement('button'); yes.className='btn btn-confirm-end'; yes.textContent='Sim, excluir';
+          yes.addEventListener('click', function(){ deleteDriver(uid, u.nome||''); cf.remove(); });
+          var no=document.createElement('button'); no.className='btn btn-ghost'; no.textContent='Cancelar';
+          no.addEventListener('click', function(){ cf.remove(); });
+          brow2.appendChild(yes); brow2.appendChild(no); cf.appendChild(brow2);
+          acts.appendChild(cf);
+          cf.scrollIntoView({block:'nearest', behavior:'smooth'});
+        });
+        erow.appendChild(db);
+      }
+      acts.appendChild(erow);
     }
   }
   function listenOwnerUsers(){
@@ -2587,7 +2897,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     }).catch(function(err){
       try{ secApp.delete(); }catch(e){}
       var code=err && err.code ? err.code : '';
-      if(code==='auth/email-already-in-use') setOwnerStatus('ownerCreateStatus','Este e-mail já tem conta no noBairru — nada foi criado. Se a conta ainda não tem o papel certo, selecione ela na lista de contas do painel e mude o papel no painel “Selecionado”.','err');
+      if(code==='auth/email-already-in-use') setOwnerStatus('ownerCreateStatus','Este e-mail já tem conta no noBairru — nada foi criado. Se a conta ainda não tem o papel certo, abra uma das listas do painel do dono, toque na conta e mude o papel na tela de detalhes dela.','err');
       else if(code==='auth/weak-password') setOwnerStatus('ownerCreateStatus','Senha inicial muito fraca: use pelo menos 6 caracteres.','err');
       else if(code==='auth/invalid-email') setOwnerStatus('ownerCreateStatus','E-mail inválido. Confira o endereço digitado.','err');
       else if(code==='auth/operation-not-allowed') setOwnerStatus('ownerCreateStatus','O Firebase recusou: ative o login por E-mail/senha em Authentication → Sign-in method (veja a configuração na tela de login).','err');
@@ -2667,6 +2977,34 @@ body.owner-mode .wrap{padding-bottom:34px}
     });
   });
 
+  /* ── Menu de funções dos painéis: botões que abrem telas ──
+     “Pedidos pendentes” do adm abre a lista já na seção de pendentes.
+     Os três cadastros do dono abrem a MESMA tela de criar conta, com o
+     papel já escolhido pelo botão: morador nasce morador; empresa e
+     administrador nascem administrador (a empresa gerencia os
+     motoristas dela pelo painel de gerenciamento). */
+  var admPendentesBtnEl=$('admPendentesBtn');
+  if(admPendentesBtnEl) admPendentesBtnEl.addEventListener('click', function(){
+    switchScreen('admlist');
+    var sec=$('admPendentesSec');
+    if(sec) setTimeout(function(){ sec.scrollIntoView({block:'start', behavior:'smooth'}); }, 60);
+  });
+  function openOwnerCreate(mode){
+    var sel=$('ownerNewRole'); if(sel) sel.value = mode==='morador' ? 'morador' : 'administrador';
+    var t=$('ownerCreateTitle'); if(t) t.textContent = mode==='empresa' ? 'Cadastrar empresa' : (mode==='administrador' ? 'Cadastrar administrador' : 'Cadastrar morador');
+    var nl=$('ownerNewNameLabel'); if(nl) nl.textContent = mode==='empresa' ? 'Nome da empresa' : 'Nome da pessoa';
+    var ni=$('ownerNewName'); if(ni) ni.setAttribute('placeholder', mode==='empresa' ? 'Ex.: Coleta Limpa Natal LTDA' : 'Ex.: Carlos — administrador do bairro');
+    var ml=$('ownerCreateModeLine'); if(ml) ml.textContent = mode==='empresa'
+      ? 'A conta da empresa entra como administrador: ao entrar, ela cai direto no gerenciamento de motoristas dela. Nasce pronta no Firebase, com código próprio.'
+      : (mode==='administrador'
+        ? 'A conta de administrador, ao entrar, cai direto no painel de gerenciamento dela. Nasce pronta no Firebase, com código próprio.'
+        : 'A conta de morador vê a rota, o mapa, Minha Casa e os alertas. Nasce pronta no Firebase, com código próprio.');
+    switchScreen('donocad');
+  }
+  var donoCadMoradorBtnEl=$('donoCadMoradorBtn'); if(donoCadMoradorBtnEl) donoCadMoradorBtnEl.addEventListener('click', function(){ openOwnerCreate('morador'); });
+  var donoCadEmpresaBtnEl=$('donoCadEmpresaBtn'); if(donoCadEmpresaBtnEl) donoCadEmpresaBtnEl.addEventListener('click', function(){ openOwnerCreate('empresa'); });
+  var donoCadAdmBtnEl=$('donoCadAdmBtn'); if(donoCadAdmBtnEl) donoCadAdmBtnEl.addEventListener('click', function(){ openOwnerCreate('administrador'); });
+
   function enterApp(firstTime){
     document.body.classList.remove('locked');
     computeRoles();
@@ -2690,7 +3028,11 @@ body.owner-mode .wrap{padding-bottom:34px}
        • morador e motorista caem na TELA INICIAL: a saudação pelo nome
          e os dois serviços (Rota do Lixo e VLT Natal) como escolhas
          principais. */
+    /* Entrar no app zera a pilha de voltar: a tela do papel é a nova
+       “raiz” — o voltar a partir dela não cai em boas-vindas/login. */
+    navStack.length = 0; navMute = true;
     switchScreen(session.papel==='administrador' ? 'admin' : (session.papel==='dono' ? 'dono' : 'inicio'));
+    navMute = false;
   }
   /* ── Entrada SEM login (enquanto LOGIN_ENABLED = false) ──
      Abre o app como visitante/morador, direto na tela inicial:
@@ -2898,7 +3240,9 @@ body.owner-mode .wrap{padding-bottom:34px}
     document.body.classList.remove('admin-mode');
     document.body.classList.remove('owner-mode');
     document.body.classList.add('locked');
+    navStack.length = 0; navMute = true;
     switchScreen('welcome');
+    navMute = false;
   });
 
   /* ───────── Estado do rastreio (só GPS real — sem simulação) ───────── */
@@ -4388,7 +4732,10 @@ body.owner-mode .wrap{padding-bottom:34px}
     /* Se uma rota começou ou terminou com o painel aberto, a lista se
        atualiza sozinha (o "Em rota" e o botão do mapa aparecem/somem). */
     var scrPainel=$('screen-admin');
-    if(scrPainel && scrPainel.classList.contains('active') && adminAllCache){
+    var listaAberta = (scrPainel && scrPainel.classList.contains('active'))
+      || ($('screen-admlist') && $('screen-admlist').classList.contains('active'))
+      || ($('screen-donolistmot') && $('screen-donolistmot').classList.contains('active'));
+    if(listaAberta && adminAllCache){
       var nRota=0;
       Object.keys(adminAllCache).forEach(function(u){ var d=adminAllCache[u]||{}; if((d.status||'pendente')==='autorizado' && driverRouteInfo(u,d)) nRota++; });
       if(nRota!==adminRenderedEmRota) renderAdminDrivers(adminAllCache);
@@ -4427,6 +4774,11 @@ body.owner-mode .wrap{padding-bottom:34px}
   }
 
   applyRadius(); refreshMapVisibility(); renderBadges();
+  /* Entrada de guarda do histórico: é ela que faz o botão de voltar do
+     celular andar na pilha de telas (popstate → goBack) em vez de
+     fechar o app. Se o navegador recusar (iframe sem permissão), a
+     seta de voltar das telas continua funcionando direto (goBack). */
+  try{ history.pushState({nb:1}, ''); navHistOk = true; }catch(e){ navHistOk = false; }
 })();
 </script>
 </body>
