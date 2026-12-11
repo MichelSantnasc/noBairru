@@ -379,6 +379,15 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 .welcome-note{margin:12px 8px 0;color:var(--muted);font-size:13px;line-height:1.55;font-weight:600;text-align:center}
 .welcome-back{margin-top:14px;text-align:center}
 .welcome-back button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;cursor:pointer;padding:8px 10px;text-decoration:underline;text-underline-offset:3px}
+/* ——— Tela de abertura (carregamento neutro) ———
+   É a ÚNICA tela visível enquanto a sessão salva é confirmada: quem já
+   está logado nunca vê as boas-vindas piscando antes de entrar, e quem
+   não está só vê as boas-vindas depois que o app confirma que não há
+   sessão neste aparelho. */
+.boot-wrap{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 10px}
+.boot-spinner{width:44px;height:44px;border-radius:50%;border:4px solid var(--primary-soft);border-top-color:var(--primary);animation:bootSpin .8s linear infinite;margin-top:26px}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+.boot-wrap p{margin:16px 0 0;color:var(--muted);font-size:14.5px;font-weight:700}
 .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .role-opt{border:1.5px solid var(--line);background:var(--surface2);border-radius:16px;padding:14px 12px;cursor:pointer;text-align:left;color:var(--text);display:flex;flex-direction:column;gap:7px;min-height:104px}
 .role-opt .r-ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary-dark)}
@@ -626,8 +635,8 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .accordion summary .acc-ic svg{color:var(--primary-dark)}
 @media(prefers-color-scheme:dark){.accordion summary .acc-ic svg{color:var(--primary)}}
 /* ——— Dono e Administrador: painéis leves, um acento só ——— */
-#screen-admin .panel,#screen-dono .panel,#screen-admcad .panel,#screen-admlist .panel,#screen-donocad .panel,#screen-donocadmot .panel,#screen-donolistmot .panel,#screen-donolistadm .panel,#screen-donolistmor .panel,#screen-donodetalhe .panel{border-radius:24px;box-shadow:var(--shadow-sm);padding:22px}
-#screen-admin .panel .who,#screen-dono .panel .who,#screen-admcad .panel .who,#screen-admlist .panel .who,#screen-donocad .panel .who,#screen-donocadmot .panel .who,#screen-donolistmot .panel .who,#screen-donolistadm .panel .who,#screen-donolistmor .panel .who,#screen-donodetalhe .panel .who{background:transparent!important;color:var(--muted)!important;padding:0;margin-bottom:6px}
+#screen-admin .panel,#screen-dono .panel,#screen-empresa .panel,#screen-cadastro .panel,#screen-busca .panel,#screen-admcad .panel,#screen-donocad .panel,#screen-donocadmot .panel,#screen-donodetalhe .panel{border-radius:24px;box-shadow:var(--shadow-sm);padding:22px}
+#screen-admin .panel .who,#screen-dono .panel .who,#screen-empresa .panel .who,#screen-cadastro .panel .who,#screen-admcad .panel .who,#screen-donocad .panel .who,#screen-donocadmot .panel .who,#screen-donodetalhe .panel .who{background:transparent!important;color:var(--muted)!important;padding:0;margin-bottom:6px}
 #screen-admin .panel h3,#screen-dono .panel h3{font-size:18px;letter-spacing:-.01em}
 #screen-admin .screen-sub,#screen-dono .screen-sub{max-width:520px}
 .mgmt-grid{gap:16px}
@@ -1052,11 +1061,48 @@ body.owner-mode .wrap{padding-bottom:34px}
 .edit-box label{margin-top:0}
 .edit-box .btn-row{margin-top:10px}
 .btn-edit{background:var(--surface);color:var(--text);border:1.5px solid var(--line)}
+/* ——— Empresa: dashboard próprio, mesmo padrão do adm/dono ——— */
+body.empresa-mode .tabbar{display:none}
+body.empresa-mode .dash-top{display:none}
+body.empresa-mode #bellBtn{display:none}
+body.empresa-mode .app-head .who>span{display:none}
+body.empresa-mode .wrap{padding-bottom:34px}
+@media(min-width:1024px){body.empresa-mode .wrap{padding-bottom:46px}#screen-empresa .screen-title{font-size:30px}}
+.status-pill.empresa{background:#F3E8FF;color:#7E22CE;border:1px solid #C084FC}
+.role-chip.empresa{background:#F3E8FF;color:#7E22CE}
+.panel .who.empresa{background:#F3E8FF;color:#7E22CE}
+/* ——— Pesquisa com filtros (diretório único) ——— */
+.dir-search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:0 14px;box-shadow:var(--shadow-sm)}
+.dir-search svg{width:20px;height:20px;color:var(--muted);flex-shrink:0}
+.dir-search input{border:0;background:transparent;flex:1;min-width:0;min-height:52px;font:inherit;color:var(--text);outline:none}
+.dir-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.dir-chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:40px}
+.dir-chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.dir-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(min-width:700px){.dir-quick{grid-template-columns:repeat(3,1fr)}}
+.dir-quick button{border:1.5px solid var(--line);background:var(--surface2);color:var(--text);border-radius:13px;padding:11px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:46px}
+.dir-quick button:active{transform:scale(.98)}
+.dir-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;font:inherit;color:inherit}
+.dir-row .co-main{flex:1;min-width:0}
+.dir-row .co-main b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-row .co-main span{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;font-weight:600}
+button.dir-row{cursor:pointer}
+.dir-row .dir-acts{display:flex;gap:7px;flex-shrink:0}
+.dir-row .dir-acts .btn{min-height:40px;padding:0 12px;font-size:12.5px}
+/* ——— Cadastrar: seletor de tipo + formulário que muda ——— */
+.cad-types{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+@media(min-width:700px){.cad-types{grid-template-columns:repeat(3,1fr)}}
+.cad-type{border:1.5px solid var(--line);background:var(--surface2);border-radius:15px;padding:13px 12px;cursor:pointer;text-align:left;font:inherit;color:var(--text);min-height:64px}
+.cad-type b{font-size:14.5px;display:block}
+.cad-type span{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-top:2px;line-height:1.4}
+.cad-type.on{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 1px var(--primary)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<!-- Login ATIVO: o app abre na tela de boas-vindas (classe "locked" no
-     <body>) e cada papel cai na sua área — o administrador vai direto
+<!-- Login ATIVO: o app abre na tela de carregamento neutro (classe
+     "locked" no <body>) enquanto confirma a sessão salva — quem já está
+     logado entra direto na área do seu papel, sem ver as boas-vindas;
+     quem não está só então vê as boas-vindas. O administrador vai direto
      para o painel de gerenciamento, sem ver a área do morador. -->
 <body class="locked">
 <div class="wrap">
@@ -1108,8 +1154,17 @@ body.owner-mode .wrap{padding-bottom:34px}
     <button class="btn btn-ghost" id="dismissAlert" style="background:#fff;color:#0F241B;border:0;min-height:44px">Entendi</button>
   </div>
 
+  <!-- ══════════ TELA: ABERTURA (carregamento neutro) ══════════ -->
+  <main class="screen active" id="screen-boot" aria-label="Carregando">
+    <div class="boot-wrap">
+      <span class="welcome-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+      <div class="boot-spinner" aria-hidden="true"></div>
+      <p>Carregando…</p>
+    </div>
+  </main>
+
   <!-- ══════════ TELA: BOAS-VINDAS ══════════ -->
-  <main class="screen active" id="screen-welcome">
+  <main class="screen" id="screen-welcome">
     <div class="welcome-hero">
       <span class="welcome-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
       <h1>no<span>Bairru</span></h1>
@@ -1164,7 +1219,7 @@ body.owner-mode .wrap{padding-bottom:34px}
         <input type="text" id="profileName" autocomplete="name" placeholder="Digite seu nome">
         <button class="btn btn-primary" id="completeProfileBtn" style="margin-top:14px">Salvar meu nome e entrar</button>
       </div>
-      <p class="login-note">Todo mundo entra pelo <b>mesmo login</b>: e-mail e senha. É a sua conta que define o que aparece para você: <b>morador</b> vê a área de morador; <b>motorista autorizado</b> vê também a área do motorista; <b>administrador</b> e <b>dono</b> entram direto nos painéis deles. Ao criar a conta, você recebe um <b>código só seu</b> — é com ele que o administrador libera a função de motorista, se for o seu caso.</p>
+      <p class="login-note">Todo mundo entra pelo <b>mesmo login</b>: e-mail e senha. É a sua conta que define o que aparece para você: <b>morador</b> vê a área de morador; <b>motorista autorizado</b> vê também a área do motorista; <b>empresa</b>, <b>administrador</b> e <b>dono</b> entram direto nos painéis deles. Ao criar a conta, você recebe um <b>código só seu</b> — é com ele que a função de motorista é liberada, se for o seu caso.</p>
     </section>
     <div class="welcome-back"><button type="button" id="loginBackBtn">← Voltar para a tela inicial</button></div>
   </main>
@@ -1395,33 +1450,28 @@ body.owner-mode .wrap{padding-bottom:34px}
   <!-- ══════════ TELA: GERENCIAMENTO (ADMINISTRADOR) ══════════
        Painel do administrador em MENU DE FUNÇÕES (pedido do dono):
        a primeira tela tem só os números no topo e, embaixo, BOTÕES —
-       Cadastrar motorista, Lista de motoristas e Pedidos pendentes —
-       e cada botão abre a tela daquela função (admcad / admlist),
+       Cadastrar e Pesquisar — e cada botão abre a tela daquela função,
        com a seta de voltar no topo. Nada de informação empilhada.
+       Não há telas de lista separadas: listar e gerenciar motoristas,
+       administradores e unidades acontece só na Pesquisa, com filtros.
        Quem entra como administrador cai direto aqui e não vê a área
        do morador (classe "admin-mode" no <body> + trava em switchScreen). -->
   <main class="screen" id="screen-admin">
     <h2 class="screen-title">Gerenciamento</h2>
-    <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cada cadastro e cada lista têm a tela deles, com a seta de voltar no topo.</p>
+    <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cadastrar ou pesquisar — é na Pesquisa, com filtros, que você lista e gerencia motoristas, administradores e unidades.</p>
     <section class="clean-summary" aria-label="Resumo dos motoristas">
       <div class="clean-stat"><b id="countAutorizado">0</b><span>Motoristas autorizados</span></div>
       <div class="clean-stat"><b id="countEmRota">0</b><span>Em rota agora</span></div>
       <div class="clean-stat"><b id="countPendente">0</b><span>Pedidos pendentes</span></div>
     </section>
     <div class="hub-grid">
-      <button class="hub-btn" data-goto="admcad">
-        <span class="hub-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.3-5.1"/><circle cx="10" cy="8" r="5"/><path d="M16 19h6"/><path d="M19 16v6"/></svg></span>
-        <span><b>Cadastrar motorista</b><small>Libera a função de motorista pelo código noBairru da pessoa.</small></span>
+      <button class="hub-btn" data-goto="cadastro">
+        <span class="hub-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+        <span><b>Cadastrar</b><small>Um botão só: escolha motorista ou unidade e o formulário muda.</small></span>
       </button>
-      <button class="hub-btn" data-goto="admlist">
-        <span class="hub-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
-        <span><b>Lista de motoristas</b><small>Autorizados e em rota — editar, excluir e ver no mapa.</small></span>
-        <span class="hub-count" id="hubAdmMotCount">0</span>
-      </button>
-      <button class="hub-btn" id="admPendentesBtn">
-        <span class="hub-ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <span><b>Pedidos pendentes</b><small>Aprove ou recuse quem pediu a função de motorista.</small></span>
-        <span class="hub-count" id="hubAdmPendCount">0</span>
+      <button class="hub-btn" data-goto="busca">
+        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <span><b>Pesquisar</b><small>Busca com filtros: puxe todos os motoristas, unidades e administradores — ou um só, pelo nome ou código.</small></span>
       </button>
     </div>
     <details class="card accordion mgmt-how" style="margin-top:16px">
@@ -1431,7 +1481,7 @@ body.owner-mode .wrap{padding-bottom:34px}
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="accordion-body">
-      <p class="desc">1) A pessoa cria a conta normal no noBairru — toda conta nasce <b>morador</b> e recebe um <b>código próprio</b> (em Minha Casa → Minha conta). 2) Ela passa esse código para você. 3) Você toca em “Cadastrar motorista”, digita o código, confere o nome e cadastra — a função de motorista é liberada na hora. 4) Quando o motorista toca em “Avisar saída da garagem”, o cartão dele, na lista de motoristas, mostra <b>“Em rota desde HH:MM”</b> e o botão <b>“Ver localização no mapa”</b>. 5) <b>Privacidade:</b> a localização do motorista só aparece neste painel enquanto ele está em rota, em serviço — fora da rota, o mapa de localização não abre para ninguém. 6) “Excluir” apaga o cadastro de motorista da conta na hora, sem apagar a conta de morador dela. Só quem tem papel de administrador ou de dono vê este painel; quem entra como administrador cai direto aqui e não vê a área do morador.</p>
+      <p class="desc">1) A pessoa cria a conta normal no noBairru — toda conta nasce <b>morador</b> e recebe um <b>código próprio</b> (em Minha Casa → Minha conta). 2) Ela passa esse código para você. 3) Você toca em “Cadastrar”, escolhe “Motorista”, digita o código, confere o nome e cadastra — a função de motorista é liberada na hora; o número do veículo é <b>opcional</b>. 4) Em “Cadastrar → Unidade” você cadastra as unidades, e em “Pesquisar” você vê, edita e exclui motoristas e unidades — é o único lugar de listas e gerenciamento. 5) Quando o motorista toca em “Avisar saída da garagem”, o cartão dele, na Pesquisa, mostra <b>“Em rota desde HH:MM”</b> e o botão <b>“Ver localização no mapa”</b>; pedidos pendentes também são aprovados ou recusados lá, no cartão do motorista. 6) <b>Privacidade:</b> a localização do motorista só aparece neste painel enquanto ele está em rota, em serviço — fora da rota, o mapa de localização não abre para ninguém. 7) “Excluir” apaga o cadastro de motorista da conta na hora, sem apagar a conta de morador dela. Só quem tem papel de administrador, de empresa ou de dono vê este gerenciamento; quem entra como administrador cai direto aqui e não vê a área do morador.</p>
       </div>
     </details>
   </main>
@@ -1450,8 +1500,9 @@ body.owner-mode .wrap{padding-bottom:34px}
       <p class="desc">Peça o código noBairru da pessoa (em <b>Minha Casa → Minha conta</b> no app dela), confira o nome e cadastre — a função de motorista aparece para ela na hora. “Excluir” apaga o cadastro de motorista da conta; a conta de morador continua.</p>
       <label for="adminCodeInput">Código noBairru do motorista</label>
       <input type="text" id="adminCodeInput" autocomplete="off" placeholder="Ex.: NB-XXX-XXX" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:.05em">
-      <label for="adminTruckInput">Caminhão dele</label>
-      <input type="text" id="adminTruckInput" value="NB-LIXO-01" placeholder="Ex.: NB-LIXO-01">
+      <label for="adminTruckInput">Veículo dele <span class="opt-tag">Opcional</span></label>
+      <input type="text" id="adminTruckInput" placeholder="Opcional — ex.: NB-LIXO-01">
+      <p class="field-hint">Pode deixar vazio: se o motorista pega o carro disponível no dia, ele trabalha sem veículo fixo.</p>
       <div class="auth-status" id="adminCodeStatus" role="status">Digite o código e toque em “Verificar código” para conferir de quem é antes de cadastrar.</div>
       <div class="btn-row">
         <button class="btn btn-ghost" id="adminFindBtn" style="width:100%">Verificar código</button>
@@ -1461,34 +1512,6 @@ body.owner-mode .wrap{padding-bottom:34px}
     </section>
   </main>
 
-  <!-- ══════════ TELA: LISTA DE MOTORISTAS (ADMINISTRADOR) ══════════
-       Aberta pelo botão “Lista de motoristas” (ou “Pedidos pendentes”)
-       do gerenciamento: autorizados, pendentes e recusados, cada um na
-       sua seção, com Editar e Excluir nos cartões dos autorizados. -->
-  <main class="screen" id="screen-admlist">
-    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
-    <h2 class="screen-title">Motoristas</h2>
-    <p class="screen-sub">Quem está liberado, quem está em rota e os pedidos — com editar e excluir em cada cartão.</p>
-    <div class="auth-status" id="adminStatus" role="status" style="margin-top:0">Carregando motoristas…</div>
-    <section class="card panel list-sec">
-      <span class="who admin">Administrador</span>
-      <h3>Autorizados</h3>
-      <p class="desc">Quem está liberado para dirigir o caminhão. Quem está em rota mostra o horário em que a rota começou e o botão para ver a localização no mapa — a localização só aparece durante a rota, enquanto o motorista está em serviço.</p>
-      <div id="listAutorizados"><p class="empty">Nenhum motorista autorizado ainda.</p></div>
-    </section>
-    <section class="card panel list-sec" id="admPendentesSec">
-      <span class="who admin">Administrador</span>
-      <h3>Pedidos pendentes</h3>
-      <p class="desc">Pedidos que ainda estão esperando aprovação. Novos motoristas são cadastrados pelo código, na tela “Cadastrar motorista”.</p>
-      <div id="listPendentes"><p class="empty">Nenhum pedido pendente.</p></div>
-    </section>
-    <section class="card panel list-sec">
-      <span class="who admin">Administrador</span>
-      <h3>Recusados</h3>
-      <p class="desc">Pedidos recusados. Você pode aprovar depois, se foi engano.</p>
-      <div id="listRecusados"><p class="empty">Nenhum motorista recusado.</p></div>
-    </section>
-  </main>
   <!-- ══════════ TELA: LOCALIZAÇÃO DO MOTORISTA (ADMINISTRADOR) ══════════
        Mapa grande com a folha de dados embaixo. Só mostra posição com
        um motorista EM ROTA: a localização de quem trabalha só aparece
@@ -1522,10 +1545,11 @@ body.owner-mode .wrap{padding-bottom:34px}
   <!-- ══════════ TELA: PAINEL DO DONO (PARTE 2) ══════════
        Painel do dono em MENU DE FUNÇÕES (pedido do dono): a primeira
        tela tem só o essencial — quem é, os números — e uma grade de
-       BOTÕES; cada botão abre a tela da função: cadastrar morador,
-       empresa, administrador e motorista; lista de motoristas, de
-       empresas/administradores e de moradores. Tocar numa conta de
-       uma lista abre a tela de DETALHES dela (donodetalhe), onde
+       BOTÕES; cada botão abre a tela da função: Cadastrar ou
+       Pesquisar. Não há telas de lista separadas — listar e gerenciar
+       morador, empresa, administrador, motorista e unidade acontece
+       só na Pesquisa, com filtros. Tocar numa conta na Pesquisa abre
+       a tela de DETALHES dela (donodetalhe), onde
        ficam editar, dar/tirar administrador e excluir a função de
        motorista — cada ação num lugar só, nada empilhado nem
        duplicado. Quem entra como dono cai direto aqui e não vê a
@@ -1533,7 +1557,7 @@ body.owner-mode .wrap{padding-bottom:34px}
        switchScreen). Privacidade: só nome, código e papel. -->
   <main class="screen" id="screen-dono">
     <h2 class="screen-title">Painel do dono</h2>
-    <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cada cadastro e cada lista têm a tela deles, com a seta de voltar no topo.</p>
+    <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cadastrar ou pesquisar — é na Pesquisa, com filtros, que você lista e gerencia moradores, empresas, administradores, motoristas e unidades.</p>
     <div class="session-line" id="donoSessionLine" style="display:none">
       <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#9333EA,#7E22CE)">?</span>
       <div><b id="donoNameLine">Dono</b><span>Dono • este painel é a sua tela ao entrar — a área do morador não aparece para você</span></div>
@@ -1545,36 +1569,13 @@ body.owner-mode .wrap{padding-bottom:34px}
       <div class="clean-stat"><b id="ownerCountAdmins">—</b><span>Empresas e adm</span></div>
     </section>
     <div class="hub-grid">
-      <button class="hub-btn" id="donoCadMoradorBtn">
-        <span class="hub-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-        <span><b>Cadastrar morador</b><small>Cria a conta de morador, com código próprio.</small></span>
+      <button class="hub-btn" data-goto="cadastro">
+        <span class="hub-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+        <span><b>Cadastrar</b><small>Um botão só: escolha morador, empresa, administrador, motorista ou unidade — e o formulário muda.</small></span>
       </button>
-      <button class="hub-btn" id="donoCadEmpresaBtn">
-        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span>
-        <span><b>Cadastrar empresa</b><small>Cria a conta da empresa que gerencia os motoristas.</small></span>
-      </button>
-      <button class="hub-btn" id="donoCadAdmBtn">
-        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span><b>Cadastrar administrador</b><small>Cria a conta de adm — cai direto no gerenciamento dela.</small></span>
-      </button>
-      <button class="hub-btn" data-goto="donocadmot">
-        <span class="hub-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.3-5.1"/><circle cx="10" cy="8" r="5"/><path d="M16 19h6"/><path d="M19 16v6"/></svg></span>
-        <span><b>Cadastrar motorista</b><small>Libera a função de motorista pelo código da pessoa.</small></span>
-      </button>
-      <button class="hub-btn" data-goto="donolistmot">
-        <span class="hub-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
-        <span><b>Lista de motoristas</b><small>Autorizados e em rota — editar, excluir e ver no mapa.</small></span>
-        <span class="hub-count" id="donoHubMotCount">0</span>
-      </button>
-      <button class="hub-btn" data-goto="donolistadm">
-        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
-        <span><b>Empresas e administradores</b><small>Quem gerencia os motoristas — toque numa conta para ver e editar.</small></span>
-        <span class="hub-count" id="donoHubAdmCount">0</span>
-      </button>
-      <button class="hub-btn" data-goto="donolistmor">
-        <span class="hub-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-        <span><b>Lista de moradores</b><small>Todas as contas de morador — toque numa conta para ver e editar.</small></span>
-        <span class="hub-count" id="donoHubMorCount">0</span>
+      <button class="hub-btn" data-goto="busca">
+        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <span><b>Pesquisar</b><small>Busca com filtros: puxe todos os moradores, empresas, administradores, motoristas e unidades — ou um só, pelo nome ou código.</small></span>
       </button>
     </div>
     <details class="card accordion mgmt-how" style="margin-top:16px">
@@ -1583,7 +1584,7 @@ body.owner-mode .wrap{padding-bottom:34px}
         <span><b>Como a hierarquia funciona</b><small>Toque para ver quem vê o quê</small></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="accordion-body">
-      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — e-mail e senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando um administrador ou você libera pelo código dele. 4) <b>Administrador</b> (acesso dado por você): ao entrar, cai direto no painel de gerenciamento dele — cadastra e exclui motoristas, vê quem está em rota e a localização de quem está em serviço; não vê a área do morador. 5) <b>Dono</b> (só a sua conta): ao entrar, cai direto neste painel — os mesmos números e o mesmo gerenciamento de motoristas do administrador, mais as empresas e administradores cadastrados, a criação de contas e dar/tirar o acesso de administrador, tudo atrás dos botões acima, cada função na tela dela. 6) <b>Privacidade:</b> a localização do motorista só aparece enquanto ele está em rota, em serviço; e este painel mostra só nome, código e papel das contas — nenhum dado pessoal além do necessário para gerenciar.</p>
+      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — e-mail e senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando a empresa, um administrador ou você libera pelo código dele — o número do veículo é opcional, porque o motorista pode pegar o carro disponível no dia. 4) <b>Empresa</b> (cadastrada por você): ao entrar, cai direto no painel dela — cadastra, edita e exclui os administradores dela <b>por unidade</b> (ex.: Natal, Parnamirim), os motoristas e as unidades dela. 5) <b>Administrador</b> (vinculado a uma unidade): ao entrar, cai direto no gerenciamento dele — vê, cadastra, edita e exclui unidades e motoristas, e acompanha quem está em rota. Quem cadastra o adm pode ser a empresa (o caminho normal, por unidade) <b>ou você, dono, direto no seu “Cadastrar”</b> — escolhendo a unidade de uma empresa, o adm nasce vinculado a ela. 6) <b>Dono</b> (só a sua conta): acesso a tudo — cadastra moradores, empresas, administradores, motoristas e unidades, e na Pesquisa lista e gerencia qualquer cadastro. 7) <b>Privacidade:</b> a localização do motorista só aparece enquanto ele está em rota, em serviço; e a Pesquisa mostra só nome, código e papel das contas — nenhum dado pessoal além do necessário para gerenciar.</p>
       </div>
     </details>
   </main>
@@ -1611,6 +1612,7 @@ body.owner-mode .wrap{padding-bottom:34px}
       <label for="ownerNewRole">Papel desta conta</label>
       <select id="ownerNewRole">
         <option value="morador">Morador — só a área de morador</option>
+        <option value="empresa">Empresa — painel próprio; é ela que cadastra os administradores dela</option>
         <option value="administrador">Administrador — cai direto no gerenciamento dele</option>
       </select>
       <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome, e-mail e a senha inicial, escolha o papel e toque em “Criar conta”. Depois é só passar o e-mail e a senha inicial para a pessoa entrar.</div>
@@ -1629,8 +1631,9 @@ body.owner-mode .wrap{padding-bottom:34px}
       <p class="desc">Peça o código noBairru da pessoa (em <b>Minha Casa → Minha conta</b> no app dela), confira o nome e cadastre — a função de motorista aparece para ela na hora. “Excluir” apaga o cadastro de motorista da conta; a conta de morador continua.</p>
       <label for="ownerDrvCodeInput">Código noBairru do motorista</label>
       <input type="text" id="ownerDrvCodeInput" autocomplete="off" placeholder="Ex.: NB-XXX-XXX" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:.05em">
-      <label for="ownerDrvTruckInput">Caminhão dele</label>
-      <input type="text" id="ownerDrvTruckInput" value="NB-LIXO-01" placeholder="Ex.: NB-LIXO-01">
+      <label for="ownerDrvTruckInput">Veículo dele <span class="opt-tag">Opcional</span></label>
+      <input type="text" id="ownerDrvTruckInput" placeholder="Opcional — ex.: NB-LIXO-01">
+      <p class="field-hint">Pode deixar vazio: se o motorista pega o carro disponível no dia, ele trabalha sem veículo fixo.</p>
       <div class="auth-status" id="ownerDrvCodeStatus" role="status">Digite o código e toque em “Verificar código” para conferir de quem é antes de cadastrar.</div>
       <div class="btn-row">
         <button class="btn btn-ghost" id="ownerDrvFindBtn" style="width:100%">Verificar código</button>
@@ -1640,64 +1643,10 @@ body.owner-mode .wrap{padding-bottom:34px}
     </section>
   </main>
 
-  <!-- ══════════ TELA: LISTA DE MOTORISTAS (DONO) ══════════ -->
-  <main class="screen" id="screen-donolistmot">
-    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
-    <h2 class="screen-title">Motoristas</h2>
-    <p class="screen-sub">O mesmo gerenciamento do administrador: quem está liberado, quem está em rota e os pedidos — com editar e excluir em cada cartão.</p>
-    <div class="auth-status" id="ownerDriversStatus" role="status" style="margin-top:0">Carregando motoristas…</div>
-    <section class="card panel list-sec">
-      <span class="who owner">Dono</span>
-      <h3>Autorizados</h3>
-      <p class="desc">Quem está liberado para dirigir o caminhão. Quem está em rota mostra o horário em que a rota começou e o botão para ver a localização no mapa — a localização só aparece durante a rota, enquanto o motorista está em serviço.</p>
-      <div id="ownerListAutorizados"><p class="empty">Nenhum motorista autorizado ainda.</p></div>
-    </section>
-    <section class="card panel list-sec">
-      <span class="who owner">Dono</span>
-      <h3>Pedidos pendentes</h3>
-      <p class="desc">Pedidos que ainda estão esperando aprovação. Novos motoristas são cadastrados pelo código, na tela “Cadastrar motorista”.</p>
-      <div id="ownerListPendentes"><p class="empty">Nenhum pedido pendente.</p></div>
-    </section>
-    <section class="card panel list-sec">
-      <span class="who owner">Dono</span>
-      <h3>Recusados</h3>
-      <p class="desc">Pedidos recusados. Você pode aprovar depois, se foi engano.</p>
-      <div id="ownerListRecusados"><p class="empty">Nenhum motorista recusado.</p></div>
-    </section>
-  </main>
-
-  <!-- ══════════ TELA: EMPRESAS E ADMINISTRADORES (DONO) ══════════ -->
-  <main class="screen" id="screen-donolistadm">
-    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
-    <h2 class="screen-title">Empresas e administradores</h2>
-    <p class="screen-sub">Toque numa empresa ou num administrador para abrir os detalhes da conta — é lá que você edita e dá ou tira o acesso de administrador.</p>
-    <section class="card panel" style="margin-top:0">
-      <span class="who owner">Dono</span>
-      <h3>Empresas e administradores</h3>
-      <p class="desc">Quem está cadastrado para gerenciar os motoristas. Por privacidade, a lista mostra só nome, código e papel: nada de e-mail, endereço ou telefone de ninguém.</p>
-      <div class="auth-status" id="ownerUsersStatus" role="status">Carregando contas…</div>
-      <div id="ownerCoList"><p class="empty">Nenhuma empresa ou administrador ainda.</p></div>
-    </section>
-  </main>
-
-  <!-- ══════════ TELA: LISTA DE MORADORES (DONO) ══════════ -->
-  <main class="screen" id="screen-donolistmor">
-    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
-    <h2 class="screen-title">Moradores</h2>
-    <p class="screen-sub">Toque numa conta para abrir os detalhes — é lá que você edita o nome, dá acesso de administrador ou exclui a função de motorista.</p>
-    <section class="card panel" style="margin-top:0">
-      <span class="who owner">Dono</span>
-      <h3>Contas de morador</h3>
-      <p class="desc">Todo mundo com papel de morador, com o código de cada um — é o papel que separa o que cada pessoa vê ao entrar. Por privacidade, a lista mostra só nome, código e papel.</p>
-      <div id="ownerMoradorList"><p class="empty">Nenhum morador carregado ainda.</p></div>
-    </section>
-  </main>
-
   <!-- ══════════ TELA: DETALHES DA CONTA (DONO) ══════════
-       Aberta ao tocar numa linha das listas de empresas/adm ou de
-       moradores: as informações da conta e TODAS as ações dela num
-       lugar só — editar o nome, dar/tirar administrador e excluir a
-       função de motorista. -->
+       Aberta ao tocar numa conta na Pesquisa: as informações da conta
+       e TODAS as ações dela num lugar só — editar o nome, dar/tirar
+       administrador e excluir a função de motorista. -->
   <main class="screen" id="screen-donodetalhe">
     <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">Detalhes da conta</h2>
@@ -1725,6 +1674,135 @@ body.owner-mode .wrap{padding-bottom:34px}
   </main>
 
 
+
+  <!-- ══════════ TELA: PAINEL DA EMPRESA ══════════
+       A empresa tem o painel DELA: quem entra com papel "empresa" cai
+       direto aqui e não vê a área do morador (classe "empresa-mode").
+       É a empresa que cadastra os administradores dela — por unidade
+       (ex.: Natal, Parnamirim) — e ela vê, cadastra, edita e exclui
+       tudo o que é dela: administradores, motoristas e unidades. -->
+  <main class="screen" id="screen-empresa">
+    <h2 class="screen-title">Painel da empresa</h2>
+    <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cadastrar ou pesquisar — é na Pesquisa, com filtros, que você lista e gerencia administradores, motoristas e unidades da empresa.</p>
+    <div class="session-line" id="empresaSessionLine" style="display:none">
+      <span class="s-av" id="empresaAvatar" style="background:linear-gradient(135deg,#9333EA,#7E22CE)">?</span>
+      <div><b id="empresaNameLine">Empresa</b><span>Empresa • este painel é a sua tela ao entrar — a área do morador não aparece para você</span></div>
+    </div>
+    <section class="owner-summary" aria-label="Resumo da empresa">
+      <div class="clean-stat"><b id="empCountAdm">0</b><span>Administradores da empresa</span></div>
+      <div class="clean-stat"><b id="empCountMot">0</b><span>Motoristas autorizados</span></div>
+      <div class="clean-stat"><b id="empCountUni">0</b><span>Unidades</span></div>
+      <div class="clean-stat"><b id="empCountRota">0</b><span>Em rota agora</span></div>
+    </section>
+    <div class="hub-grid">
+      <button class="hub-btn" data-goto="cadastro">
+        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+        <span><b>Cadastrar</b><small>Um botão só: escolha administrador (por unidade), motorista ou unidade — e o formulário muda.</small></span>
+      </button>
+      <button class="hub-btn" data-goto="busca">
+        <span class="hub-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <span><b>Pesquisar</b><small>Busca com filtros: puxe todos os administradores, motoristas e unidades da empresa — ou um só, pelo nome ou código. Editar e excluir ficam em cada item.</small></span>
+      </button>
+    </div>
+    <details class="card accordion mgmt-how" style="margin-top:16px">
+      <summary>
+        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span>
+        <span><b>Como o painel da empresa funciona</b><small>Toque para ver o passo a passo</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="accordion-body">
+      <p class="desc">1) A sua empresa foi cadastrada pelo dono do app — é por isso que você entra direto neste painel. 2) Cadastre primeiro as <b>unidades</b> da empresa (ex.: Natal, Parnamirim) em “Cadastrar → Unidade”. 3) Depois cadastre os <b>administradores</b> em “Cadastrar → Administrador”, escolhendo a unidade de cada um: o adm entra direto no gerenciamento dele e cuida das unidades e dos motoristas. 4) <b>Motoristas</b> são liberados pelo código noBairru da pessoa, em “Cadastrar → Motorista” — o número do veículo é <b>opcional</b>, porque o motorista pode pegar o carro disponível no dia. 5) Em “Pesquisar” você vê, edita e exclui tudo o que é da sua empresa: administradores, motoristas e unidades. 6) <b>Privacidade:</b> a localização do motorista só aparece enquanto ele está em rota, em serviço — e as listas mostram só nome, código e papel.</p>
+      </div>
+    </details>
+  </main>
+
+  <!-- ══════════ TELA: CADASTRAR (UM BOTÃO SÓ) ══════════
+       Um cadastro só para tudo: o seletor no topo escolhe O QUE vai
+       ser cadastrado (morador, empresa, administrador, motorista ou
+       unidade — só o que o papel de quem entrou pode cadastrar) e o
+       formulário muda de acordo com a escolha.
+       • Dono: morador, empresa, administrador, motorista, unidade
+         (o dono também cadastra adm direto; a empresa continua
+         cadastrando e excluindo os adms dela, por unidade).
+       • Empresa: administrador (por unidade), motorista, unidade.
+       • Administrador: motorista, unidade. -->
+  <main class="screen" id="screen-cadastro">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Cadastrar</h2>
+    <p class="screen-sub">Escolha o que você vai cadastrar — o formulário muda de acordo com a sua escolha.</p>
+    <section class="card panel" style="margin-top:0">
+      <span class="who" id="cadWho">Cadastro</span>
+      <h3>O que você vai cadastrar?</h3>
+      <div class="cad-types" id="cadTypes" role="group" aria-label="Tipo de cadastro"></div>
+
+      <div id="cadContaFields">
+        <label for="cadNome" id="cadNomeLabel">Nome da pessoa</label>
+        <input type="text" id="cadNome" autocomplete="off" placeholder="Nome completo">
+        <label for="cadEmail">E-mail</label>
+        <input type="email" id="cadEmail" autocomplete="off" placeholder="pessoa@exemplo.com">
+        <label for="cadSenha">Senha inicial da conta</label>
+        <input type="password" id="cadSenha" autocomplete="off" placeholder="Mínimo 6 caracteres — você passa para a pessoa">
+        <div id="cadUnidadeField" style="display:none">
+          <label for="cadUnidade">Unidade deste administrador</label>
+          <select id="cadUnidade"></select>
+          <p class="field-hint">O administrador fica vinculado a esta unidade da empresa (ex.: Natal, Parnamirim). Se a unidade ainda não existe, cadastre a unidade primeiro — é rapidinho, aqui mesmo em “Cadastrar → Unidade”.</p>
+        </div>
+      </div>
+
+      <div id="cadMotoristaFields" style="display:none">
+        <label for="cadCodigo">Código noBairru do motorista</label>
+        <input type="text" id="cadCodigo" autocomplete="off" placeholder="Ex.: NB-XXX-XXX" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:.05em">
+        <p class="field-hint">Peça o código à pessoa: ele fica em <b>Minha Casa → Minha conta</b> no app dela.</p>
+        <label for="cadVeiculo">Veículo dele <span class="opt-tag">Opcional</span></label>
+        <input type="text" id="cadVeiculo" autocomplete="off" placeholder="Opcional — ex.: NB-LIXO-01">
+        <p class="field-hint">Pode deixar vazio: se o motorista pega o carro disponível no dia, ele trabalha sem veículo fixo.</p>
+      </div>
+
+      <div id="cadUnidadeFields" style="display:none">
+        <label for="cadUniNome">Nome da unidade</label>
+        <input type="text" id="cadUniNome" autocomplete="off" placeholder="Ex.: Unidade Natal">
+        <label for="cadUniCidade">Cidade</label>
+        <input type="text" id="cadUniCidade" autocomplete="off" placeholder="Ex.: Natal, Parnamirim…">
+      </div>
+
+      <div class="auth-status" id="cadStatus" role="status">Escolha o tipo de cadastro acima e preencha o formulário.</div>
+      <button class="btn btn-primary" id="cadSubmitBtn" style="margin-top:12px">Cadastrar</button>
+    </section>
+  </main>
+
+  <!-- ══════════ TELA: PESQUISAR (DIRETÓRIO ÚNICO COM FILTROS) ══════════
+       No lugar das várias listas separadas: UMA busca com filtros.
+       Dá para puxar todos de um tipo (botões “Ver todos…”), filtrar
+       pelas pílulas ou pesquisar um só pelo nome ou pelo código.
+       Cada item mostra só nome, código e papel (privacidade) — e, para
+       o que é de quem está gerenciando, Editar e Excluir no item. -->
+  <main class="screen" id="screen-busca">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Pesquisar</h2>
+    <p class="screen-sub">Um lugar só para achar todo mundo: filtre pelo tipo ou pesquise pelo nome ou pelo código noBairru.</p>
+    <div class="dir-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="dirSearch" autocomplete="off" placeholder="Pesquisar por nome ou código…">
+    </div>
+    <div class="dir-chips" id="dirChips" role="group" aria-label="Filtrar por tipo">
+      <button type="button" class="dir-chip on" data-filter="todos">Todos</button>
+      <button type="button" class="dir-chip" data-filter="morador">Moradores</button>
+      <button type="button" class="dir-chip" data-filter="empresa">Empresas</button>
+      <button type="button" class="dir-chip" data-filter="administrador">Administradores</button>
+      <button type="button" class="dir-chip" data-filter="motorista">Motoristas</button>
+      <button type="button" class="dir-chip" data-filter="unidade">Unidades</button>
+    </div>
+    <div class="dir-quick" aria-label="Ver todos de um tipo">
+      <button type="button" data-ver="morador">Ver todos os moradores</button>
+      <button type="button" data-ver="empresa">Ver todas as empresas</button>
+      <button type="button" data-ver="administrador">Ver todos os administradores</button>
+      <button type="button" data-ver="motorista">Ver todos os motoristas</button>
+      <button type="button" data-ver="unidade">Ver todas as unidades</button>
+      <button type="button" data-ver="todos">Ver tudo</button>
+    </div>
+    <div class="auth-status" id="dirStatus" role="status" style="margin-top:14px">Carregando cadastros…</div>
+    <div id="dirResults"></div>
+  </main>
 
   <!-- ══════════ TELA: MINHA CASA ══════════ -->
   <main class="screen" id="screen-casa">
@@ -1988,13 +2066,16 @@ body.owner-mode .wrap{padding-bottom:34px}
      guarda é reposta no histórico a cada voltar. */
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
   var unread = 0;
-  var currentScreen = 'welcome';
+  var currentScreen = 'boot';
   var navStack = [];
   var navGoingBack = false;
   var navMute = false;
   var navHistOk = false;
-  var DONO_SUBSCREENS = ['donocad','donocadmot','donolistmot','donolistadm','donolistmor','donodetalhe'];
+  var DONO_SUBSCREENS = ['donocad','donocadmot','donodetalhe'];
   function switchScreen(name){
+    /* A tela de abertura (boot) é só o ponto de partida: ninguém
+       navega de volta para ela. */
+    if(name==='boot') return;
     /* Login desligado por enquanto: boas-vindas e login nunca são o
        caminho — qualquer tentativa de ir para elas cai na tela inicial. */
     if(!LOGIN_ENABLED && (name==='welcome' || name==='login')) name='inicio';
@@ -2004,8 +2085,10 @@ body.owner-mode .wrap{padding-bottom:34px}
        entra: qualquer tentativa de chegar lá volta para a tela inicial. */
     if(name==='motorista' && session.driverStatus!=='autorizado' && !session.isAdmin && !session.isOwner) name='inicio';
     if(name==='admin' && !session.isAdmin) name='inicio';
-    if(name==='admmapa' && !session.isAdmin) name='inicio';
-    if((name==='admcad' || name==='admlist') && !session.isAdmin) name='inicio';
+    if(name==='empresa' && !session.isEmpresa) name='inicio';
+    if(name==='admmapa' && !session.isAdmin && !session.isEmpresa) name='inicio';
+    if(name==='admcad' && !session.isAdmin && !session.isEmpresa) name='inicio';
+    if((name==='cadastro' || name==='busca') && !session.isAdmin && !session.isEmpresa) name='inicio';
     if(name==='dono' && !session.isOwner) name='inicio';
     if(DONO_SUBSCREENS.indexOf(name)>=0 && !session.isOwner) name='inicio';
     /* Administrador (papel puro) vive no gerenciamento: qualquer tela
@@ -2018,12 +2101,18 @@ body.owner-mode .wrap{padding-bottom:34px}
        o painel do dono. Ele não vê Início, Rota, VLT, Minha Casa,
        Alertas nem a área do motorista; só o painel e o mapa de
        localização do motorista em rota (admmapa). */
-    if(session.papel==='dono' && ['inicio','rota','vlt','casa','alertas','app','motorista','admin','admcad','admlist'].indexOf(name)>=0) name='dono';
+    if(session.papel==='dono' && ['inicio','rota','vlt','casa','alertas','app','motorista','admin','admcad','empresa'].indexOf(name)>=0) name='dono';
+    /* Empresa vive no painel DELA: qualquer tela da área do morador —
+       e os painéis do adm e do dono — volta para o painel da empresa.
+       Ela usa as telas compartilhadas de gerenciamento (cadastro,
+       busca — onde lista e gerencia os motoristas dela — e o mapa
+       da rota), sempre vendo só o que é dela. */
+    if(session.papel==='empresa' && ['inicio','rota','vlt','casa','alertas','app','motorista','admin','dono'].indexOf(name)>=0) name='empresa';
     /* Pilha de voltar: indo para uma tela DIFERENTE (e não é um voltar
        nem uma entrada no app), a tela atual entra na pilha — é ela que
        a seta de voltar e o botão de voltar do celular vão reabrir. */
     if(name!==currentScreen){
-      if(!navGoingBack && !navMute && currentScreen) navStack.push(currentScreen);
+      if(!navGoingBack && !navMute && currentScreen && currentScreen!=='boot') navStack.push(currentScreen);
       currentScreen = name;
     }
     document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
@@ -2063,12 +2152,12 @@ body.owner-mode .wrap{padding-bottom:34px}
      app, ele chama goBack e uma nova entrada de guarda é empurrada —
      assim sempre existe um voltar “dentro do app” para consumir. */
   function navHomeTarget(){
-    return session.papel==='administrador' ? 'admin' : (session.papel==='dono' ? 'dono' : 'inicio');
+    return session.papel==='administrador' ? 'admin' : (session.papel==='dono' ? 'dono' : (session.papel==='empresa' ? 'empresa' : 'inicio'));
   }
   function goBack(){
     while(navStack.length){
       var t = navStack.pop();
-      if(!t || t===currentScreen) continue;
+      if(!t || t===currentScreen || t==='boot') continue;
       /* Logado, as telas de boas-vindas/login não são destino de voltar. */
       if(session.uid && (t==='welcome' || t==='login')) continue;
       /* Deslogado (app bloqueado), só boas-vindas/login são destino. */
@@ -2141,14 +2230,42 @@ body.owner-mode .wrap{padding-bottom:34px}
      • O ADMINISTRADOR, na área dele, dá/tira o acesso de motorista pelo
        código (motoristas/{uid} {nome,email,codigo,caminhao,status}) e
        lista os motoristas. */
-  var session = { role:null, papel:'morador', name:'', truck:'NB-LIXO-01', uid:null, email:'', driverStatus:null, codigo:'', isAdmin:false, isOwner:false };
+  var session = { role:null, papel:'morador', name:'', truck:'', uid:null, email:'', driverStatus:null, codigo:'', isAdmin:false, isOwner:false, isEmpresa:false, empresaUid:null, empresaNome:'', unidadeId:null, unidadeNome:'' };
+  /* ── Abertura: a sessão é confirmada ANTES de qualquer tela ──
+     O app nasce na tela neutra de carregamento (screen-boot). Ela só
+     sai de cena quando: (1) a sessão salva é confirmada e o perfil
+     carregado → enterApp entra direto na área da pessoa; ou (2) o
+     Firebase confirma que NÃO há sessão → aí, e só aí, as boas-vindas
+     aparecem. Se a confirmação não voltar a tempo (rede muito lenta),
+     o timer de segurança no fim da inicialização libera as boas-vindas
+     — e se a sessão chegar depois, a entrada acontece do mesmo jeito. */
+  var bootResolved = false;
+  var bootFallbackTimer = null;
+  function markBootResolved(){
+    bootResolved = true;
+    if(bootFallbackTimer){ clearTimeout(bootFallbackTimer); bootFallbackTimer = null; }
+  }
+  function resolveBootToWelcome(){
+    if(bootResolved) return;
+    markBootResolved();
+    if(!session.uid && currentScreen==='boot'){
+      navMute = true; switchScreen('welcome'); navMute = false;
+    }
+  }
   var fbAuth = null;
   var driverStatusRef = null, adminDriversRef = null, ownerUsersRef = null;
   function computeRoles(){
     session.isOwner = session.papel==='dono';
+    session.isEmpresa = session.papel==='empresa';
     session.isAdmin = session.papel==='administrador' || session.isOwner;
-    session.role = session.isOwner ? 'dono' : (session.isAdmin ? 'administrador' : 'morador');
+    session.role = session.isOwner ? 'dono' : (session.isEmpresa ? 'empresa' : (session.isAdmin ? 'administrador' : 'morador'));
+    /* A empresa à qual esta conta pertence: a própria empresa é o seu
+       uid; adm/motorista carregam o empresaUid gravado no perfil. */
+    if(session.isEmpresa) session.empresaUid = session.uid;
   }
+  /* Rótulo do veículo: o número é OPCIONAL — sem veículo fixo, o
+     motorista pega o carro disponível no dia. */
+  function truckLabel(t){ return t ? String(t) : 'Sem veículo fixo'; }
   function greetingPrefix(){
     var hh = new Date().getHours();
     return hh<12 ? 'Bom dia' : hh<18 ? 'Boa tarde' : 'Boa noite';
@@ -2248,6 +2365,7 @@ body.owner-mode .wrap{padding-bottom:34px}
        endereço) — administrador e dono vivem nos painéis deles. */
     document.body.classList.toggle('admin-mode', session.papel==='administrador');
     document.body.classList.toggle('owner-mode', session.papel==='dono');
+    document.body.classList.toggle('empresa-mode', session.papel==='empresa');
     var first = session.name ? session.name.trim().split(' ')[0] : '';
     $('greeting').textContent = greetingPrefix() + (first ? ', ' + first : '');
     var hgEl=$('homeGreeting'); if(hgEl) hgEl.textContent = greetingPrefix() + (first ? ', ' + first : '') + '!';
@@ -2261,16 +2379,17 @@ body.owner-mode .wrap{padding-bottom:34px}
     var canDriver = authorized || session.isAdmin || session.isOwner;
     var chipEl=$('roleChip');
     chipEl.style.display='';
-    chipEl.textContent = session.isOwner ? 'Dono' : (session.isAdmin ? 'Administrador' : (authorized ? 'Morador + Motorista' : 'Morador'));
+    chipEl.textContent = session.isOwner ? 'Dono' : (session.isEmpresa ? 'Empresa' : (session.isAdmin ? 'Administrador' : (authorized ? 'Morador + Motorista' : 'Morador')));
     chipEl.classList.toggle('driver', authorized && !session.isAdmin && !session.isOwner);
     chipEl.classList.toggle('admin', !!session.isAdmin && !session.isOwner);
     chipEl.classList.toggle('owner', !!session.isOwner);
+    chipEl.classList.toggle('empresa', !!session.isEmpresa);
     if(canDriver){
       $('driverSessionLine').style.display='';
       $('driverAvatar').textContent = (session.name||'M').trim().charAt(0).toUpperCase();
       $('driverNameLine').textContent = session.name;
-      $('driverTruckLine').textContent = authorized ? ('Caminhão ' + session.truck + ' • liberado pelo administrador') : ((session.isOwner ? 'Dono' : 'Administrador') + ' • você vê esta área, mas enviar GPS continua exigindo liberação de motorista pelo código');
-      $('trackCode').textContent = '#' + session.truck;
+      $('driverTruckLine').textContent = authorized ? (truckLabel(session.truck) + ' • liberado pelo administrador') : ((session.isOwner ? 'Dono' : 'Administrador') + ' • você vê esta área, mas enviar GPS continua exigindo liberação de motorista pelo código');
+      $('trackCode').textContent = '#' + (session.truck || 'LIVRE');
     } else {
       $('driverSessionLine').style.display='none';
     }
@@ -2280,12 +2399,12 @@ body.owner-mode .wrap{padding-bottom:34px}
     $('residentAvatar').textContent = (session.name||'M').trim().charAt(0).toUpperCase();
     $('residentNameLine').textContent = session.name;
     var an2=$('acctName'); if(an2) an2.textContent = session.name || 'Sua conta';
-    var papelLabel = session.isOwner ? 'Dono' : (session.isAdmin ? 'Administrador' : 'Morador');
+    var papelLabel = session.isOwner ? 'Dono' : (session.isEmpresa ? 'Empresa' : (session.isAdmin ? 'Administrador' : 'Morador'));
     var ae=$('acctEmail'); if(ae) ae.textContent = (session.email||'') + ' • ' + papelLabel + (authorized ? ' + motorista autorizado' : '');
     var ac=$('acctCode'); if(ac) ac.textContent = session.codigo || '—';
     var ads=$('acctDriverState'); if(ads){
       ads.textContent = authorized
-        ? 'Função de motorista LIBERADA nesta conta (caminhão '+session.truck+'). Você pode alternar entre a função motorista e a função morador quando quiser.'
+        ? 'Função de motorista LIBERADA nesta conta ('+truckLabel(session.truck).toLowerCase()+'). Você pode alternar entre a função motorista e a função morador quando quiser.'
         : 'Função de motorista: ainda não liberada nesta conta. Se você é motorista, passe o código acima ao administrador — é ele que libera, usando esse código.';
       ads.classList.toggle('is-ok', authorized);
     }
@@ -2304,6 +2423,13 @@ body.owner-mode .wrap{padding-bottom:34px}
     } else {
       var dl2=$('donoSessionLine'); if(dl2) dl2.style.display='none';
     }
+    if(session.isEmpresa){
+      var el3=$('empresaSessionLine'); if(el3) el3.style.display='';
+      var ea=$('empresaAvatar'); if(ea) ea.textContent = (session.name||'E').trim().charAt(0).toUpperCase();
+      var en=$('empresaNameLine'); if(en) en.textContent = session.name || 'Empresa';
+    } else {
+      var el4=$('empresaSessionLine'); if(el4) el4.style.display='none';
+    }
     document.querySelectorAll('[data-goto="motorista"]').forEach(function(el){
       el.style.display = canDriver ? '' : 'none';
     });
@@ -2312,6 +2438,12 @@ body.owner-mode .wrap{padding-bottom:34px}
     });
     document.querySelectorAll('[data-goto="dono"]').forEach(function(el){
       el.style.display = session.isOwner ? '' : 'none';
+    });
+    document.querySelectorAll('[data-goto="empresa"]').forEach(function(el){
+      el.style.display = session.isEmpresa ? '' : 'none';
+    });
+    document.querySelectorAll('[data-goto="cadastro"],[data-goto="busca"]').forEach(function(el){
+      el.style.display = (session.isAdmin || session.isEmpresa) ? '' : 'none';
     });
     var dmc=$('driverModeCard'); if(dmc) dmc.style.display = canDriver ? '' : 'none';
     var amc=$('adminModeCard'); if(amc) amc.style.display = session.isAdmin ? '' : 'none';
@@ -2334,11 +2466,11 @@ body.owner-mode .wrap{padding-bottom:34px}
   }
   /* ── Gerenciamento (administrador): lista motoristas e muda status ── */
   function setDriverStatus(uid, status){
-    if(!fbDb || !session.isAdmin) return;
+    if(!fbDb || !(session.isAdmin || session.isEmpresa)) return;
     fbDb.ref('motoristas/'+uid).update({ status:status, atualizadoEm:Date.now(), aprovadoPor:'administrador' }).then(function(){
-      var as=$('adminStatus'); if(as){ as.textContent='Status atualizado: motorista marcado como '+status+'.'; as.classList.add('is-ok'); }
+      var as=$('dirStatus'); if(as){ as.textContent='Status atualizado: motorista marcado como '+status+'.'; as.classList.add('is-ok'); }
     }).catch(function(err){
-      var as=$('adminStatus'); if(as){ as.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as.classList.remove('is-ok'); }
+      var as=$('dirStatus'); if(as){ as.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as.classList.remove('is-ok'); }
     });
   }
   /* ── Cartões do painel do administrador ──
@@ -2367,17 +2499,17 @@ body.owner-mode .wrap{padding-bottom:34px}
     return { since:since, canMap:canMap };
   }
   function deleteDriver(uid, nome){
-    if(!fbDb || !session.isAdmin) return Promise.resolve(false);
+    if(!fbDb || !(session.isAdmin || session.isEmpresa)) return Promise.resolve(false);
     return Promise.all([
       fbDb.ref('motoristas/'+uid).remove(),
       fbDb.ref('usuarios/'+uid).update({ motoristaAutorizado:false })
     ]).then(function(){
-      var as=$('adminStatus'); if(as){ as.textContent='Motorista excluído: '+(nome||'a conta')+' perdeu a função de motorista. A conta de morador continua intacta.'; as.classList.add('is-ok'); }
-      var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='Motorista excluído: '+(nome||'a conta')+' perdeu a função de motorista. A conta de morador continua intacta.'; ods.classList.add('is-ok'); }
+      var as=$('dirStatus'); if(as){ as.textContent='Motorista excluído: '+(nome||'a conta')+' perdeu a função de motorista. A conta de morador continua intacta.'; as.classList.add('is-ok'); }
+      var ods=$('dirStatus'); if(ods){ ods.textContent='Motorista excluído: '+(nome||'a conta')+' perdeu a função de motorista. A conta de morador continua intacta.'; ods.classList.add('is-ok'); }
       return true;
     }).catch(function(err){
-      var as=$('adminStatus'); if(as){ as.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as.classList.remove('is-ok'); }
-      var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; ods.classList.remove('is-ok'); }
+      var as=$('dirStatus'); if(as){ as.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as.classList.remove('is-ok'); }
+      var ods=$('dirStatus'); if(ods){ ods.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; ods.classList.remove('is-ok'); }
       return false;
     });
   }
@@ -2388,7 +2520,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     var av=document.createElement('span'); av.className='d-av'; av.textContent=(d.nome||'M').trim().charAt(0).toUpperCase();
     var left=document.createElement('div'); left.style.flex='1'; left.style.minWidth='0';
     var b=document.createElement('b'); b.textContent=d.nome || 'Motorista sem nome';
-    var p=document.createElement('p'); p.textContent=(d.email||'')+' • Caminhão '+(d.caminhao||'NB-LIXO-01')+(d.codigo?' • Código '+d.codigo:'')+(when?' • pediu em '+when:'');
+    var p=document.createElement('p'); p.textContent=(d.email||'')+' • '+truckLabel(d.caminhao)+(d.unidadeNome?' • Unidade '+d.unidadeNome:'')+(d.codigo?' • Código '+d.codigo:'')+(when?' • pediu em '+when:'');
     left.appendChild(b); left.appendChild(p);
     var pill=document.createElement('span'); pill.className='status-pill '+(d.status||'pendente'); pill.textContent=d.status||'pendente';
     head.appendChild(av); head.appendChild(left); head.appendChild(pill); wrap.appendChild(head);
@@ -2420,19 +2552,19 @@ body.owner-mode .wrap{padding-bottom:34px}
       ed.addEventListener('click', function(){
         if(wrap.querySelector('.edit-box')) return;
         var box=document.createElement('div'); box.className='edit-box';
-        var lb=document.createElement('label'); lb.textContent='Caminhão deste motorista'; lb.setAttribute('for','editTruck-'+uid);
-        var inp=document.createElement('input'); inp.type='text'; inp.id='editTruck-'+uid; inp.value=d.caminhao||'NB-LIXO-01'; inp.setAttribute('autocomplete','off');
+        var lb=document.createElement('label'); lb.textContent='Veículo deste motorista (opcional — vazio = sem veículo fixo)'; lb.setAttribute('for','editTruck-'+uid);
+        var inp=document.createElement('input'); inp.type='text'; inp.id='editTruck-'+uid; inp.value=d.caminhao||''; inp.setAttribute('autocomplete','off'); inp.setAttribute('placeholder','Opcional — ex.: NB-LIXO-01');
         box.appendChild(lb); box.appendChild(inp);
         var brow2=document.createElement('div'); brow2.className='btn-row';
         var sv=document.createElement('button'); sv.className='btn btn-approve'; sv.textContent='Salvar';
         sv.addEventListener('click', function(){
-          var val=(inp.value||'').trim().toUpperCase()||'NB-LIXO-01';
+          var val=(inp.value||'').trim().toUpperCase();
           if(!fbDb){ box.remove(); return; }
           fbDb.ref('motoristas/'+uid).update({ caminhao:val, atualizadoEm:Date.now() }).then(function(){
-            var as2=$('adminStatus'); if(as2){ as2.textContent='Caminhão de '+(d.nome||'motorista')+' atualizado para '+val+'.'; as2.classList.add('is-ok'); }
-            var ods2=$('ownerDriversStatus'); if(ods2){ ods2.textContent='Caminhão de '+(d.nome||'motorista')+' atualizado para '+val+'.'; ods2.classList.add('is-ok'); }
+            var as2=$('dirStatus'); if(as2){ as2.textContent='Veículo de '+(d.nome||'motorista')+' atualizado para '+(val||'sem veículo fixo')+'.'; as2.classList.add('is-ok'); }
+            var ods2=$('dirStatus'); if(ods2){ ods2.textContent='Veículo de '+(d.nome||'motorista')+' atualizado para '+(val||'sem veículo fixo')+'.'; ods2.classList.add('is-ok'); }
           }).catch(function(err){
-            var as3=$('adminStatus'); if(as3){ as3.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as3.classList.remove('is-ok'); }
+            var as3=$('dirStatus'); if(as3){ as3.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as3.classList.remove('is-ok'); }
           });
           box.remove();
         });
@@ -2472,54 +2604,73 @@ body.owner-mode .wrap{padding-bottom:34px}
     }
     return wrap;
   }
+  /* ── Escopo de empresa ──
+     A empresa só vê e gerencia o que é DELA: motoristas, adms e
+     unidades gravados com o empresaUid dela. O adm vinculado a uma
+     empresa também trabalha dentro do escopo dela; adm sem empresa
+     (contas antigas) e o dono veem tudo, como antes. */
+  function scopeEmpresaUid(){
+    if(session.isEmpresa) return session.uid;
+    if(session.papel==='administrador') return session.empresaUid || null;
+    return null;
+  }
+  function driverInScope(d){
+    var sc=scopeEmpresaUid();
+    if(!sc) return true;
+    return !!d && d.empresaUid===sc;
+  }
+  function unidadeInScope(u){
+    var sc=scopeEmpresaUid();
+    if(!sc) return true;
+    return !!u && u.empresaUid===sc;
+  }
+  function userInScope(u){
+    var sc=scopeEmpresaUid();
+    if(!sc) return true;
+    if(!u) return false;
+    if(session.isEmpresa && u.papel==='empresa') return false; /* a empresa não lista empresas */
+    return u.empresaUid===sc || (session.isEmpresa && u.papel==='administrador' && u.empresaUid===sc);
+  }
   var adminAllCache=null, adminRenderedEmRota=-1;
   function renderAdminDrivers(all){
     adminAllCache=all||{};
     var groups={ pendente:[], autorizado:[], recusado:[] };
-    var emRota=0;
+    var scoped={ pendente:[], autorizado:[], recusado:[] };
+    var emRota=0, emRotaScoped=0;
     Object.keys(all||{}).forEach(function(uid){
       var d=all[uid]||{}; var st=d.status||'pendente';
       if(!groups[st]) groups[st]=[];
       groups[st].push([uid,d]);
-      if(st==='autorizado' && driverRouteInfo(uid,d)) emRota++;
+      var inScope=driverInScope(d);
+      if(inScope){ if(!scoped[st]) scoped[st]=[]; scoped[st].push([uid,d]); }
+      if(st==='autorizado' && driverRouteInfo(uid,d)){ emRota++; if(inScope) emRotaScoped++; }
     });
     function setCount(id, n){ var e=$(id); if(e) e.textContent=n; }
-    setCount('countPendente', groups.pendente.length);
-    setCount('countAutorizado', groups.autorizado.length);
-    setCount('countRecusado', groups.recusado.length);
-    setCount('countEmRota', emRota);
-    /* Contadores dos botões do menu de funções (adm e dono). */
-    setCount('hubAdmMotCount', groups.autorizado.length);
-    setCount('hubAdmPendCount', groups.pendente.length);
-    setCount('donoHubMotCount', groups.autorizado.length);
+    /* Painel do adm e da empresa: números do escopo de quem entrou. */
+    setCount('countPendente', scoped.pendente.length);
+    setCount('countAutorizado', scoped.autorizado.length);
+    setCount('countRecusado', scoped.recusado.length);
+    setCount('countEmRota', emRotaScoped);
+    /* Painel da empresa: os números dela. */
+    setCount('empCountMot', scoped.autorizado.length);
+    setCount('empCountRota', emRotaScoped);
     /* Painel do dono (Parte 2): os MESMOS números do administrador. */
     setCount('ownerCountPendente', groups.pendente.length);
     setCount('ownerCountAutorizado', groups.autorizado.length);
     setCount('ownerCountEmRota', emRota);
     adminRenderedEmRota=emRota;
-    function fill(id, list, group, emptyText){
-      var box=$(id); if(!box) return; box.innerHTML='';
-      if(!list.length){ box.innerHTML='<p class="empty">'+emptyText+'</p>'; return; }
-      list.forEach(function(pair){ box.appendChild(driverCard(pair[0], pair[1], group)); });
-    }
-    fill('listPendentes', groups.pendente, 'pendentes', 'Nenhum pedido pendente.');
-    fill('listAutorizados', groups.autorizado, 'autorizados', 'Nenhum motorista autorizado ainda.');
-    fill('listRecusados', groups.recusado, 'recusados', 'Nenhum motorista recusado.');
-    /* Painel do dono: a mesma lista, com os mesmos cartões do adm
-       (início da rota, botão do mapa e excluir com confirmação). */
-    fill('ownerListPendentes', groups.pendente, 'pendentes', 'Nenhum pedido pendente.');
-    fill('ownerListAutorizados', groups.autorizado, 'autorizados', 'Nenhum motorista autorizado ainda.');
-    fill('ownerListRecusados', groups.recusado, 'recusados', 'Nenhum motorista recusado.');
-    var as=$('adminStatus'); if(as){ as.textContent='Lista atualizada. As mudanças já estão valendo.'; as.classList.remove('is-ok'); }
-    var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='Lista atualizada. Cadastros e exclusões já estão valendo.'; ods.classList.remove('is-ok'); }
+    /* Sem telas de lista separadas: quem lista e gerencia motoristas
+       é a Pesquisa (renderDirectory), com os mesmos cartões. */
     renderOwnerDetail();
+    renderDirectory();
+    renderEmpresaSummary();
   }
   function listenAdminDrivers(){
     if(adminDriversRef){ try{ adminDriversRef.off(); }catch(e){} adminDriversRef=null; }
-    if(!fbDb || !session.isAdmin) return;
+    if(!fbDb || !(session.isAdmin || session.isEmpresa)) return;
     adminDriversRef = fbDb.ref('motoristas');
     adminDriversRef.on('value', function(snap){ renderAdminDrivers(snap.val()||{}); }, function(err){
-      var as=$('adminStatus'); if(as) as.textContent='Não foi possível carregar a lista agora. Confira sua conexão e tente de novo.';
+      dirSetStatus('Não foi possível carregar os motoristas agora. Confira sua conexão e tente de novo.');
     });
   }
   /* ── Dono: papéis das contas (criar conta, dar/tirar administrador) ──
@@ -2578,22 +2729,17 @@ body.owner-mode .wrap{padding-bottom:34px}
     var admins=[], others=[];
     Object.keys(all||{}).forEach(function(uid){
       var u=all[uid]||{};
-      if(u.papel==='administrador' || u.papel==='dono') admins.push([uid,u]);
+      if(u.papel==='administrador' || u.papel==='dono' || u.papel==='empresa') admins.push([uid,u]);
       else others.push([uid,u]);
     });
     var oca=$('ownerCountAdmins'); if(oca) oca.textContent=String(admins.length);
-    var hAdm=$('donoHubAdmCount'); if(hAdm) hAdm.textContent=String(admins.length);
-    var hMor=$('donoHubMorCount'); if(hMor) hMor.textContent=String(others.length);
-    var lc=$('ownerCoList');
-    if(lc){ lc.innerHTML=''; if(!admins.length) lc.innerHTML='<p class="empty">Nenhuma empresa ou administrador ainda.</p>'; else admins.forEach(function(pair){ lc.appendChild(coRow(pair[0], pair[1])); }); }
-    var la=$('ownerMoradorList');
-    if(la){ la.innerHTML=''; if(!others.length) la.innerHTML='<p class="empty">Nenhum morador carregado ainda.</p>'; else others.forEach(function(pair){ la.appendChild(coRow(pair[0], pair[1])); }); }
-    var ou=$('ownerUsersStatus'); if(ou){ ou.textContent='Contas atualizadas: '+admins.length+' empresa(s)/administrador(es) e '+others.length+' morador(es). Toque numa linha para ver os detalhes.'; ou.classList.remove('is-ok'); }
     if(ownerSelUid && !ownerUsersCache[ownerSelUid]) ownerSelUid=null;
     renderOwnerDetail();
+    renderDirectory();
+    renderEmpresaSummary();
   }
   /* ── Painel "Selecionado" do dono ──
-     Mostra as informações da empresa/adm/conta escolhida na lista:
+     Mostra as informações da empresa/adm/conta escolhida na Pesquisa:
      a conta (nome, código, papel, desde quando), a função de
      motorista dela (status e caminhão) e a rota (início e, durante a
      rota, o botão do mapa — a localização só existe em serviço).
@@ -2608,7 +2754,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     var papel=u.papel||'morador';
     var av=$('ownerDetailAvatar'); if(av){ av.textContent=(u.nome||'C').trim().charAt(0).toUpperCase(); av.className='d-av'+(papel==='morador' ? ' plain' : ' owner'); }
     var nm=$('ownerDetailName'); if(nm) nm.textContent=u.nome || 'Conta sem nome';
-    var mt=$('ownerDetailMeta'); if(mt) mt.textContent = uid===session.uid ? 'Esta é a sua conta' : 'Toque em outra conta da lista para trocar';
+    var mt=$('ownerDetailMeta'); if(mt) mt.textContent = uid===session.uid ? 'Esta é a sua conta' : 'Escolha outra conta na Pesquisa para trocar';
     var pl=$('ownerDetailPill'); if(pl){ pl.className='status-pill '+papel; pl.textContent=papel; }
     var cd=$('ownerDetailCodigo'); if(cd) cd.textContent=u.codigo || '—';
     var cr=$('ownerDetailCriada'); if(cr) cr.textContent = u.criadoEm ? new Date(u.criadoEm).toLocaleDateString('pt-BR') : '—';
@@ -2617,7 +2763,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     if(rt) rt.innerHTML='';
     if(d){
       if(dv) dv.textContent = d.status==='autorizado' ? 'Autorizado' : (d.status==='recusado' ? 'Recusado' : 'Pendente');
-      if(tk) tk.textContent = d.caminhao || 'NB-LIXO-01';
+      if(tk) tk.textContent = truckLabel(d.caminhao);
       var ri = d.status==='autorizado' ? driverRouteInfo(uid, d) : null;
       if(ri && rt){
         var rl=document.createElement('div'); rl.className='route-line';
@@ -2722,10 +2868,10 @@ body.owner-mode .wrap{padding-bottom:34px}
   }
   function listenOwnerUsers(){
     if(ownerUsersRef){ try{ ownerUsersRef.off(); }catch(e){} ownerUsersRef=null; }
-    if(!fbDb || !session.isOwner) return;
+    if(!fbDb || !(session.isOwner || session.isEmpresa || session.papel==='administrador')) return;
     ownerUsersRef = fbDb.ref('usuarios');
     ownerUsersRef.on('value', function(snap){ renderOwnerUsers(snap.val()||{}); }, function(err){
-      setOwnerStatus('ownerUsersStatus','Não foi possível carregar as contas agora. Confira sua conexão e tente de novo.','err');
+      dirSetStatus('Não foi possível carregar as contas agora. Confira sua conexão e tente de novo.');
     });
   }
   function findUserByCodigoRaw(codeStr){
@@ -2756,7 +2902,7 @@ body.owner-mode .wrap{padding-bottom:34px}
           var u=usnap.val()||{};
           return fbDb.ref('motoristas/'+uid).once('value').then(function(msnap){
             var m=msnap.val()||{};
-            return { uid:uid, nome:u.nome||m.nome||'', email:u.email||m.email||'', codigo:u.codigo||m.codigo||'', papel:u.papel||'morador', status:m.status||null };
+            return { uid:uid, nome:u.nome||m.nome||'', email:u.email||m.email||'', codigo:u.codigo||m.codigo||'', papel:u.papel||'morador', status:m.status||null, empresaUid:u.empresaUid||m.empresaUid||null, unidadeId:u.unidadeId||null, unidadeNome:u.unidadeNome||'' };
           });
         });
       }
@@ -2784,13 +2930,13 @@ body.owner-mode .wrap{padding-bottom:34px}
     setOwnerDrvStatus('Procurando a conta deste código…','warn');
     findByCodigoFor($('ownerDrvCodeInput').value).then(function(f){
       if(!f){ setOwnerDrvStatus('Nenhuma conta encontrada com este código — nada foi liberado.','err'); return; }
-      var truck=($('ownerDrvTruckInput').value.trim().toUpperCase())||'NB-LIXO-01';
-      var rec={ nome:f.nome||'', email:f.email||'', codigo:f.codigo||'', caminhao:truck, status:'autorizado', atualizadoEm:Date.now(), liberadoPor:'dono' };
+      var truck=($('ownerDrvTruckInput').value.trim().toUpperCase());
+      var rec={ nome:f.nome||'', email:f.email||'', codigo:f.codigo||'', caminhao:truck, status:'autorizado', atualizadoEm:Date.now(), liberadoPor:'dono', empresaUid:f.empresaUid||null, unidadeNome:f.unidadeNome||'' };
       Promise.all([
         fbDb.ref('motoristas/'+f.uid).set(rec),
         fbDb.ref('usuarios/'+f.uid).update({ motoristaAutorizado:true })
       ]).then(function(){
-        setOwnerDrvStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado do caminhão '+truck+'. A função de motorista já aparece para ela — sem perder a função de morador.','ok');
+        setOwnerDrvStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado — '+truckLabel(truck).toLowerCase()+'. A função de motorista já aparece para ela — sem perder a função de morador.','ok');
       }).catch(function(err){
         setOwnerDrvStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.','err');
       });
@@ -2832,6 +2978,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     secAuth.createUserWithEmailAndPassword(email, senha).then(function(cred){
       var uid=cred.user.uid;
       var profile={ nome:name, email:email, papel:papel, codigo:codigo, criadoEm:Date.now(), criadoPor:'dono' };
+      if(papel==='empresa'){ profile.empresaUid=uid; profile.empresaNome=name; }
       return Promise.all([
         fbDb.ref('usuarios/'+uid).set(profile),
         fbDb.ref('codigos/'+normalizeCodigo(codigo)).set(uid)
@@ -2844,7 +2991,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     }).catch(function(err){
       try{ secApp.delete(); }catch(e){}
       var code=err && err.code ? err.code : '';
-      if(code==='auth/email-already-in-use') setOwnerStatus('ownerCreateStatus','Este e-mail já tem conta no noBairru — nada foi criado. Se a conta ainda não tem o papel certo, abra uma das listas do painel do dono, toque na conta e mude o papel na tela de detalhes dela.','err');
+      if(code==='auth/email-already-in-use') setOwnerStatus('ownerCreateStatus','Este e-mail já tem conta no noBairru — nada foi criado. Se a conta ainda não tem o papel certo, abra a Pesquisa do painel do dono, toque na conta e mude o papel na tela de detalhes dela.','err');
       else if(code==='auth/weak-password') setOwnerStatus('ownerCreateStatus','Senha inicial muito fraca: use pelo menos 6 caracteres.','err');
       else if(code==='auth/invalid-email') setOwnerStatus('ownerCreateStatus','E-mail inválido. Confira o endereço digitado.','err');
       else if(code==='auth/operation-not-allowed') setOwnerStatus('ownerCreateStatus','Não foi possível criar a conta agora. Tente novamente em instantes.','err');
@@ -2894,18 +3041,18 @@ body.owner-mode .wrap{padding-bottom:34px}
   });
   var adminAuthorizeBtnEl=$('adminAuthorizeBtn');
   if(adminAuthorizeBtnEl) adminAuthorizeBtnEl.addEventListener('click', function(){
-    if(!session.isAdmin){ setAdminCodeStatus('Só o administrador libera motoristas.','err'); return; }
+    if(!(session.isAdmin || session.isEmpresa)){ setAdminCodeStatus('Só o administrador ou a empresa liberam motoristas.','err'); return; }
     if(!normalizeCodigo($('adminCodeInput').value)){ setAdminCodeStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
     setAdminCodeStatus('Procurando a conta deste código…','warn');
     findByCodigo().then(function(f){
       if(!f){ setAdminCodeStatus('Nenhuma conta encontrada com este código — nada foi liberado.','err'); return; }
-      var truck=($('adminTruckInput').value.trim().toUpperCase())||'NB-LIXO-01';
-      var rec={ nome:f.nome||'', email:f.email||'', codigo:f.codigo||'', caminhao:truck, status:'autorizado', atualizadoEm:Date.now(), liberadoPor:'administrador' };
+      var truck=($('adminTruckInput').value.trim().toUpperCase());
+      var rec={ nome:f.nome||'', email:f.email||'', codigo:f.codigo||'', caminhao:truck, status:'autorizado', atualizadoEm:Date.now(), liberadoPor: session.isEmpresa ? 'empresa' : 'administrador', empresaUid: scopeEmpresaUid() || null, unidadeNome: session.unidadeNome || '' };
       Promise.all([
         fbDb.ref('motoristas/'+f.uid).update(rec),
         fbDb.ref('usuarios/'+f.uid).update({ motoristaAutorizado:true })
       ]).then(function(){
-        setAdminCodeStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado do caminhão '+truck+'. A função de motorista já aparece para ela — sem perder a função de morador.','ok');
+        setAdminCodeStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado — '+truckLabel(truck).toLowerCase()+'. A função de motorista já aparece para ela — sem perder a função de morador.','ok');
       }).catch(function(err){
         setAdminCodeStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.','err');
       });
@@ -2913,7 +3060,7 @@ body.owner-mode .wrap{padding-bottom:34px}
   });
   var adminRevokeBtnEl=$('adminRevokeBtn');
   if(adminRevokeBtnEl) adminRevokeBtnEl.addEventListener('click', function(){
-    if(!session.isAdmin){ setAdminCodeStatus('Só o administrador exclui motoristas.','err'); return; }
+    if(!(session.isAdmin || session.isEmpresa)){ setAdminCodeStatus('Só o administrador ou a empresa excluem motoristas.','err'); return; }
     if(!normalizeCodigo($('adminCodeInput').value)){ setAdminCodeStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
     findByCodigo().then(function(f){
       if(!f){ setAdminCodeStatus('Nenhuma conta encontrada com este código — nada foi excluído.','err'); return; }
@@ -2930,35 +3077,424 @@ body.owner-mode .wrap{padding-bottom:34px}
      papel já escolhido pelo botão: morador nasce morador; empresa e
      administrador nascem administrador (a empresa gerencia os
      motoristas dela pelo painel de gerenciamento). */
-  var admPendentesBtnEl=$('admPendentesBtn');
-  if(admPendentesBtnEl) admPendentesBtnEl.addEventListener('click', function(){
-    switchScreen('admlist');
-    var sec=$('admPendentesSec');
-    if(sec) setTimeout(function(){ sec.scrollIntoView({block:'start', behavior:'smooth'}); }, 60);
-  });
-  function openOwnerCreate(mode){
-    var sel=$('ownerNewRole'); if(sel) sel.value = mode==='morador' ? 'morador' : 'administrador';
-    var t=$('ownerCreateTitle'); if(t) t.textContent = mode==='empresa' ? 'Cadastrar empresa' : (mode==='administrador' ? 'Cadastrar administrador' : 'Cadastrar morador');
-    var nl=$('ownerNewNameLabel'); if(nl) nl.textContent = mode==='empresa' ? 'Nome da empresa' : 'Nome da pessoa';
-    var ni=$('ownerNewName'); if(ni) ni.setAttribute('placeholder', mode==='empresa' ? 'Ex.: Coleta Limpa Natal LTDA' : 'Ex.: Carlos — administrador do bairro');
-    var ml=$('ownerCreateModeLine'); if(ml) ml.textContent = mode==='empresa'
-      ? 'A conta da empresa entra como administrador: ao entrar, ela cai direto no gerenciamento de motoristas dela, com código próprio.'
-      : (mode==='administrador'
-        ? 'A conta de administrador, ao entrar, cai direto no painel de gerenciamento dela, com código próprio.'
-        : 'A conta de morador vê a rota, o mapa, Minha Casa e os alertas, com código próprio.');
-    switchScreen('donocad');
+  /* ════════════════════════════════════════════════════════════════
+     UNIDADES + CADASTRAR ÚNICO + PESQUISA COM FILTROS + EMPRESA
+     ────────────────────────────────────────────────────────────────
+     • Unidades vivem em unidades/{id}: { nome, cidade, empresaUid,
+       empresaNome, criadoEm, criadoPor }. A empresa cadastra as dela
+       (ex.: Natal, Parnamirim); o adm vinculado também pode.
+     • O botão "Cadastrar" é UM SÓ: o seletor escolhe o tipo e o
+       formulário muda. Quem pode cadastrar o quê:
+         dono ....... morador, empresa, administrador, motorista,
+                      unidade (adm direto também; a empresa segue
+                      cadastrando e excluindo os adms dela)
+         empresa .... administrador (por unidade), motorista, unidade
+         adm ........ motorista, unidade
+     • A empresa vê, edita e exclui tudo o que é DELA: administradores,
+       motoristas e unidades (escopo pelo empresaUid).
+     • A Pesquisa substitui as listas separadas: filtros por tipo,
+       botões "Ver todos os X" e busca por nome ou código — mostrando
+       só nome, código e papel (privacidade).
+     ════════════════════════════════════════════════════════════════ */
+  var unidadesCache={}, unidadesRef=null;
+  function listenUnidades(){
+    if(unidadesRef){ try{ unidadesRef.off(); }catch(e){} unidadesRef=null; }
+    if(!fbDb || !(session.isAdmin || session.isEmpresa)) return;
+    unidadesRef = fbDb.ref('unidades');
+    unidadesRef.on('value', function(snap){
+      unidadesCache = snap.val()||{};
+      renderUnidades(); renderDirectory(); renderEmpresaSummary();
+    }, function(){});
   }
-  var donoCadMoradorBtnEl=$('donoCadMoradorBtn'); if(donoCadMoradorBtnEl) donoCadMoradorBtnEl.addEventListener('click', function(){ openOwnerCreate('morador'); });
-  var donoCadEmpresaBtnEl=$('donoCadEmpresaBtn'); if(donoCadEmpresaBtnEl) donoCadEmpresaBtnEl.addEventListener('click', function(){ openOwnerCreate('empresa'); });
-  var donoCadAdmBtnEl=$('donoCadAdmBtn'); if(donoCadAdmBtnEl) donoCadAdmBtnEl.addEventListener('click', function(){ openOwnerCreate('administrador'); });
-
+  function unidadesDoEscopo(){
+    var out=[];
+    Object.keys(unidadesCache||{}).forEach(function(id){
+      var u=unidadesCache[id]||{};
+      if(unidadeInScope(u)) out.push([id,u]);
+    });
+    out.sort(function(a,b){ return String(a[1].nome||'').localeCompare(String(b[1].nome||'')); });
+    return out;
+  }
+  function renderUnidades(){
+    /* O seletor de unidade do cadastro de administrador. */
+    var sel=$('cadUnidade'); if(!sel) return;
+    var prev=sel.value;
+    var list=unidadesDoEscopo();
+    sel.innerHTML='';
+    var o0=document.createElement('option'); o0.value=''; o0.textContent = list.length ? 'Sem unidade definida' : 'Nenhuma unidade cadastrada ainda';
+    sel.appendChild(o0);
+    list.forEach(function(pair){
+      var o=document.createElement('option'); o.value=pair[0];
+      o.textContent=(pair[1].nome||'Unidade')+(pair[1].cidade?' — '+pair[1].cidade:'');
+      sel.appendChild(o);
+    });
+    if(prev) sel.value=prev;
+  }
+  function renderEmpresaSummary(){
+    var adm=0, uni=0;
+    Object.keys(ownerUsersCache||{}).forEach(function(uid){
+      var u=ownerUsersCache[uid]||{};
+      if(session.isEmpresa && u.papel==='administrador' && u.empresaUid===session.uid) adm++;
+    });
+    Object.keys(unidadesCache||{}).forEach(function(id){ if(unidadeInScope(unidadesCache[id])) uni++; });
+    var a=$('empCountAdm'); if(a) a.textContent=String(adm);
+    var b=$('empCountUni'); if(b) b.textContent=String(uni);
+  }
+  /* ── Criar conta (morador / empresa / administrador) ──
+     O mesmo mecanismo que o dono já usava: um app Firebase secundário
+     e descartável cria o usuário no Authentication com a senha
+     inicial, sem deslogar quem está cadastrando; o perfil (papel,
+     código e vínculos de empresa/unidade) é gravado em seguida. */
+  function createAccount(opts){
+    return new Promise(function(resolve){
+      if(!fbDb || !window.firebase || !window.firebase.auth){ resolve({ ok:false, msg:'Não foi possível conectar neste aparelho. Confira a internet e recarregue a página.' }); return; }
+      var codigo=genCodigo();
+      var secApp=null;
+      try{ secApp=window.firebase.initializeApp(firebaseConfig, 'cadastro'+Date.now()); }catch(e){ secApp=null; }
+      if(!secApp){ resolve({ ok:false, msg:'Não foi possível iniciar a criação da conta neste aparelho. Recarregue a página e tente de novo.' }); return; }
+      var secAuth=window.firebase.auth(secApp);
+      var cleanup=function(){ try{ secAuth.signOut().catch(function(){}); }catch(e){} try{ secApp.delete(); }catch(e){} };
+      secAuth.createUserWithEmailAndPassword(opts.email, opts.senha).then(function(cred){
+        var uid=cred.user.uid;
+        var profile={ nome:opts.nome, email:opts.email, papel:opts.papel, codigo:codigo, criadoEm:Date.now(), criadoPor: session.isOwner ? 'dono' : (session.isEmpresa ? 'empresa' : 'administrador') };
+        if(opts.papel==='empresa'){ profile.empresaUid=uid; profile.empresaNome=opts.nome; }
+        if(opts.empresaUid){ profile.empresaUid=opts.empresaUid; profile.empresaNome=opts.empresaNome||''; }
+        if(opts.unidadeId){ profile.unidadeId=opts.unidadeId; profile.unidadeNome=opts.unidadeNome||''; }
+        return Promise.all([
+          fbDb.ref('usuarios/'+uid).set(profile),
+          fbDb.ref('codigos/'+normalizeCodigo(codigo)).set(uid)
+        ]).then(function(){ return { uid:uid, codigo:codigo }; });
+      }).then(function(r){
+        cleanup();
+        resolve({ ok:true, uid:r.uid, codigo:r.codigo });
+      }).catch(function(err){
+        cleanup();
+        var code=err && err.code ? err.code : '';
+        if(code==='auth/email-already-in-use') resolve({ ok:false, msg:'Este e-mail já tem conta no noBairru — nada foi criado.' });
+        else if(code==='auth/weak-password') resolve({ ok:false, msg:'Senha inicial muito fraca: use pelo menos 6 caracteres.' });
+        else if(code==='auth/invalid-email') resolve({ ok:false, msg:'E-mail inválido. Confira o endereço digitado.' });
+        else resolve({ ok:false, msg:'Não foi possível criar a conta. Confira a internet e tente de novo.' });
+      });
+    });
+  }
+  /* ── Tela Cadastrar: tipos por papel + formulário que muda ── */
+  var cadTipo='morador';
+  function cadTiposPermitidos(){
+    if(session.isOwner) return ['morador','empresa','administrador','motorista','unidade'];
+    if(session.isEmpresa) return ['administrador','motorista','unidade'];
+    return ['motorista','unidade'];
+  }
+  var CAD_TIPO_INFO={
+    morador:{ titulo:'Morador', desc:'Conta de morador, com código próprio', submit:'Cadastrar morador' },
+    empresa:{ titulo:'Empresa', desc:'Conta da empresa — ela cadastra os adms dela', submit:'Cadastrar empresa' },
+    administrador:{ titulo:'Administrador', desc:'Conta de administrador, vinculada a uma unidade', submit:'Cadastrar administrador' },
+    motorista:{ titulo:'Motorista', desc:'Libera a função pelo código da pessoa', submit:'Cadastrar motorista' },
+    unidade:{ titulo:'Unidade', desc:'Unidade da empresa — ex.: Natal, Parnamirim', submit:'Cadastrar unidade' }
+  };
+  function setCadStatus(text, mode){
+    var el=$('cadStatus'); if(!el) return;
+    el.textContent=text;
+    el.classList.toggle('is-ok', mode==='ok');
+    el.classList.toggle('is-warn', mode==='warn');
+    el.classList.toggle('is-err', mode==='err');
+  }
+  function renderCadTypes(){
+    var box=$('cadTypes'); if(!box) return;
+    var tipos=cadTiposPermitidos();
+    if(tipos.indexOf(cadTipo)<0) cadTipo=tipos[0];
+    box.innerHTML='';
+    tipos.forEach(function(t){
+      var b=document.createElement('button'); b.type='button';
+      b.className='cad-type'+(t===cadTipo?' on':'');
+      b.setAttribute('aria-pressed', t===cadTipo ? 'true' : 'false');
+      var bt=document.createElement('b'); bt.textContent=CAD_TIPO_INFO[t].titulo;
+      var bs=document.createElement('span'); bs.textContent=CAD_TIPO_INFO[t].desc;
+      b.appendChild(bt); b.appendChild(bs);
+      b.addEventListener('click', function(){ cadTipo=t; renderCadTypes(); });
+      box.appendChild(b);
+    });
+    var isConta = cadTipo==='morador' || cadTipo==='empresa' || cadTipo==='administrador';
+    var cf=$('cadContaFields'); if(cf) cf.style.display = isConta ? '' : 'none';
+    var mf=$('cadMotoristaFields'); if(mf) mf.style.display = cadTipo==='motorista' ? '' : 'none';
+    var uf=$('cadUnidadeFields'); if(uf) uf.style.display = cadTipo==='unidade' ? '' : 'none';
+    var unF=$('cadUnidadeField'); if(unF) unF.style.display = cadTipo==='administrador' ? '' : 'none';
+    var nl=$('cadNomeLabel'); if(nl) nl.textContent = cadTipo==='empresa' ? 'Nome da empresa' : 'Nome da pessoa';
+    var ni=$('cadNome'); if(ni) ni.setAttribute('placeholder', cadTipo==='empresa' ? 'Ex.: Coleta Limpa Natal LTDA' : 'Nome completo');
+    var who=$('cadWho'); if(who) who.textContent = session.isOwner ? 'Dono' : (session.isEmpresa ? 'Empresa' : 'Administrador');
+    var sb=$('cadSubmitBtn'); if(sb) sb.textContent = CAD_TIPO_INFO[cadTipo].submit;
+    if(cadTipo==='administrador') renderUnidades();
+  }
+  var cadSubmitBtnEl=$('cadSubmitBtn');
+  if(cadSubmitBtnEl) cadSubmitBtnEl.addEventListener('click', function(){
+    if(!(session.isAdmin || session.isEmpresa)){ setCadStatus('Você não tem permissão para cadastrar.','err'); return; }
+    if(!fbDb){ setCadStatus('Sem conexão com o banco agora. Confira a internet e tente de novo.','err'); return; }
+    /* ——— Unidade ——— */
+    if(cadTipo==='unidade'){
+      var un=($('cadUniNome').value||'').trim();
+      var uc=($('cadUniCidade').value||'').trim();
+      if(!un){ setCadStatus('Digite o nome da unidade (ex.: Unidade Natal).','warn'); return; }
+      var recU={ nome:un, cidade:uc, criadoEm:Date.now(), criadoPorUid:session.uid||null };
+      var scU=scopeEmpresaUid();
+      if(scU){ recU.empresaUid=scU; recU.empresaNome= session.isEmpresa ? session.name : (session.empresaNome||''); }
+      else if(session.isOwner){ recU.empresaUid=null; recU.empresaNome=''; }
+      setCadStatus('Cadastrando a unidade…','warn');
+      fbDb.ref('unidades').push(recU).then(function(){
+        setCadStatus('Unidade cadastrada: '+un+(uc?' ('+uc+')':'')+'. Ela já aparece na Pesquisa e no cadastro de administrador.','ok');
+        $('cadUniNome').value=''; $('cadUniCidade').value='';
+      }).catch(function(){ setCadStatus('Não foi possível cadastrar a unidade agora. Confira a conexão e tente de novo.','err'); });
+      return;
+    }
+    /* ——— Motorista (pelo código; veículo opcional) ——— */
+    if(cadTipo==='motorista'){
+      var cod=($('cadCodigo').value||'').trim();
+      if(!normalizeCodigo(cod)){ setCadStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
+      setCadStatus('Procurando a conta deste código…','warn');
+      findByCodigoFor(cod).then(function(f){
+        if(!f){ setCadStatus('Nenhuma conta encontrada com este código. Confira se a pessoa digitou o código certo — ele fica em Minha Casa → Minha conta no app dela.','err'); return; }
+        var truck=($('cadVeiculo').value||'').trim().toUpperCase();
+        var empUid = scopeEmpresaUid() || f.empresaUid || null;
+        var rec={ nome:f.nome||'', email:f.email||'', codigo:f.codigo||'', caminhao:truck, status:'autorizado', atualizadoEm:Date.now(), liberadoPor: session.isOwner ? 'dono' : (session.isEmpresa ? 'empresa' : 'administrador'), empresaUid:empUid, unidadeNome: f.unidadeNome||'' };
+        Promise.all([
+          fbDb.ref('motoristas/'+f.uid).set(rec),
+          fbDb.ref('usuarios/'+f.uid).update({ motoristaAutorizado:true })
+        ]).then(function(){
+          setCadStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado — '+truckLabel(truck).toLowerCase()+'. A função de motorista já aparece para ela.','ok');
+          $('cadCodigo').value=''; $('cadVeiculo').value='';
+        }).catch(function(){ setCadStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.','err'); });
+      });
+      return;
+    }
+    /* ——— Contas: morador / empresa / administrador ——— */
+    var nome=($('cadNome').value||'').trim();
+    var email=($('cadEmail').value||'').trim().toLowerCase();
+    var senha=($('cadSenha').value||'');
+    if(!nome || !email || !senha){ setCadStatus('Preencha nome, e-mail e a senha inicial para criar a conta.','warn'); return; }
+    if(senha.length<6){ setCadStatus('A senha inicial precisa ter pelo menos 6 caracteres.','warn'); return; }
+    var opts={ nome:nome, email:email, senha:senha, papel: cadTipo==='administrador' ? 'administrador' : cadTipo };
+    if(cadTipo==='administrador'){
+      opts.empresaUid = session.isEmpresa ? session.uid : (session.empresaUid||null);
+      opts.empresaNome = session.isEmpresa ? session.name : (session.empresaNome||'');
+      var uniId=($('cadUnidade') ? $('cadUnidade').value : '')||'';
+      if(uniId && unidadesCache[uniId]){
+        opts.unidadeId=uniId; opts.unidadeNome=unidadesCache[uniId].nome||'';
+        /* Dono cadastrando adm direto: se a unidade escolhida é de uma
+           empresa, o adm nasce vinculado a essa empresa — e ela passa
+           a vê-lo e gerenciá-lo no painel dela, como os adms que ela
+           mesma cadastra. */
+        if(session.isOwner && unidadesCache[uniId].empresaUid){ opts.empresaUid=unidadesCache[uniId].empresaUid; opts.empresaNome=unidadesCache[uniId].empresaNome||''; }
+      }
+    }
+    setCadStatus('Criando a conta de '+nome+'…','warn');
+    cadSubmitBtnEl.disabled=true;
+    createAccount(opts).then(function(r){
+      cadSubmitBtnEl.disabled=false;
+      if(!r.ok){ setCadStatus(r.msg,'err'); return; }
+      var papelTxt = cadTipo==='empresa' ? 'empresa' : (cadTipo==='administrador' ? 'administrador'+(opts.unidadeNome?' da unidade '+opts.unidadeNome:'') : 'morador');
+      setCadStatus('Conta criada! '+nome+' já pode entrar com '+email+' e a senha inicial que você definiu — a conta nasceu como '+papelTxt+', com o código '+r.codigo+'. Passe o e-mail e a senha inicial para a pessoa.','ok');
+      $('cadNome').value=''; $('cadEmail').value=''; $('cadSenha').value='';
+    });
+  });
+  /* ── Tela Pesquisar: filtros + busca + "Ver todos" ── */
+  var dirFilter='todos', dirQuery='';
+  function normTxt(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  function dirSetStatus(t){ var el=$('dirStatus'); if(el) el.textContent=t; }
+  function dirRowBase(nome, meta, pillTxt, pillCls){
+    var row=document.createElement('div'); row.className='dir-row';
+    var av=document.createElement('span'); av.className='d-av'+(pillCls==='morador' ? ' plain' : ' owner'); av.textContent=(nome||'?').trim().charAt(0).toUpperCase();
+    var main=document.createElement('span'); main.className='co-main';
+    var b=document.createElement('b'); b.textContent=nome||'Sem nome';
+    var s=document.createElement('span'); s.textContent=meta||'';
+    main.appendChild(b); main.appendChild(s);
+    var pill=document.createElement('span'); pill.className='status-pill '+pillCls; pill.textContent=pillTxt;
+    row.appendChild(av); row.appendChild(main); row.appendChild(pill);
+    return { row:row, main:main };
+  }
+  function dirConfirmBox(texto, onYes){
+    var cf=document.createElement('div'); cf.className='end-confirm'; cf.setAttribute('role','alertdialog');
+    var cp=document.createElement('p');
+    var cb=document.createElement('b'); cb.textContent=texto;
+    cp.appendChild(cb); cf.appendChild(cp);
+    var brow=document.createElement('div'); brow.className='btn-row';
+    var yes=document.createElement('button'); yes.className='btn btn-confirm-end'; yes.textContent='Sim, excluir';
+    yes.addEventListener('click', function(){ cf.remove(); onYes(); });
+    var no=document.createElement('button'); no.className='btn btn-ghost'; no.textContent='Cancelar';
+    no.addEventListener('click', function(){ cf.remove(); });
+    brow.appendChild(yes); brow.appendChild(no); cf.appendChild(brow);
+    return cf;
+  }
+  function dirEditNameBox(uid, atual, isDriver){
+    var box=document.createElement('div'); box.className='edit-box';
+    var lb=document.createElement('label'); lb.textContent='Nome';
+    var inp=document.createElement('input'); inp.type='text'; inp.value=atual||''; inp.setAttribute('autocomplete','off');
+    box.appendChild(lb); box.appendChild(inp);
+    var brow=document.createElement('div'); brow.className='btn-row';
+    var sv=document.createElement('button'); sv.className='btn btn-approve'; sv.textContent='Salvar';
+    sv.addEventListener('click', function(){
+      var val=(inp.value||'').trim(); if(!val || !fbDb){ box.remove(); return; }
+      var writes=[ fbDb.ref('usuarios/'+uid).update({ nome:val }) ];
+      if(isDriver || (adminAllCache && adminAllCache[uid])) writes.push(fbDb.ref('motoristas/'+uid).update({ nome:val }));
+      Promise.all(writes).then(function(){ dirSetStatus('Nome atualizado para '+val+'.'); }).catch(function(){ dirSetStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.'); });
+      box.remove();
+    });
+    var cn=document.createElement('button'); cn.className='btn btn-ghost'; cn.textContent='Cancelar';
+    cn.addEventListener('click', function(){ box.remove(); });
+    brow.appendChild(sv); brow.appendChild(cn); box.appendChild(brow);
+    return box;
+  }
+  /* Excluir a conta de um administrador DA EMPRESA: apaga o perfil e o
+     código dele (e o cadastro de motorista, se houver). A conta de
+     acesso deixa de ter perfil no app — na prática, ele sai da equipe. */
+  function deleteTeamAccount(uid, nome){
+    if(!fbDb) return;
+    var u=ownerUsersCache[uid]||{};
+    var writes=[ fbDb.ref('usuarios/'+uid).remove() ];
+    if(u.codigo) writes.push(fbDb.ref('codigos/'+normalizeCodigo(u.codigo)).remove());
+    if(adminAllCache && adminAllCache[uid]) writes.push(fbDb.ref('motoristas/'+uid).remove());
+    Promise.all(writes).then(function(){
+      dirSetStatus('Conta excluída: '+(nome||'a conta')+' saiu da equipe. O perfil e o código dela foram apagados.');
+    }).catch(function(){ dirSetStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.'); });
+  }
+  function renderDirectory(){
+    var box=$('dirResults'); if(!box) return;
+    var q=normTxt(dirQuery);
+    var items=[];
+    /* Contas (morador / empresa / administrador / dono) — só nome, código e papel */
+    Object.keys(ownerUsersCache||{}).forEach(function(uid){
+      var u=ownerUsersCache[uid]||{};
+      var papel=u.papel||'morador';
+      if(!userInScope(u) && !session.isOwner) return;
+      if(session.isEmpresa && papel==='morador') return; /* a empresa não gerencia moradores */
+      items.push({ tipo:papel, uid:uid, nome:u.nome||'Conta sem nome', codigo:u.codigo||'', meta:(u.codigo?'Código '+u.codigo:'Sem código')+(u.unidadeNome?' • Unidade '+u.unidadeNome:'')+(u.empresaNome && papel==='administrador' ? ' • '+u.empresaNome : ''), u:u });
+    });
+    /* Motoristas */
+    Object.keys(adminAllCache||{}).forEach(function(uid){
+      var d=adminAllCache[uid]||{};
+      if(!driverInScope(d)) return;
+      items.push({ tipo:'motorista', uid:uid, nome:d.nome||'Motorista sem nome', codigo:d.codigo||'', meta:(d.codigo?'Código '+d.codigo+' • ':'')+truckLabel(d.caminhao)+(d.unidadeNome?' • Unidade '+d.unidadeNome:'')+' • '+(d.status||'pendente'), d:d });
+    });
+    /* Unidades */
+    unidadesDoEscopo().forEach(function(pair){
+      var u=pair[1];
+      items.push({ tipo:'unidade', id:pair[0], nome:u.nome||'Unidade', codigo:'', meta:(u.cidade||'Sem cidade')+(u.empresaNome?' • '+u.empresaNome:''), u:u });
+    });
+    var filtered=items.filter(function(it){
+      if(dirFilter!=='todos' && it.tipo!==dirFilter) return false;
+      if(!q) return true;
+      return normTxt(it.nome).indexOf(q)>=0 || normTxt(it.codigo).indexOf(q)>=0 || normTxt(it.meta).indexOf(q)>=0;
+    });
+    filtered.sort(function(a,b){ return String(a.nome).localeCompare(String(b.nome)); });
+    box.innerHTML='';
+    if(!filtered.length){
+      box.innerHTML='<p class="empty">Nada encontrado aqui. Troque o filtro ou limpe a pesquisa para ver todos.</p>';
+      dirSetStatus('Nenhum cadastro neste filtro.');
+      return;
+    }
+    dirSetStatus(filtered.length+(filtered.length===1?' cadastro encontrado.':' cadastros encontrados.')+(dirFilter!=='todos' ? ' Filtro: '+dirFilter+'.' : '')+(q ? ' Pesquisa: “'+dirQuery+'”.' : ''));
+    filtered.forEach(function(it){
+      if(it.tipo==='unidade'){
+        var rU=dirRowBase(it.nome, it.meta, 'unidade', 'empresa');
+        var actsU=document.createElement('span'); actsU.className='dir-acts';
+        var edU=document.createElement('button'); edU.className='btn btn-edit'; edU.textContent='Editar';
+        edU.addEventListener('click', function(){
+          if(rU.row.parentNode.querySelector('.edit-box')) return;
+          var bx=document.createElement('div'); bx.className='edit-box';
+          var l1=document.createElement('label'); l1.textContent='Nome da unidade';
+          var i1=document.createElement('input'); i1.type='text'; i1.value=it.u.nome||''; i1.setAttribute('autocomplete','off');
+          var l2=document.createElement('label'); l2.textContent='Cidade'; l2.style.marginTop='10px';
+          var i2=document.createElement('input'); i2.type='text'; i2.value=it.u.cidade||''; i2.setAttribute('autocomplete','off');
+          bx.appendChild(l1); bx.appendChild(i1); bx.appendChild(l2); bx.appendChild(i2);
+          var br=document.createElement('div'); br.className='btn-row';
+          var sv=document.createElement('button'); sv.className='btn btn-approve'; sv.textContent='Salvar';
+          sv.addEventListener('click', function(){
+            var nv=(i1.value||'').trim(); if(!nv || !fbDb){ bx.remove(); return; }
+            fbDb.ref('unidades/'+it.id).update({ nome:nv, cidade:(i2.value||'').trim() }).then(function(){ dirSetStatus('Unidade atualizada: '+nv+'.'); }).catch(function(){ dirSetStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.'); });
+            bx.remove();
+          });
+          var cn=document.createElement('button'); cn.className='btn btn-ghost'; cn.textContent='Cancelar';
+          cn.addEventListener('click', function(){ bx.remove(); });
+          br.appendChild(sv); br.appendChild(cn); bx.appendChild(br);
+          rU.row.parentNode.insertBefore(bx, rU.row.nextSibling);
+        });
+        var delU=document.createElement('button'); delU.className='btn btn-delete'; delU.textContent='Excluir';
+        delU.addEventListener('click', function(){
+          if(rU.row.parentNode.querySelector('.end-confirm')) return;
+          var cf=dirConfirmBox('Excluir a unidade '+(it.u.nome||'')+'?', function(){
+            if(!fbDb) return;
+            fbDb.ref('unidades/'+it.id).remove().then(function(){ dirSetStatus('Unidade excluída: '+(it.u.nome||'')+'.'); }).catch(function(){ dirSetStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.'); });
+          });
+          rU.row.parentNode.insertBefore(cf, rU.row.nextSibling);
+        });
+        actsU.appendChild(edU); actsU.appendChild(delU);
+        rU.row.appendChild(actsU);
+        box.appendChild(rU.row);
+        return;
+      }
+      if(it.tipo==='motorista'){
+        /* O gerenciamento do motorista acontece AQUI, na Pesquisa —
+           não há mais tela de lista separada: o cartão completo traz
+           aprovar/recusar (pendente), editar o veículo, excluir e,
+           durante a rota, ver a localização no mapa. */
+        var stM=it.d.status||'pendente';
+        var grpM = stM==='autorizado' ? 'autorizados' : (stM==='recusado' ? 'recusados' : 'pendentes');
+        box.appendChild(driverCard(it.uid, it.d, grpM));
+        return;
+      }
+      /* Contas: dono abre os detalhes; a empresa edita/exclui os adms DELA */
+      var rC=dirRowBase(it.nome, it.meta, it.tipo, it.tipo);
+      if(session.isOwner && it.tipo!=='dono'){
+        rC.row.style.cursor='pointer';
+        rC.row.setAttribute('role','button');
+        rC.row.addEventListener('click', function(){
+          ownerSelUid=it.uid; renderOwnerUsers(ownerUsersCache); switchScreen('donodetalhe');
+        });
+      }
+      if(session.isEmpresa && it.tipo==='administrador' && it.u.empresaUid===session.uid){
+        var actsC=document.createElement('span'); actsC.className='dir-acts';
+        var edC=document.createElement('button'); edC.className='btn btn-edit'; edC.textContent='Editar';
+        edC.addEventListener('click', function(ev){
+          ev.stopPropagation();
+          if(rC.row.parentNode.querySelector('.edit-box')) return;
+          rC.row.parentNode.insertBefore(dirEditNameBox(it.uid, it.u.nome, false), rC.row.nextSibling);
+        });
+        var delC=document.createElement('button'); delC.className='btn btn-delete'; delC.textContent='Excluir';
+        delC.addEventListener('click', function(ev){
+          ev.stopPropagation();
+          if(rC.row.parentNode.querySelector('.end-confirm')) return;
+          rC.row.parentNode.insertBefore(dirConfirmBox('Excluir o administrador '+(it.u.nome||'')+' da empresa?', function(){ deleteTeamAccount(it.uid, it.u.nome||''); }), rC.row.nextSibling);
+        });
+        actsC.appendChild(edC); actsC.appendChild(delC);
+        rC.row.appendChild(actsC);
+      }
+      box.appendChild(rC.row);
+    });
+  }
+  var dirSearchEl=$('dirSearch');
+  if(dirSearchEl) dirSearchEl.addEventListener('input', function(){ dirQuery=dirSearchEl.value.trim(); renderDirectory(); });
+  var dirChipsEl=$('dirChips');
+  if(dirChipsEl) dirChipsEl.addEventListener('click', function(e){
+    var b=e.target.closest('button[data-filter]'); if(!b) return;
+    dirFilter=b.getAttribute('data-filter');
+    dirChipsEl.querySelectorAll('.dir-chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-filter')===dirFilter); });
+    renderDirectory();
+  });
+  document.querySelectorAll('[data-ver]').forEach(function(b){
+    b.addEventListener('click', function(){
+      dirFilter=b.getAttribute('data-ver'); dirQuery='';
+      if(dirSearchEl) dirSearchEl.value='';
+      if(dirChipsEl) dirChipsEl.querySelectorAll('.dir-chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-filter')===dirFilter); });
+      renderDirectory();
+    });
+  });
   function enterApp(firstTime){
+    markBootResolved(); /* a sessão foi confirmada: a tela de abertura sai de cena */
     document.body.classList.remove('locked');
     computeRoles();
     applySessionUI();
     listenDriverStatus();
     listenAdminDrivers();
     listenOwnerUsers();
+    listenUnidades();
+    renderCadTypes();
     if(firstTime){
       /* Nova sessão, lista nova: apaga qualquer aviso deixado pela
          conta anterior neste aparelho (ex.: o aviso de login do dono)
@@ -2966,8 +3502,9 @@ body.owner-mode .wrap{padding-bottom:34px}
          login/administração nunca vazam para outra conta. */
       clearNotifs();
       var hello='Olá, ' + (session.name||'').split(' ')[0] + '!';
-      if(session.isOwner) addNotif('check', hello, 'Este é o seu painel: os números e os motoristas, mais as empresas e administradores cadastrados, tudo num lugar só.');
-      else if(session.isAdmin) addNotif('check', hello, 'Você é administrador: o painel de gerenciamento é a sua tela — cadastre e exclua motoristas pelo código noBairru de cada um e acompanhe quem está em rota.');
+      if(session.isOwner) addNotif('check', hello, 'Este é o seu painel: cadastre moradores, empresas, administradores, motoristas e unidades, pesquise qualquer cadastro e gerencie os motoristas.');
+      else if(session.isEmpresa) addNotif('check', hello, 'Este é o painel da sua empresa: cadastre as unidades (ex.: Natal, Parnamirim), os administradores de cada unidade e os motoristas — e gerencie tudo o que é da empresa em Pesquisar.');
+      else if(session.isAdmin) addNotif('check', hello, 'Você é administrador: o painel de gerenciamento é a sua tela — cadastre e exclua motoristas e unidades, e acompanhe quem está em rota.');
       else if(session.driverStatus==='autorizado') addNotif('truck', hello, 'Você é motorista autorizado do caminhão '+session.truck+': toque em “Função motorista” para trabalhar, ou continue aqui como morador.');
       else addNotif('home', hello, 'Você entrou como morador. Seu código noBairru é '+(session.codigo||'—')+' — ele fica em Minha Casa → Minha conta.');
     }
@@ -2983,7 +3520,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     /* Entrar no app zera a pilha de voltar: a tela do papel é a nova
        “raiz” — o voltar a partir dela não cai em boas-vindas/login. */
     navStack.length = 0; navMute = true;
-    switchScreen(session.papel==='administrador' ? 'admin' : (session.papel==='dono' ? 'dono' : 'inicio'));
+    switchScreen(session.papel==='administrador' ? 'admin' : (session.papel==='dono' ? 'dono' : (session.papel==='empresa' ? 'empresa' : 'inicio')));
     navMute = false;
   }
   /* ── Entrada SEM login (enquanto LOGIN_ENABLED = false) ──
@@ -2998,7 +3535,7 @@ body.owner-mode .wrap{padding-bottom:34px}
   function enterWithoutLogin(){
     session.role='morador'; session.papel='morador';
     session.name='Visitante'; session.email=''; session.uid=null;
-    session.codigo=''; session.driverStatus=null; session.truck='NB-LIXO-01';
+    session.codigo=''; session.driverStatus=null; session.truck='';
     computeRoles();
     enterApp(false);
     var logoutEl=$('logoutBtn'); if(logoutEl) logoutEl.style.display='none';
@@ -3067,49 +3604,70 @@ body.owner-mode .wrap{padding-bottom:34px}
       if(done) done(profile);
     }).catch(function(){ setAuthStatus('Não foi possível salvar a sua conta agora. Confira a internet e toque de novo.','err'); });
   });
+  /* Carregamento de perfil em andamento (por uid): o botão "Entrar" e o
+     onAuthStateChanged podem pedir o perfil ao mesmo tempo — sem esta
+     trava, as buscas rodavam DUAS vezes em sequência e a entrada
+     demorava o dobro. Quem chega segundo reaproveita a mesma busca. */
+  var profileLoadUid = null;
   function loadProfileAndEnter(user, fallback){
+    if(profileLoadUid===user.uid) return;
+    profileLoadUid=user.uid;
     session.uid=user.uid; session.email=user.email||'';
-    var finish=function(profile, donoOverride){
+    var finish=function(profile, donoOverride, drv){
+      profileLoadUid=null;
       /* O papel vem da conta: usuarios/{uid}.papel. Sem papel salvo, é
          morador. O dono também pode ser reconhecido por
          config/donoEmail / config/donoUid (bootstrap da primeira vez). */
       var papel = (donoOverride ? 'dono' : null) || (profile && (profile.papel || profile.role)) || (fallback && (fallback.papel || fallback.role)) || 'morador';
       if(papel==='admin' || papel==='responsavel' || papel==='responsável') papel='administrador';
-      if(papel!=='dono' && papel!=='administrador') papel='morador';
+      if(papel!=='dono' && papel!=='administrador' && papel!=='empresa') papel='morador';
       session.papel=papel; computeRoles();
       if(profile){
         session.name=profile.nome || (fallback && fallback.nome) || (user.email||'').split('@')[0];
         session.codigo=profile.codigo || (fallback && fallback.codigo) || '';
         if(profile.caminhao) session.truck=profile.caminhao;
+        session.empresaUid = profile.empresaUid || (papel==='empresa' ? user.uid : null);
+        session.empresaNome = profile.empresaNome || '';
+        session.unidadeId = profile.unidadeId || null;
+        session.unidadeNome = profile.unidadeNome || '';
       } else if(fallback){
         session.name=fallback.nome; session.codigo=fallback.codigo||''; if(fallback.caminhao) session.truck=fallback.caminhao;
       }
       if(donoOverride && fbDb && (!profile || profile.papel!=='dono')){
         fbDb.ref('usuarios/'+user.uid).update({ papel:'dono' }).catch(function(){});
       }
-      var afterCode=function(){
-        if(fbDb){
-          fbDb.ref('motoristas/'+user.uid).once('value').then(function(snap){
-            var v=snap.val(); session.driverStatus = v && v.status ? v.status : null;
-            if(v && v.caminhao) session.truck=v.caminhao;
-            enterApp(true);
-          }).catch(function(){ session.driverStatus=null; enterApp(true); });
-        } else enterApp(true);
-      };
+      /* A liberação de motorista já veio junto, na mesma leva de buscas
+         paralelas (ver o fim desta função) — nada de nova ida ao banco
+         aqui, era ela que segurava a entrada depois do perfil. */
+      if(drv){ session.driverStatus = drv.status ? drv.status : null; if(drv.caminhao) session.truck=drv.caminhao; }
+      var enter=function(){ enterApp(true); };
       /* Conta antiga sem código: gera e grava o código dela no primeiro acesso */
       if(!session.codigo && fbDb){
-        ensureCodigo(user.uid).then(function(code){ session.codigo=code; afterCode(); }).catch(function(){ afterCode(); });
-      } else afterCode();
+        ensureCodigo(user.uid).then(function(code){ session.codigo=code; enter(); }).catch(function(){ enter(); });
+      } else enter();
     };
+    var donoCfgCache = null;
     var loadWithDonoCheck=function(profile){
-      if(profile && profile.papel==='dono'){ finish(profile, true); return; }
-      if(!fbDb){ finish(profile, false); return; }
-      fbDb.ref('config').once('value').then(function(snap){
-        var cfg=snap.val()||{};
+      if(profile && profile.papel==='dono'){ finish(profile, true, donoCfgCache && donoCfgCache.drv); return; }
+      if(!fbDb){ finish(profile, false, null); return; }
+      /* A config do dono já veio na leva paralela inicial — sem nova
+         espera. Só busca de novo se aquela leitura falhou. */
+      if(donoCfgCache){
+        var cfg=donoCfgCache.cfg||{};
         var emailLow=(user.email||'').toLowerCase();
         var isDono = (cfg.donoUid && cfg.donoUid===user.uid) || (cfg.donoEmail && String(cfg.donoEmail).toLowerCase()===emailLow);
-        finish(profile, !!isDono);
-      }).catch(function(){ finish(profile, false); });
+        finish(profile, !!isDono, donoCfgCache.drv);
+        return;
+      }
+      Promise.all([
+        fbDb.ref('config').once('value').then(function(s){ return s.val(); }).catch(function(){ return null; }),
+        fbDb.ref('motoristas/'+user.uid).once('value').then(function(s){ return s.val(); }).catch(function(){ return null; })
+      ]).then(function(res){
+        var cfg=res[0]||{};
+        var emailLow=(user.email||'').toLowerCase();
+        var isDono = (cfg.donoUid && cfg.donoUid===user.uid) || (cfg.donoEmail && String(cfg.donoEmail).toLowerCase()===emailLow);
+        finish(profile, !!isDono, res[1]);
+      }).catch(function(){ finish(profile, false, null); });
     };
     var resolveProfile=function(profile){
       if(profile){ loadWithDonoCheck(profile); return; }
@@ -3140,8 +3698,21 @@ body.owner-mode .wrap{padding-bottom:34px}
       });
     };
     if(fbDb){
-      fbDb.ref('usuarios/'+user.uid).once('value').then(function(snap){ resolveProfile(snap.val()); }).catch(function(){ finish(null, false); });
-    } else finish(null, false);
+      /* UMA leva só, em paralelo: perfil, config do dono e liberação de
+         motorista são buscados AO MESMO TEMPO. Antes eram três idas ao
+         banco, uma depois da outra (perfil → config → motoristas), e
+         era essa fila que fazia a sessão restaurada demorar a aparecer
+         — e o login, a demorar a entrar. */
+      Promise.all([
+        fbDb.ref('usuarios/'+user.uid).once('value').then(function(s){ return s.val(); }).catch(function(){ return undefined; }),
+        fbDb.ref('config').once('value').then(function(s){ return s.val(); }).catch(function(){ return undefined; }),
+        fbDb.ref('motoristas/'+user.uid).once('value').then(function(s){ return s.val(); }).catch(function(){ return undefined; })
+      ]).then(function(res){
+        if(res[1]!==undefined || res[2]!==undefined) donoCfgCache={ cfg:res[1]||{}, drv:res[2]||null };
+        if(res[0]===undefined){ finish(null, false, res[2]||null); return; }
+        resolveProfile(res[0]);
+      }).catch(function(){ finish(null, false, null); });
+    } else finish(null, false, null);
   }
   $('loginBtn').addEventListener('click', function(){
     var email=$('loginEmail').value.trim();
@@ -3158,14 +3729,17 @@ body.owner-mode .wrap{padding-bottom:34px}
       signupName=nome;
       setAuthStatus('Criando sua conta…','warn');
       auth.createUserWithEmailAndPassword(email, senha).then(function(cred){
-        btn.disabled=false;
+        /* O botão segue ocupado ("Entrando…") até o perfil carregar e a
+           pessoa estar DENTRO do app: liberar o botão no meio do caminho
+           passava a sensação de travamento e permitia tocar de novo. */
+        btn.textContent='Entrando…';
         setAuthStatus('Conta criada! Carregando seu perfil…','ok');
         loadProfileAndEnter(cred.user, null);
       }).catch(function(err){ btn.disabled=false; signupName=''; setAuthStatus(authErrorText(err),'err'); });
     } else {
       setAuthStatus('Entrando…','warn');
       auth.signInWithEmailAndPassword(email, senha).then(function(cred){
-        btn.disabled=false;
+        btn.textContent='Entrando…';
         setAuthStatus('Entrada confirmada! Carregando seu perfil…','ok');
         loadProfileAndEnter(cred.user, null);
       }).catch(function(err){ btn.disabled=false; setAuthStatus(authErrorText(err),'err'); });
@@ -3188,14 +3762,20 @@ body.owner-mode .wrap{padding-bottom:34px}
     if(adminDriversRef){ try{ adminDriversRef.off(); }catch(e){} adminDriversRef=null; }
     var auth=ensureAuth(); if(auth) auth.signOut().catch(function(){});
     if(ownerUsersRef){ try{ ownerUsersRef.off(); }catch(e){} ownerUsersRef=null; }
-    session.role=null; session.papel='morador'; session.name=''; session.uid=null; session.email=''; session.driverStatus=null; session.codigo=''; session.isAdmin=false; session.isOwner=false;
+    if(unidadesRef){ try{ unidadesRef.off(); }catch(e){} unidadesRef=null; }
+    session.role=null; session.papel='morador'; session.name=''; session.uid=null; session.email=''; session.driverStatus=null; session.codigo=''; session.isAdmin=false; session.isOwner=false; session.isEmpresa=false; session.empresaUid=null; session.empresaNome=''; session.unidadeId=null; session.unidadeNome='';
     /* Ao sair, os avisos desta sessão somem junto: nada do que foi
        gerado para esta conta (login, administração, rota) pode
        aparecer para quem entrar depois neste aparelho. */
     clearNotifs();
     document.body.classList.remove('admin-mode');
     document.body.classList.remove('owner-mode');
+    document.body.classList.remove('empresa-mode');
     document.body.classList.add('locked');
+    /* O botão de entrar ficou ocupado ("Entrando…") até a entrada se
+       completar — ao sair, ele volta ao normal para o próximo login. */
+    var lbOut=$('loginBtn'); if(lbOut) lbOut.disabled=false;
+    setAuthMode(authMode);
     navStack.length = 0; navMute = true;
     switchScreen('welcome');
     navMute = false;
@@ -3427,7 +4007,7 @@ body.owner-mode .wrap{padding-bottom:34px}
   }
   function initFirebase(){
     if(!window.firebase || !window.firebase.database){
-      fbOk=false; setFbState('indisponível neste aparelho'); setSourceUI(); return;
+      fbOk=false; setFbState('indisponível neste aparelho'); setSourceUI(); resolveBootToWelcome(); return;
     }
     try{
       var app = (window.firebase.apps && window.firebase.apps.length) ? window.firebase.apps[0] : window.firebase.initializeApp(firebaseConfig);
@@ -3450,16 +4030,24 @@ body.owner-mode .wrap{padding-bottom:34px}
             setAuthStatus('Sessão encontrada — carregando seu perfil…','ok');
             loadProfileAndEnter(user, null);
           }
-          if(!user && session.uid){
-            session.uid=null; session.role=null; session.name='';
-            document.body.classList.add('locked'); switchScreen('welcome');
+          if(!user){
+            /* Confirmado: NÃO há sessão salva neste aparelho. Só agora
+               a tela de boas-vindas pode aparecer — antes desta
+               confirmação, o app fica no carregamento neutro, e quem
+               já está logado nunca vê as boas-vindas piscando. */
+            resolveBootToWelcome();
+            if(session.uid){
+              session.uid=null; session.role=null; session.name='';
+              document.body.classList.add('locked'); switchScreen('welcome');
+            }
           }
         });
       } else if(LOGIN_ENABLED) {
         setAuthStatus('A conexão demorou para responder. Confira sua internet e recarregue a página.','warn');
+        resolveBootToWelcome();
       }
     }catch(e){
-      fbOk=false; setFbState('indisponível no momento'); setSourceUI();
+      fbOk=false; setFbState('indisponível no momento'); setSourceUI(); resolveBootToWelcome();
     }
   }
 
@@ -4161,7 +4749,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     if(!adminMapHandle) mountAdminMap();
     var rec = adminMapUid && adminAllCache ? adminAllCache[adminMapUid] : null;
     var nomeEl=$('admMapName'); if(nomeEl) nomeEl.textContent = (rec && rec.nome) || live.motoristaNome || 'Motorista em rota';
-    var truckEl=$('admMapTruck'); if(truckEl) truckEl.textContent = (rec && rec.caminhao) || 'NB-LIXO-01';
+    var truckEl=$('admMapTruck'); if(truckEl) truckEl.textContent = truckLabel(rec && rec.caminhao);
     var since = live.rotaIniciadaEm || (rec && rec.rotaIniciadaEm) || 0;
     var startEl=$('admMapStart'); if(startEl) startEl.textContent = since ? (fmtClock(since)+' • há '+durText(since)) : '—';
     var ago = live.ts ? Math.max(0, Math.round((Date.now()-live.ts)/1000)) : null;
@@ -4701,8 +5289,9 @@ body.owner-mode .wrap{padding-bottom:34px}
        atualiza sozinha (o "Em rota" e o botão do mapa aparecem/somem). */
     var scrPainel=$('screen-admin');
     var listaAberta = (scrPainel && scrPainel.classList.contains('active'))
-      || ($('screen-admlist') && $('screen-admlist').classList.contains('active'))
-      || ($('screen-donolistmot') && $('screen-donolistmot').classList.contains('active'));
+      || ($('screen-busca') && $('screen-busca').classList.contains('active'))
+      || ($('screen-dono') && $('screen-dono').classList.contains('active'))
+      || ($('screen-empresa') && $('screen-empresa').classList.contains('active'));
     if(listaAberta && adminAllCache){
       var nRota=0;
       Object.keys(adminAllCache).forEach(function(u){ var d=adminAllCache[u]||{}; if((d.status||'pendente')==='autorizado' && driverRouteInfo(u,d)) nRota++; });
@@ -4724,10 +5313,17 @@ body.owner-mode .wrap{padding-bottom:34px}
     showSystemNotification('noBairru: notificação de teste','Se você está vendo isto na barra ou na tela de bloqueio, os avisos estão funcionando neste aparelho.','nobairru-teste-push');
     addNotif('bell','Notificação de teste enviada','Confira a barra de notificações / tela de bloqueio deste aparelho. Se nada aparecer, verifique a permissão de notificações do navegador.');
   });
+  /* Rede de segurança da abertura: se a confirmação da sessão não
+     voltar em 6 s (internet muito lenta ou serviço indisponível), o
+     app não fica preso no carregamento — mostra as boas-vindas. Se a
+     sessão chegar depois disso, o onAuthStateChanged entra direto do
+     mesmo jeito (a tela de login não segura quem já está logado). */
+  bootFallbackTimer = setTimeout(resolveBootToWelcome, 6000);
   initFirebase(); setSourceUI();
   /* Login ativo: quem já tem sessão neste aparelho volta logado pelo
-     onAuthStateChanged (initFirebase); quem não tem fica na tela de
-     boas-vindas até tocar em "Fazer login". */
+     onAuthStateChanged (initFirebase) — direto para a área dele, sem
+     passar pelas boas-vindas; quem não tem só vê as boas-vindas depois
+     que a ausência de sessão é confirmada. */
   if(!LOGIN_ENABLED) enterWithoutLogin();
   initMessaging(); updatePushUI();
   /* Se a permissão já tinha sido dada e há VAPID, renova o token em silêncio */
