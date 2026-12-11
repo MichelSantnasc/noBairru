@@ -1150,7 +1150,7 @@ body.owner-mode .wrap{padding-bottom:34px}
       </div>
       <div id="nameField" style="display:none">
         <label for="loginName">Seu nome</label>
-        <input type="text" id="loginName" autocomplete="name" placeholder="Ex.: Michel">
+        <input type="text" id="loginName" autocomplete="name" placeholder="Digite seu nome">
       </div>
       <label for="loginEmail">Seu e-mail</label>
       <input type="email" id="loginEmail" autocomplete="email" placeholder="voce@exemplo.com">
@@ -1161,14 +1161,10 @@ body.owner-mode .wrap{padding-bottom:34px}
       <button class="btn btn-primary" id="loginBtn" style="margin-top:14px">Entrar</button>
       <div id="completeProfilePanel" style="display:none">
         <label for="profileName">Seu nome</label>
-        <input type="text" id="profileName" autocomplete="name" placeholder="Ex.: Michel">
+        <input type="text" id="profileName" autocomplete="name" placeholder="Digite seu nome">
         <button class="btn btn-primary" id="completeProfileBtn" style="margin-top:14px">Salvar meu nome e entrar</button>
       </div>
-      <p class="login-note">Todo mundo entra pelo <b>mesmo login</b>: e-mail e senha, sem escolher papel e sem senha mestre. É a sua conta que define o que aparece para você: <b>morador</b> vê só a área de morador; <b>motorista autorizado</b> vê morador e motorista; <b>administrador</b> cai direto no painel de gerenciamento dele; e o <b>dono</b> cai direto no painel dele, com motoristas, empresas e administradores. Ao criar a conta, você recebe um <b>código só seu</b> (ex.: NB-XXX-XXX) — é com ele que o administrador libera a função de motorista.</p>
-      <details class="login-details">
-        <summary>Primeira configuração do Firebase (dono do sistema)</summary>
-        <p>Para o login por <b>e-mail e senha</b> funcionar, no console do projeto <b>nobairru</b>: <b>1)</b> abra <b>Authentication → Sign-in method (Método de login)</b>; <b>2)</b> clique em <b>E-mail/senha</b>, ative a opção <b>Ativar</b> e toque em <b>Salvar</b> — é só isso. Não precisa ativar o “Link de e-mail (login sem senha)” nem mexer em domínios autorizados para entrar com senha. Se o provedor E-mail/senha estiver desligado, o app mostra o erro <code>auth/operation-not-allowed</code> e ninguém consegue entrar nem criar conta. As contas ficam em <code>usuarios/{uid}</code> (nome, e-mail, código e <code>papel</code>: <code>morador</code>, <code>administrador</code> ou <code>dono</code>) e as liberações de motorista em <code>motoristas/{uid}</code>. <b>Para marcar a sua conta como dono:</b> crie sua conta normalmente nesta tela (ou entre com ela), depois no Realtime Database abra <code>usuarios</code> → sua conta e troque <code>papel</code> para <code>dono</code> (ou salve seu e-mail em <code>config/donoEmail</code>). Na próxima entrada, você cai direto no <b>Painel do dono</b> — é por ele que você cria contas com papel e dá acesso de administrador, sem precisar voltar ao Firebase. <b>Conta da época do link de e-mail?</b> Ela ainda não tem senha: defina uma, uma única vez, em <b>Authentication → Usuários → menu da conta → Redefinir senha</b> (dessa vez a pessoa recebe o e-mail de definição); depois ela entra normal, com e-mail e senha, sem link nenhum.</p>
-      </details>
+      <p class="login-note">Todo mundo entra pelo <b>mesmo login</b>: e-mail e senha. É a sua conta que define o que aparece para você: <b>morador</b> vê a área de morador; <b>motorista autorizado</b> vê também a área do motorista; <b>administrador</b> e <b>dono</b> entram direto nos painéis deles. Ao criar a conta, você recebe um <b>código só seu</b> — é com ele que o administrador libera a função de motorista, se for o seu caso.</p>
     </section>
     <div class="welcome-back"><button type="button" id="loginBackBtn">← Voltar para a tela inicial</button></div>
   </main>
@@ -1245,14 +1241,14 @@ body.owner-mode .wrap{padding-bottom:34px}
     <details class="card accordion rota-more" id="moreOptions">
       <summary>
         <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg></span>
-        <span><b>Mais opções</b><small>Push, suas funções e atalhos do app</small></span>
+        <span><b>Mais opções</b><small>Notificações, suas funções e atalhos</small></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="accordion-body">
     <section class="card push-cta" aria-label="Notificações push">
       <span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
-      <div style="flex:1;min-width:0"><b>Aviso mesmo com o app fechado</b><p data-push-mini>Ative as notificações push para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.</p></div>
-      <button class="btn btn-amber" data-goto="alertas" style="width:auto">Ativar push</button>
+      <div style="flex:1;min-width:0"><b>Aviso mesmo com o app fechado</b><p data-push-mini>Ative as notificações para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.</p></div>
+      <button class="btn btn-amber" data-goto="alertas" style="width:auto">Ativar</button>
     </section>
 
     <section class="card mode-switch" id="driverModeCard" style="display:none" aria-label="Ir para a função motorista">
@@ -1262,7 +1258,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     </section>
     <section class="card mode-switch" id="donoModeCard" style="display:none" aria-label="Ir para a área do dono">
       <span class="m-ic" style="background:#F3E8FF;color:#7E22CE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
-      <div style="flex:1;min-width:0"><b>Você é o dono do sistema</b><p>Só a sua conta vê isto: na aba Dono você cria contas e dá ou tira o acesso de administrador — além de ver tudo o que o administrador e o motorista veem.</p></div>
+      <div style="flex:1;min-width:0"><b>Área do dono</b><p>Só a sua conta vê isto: aqui você cria contas, gerencia administradores e empresas e acompanha os motoristas.</p></div>
       <button class="btn" data-goto="dono" style="width:auto;background:#7E22CE;color:#fff">Aba do dono</button>
     </section>
 
@@ -1280,11 +1276,11 @@ body.owner-mode .wrap{padding-bottom:34px}
       <div class="map-body">
         <div class="real-wrap" id="realWrap">
           <div class="map-stage locked" id="mapStage">
-            <div id="realMap" role="img" aria-label="Mapa real — prévia sem interação até ativar a localização ou informar o endereço"></div>
+            <div id="realMap" role="img" aria-label="Mapa real do seu bairro — ative a localização ou informe o endereço para ver a sua casa, o raio de alerta e o caminhão"></div>
             <div class="map-lock show" id="mapLock">
               <div class="map-lock-box">
-                <b>Mapa real do seu bairro — prévia</b>
-                <p>O mapa já está aqui, mas ainda não dá para mover nem dar zoom. Ative a localização ou informe seu endereço para liberar o mapa com a sua casa, o raio de alerta e o caminhão.</p>
+                <b>Mapa real do seu bairro</b>
+                <p>Ative a sua localização ou informe o seu endereço para ver no mapa a sua casa, o seu raio de alerta e o caminhão de coleta.</p>
                 <div class="map-lock-btns">
                   <button class="btn btn-primary" id="geoBtn">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
@@ -1341,7 +1337,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     </div>
     <div class="driver-auth-banner" id="driverAuthBanner" role="status">
       <b id="driverAuthTitle">Verificando sua autorização…</b>
-      <p id="driverAuthText" style="margin:4px 0 0">Aguarde — o app está conferindo no Firebase se o administrador já liberou a função de motorista na sua conta.</p>
+      <p id="driverAuthText" style="margin:4px 0 0">Aguarde — estamos conferindo se o administrador já liberou a função de motorista na sua conta.</p>
     </div>
     <section class="card panel" style="margin-top:0">
       <span class="who driver">Motorista</span>
@@ -1371,10 +1367,10 @@ body.owner-mode .wrap{padding-bottom:34px}
       <div class="toast" id="driverToast"></div>
     </section>
     <section class="card panel">
-      <span class="who driver">GPS real • Firebase</span>
+      <span class="who driver">GPS ao vivo</span>
       <h3>Envio da posição ao vivo</h3>
-      <p class="desc">Ao tocar em “Avisar saída”, este celular pede a sua localização e passa a enviar a posição para o Firebase (Realtime Database) a cada poucos segundos. O app dos moradores ouve essa posição e move o desenho do caminhão no mapa real. Se o GPS for negado ou falhar, nada é enviado e os moradores continuam vendo o caminhão na garagem. Para pausar o envio sem encerrar a rota, use o botão laranja “Pausar localização” no Controle da rota, acima — tocando nele de novo, o envio volta.</p>
-      <div class="coords show" id="gpsBox">Status: parado — nenhum envio ativo.<br>Firebase: <span id="fbState">conectando…</span></div>
+      <p class="desc">Ao tocar em “Avisar saída”, este celular pede a sua localização e passa a compartilhar a sua posição ao vivo durante a rota. É assim que os moradores acompanham o caminhão no mapa. Se a localização for negada ou falhar, os moradores continuam vendo o caminhão na garagem. Para pausar sem encerrar a rota, use o botão laranja “Pausar localização” no Controle da rota, acima — tocando nele de novo, o compartilhamento volta.</p>
+      <div class="coords show" id="gpsBox">Status: parado — nenhum envio ativo.<br>Conexão: <span id="fbState">conectando…</span></div>
       <div class="toast" id="gpsToast"></div>
     </section>
     <section class="card panel" aria-label="Sua posição ao vivo no mapa">
@@ -1390,9 +1386,9 @@ body.owner-mode .wrap{padding-bottom:34px}
       <p class="field-hint" style="margin-top:10px">Pino laranja “Caminhão” = você, na posição GPS atual deste celular.</p>
     </section>
     <section class="card panel">
-      <span class="who driver">GPS real — ligado</span>
-      <h3>Como funciona agora</h3>
-      <p class="desc">O Firebase já está ligado ao noBairru. Com posição ao vivo (sinal de menos de 45 segundos), a tela do morador mostra o selo “AO VIVO” e o caminhão anda no mapa real com o GPS deste celular. Sem posição ao vivo, o morador vê o caminhão na garagem ou aguardando o sinal. Para testar de verdade, use dois aparelhos: um entrou como motorista enviando o GPS e outro como morador acompanhando.</p>
+      <span class="who driver">Durante a rota</span>
+      <h3>Como funciona</h3>
+      <p class="desc">Enquanto você está em rota, sua posição aparece ao vivo no mapa dos moradores, com o selo “AO VIVO”. Se o sinal cair por um momento, eles veem a última posição até o sinal voltar. Ao encerrar a rota, o caminhão volta a aparecer na garagem.</p>
     </section>
   </main>
 
@@ -1435,7 +1431,7 @@ body.owner-mode .wrap{padding-bottom:34px}
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="accordion-body">
-      <p class="desc">1) A pessoa cria a conta normal no noBairru — toda conta nasce <b>morador</b> e recebe um <b>código próprio</b> (em Minha Casa → Minha conta). 2) Ela passa esse código para você. 3) Você toca em “Cadastrar motorista”, digita o código, confere o nome e cadastra — o registro vai para <code>motoristas/{uid}</code> com <code>status: autorizado</code>. 4) Quando o motorista toca em “Avisar saída da garagem”, o cartão dele, na lista de motoristas, mostra <b>“Em rota desde HH:MM”</b> e o botão <b>“Ver localização no mapa”</b>. 5) <b>Privacidade:</b> a localização do motorista só aparece neste painel enquanto ele está em rota, em serviço — fora da rota, o mapa de localização não abre para ninguém. 6) “Excluir” apaga o cadastro de motorista da conta na hora, sem apagar a conta de morador dela. Só quem tem papel de administrador ou de dono vê este painel; quem entra como administrador cai direto aqui e não vê a área do morador.</p>
+      <p class="desc">1) A pessoa cria a conta normal no noBairru — toda conta nasce <b>morador</b> e recebe um <b>código próprio</b> (em Minha Casa → Minha conta). 2) Ela passa esse código para você. 3) Você toca em “Cadastrar motorista”, digita o código, confere o nome e cadastra — a função de motorista é liberada na hora. 4) Quando o motorista toca em “Avisar saída da garagem”, o cartão dele, na lista de motoristas, mostra <b>“Em rota desde HH:MM”</b> e o botão <b>“Ver localização no mapa”</b>. 5) <b>Privacidade:</b> a localização do motorista só aparece neste painel enquanto ele está em rota, em serviço — fora da rota, o mapa de localização não abre para ninguém. 6) “Excluir” apaga o cadastro de motorista da conta na hora, sem apagar a conta de morador dela. Só quem tem papel de administrador ou de dono vê este painel; quem entra como administrador cai direto aqui e não vê a área do morador.</p>
       </div>
     </details>
   </main>
@@ -1473,7 +1469,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">Motoristas</h2>
     <p class="screen-sub">Quem está liberado, quem está em rota e os pedidos — com editar e excluir em cada cartão.</p>
-    <div class="auth-status" id="adminStatus" role="status" style="margin-top:0">Carregando motoristas do Firebase…</div>
+    <div class="auth-status" id="adminStatus" role="status" style="margin-top:0">Carregando motoristas…</div>
     <section class="card panel list-sec">
       <span class="who admin">Administrador</span>
       <h3>Autorizados</h3>
@@ -1483,7 +1479,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     <section class="card panel list-sec" id="admPendentesSec">
       <span class="who admin">Administrador</span>
       <h3>Pedidos pendentes</h3>
-      <p class="desc">Pedidos da versão anterior do login que ainda estão esperando. Novos motoristas são cadastrados pelo código, na tela “Cadastrar motorista”.</p>
+      <p class="desc">Pedidos que ainda estão esperando aprovação. Novos motoristas são cadastrados pelo código, na tela “Cadastrar motorista”.</p>
       <div id="listPendentes"><p class="empty">Nenhum pedido pendente.</p></div>
     </section>
     <section class="card panel list-sec">
@@ -1601,13 +1597,13 @@ body.owner-mode .wrap{padding-bottom:34px}
   <main class="screen" id="screen-donocad">
     <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title" id="ownerCreateTitle">Cadastrar morador</h2>
-    <p class="screen-sub" id="ownerCreateModeLine">A conta nasce pronta no Firebase, com código próprio — e você continua logado na sua conta.</p>
+    <p class="screen-sub" id="ownerCreateModeLine">A conta é criada na hora, com código próprio — e você continua na sua conta.</p>
     <section class="card panel" style="margin-top:0">
       <span class="who owner">Dono</span>
       <h3>Criar a conta</h3>
-      <p class="desc">Nome, e-mail, uma <b>senha inicial</b> (que você passa para a pessoa) e o papel. A conta nasce pronta no Firebase, com código próprio — e você continua logado na sua conta.</p>
+      <p class="desc">Nome, e-mail, uma <b>senha inicial</b> (que você passa para a pessoa) e o papel. A conta é criada na hora, com código próprio — e você continua na sua conta.</p>
       <label for="ownerNewName" id="ownerNewNameLabel">Nome da pessoa</label>
-      <input type="text" id="ownerNewName" autocomplete="off" placeholder="Ex.: Carlos — administrador do bairro">
+      <input type="text" id="ownerNewName" autocomplete="off" placeholder="Ex.: nome completo ou nome da empresa">
       <label for="ownerNewEmail">E-mail da pessoa</label>
       <input type="email" id="ownerNewEmail" autocomplete="off" placeholder="pessoa@exemplo.com">
       <label for="ownerNewPassword">Senha inicial da conta</label>
@@ -1617,7 +1613,7 @@ body.owner-mode .wrap{padding-bottom:34px}
         <option value="morador">Morador — só a área de morador</option>
         <option value="administrador">Administrador — cai direto no gerenciamento dele</option>
       </select>
-      <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome, e-mail e a senha inicial, escolha o papel e toque em “Criar conta”. A conta nasce pronta no Firebase, com o papel e o código — depois é só passar o e-mail e a senha inicial para a pessoa entrar.</div>
+      <div class="auth-status" id="ownerCreateStatus" role="status">Preencha nome, e-mail e a senha inicial, escolha o papel e toque em “Criar conta”. Depois é só passar o e-mail e a senha inicial para a pessoa entrar.</div>
       <button class="btn btn-primary" id="ownerCreateBtn" style="margin-top:12px;background:#7E22CE">Criar conta</button>
     </section>
   </main>
@@ -1649,7 +1645,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">Motoristas</h2>
     <p class="screen-sub">O mesmo gerenciamento do administrador: quem está liberado, quem está em rota e os pedidos — com editar e excluir em cada cartão.</p>
-    <div class="auth-status" id="ownerDriversStatus" role="status" style="margin-top:0">Carregando motoristas do Firebase…</div>
+    <div class="auth-status" id="ownerDriversStatus" role="status" style="margin-top:0">Carregando motoristas…</div>
     <section class="card panel list-sec">
       <span class="who owner">Dono</span>
       <h3>Autorizados</h3>
@@ -1659,7 +1655,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     <section class="card panel list-sec">
       <span class="who owner">Dono</span>
       <h3>Pedidos pendentes</h3>
-      <p class="desc">Pedidos da versão anterior do login que ainda estão esperando. Novos motoristas são cadastrados pelo código, na tela “Cadastrar motorista”.</p>
+      <p class="desc">Pedidos que ainda estão esperando aprovação. Novos motoristas são cadastrados pelo código, na tela “Cadastrar motorista”.</p>
       <div id="ownerListPendentes"><p class="empty">Nenhum pedido pendente.</p></div>
     </section>
     <section class="card panel list-sec">
@@ -1679,7 +1675,7 @@ body.owner-mode .wrap{padding-bottom:34px}
       <span class="who owner">Dono</span>
       <h3>Empresas e administradores</h3>
       <p class="desc">Quem está cadastrado para gerenciar os motoristas. Por privacidade, a lista mostra só nome, código e papel: nada de e-mail, endereço ou telefone de ninguém.</p>
-      <div class="auth-status" id="ownerUsersStatus" role="status">Carregando contas do Firebase…</div>
+      <div class="auth-status" id="ownerUsersStatus" role="status">Carregando contas…</div>
       <div id="ownerCoList"><p class="empty">Nenhuma empresa ou administrador ainda.</p></div>
     </section>
   </main>
@@ -1772,7 +1768,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     <section class="card panel">
       <span class="who">Localização real</span>
       <h3>Sua posição no mapa real</h3>
-      <p class="desc">Use a localização do celular para colocar sua casa no mapa real de ruas. A rua (e o bairro, quando identificado) é preenchida automaticamente no endereço acima — e aí o número da casa pode ficar vazio. A posição fica só neste aparelho, nesta sessão.</p>
+      <p class="desc">Use a localização do celular para colocar sua casa no mapa real de ruas. A rua (e o bairro, quando identificado) é preenchida automaticamente no endereço acima — e aí o número da casa pode ficar vazio. A posição é usada só para colocar a sua casa no mapa.</p>
       <button class="btn btn-dark" id="geoBtn2">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
         Usar minha localização
@@ -1786,31 +1782,17 @@ body.owner-mode .wrap{padding-bottom:34px}
   <main class="screen" id="screen-alertas">
     <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">Alertas</h2>
-    <p class="screen-sub">Os avisos da coleta, na ordem em que aconteceram — dentro do app e, com o push ativado, também na barra de notificações e na tela de bloqueio, mesmo com o app fechado.</p>
+    <p class="screen-sub">Os avisos da coleta, na ordem em que aconteceram — dentro do app e, com as notificações ativadas, também na barra de notificações e na tela de bloqueio, mesmo com o app fechado.</p>
 
     <section class="card panel" style="margin-top:0" aria-label="Notificações push">
-      <span class="who">Push • Firebase Cloud Messaging</span>
-      <h3>Notificações no celular (push)</h3>
-      <p class="desc">Quando você permite, este aparelho recebe push do Firebase Cloud Messaging (FCM) em dois momentos: <b>1)</b> quando o caminhão <b>sai da garagem</b> e <b>2)</b> quando ele <b>entra no seu raio</b> e fica perto da sua casa. O aviso aparece na barra de notificações e na tela de bloqueio, mesmo com o app fechado — e o aviso dentro do app (banner + lista abaixo) continua funcionando como antes.</p>
-      <div class="push-status" id="pushStatus" role="status">Push: verificando suporte neste aparelho…</div>
-      <button class="btn btn-primary" id="enablePushBtn" style="margin-top:12px">Permitir e ativar notificações push</button>
-      <button class="btn btn-ghost" id="testPushBtn" style="width:100%;margin-top:10px" disabled>Enviar notificação de teste neste aparelho</button>
-      <div class="coords" id="pushTokenBox" aria-label="Token push deste aparelho"></div>
-      <div class="vapid-box" id="vapidBox" style="display:none">
-        <b>Chave VAPID configurada ✓</b><br>
-        A chave pública VAPID do Firebase já está no código desta página, em <code>FCM_VAPID_KEY</code> logo abaixo do <code>firebaseConfig</code>. Com ela, ao tocar em “Permitir e ativar notificações push” acima, o FCM gera o token deste aparelho e o app salva esse token em <code>pushTokens/</code> no Realtime Database.
-      </div>
-      <h3 style="margin-top:18px;font-size:15px">O que ainda precisa no console do Firebase</h3>
-      <p class="desc">O código do app já está pronto (permissão, token, service worker e avisos). Para o push funcionar <b>de verdade entre dois celulares</b>, falta esta parte do servidor — sem ela, nenhum serviço consegue “acordar” um app fechado:</p>
-      <ol class="setup-list">
-        <li><b>Chave VAPID configurada ✓</b> — a chave pública já está em <code>FCM_VAPID_KEY</code> nesta página, então o <code>getToken()</code> do FCM já consegue gerar o token deste aparelho.</li>
-        <li><b>Confirmar o Cloud Messaging ativo</b> no projeto <b>nobairru</b>: Console → Cloud Messaging — é o serviço que entrega o push ao Android/Chrome. No iPhone, push web exige o app <b>instalado na tela inicial</b> (iOS 16.4+) e a permissão concedida a partir do app instalado.</li>
-        <li><b>Quem envia o push:</b> o navegador <b>não</b> pode enviar FCM sozinho (a chave de servidor é secreta). É preciso um enviador: uma <b>Cloud Function</b> no Firebase que observa <code>caminhao/lixo01</code> no Realtime Database — quando <code>status</code> vira <code>em_rota</code>, envia “Caminhão saiu da garagem”; e, para o aviso de proximidade, a função compara a posição com o endereço/raio de cada morador e envia “Caminhão perto da sua casa”. Alternativa: um servidor seu chamando a <b>API HTTP v1 do FCM</b> com a conta de serviço do projeto.</li>
-        <li><b>Tokens dos moradores:</b> ao ativar, este app já salva o token deste aparelho em <code>pushTokens/</code> no Realtime Database (quando a VAPID existe). A Cloud Function lê esses tokens e envia para eles (ou para um tópico, ex.: <code>coletores-bairro</code>, se preferir assinar um tópico).</li>
-        <li><b>Service worker de fundo:</b> o arquivo <code>assets/firebase-messaging-sw.js</code> já está no projeto e o <code>assets/sw.js</code> já trata o evento <code>push</code> e o toque na notificação. Ao publicar no GitHub Pages, mantenha os dois arquivos junto do site e sirva tudo em <b>HTTPS</b> (o GitHub Pages já é) — push não funciona em HTTP nem com o app aberto por arquivo local.</li>
-        <li><b>Regras do banco:</b> ao sair do modo de teste do Realtime Database, libere leitura de <code>caminhao/lixo01</code> e escrita em <code>pushTokens/</code> só para o próprio token — sem regra, a gravação do token passa a ser recusada.</li>
-      </ol>
-      <p class="desc" style="margin-top:10px">Resumo honesto: <b>chave VAPID configurada + permissão + token + recebimento com app fechado já estão programados aqui</b>; o que falta para fechar o ciclo é <b>só a Cloud Function/servidor que dispara o envio</b>. Sem esse enviador, só há aviso com o app aberto.</p>
+      <span class="who">Notificações</span>
+      <h3>Notificações no celular</h3>
+      <p class="desc">Quando você permite, este aparelho recebe avisos em dois momentos: <b>1)</b> quando o caminhão <b>sai da garagem</b> e <b>2)</b> quando ele <b>entra no seu raio</b> e fica perto da sua casa. O aviso aparece na barra de notificações e na tela de bloqueio, mesmo com o app fechado — e o aviso dentro do app (banner + lista abaixo) continua funcionando.</p>
+      <div class="push-status" id="pushStatus" role="status">Verificando as notificações neste aparelho…</div>
+      <button class="btn btn-primary" id="enablePushBtn" style="margin-top:12px">Permitir e ativar notificações</button>
+      <button class="btn btn-ghost" id="testPushBtn" style="width:100%;margin-top:10px" disabled>Enviar notificação de teste</button>
+      <div class="coords" id="pushTokenBox" style="display:none" aria-hidden="true"></div>
+
     </section>
 
     <section class="card card-pad" style="margin-top:14px">
@@ -1929,7 +1911,7 @@ body.owner-mode .wrap{padding-bottom:34px}
   <main class="screen" id="screen-app">
     <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">O app no seu celular</h2>
-    <p class="screen-sub">O noBairru agora é um PWA: um app que se instala pela própria página, sem loja, e abre em tela cheia como um app comum.</p>
+    <p class="screen-sub">Instale o noBairru na tela inicial do seu celular e abra como um app, em tela cheia — sem precisar abrir o navegador toda vez.</p>
     <section class="card card-pad">
       <h3 style="margin:0 0 4px;font-size:16.5px">Instalar o noBairru</h3>
       <p class="desc" style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.55">Depois de instalado, ele ganha ícone na tela inicial e abre sem a barra do navegador.</p>
@@ -1945,48 +1927,13 @@ body.owner-mode .wrap{padding-bottom:34px}
       </div>
       <div style="margin-top:8px">
         <div class="kv"><span>Como está aberto agora</span><b id="displayMode">No navegador</b></div>
-        <div class="kv"><span>Service worker</span><b id="swState">—</b></div>
         <div class="kv"><span>Conexão</span><b id="onlineState">—</b></div>
         <div class="kv"><span>Localização real</span><b id="geoState">Não ativada</b></div>
-        <div class="kv"><span>Firebase • GPS ao vivo</span><b id="fbState2">Conectando…</b></div>
-        <div class="kv"><span>Notificações push (FCM)</span><b id="pushStateApp">Não ativadas</b></div>
+        <div class="kv"><span>GPS ao vivo</span><b id="fbState2">Conectando…</b></div>
+        <div class="kv"><span>Notificações</span><b id="pushStateApp">Não ativadas</b></div>
       </div>
     </section>
 
-    <section class="card card-pad" style="margin-top:14px">
-      <h3 style="margin:0 0 4px;font-size:16.5px">O caminho até o app de verdade</h3>
-      <p class="desc" style="margin:0 0 6px;color:var(--muted);font-size:13.5px;line-height:1.55">O que já funciona e o que entra em cada próxima etapa — sem pular passos.</p>
-      <ul class="roadmap">
-        <li class="done">
-          <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <div><span class="st">Funcionando</span><b>Mapa real das suas ruas</b><p>É o único mapa do app agora — a simulação de bairro saiu. Ele fica sempre visível como prévia, sem mover nem dar zoom; ao ativar a localização ou informar o endereço, o mapa libera a interação com suas ruas de verdade, sua casa e o raio de alerta — sem marcador de garagem e sem rota desenhada a partir dela. Com o motorista enviando GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo.</p></div>
-        </li>
-        <li class="done">
-          <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div><span class="st">Funcionando</span><b>App instalável (PWA)</b><p>Ícone na tela inicial e abertura em tela cheia, direto do navegador.</p></div>
-        </li>
-        <li class="done">
-          <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div><span class="st">Funcionando</span><b>Alerta de proximidade</b><p>O aviso dispara sozinho quando o caminhão entra no raio que você definiu — calculado com o GPS ao vivo do motorista e a localização da sua casa.</p></div>
-        </li>
-        <li class="done">
-          <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/></svg></span>
-          <div><span class="st">Funcionando</span><b>Horários do VLT Natal (CBTU)</b><p>A área do trem entrou no carrossel inferior e na tela de boas-vindas: todas as estações das linhas Norte e Sul, a grade oficial de saídas dos terminais, o mapa das linhas, o diagrama das estações e a estimativa do próximo trem na estação do passageiro — com a fonte (CBTU/gov.br) e o aviso de que obras podem mudar a grade.</p></div>
-        </li>
-        <li class="next">
-          <span class="rm-ic">4</span>
-          <div><span class="st">Passo 1 ligado — em teste</span><b>GPS real do motorista</b><p>O Firebase está conectado: ao avisar a saída, o celular do motorista envia a posição ao Realtime Database e o app do morador ouve e move o caminhão com ela no mapa real. Sem posição ao vivo, a tela do morador mostra o caminhão na garagem ou aguardando o sinal.</p></div>
-        </li>
-        <li class="next">
-          <span class="rm-ic">5</span>
-          <div><span class="st">Pronto no app — falta só o enviador</span><b>Aviso com o app fechado (push)</b><p>O app já pede a permissão, gera e salva o token FCM, recebe push em primeiro plano e o service worker mostra a notificação na barra e na tela de bloqueio com o app fechado — nos eventos de saída da garagem e de proximidade. A chave VAPID já está configurada em FCM_VAPID_KEY; falta só criar a Cloud Function/servidor que dispara o envio; sem esse enviador, só há aviso com o app aberto.</p></div>
-        </li>
-        <li>
-          <span class="rm-ic">6</span>
-          <div><span class="st">Código pronto — ativar no Firebase</span><b>Contas simples, com código próprio</b><p>Login único por e-mail e senha via Firebase Authentication — sem ir à caixa de e-mail, sem link de confirmação, sem opção de administrador na tela de login e sem senha mestre: a pessoa digita e-mail e senha e entra direto; toda conta nasce morador e recebe um código alfanumérico próprio, e o papel guardado na conta (morador, administrador ou dono) é que separa o que cada pessoa vê. O dono, ao entrar, cai direto no painel dele — só dele — onde cria contas já com papel e código, dá acesso de administrador e gerencia os motoristas; o administrador, ao entrar, cai direto no painel de gerenciamento dele, onde libera a função de motorista pelo código da pessoa e lista os motoristas; o motorista autorizado alterna entre a função motorista e a função morador. Para funcionar de verdade, ative o provedor E-mail/senha em Authentication → Sign-in method e marque a sua conta como dono uma única vez (papel dono em usuarios/{uid} ou config/donoEmail) — o passo a passo está na tela de login.</p></div>
-        </li>
-      </ul>
-    </section>
   </main>
 </div>
 
@@ -2215,16 +2162,16 @@ body.owner-mode .wrap{padding-bottom:34px}
   }
   function authErrorText(err){
     var code = err && err.code ? err.code : '';
-    if(code==='auth/operation-not-allowed') return 'O login por e-mail e senha ainda NÃO está ativado no Firebase. Console → Authentication → Sign-in method → E-mail/senha → Ativar → Salvar. Depois tente de novo — veja “Primeira configuração do Firebase” nesta tela.';
+    if(code==='auth/operation-not-allowed') return 'Não foi possível entrar agora. Tente novamente em instantes.';
     if(code==='auth/invalid-email') return 'E-mail inválido. Confira o endereço digitado.';
-    if(code==='auth/user-disabled') return 'Esta conta foi desativada no Firebase. Fale com o dono do sistema.';
-    if(code==='auth/network-request-failed') return 'Sem conexão com o Firebase agora. Confira a internet e tente de novo.';
+    if(code==='auth/user-disabled') return 'Esta conta foi desativada. Fale com o responsável pelo app.';
+    if(code==='auth/network-request-failed') return 'Sem conexão agora. Confira sua internet e tente de novo.';
     if(code==='auth/user-not-found') return 'Não há conta com este e-mail. Toque em “Criar conta” para criar a sua — ou confira se o e-mail digitado está certo.';
-    if(code==='auth/wrong-password' || code==='auth/invalid-credential' || code==='auth/invalid-login-credentials') return 'Não foi possível entrar com este e-mail e senha. Confira os dados e tente de novo. Se a sua conta é da época do link de e-mail, ela ainda não tem senha — veja o aviso em “Primeira configuração do Firebase” nesta tela.';
-    if(code==='auth/email-already-in-use') return 'Este e-mail já tem conta. Toque em “Entrar” e use a sua senha. Se a conta é da época do link de e-mail e ainda não tem senha, veja o aviso em “Primeira configuração do Firebase” nesta tela.';
+    if(code==='auth/wrong-password' || code==='auth/invalid-credential' || code==='auth/invalid-login-credentials') return 'Não foi possível entrar com este e-mail e senha. Confira os dados e tente de novo.';
+    if(code==='auth/email-already-in-use') return 'Este e-mail já tem conta. Toque em “Entrar” e use a sua senha.';
     if(code==='auth/weak-password') return 'Senha muito fraca: use pelo menos 6 caracteres.';
     if(code==='auth/too-many-requests') return 'Muitas tentativas seguidas foram bloqueadas por segurança. Aguarde um pouco e tente de novo.';
-    return 'Não foi possível concluir: ' + (code || (err && err.message) || 'erro desconhecido') + '. Confira se o login por e-mail e senha está ativado no Firebase (veja “Primeira configuração do Firebase” nesta tela).';
+    return 'Não foi possível concluir agora. Confira os dados, sua conexão e tente de novo.';
   }
   /* ── Código próprio da conta ──
      Formato NB-XXX-XXX, com letras/números sem caracteres confusos (sem
@@ -2391,7 +2338,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     fbDb.ref('motoristas/'+uid).update({ status:status, atualizadoEm:Date.now(), aprovadoPor:'administrador' }).then(function(){
       var as=$('adminStatus'); if(as){ as.textContent='Status atualizado: motorista marcado como '+status+'.'; as.classList.add('is-ok'); }
     }).catch(function(err){
-      var as=$('adminStatus'); if(as){ as.textContent='O Firebase recusou a mudança ('+(err && err.code ? err.code : 'erro')+'). Confira as regras: só o administrador pode mudar motoristas/*/status.'; as.classList.remove('is-ok'); }
+      var as=$('adminStatus'); if(as){ as.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as.classList.remove('is-ok'); }
     });
   }
   /* ── Cartões do painel do administrador ──
@@ -2429,8 +2376,8 @@ body.owner-mode .wrap{padding-bottom:34px}
       var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='Motorista excluído: '+(nome||'a conta')+' perdeu a função de motorista. A conta de morador continua intacta.'; ods.classList.add('is-ok'); }
       return true;
     }).catch(function(err){
-      var as=$('adminStatus'); if(as){ as.textContent='O Firebase recusou a exclusão ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de motoristas/.'; as.classList.remove('is-ok'); }
-      var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='O Firebase recusou a exclusão ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de motoristas/.'; ods.classList.remove('is-ok'); }
+      var as=$('adminStatus'); if(as){ as.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as.classList.remove('is-ok'); }
+      var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; ods.classList.remove('is-ok'); }
       return false;
     });
   }
@@ -2485,7 +2432,7 @@ body.owner-mode .wrap{padding-bottom:34px}
             var as2=$('adminStatus'); if(as2){ as2.textContent='Caminhão de '+(d.nome||'motorista')+' atualizado para '+val+'.'; as2.classList.add('is-ok'); }
             var ods2=$('ownerDriversStatus'); if(ods2){ ods2.textContent='Caminhão de '+(d.nome||'motorista')+' atualizado para '+val+'.'; ods2.classList.add('is-ok'); }
           }).catch(function(err){
-            var as3=$('adminStatus'); if(as3){ as3.textContent='O Firebase recusou a edição ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de motoristas/.'; as3.classList.remove('is-ok'); }
+            var as3=$('adminStatus'); if(as3){ as3.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as3.classList.remove('is-ok'); }
           });
           box.remove();
         });
@@ -2563,8 +2510,8 @@ body.owner-mode .wrap{padding-bottom:34px}
     fill('ownerListPendentes', groups.pendente, 'pendentes', 'Nenhum pedido pendente.');
     fill('ownerListAutorizados', groups.autorizado, 'autorizados', 'Nenhum motorista autorizado ainda.');
     fill('ownerListRecusados', groups.recusado, 'recusados', 'Nenhum motorista recusado.');
-    var as=$('adminStatus'); if(as){ as.textContent='Lista atualizada do Firebase (motoristas/). Aprovações e revogações valem na hora.'; as.classList.remove('is-ok'); }
-    var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='Lista atualizada do Firebase (motoristas/). Cadastros e exclusões valem na hora.'; ods.classList.remove('is-ok'); }
+    var as=$('adminStatus'); if(as){ as.textContent='Lista atualizada. As mudanças já estão valendo.'; as.classList.remove('is-ok'); }
+    var ods=$('ownerDriversStatus'); if(ods){ ods.textContent='Lista atualizada. Cadastros e exclusões já estão valendo.'; ods.classList.remove('is-ok'); }
     renderOwnerDetail();
   }
   function listenAdminDrivers(){
@@ -2572,7 +2519,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     if(!fbDb || !session.isAdmin) return;
     adminDriversRef = fbDb.ref('motoristas');
     adminDriversRef.on('value', function(snap){ renderAdminDrivers(snap.val()||{}); }, function(err){
-      var as=$('adminStatus'); if(as) as.textContent='Não foi possível ler motoristas/ ('+(err && err.code ? err.code : 'erro')+'). Confira as regras do Realtime Database para o administrador.';
+      var as=$('adminStatus'); if(as) as.textContent='Não foi possível carregar a lista agora. Confira sua conexão e tente de novo.';
     });
   }
   /* ── Dono: papéis das contas (criar conta, dar/tirar administrador) ──
@@ -2641,7 +2588,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     if(lc){ lc.innerHTML=''; if(!admins.length) lc.innerHTML='<p class="empty">Nenhuma empresa ou administrador ainda.</p>'; else admins.forEach(function(pair){ lc.appendChild(coRow(pair[0], pair[1])); }); }
     var la=$('ownerMoradorList');
     if(la){ la.innerHTML=''; if(!others.length) la.innerHTML='<p class="empty">Nenhum morador carregado ainda.</p>'; else others.forEach(function(pair){ la.appendChild(coRow(pair[0], pair[1])); }); }
-    var ou=$('ownerUsersStatus'); if(ou){ ou.textContent='Contas atualizadas do Firebase (usuarios/): '+admins.length+' empresa(s)/administrador(es) e '+others.length+' morador(es). Toque numa linha para ver os detalhes.'; ou.classList.remove('is-ok'); }
+    var ou=$('ownerUsersStatus'); if(ou){ ou.textContent='Contas atualizadas: '+admins.length+' empresa(s)/administrador(es) e '+others.length+' morador(es). Toque numa linha para ver os detalhes.'; ou.classList.remove('is-ok'); }
     if(ownerSelUid && !ownerUsersCache[ownerSelUid]) ownerSelUid=null;
     renderOwnerDetail();
   }
@@ -2697,14 +2644,14 @@ body.owner-mode .wrap{padding-bottom:34px}
           btn.className='btn btn-revoke'; btn.style.cssText='display:block;width:100%;margin-top:12px'; btn.textContent='Voltar esta conta para morador';
           btn.onclick=function(){
             setUserPapel(uid,'morador').then(function(ok){
-              var s2=$('ownerDetailStatus'); if(s2){ s2.style.display=''; s2.textContent = ok ? 'Pronto: a conta voltou para morador e perdeu o acesso de administrador. A conta continua intacta.' : 'O Firebase recusou a mudança. Confira as regras de usuarios/.'; s2.classList.toggle('is-ok', ok); s2.classList.toggle('is-err', !ok); }
+              var s2=$('ownerDetailStatus'); if(s2){ s2.style.display=''; s2.textContent = ok ? 'Pronto: a conta voltou para morador e perdeu o acesso de administrador. A conta continua intacta.' : 'Não foi possível concluir agora. Confira sua conexão e tente novamente.'; s2.classList.toggle('is-ok', ok); s2.classList.toggle('is-err', !ok); }
             });
           };
         } else {
           btn.className='btn'; btn.style.cssText='display:block;width:100%;margin-top:12px;background:#7E22CE;color:#fff'; btn.textContent='Dar acesso de administrador';
           btn.onclick=function(){
             setUserPapel(uid,'administrador').then(function(ok){
-              var s2=$('ownerDetailStatus'); if(s2){ s2.style.display=''; s2.textContent = ok ? 'Pronto: a conta agora é administrador e, ao entrar, cai direto no painel de gerenciamento dela.' : 'O Firebase recusou a mudança. Confira as regras de usuarios/.'; s2.classList.toggle('is-ok', ok); s2.classList.toggle('is-err', !ok); }
+              var s2=$('ownerDetailStatus'); if(s2){ s2.style.display=''; s2.textContent = ok ? 'Pronto: a conta agora é administrador e, ao entrar, cai direto no painel de gerenciamento dela.' : 'Não foi possível concluir agora. Confira sua conexão e tente novamente.'; s2.classList.toggle('is-ok', ok); s2.classList.toggle('is-err', !ok); }
             });
           };
         }
@@ -2737,7 +2684,7 @@ body.owner-mode .wrap{padding-bottom:34px}
           Promise.all(writes).then(function(){
             var s3=$('ownerDetailStatus'); if(s3){ s3.style.display=''; s3.textContent='Nome atualizado para '+val+'.'; s3.classList.add('is-ok'); s3.classList.remove('is-err'); }
           }).catch(function(){
-            var s4=$('ownerDetailStatus'); if(s4){ s4.style.display=''; s4.textContent='O Firebase recusou a edição do nome. Confira as regras de usuarios/.'; s4.classList.remove('is-ok'); s4.classList.add('is-err'); }
+            var s4=$('ownerDetailStatus'); if(s4){ s4.style.display=''; s4.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; s4.classList.remove('is-ok'); s4.classList.add('is-err'); }
           });
           box.remove();
         });
@@ -2778,7 +2725,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     if(!fbDb || !session.isOwner) return;
     ownerUsersRef = fbDb.ref('usuarios');
     ownerUsersRef.on('value', function(snap){ renderOwnerUsers(snap.val()||{}); }, function(err){
-      setOwnerStatus('ownerUsersStatus','Não foi possível ler usuarios/ ('+(err && err.code ? err.code : 'erro')+'). Confira as regras do Realtime Database para o dono.','err');
+      setOwnerStatus('ownerUsersStatus','Não foi possível carregar as contas agora. Confira sua conexão e tente de novo.','err');
     });
   }
   function findUserByCodigoRaw(codeStr){
@@ -2845,7 +2792,7 @@ body.owner-mode .wrap{padding-bottom:34px}
       ]).then(function(){
         setOwnerDrvStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado do caminhão '+truck+'. A função de motorista já aparece para ela — sem perder a função de morador.','ok');
       }).catch(function(err){
-        setOwnerDrvStatus('O Firebase recusou a liberação ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de motoristas/.','err');
+        setOwnerDrvStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.','err');
       });
     });
   });
@@ -2858,7 +2805,7 @@ body.owner-mode .wrap{padding-bottom:34px}
       if(!f){ setOwnerDrvStatus('Nenhuma conta encontrada com este código — nada foi excluído.','err'); return; }
       setOwnerDrvStatus('Excluindo o cadastro de motorista de '+(f.nome||'esta conta')+'…','warn');
       deleteDriver(f.uid, f.nome||'').then(function(ok){
-        setOwnerDrvStatus(ok ? ('Pronto: o cadastro de motorista de '+(f.nome||'a conta')+' foi excluído. A conta de morador continua intacta.') : 'O Firebase recusou a exclusão. Confira as regras de motoristas/.', ok?'ok':'err');
+        setOwnerDrvStatus(ok ? ('Pronto: o cadastro de motorista de '+(f.nome||'a conta')+' foi excluído. A conta de morador continua intacta.') : 'Não foi possível concluir agora. Confira sua conexão e tente novamente.', ok?'ok':'err');
       });
     });
   });
@@ -2871,7 +2818,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     var papel=$('ownerNewRole').value||'morador';
     if(!name || !email || !senha){ setOwnerStatus('ownerCreateStatus','Preencha nome, e-mail e a senha inicial para criar a conta.','warn'); return; }
     if(senha.length<6){ setOwnerStatus('ownerCreateStatus','A senha inicial precisa ter pelo menos 6 caracteres.','warn'); return; }
-    if(!fbDb || !window.firebase || !window.firebase.auth){ setOwnerStatus('ownerCreateStatus','O Firebase não conectou neste aparelho. Confira a internet e recarregue a página.','err'); return; }
+    if(!fbDb || !window.firebase || !window.firebase.auth){ setOwnerStatus('ownerCreateStatus','Não foi possível conectar neste aparelho. Confira a internet e recarregue a página.','err'); return; }
     setOwnerStatus('ownerCreateStatus','Criando a conta de '+name+'…','warn');
     /* Criar a conta SEM deslogar o dono: um app Firebase secundário e
        descartável cria o usuário no Authentication com a senha inicial;
@@ -2900,8 +2847,8 @@ body.owner-mode .wrap{padding-bottom:34px}
       if(code==='auth/email-already-in-use') setOwnerStatus('ownerCreateStatus','Este e-mail já tem conta no noBairru — nada foi criado. Se a conta ainda não tem o papel certo, abra uma das listas do painel do dono, toque na conta e mude o papel na tela de detalhes dela.','err');
       else if(code==='auth/weak-password') setOwnerStatus('ownerCreateStatus','Senha inicial muito fraca: use pelo menos 6 caracteres.','err');
       else if(code==='auth/invalid-email') setOwnerStatus('ownerCreateStatus','E-mail inválido. Confira o endereço digitado.','err');
-      else if(code==='auth/operation-not-allowed') setOwnerStatus('ownerCreateStatus','O Firebase recusou: ative o login por E-mail/senha em Authentication → Sign-in method (veja a configuração na tela de login).','err');
-      else setOwnerStatus('ownerCreateStatus','Não foi possível criar a conta ('+(code||'erro')+'). Confira a internet e as regras de usuarios/ no Realtime Database.','err');
+      else if(code==='auth/operation-not-allowed') setOwnerStatus('ownerCreateStatus','Não foi possível criar a conta agora. Tente novamente em instantes.','err');
+      else setOwnerStatus('ownerCreateStatus','Não foi possível criar a conta. Confira a internet e tente de novo.','err');
     });
   });
 
@@ -2960,7 +2907,7 @@ body.owner-mode .wrap{padding-bottom:34px}
       ]).then(function(){
         setAdminCodeStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado do caminhão '+truck+'. A função de motorista já aparece para ela — sem perder a função de morador.','ok');
       }).catch(function(err){
-        setAdminCodeStatus('O Firebase recusou a liberação ('+(err && err.code ? err.code : 'erro')+'). Confira as regras de motoristas/.','err');
+        setAdminCodeStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.','err');
       });
     });
   });
@@ -2972,7 +2919,7 @@ body.owner-mode .wrap{padding-bottom:34px}
       if(!f){ setAdminCodeStatus('Nenhuma conta encontrada com este código — nada foi excluído.','err'); return; }
       setAdminCodeStatus('Excluindo o cadastro de motorista de '+(f.nome||'esta conta')+'…','warn');
       deleteDriver(f.uid, f.nome||'').then(function(ok){
-        setAdminCodeStatus(ok ? ('Pronto: o cadastro de motorista de '+(f.nome||'a conta')+' foi excluído. A conta de morador continua intacta.') : 'O Firebase recusou a exclusão. Confira as regras de motoristas/.', ok?'ok':'err');
+        setAdminCodeStatus(ok ? ('Pronto: o cadastro de motorista de '+(f.nome||'a conta')+' foi excluído. A conta de morador continua intacta.') : 'Não foi possível concluir agora. Confira sua conexão e tente novamente.', ok?'ok':'err');
       });
     });
   });
@@ -2995,10 +2942,10 @@ body.owner-mode .wrap{padding-bottom:34px}
     var nl=$('ownerNewNameLabel'); if(nl) nl.textContent = mode==='empresa' ? 'Nome da empresa' : 'Nome da pessoa';
     var ni=$('ownerNewName'); if(ni) ni.setAttribute('placeholder', mode==='empresa' ? 'Ex.: Coleta Limpa Natal LTDA' : 'Ex.: Carlos — administrador do bairro');
     var ml=$('ownerCreateModeLine'); if(ml) ml.textContent = mode==='empresa'
-      ? 'A conta da empresa entra como administrador: ao entrar, ela cai direto no gerenciamento de motoristas dela. Nasce pronta no Firebase, com código próprio.'
+      ? 'A conta da empresa entra como administrador: ao entrar, ela cai direto no gerenciamento de motoristas dela, com código próprio.'
       : (mode==='administrador'
-        ? 'A conta de administrador, ao entrar, cai direto no painel de gerenciamento dela. Nasce pronta no Firebase, com código próprio.'
-        : 'A conta de morador vê a rota, o mapa, Minha Casa e os alertas. Nasce pronta no Firebase, com código próprio.');
+        ? 'A conta de administrador, ao entrar, cai direto no painel de gerenciamento dela, com código próprio.'
+        : 'A conta de morador vê a rota, o mapa, Minha Casa e os alertas, com código próprio.');
     switchScreen('donocad');
   }
   var donoCadMoradorBtnEl=$('donoCadMoradorBtn'); if(donoCadMoradorBtnEl) donoCadMoradorBtnEl.addEventListener('click', function(){ openOwnerCreate('morador'); });
@@ -3014,7 +2961,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     listenOwnerUsers();
     if(firstTime){
       var hello='Olá, ' + (session.name||'').split(' ')[0] + '!';
-      if(session.isOwner) addNotif('check', hello, 'Você é o dono do sistema: este painel de gerenciamento é a sua tela — os mesmos números e motoristas do administrador, mais as empresas e administradores cadastrados, tudo num lugar só.');
+      if(session.isOwner) addNotif('check', hello, 'Este é o seu painel: os números e os motoristas, mais as empresas e administradores cadastrados, tudo num lugar só.');
       else if(session.isAdmin) addNotif('check', hello, 'Você é administrador: o painel de gerenciamento é a sua tela — cadastre e exclua motoristas pelo código noBairru de cada um e acompanhe quem está em rota.');
       else if(session.driverStatus==='autorizado') addNotif('truck', hello, 'Você é motorista autorizado do caminhão '+session.truck+': toque em “Função motorista” para trabalhar, ou continue aqui como morador.');
       else addNotif('home', hello, 'Você entrou como morador. Seu código noBairru é '+(session.codigo||'—')+' — ele fica em Minha Casa → Minha conta.');
@@ -3198,7 +3145,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     if(authMode==='criar' && senha.length<6){ $('loginErr').textContent='A senha precisa ter pelo menos 6 caracteres.'; $('loginErr').classList.add('show'); return; }
     $('loginErr').classList.remove('show');
     var auth=ensureAuth();
-    if(!auth){ setAuthStatus('Firebase Authentication não iniciou. Ative o login por e-mail e senha no console (veja “Primeira configuração do Firebase” nesta tela) e recarregue a página.','err'); return; }
+    if(!auth){ setAuthStatus('Não foi possível conectar agora. Confira sua internet e recarregue a página.','err'); return; }
     var btn=$('loginBtn'); btn.disabled=true;
     if(authMode==='criar'){
       var nome=($('loginName').value||'').trim();
@@ -3314,17 +3261,17 @@ body.owner-mode .wrap{padding-bottom:34px}
     pill.classList.toggle('live', isLive);
     if(isLive){
       $('sourceTitle').textContent='AO VIVO — GPS DO MOTORISTA';
-      $('sourceDesc').textContent='Posição real enviada pelo celular do motorista via Firebase, andando no mapa real.';
+      $('sourceDesc').textContent='Posição real enviada pelo celular do motorista, andando no mapa das suas ruas.';
     } else if(hasTruckPos()){
       $('sourceTitle').textContent='EM ROTA — ÚLTIMA POSIÇÃO DO GPS';
       $('sourceDesc').textContent='O sinal do GPS pausou, mas a rota continua: o mapa, a distância e o alerta de proximidade usam a última posição recebida do motorista.';
     } else if(!fbOk){
       $('sourceTitle').textContent='SEM CONEXÃO COM O GPS';
-      $('sourceDesc').textContent='O Firebase não respondeu neste aparelho. Quando a conexão voltar, a posição ao vivo do motorista aparece aqui.';
+      $('sourceDesc').textContent='Sem conexão neste aparelho no momento. Quando a internet voltar, a posição ao vivo do motorista aparece aqui.';
       $('liveLine').style.display='none';
     } else if(live.status==='em_rota'){
       $('sourceTitle').textContent='EM ROTA — AGUARDANDO GPS';
-      $('sourceDesc').textContent='O motorista avisou a saída, mas ainda não há posição recente (menos de 45 s). Assim que o GPS chegar, o caminhão aparece no mapa real.';
+      $('sourceDesc').textContent='O motorista avisou a saída e a posição está a caminho. Assim que ela chegar, o caminhão aparece no mapa.';
       $('liveLine').style.display='none';
     } else {
       $('sourceTitle').textContent='AGUARDANDO O MOTORISTA';
@@ -3375,7 +3322,7 @@ body.owner-mode .wrap{padding-bottom:34px}
       distM=haversineM(state.geo.lat, state.geo.lng, live.lat, live.lng);
       near = distM <= state.radius && !state.passed;
     }
-    ll.textContent='GPS '+live.lat.toFixed(5)+', '+live.lng.toFixed(5)+' • atualizado há '+ago+' s'+(state.geo ? '' : ' • ative sua localização (Minha Casa) para ver a distância até você');
+    ll.textContent='Posição atualizada há '+ago+' s'+(state.geo ? '' : ' • ative sua localização (Minha Casa) para ver a distância até você');
     mapCard.classList.toggle('is-near', near);
     trackProgress.classList.toggle('is-near', near);
     stepGarage.classList.toggle('active', true);
@@ -3471,16 +3418,16 @@ body.owner-mode .wrap{padding-bottom:34px}
   }
   function initFirebase(){
     if(!window.firebase || !window.firebase.database){
-      fbOk=false; setFbState('indisponível neste navegador'); setSourceUI(); return;
+      fbOk=false; setFbState('indisponível neste aparelho'); setSourceUI(); return;
     }
     try{
       var app = (window.firebase.apps && window.firebase.apps.length) ? window.firebase.apps[0] : window.firebase.initializeApp(firebaseConfig);
       fbApp = app;
       fbDb = window.firebase.database(app);
       truckRef = fbDb.ref('caminhao/lixo01');
-      fbOk=true; setFbState('conectado (projeto nobairru)');
+      fbOk=true; setFbState('conectado');
       truckRef.on('value', function(snap){ onLiveData(snap.val()); }, function(){
-        fbOk=false; setFbState('erro de leitura do GPS ao vivo'); setSourceUI();
+        fbOk=false; setFbState('indisponível no momento'); setSourceUI();
       });
       /* Restaura a sessão do Firebase Auth: quem já entrou neste aparelho volta logado.
          Com o login desligado (LOGIN_ENABLED = false), esta parte é pulada:
@@ -3500,10 +3447,10 @@ body.owner-mode .wrap{padding-bottom:34px}
           }
         });
       } else if(LOGIN_ENABLED) {
-        setAuthStatus('Firebase Authentication não carregou. Confira se o login por e-mail e senha está ativado e recarregue a página.','warn');
+        setAuthStatus('A conexão demorou para responder. Confira sua internet e recarregue a página.','warn');
       }
     }catch(e){
-      fbOk=false; setFbState('falhou ao conectar'); setSourceUI();
+      fbOk=false; setFbState('indisponível no momento'); setSourceUI();
     }
   }
 
@@ -3528,24 +3475,24 @@ body.owner-mode .wrap{padding-bottom:34px}
   }
   function setPushStatus(text, mode){
     var el=$('pushStatus'); if(el){ el.textContent=text; el.classList.toggle('is-on', mode==='on'); el.classList.toggle('is-warn', mode==='warn'); }
-    var appEl=$('pushStateApp'); if(appEl) appEl.textContent = mode==='on' ? 'Ativadas neste aparelho' : (mode==='warn' ? (FCM_VAPID_KEY ? 'Permissão dada — confira o status em Alertas' : 'Permissão dada — falta a chave VAPID') : text.replace(/^Push:\s*/,''));
+    var appEl=$('pushStateApp'); if(appEl) appEl.textContent = mode==='on' ? 'Ativadas neste aparelho' : (mode==='warn' ? 'Permissão dada — confira o status em Alertas' : text.replace(/^Push:\s*/,''));
     document.querySelectorAll('[data-push-mini]').forEach(function(m){
-      m.textContent = mode==='on' ? 'Push ativado neste aparelho: você será avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.' : 'Ative as notificações push para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.';
+      m.textContent = mode==='on' ? 'Notificações ativadas neste aparelho: você será avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.' : 'Ative as notificações para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.';
     });
     var tb=$('testPushBtn'); if(tb) tb.disabled = !(('Notification' in window) && Notification.permission==='granted');
     var eb=$('enablePushBtn'); if(eb && ('Notification' in window) && Notification.permission==='granted') eb.textContent='Notificações permitidas neste aparelho ✓';
   }
   function updatePushUI(){
-    var vb=$('vapidBox'); if(vb) vb.style.display = FCM_VAPID_KEY ? 'none' : '';
-    if(!('Notification' in window)){ setPushStatus('Push: este navegador não oferece notificações (no iPhone, instale o app na tela inicial primeiro). Os avisos dentro do app continuam funcionando.', 'warn'); return; }
-    if(Notification.permission==='denied'){ setPushStatus('Push: permissão negada neste navegador. Libere as notificações nas configurações do site/navegador para receber com o app fechado. Os avisos dentro do app continuam.', 'warn'); return; }
+    var vb=$('vapidBox'); if(vb) vb.style.display='none';
+    if(!('Notification' in window)){ setPushStatus('Este navegador não oferece notificações (no iPhone, instale o app na tela inicial primeiro). Os avisos dentro do app continuam funcionando.', 'warn'); return; }
+    if(Notification.permission==='denied'){ setPushStatus('Permissão negada neste navegador. Libere as notificações nas configurações do navegador para receber com o app fechado. Os avisos dentro do app continuam.', 'warn'); return; }
     if(Notification.permission==='granted'){
-      if(pushToken){ setPushStatus('Push ATIVADO: token FCM gerado e salvo no Firebase. Com o enviador (Cloud Function) configurado, os avisos de saída e de proximidade chegam mesmo com o app fechado.', 'on'); }
-      else if(!FCM_VAPID_KEY){ setPushStatus('Permissão dada, mas falta a chave VAPID (veja o aviso abaixo): o token FCM ainda não foi gerado, então por enquanto o aviso do sistema só aparece com o app aberto/em segundo plano.', 'warn'); }
-      else { setPushStatus('Permissão dada. Toque em "Permitir e ativar" de novo para gerar o token FCM deste aparelho.', 'warn'); }
+      if(pushToken){ setPushStatus('Notificações ATIVADAS neste aparelho: os avisos de saída e de proximidade chegam mesmo com o app fechado.', 'on'); }
+      else if(!FCM_VAPID_KEY){ setPushStatus('Permissão dada. Por enquanto, os avisos aparecem com o app aberto ou em segundo plano.', 'warn'); }
+      else { setPushStatus('Permissão dada. Toque em "Permitir e ativar" de novo para concluir a ativação neste aparelho.', 'warn'); }
       return;
     }
-    setPushStatus('Push ainda não ativado: toque no botão abaixo e escolha "Permitir" para receber na barra de notificações e na tela de bloqueio, mesmo com o app fechado.', '');
+    setPushStatus('Notificações ainda não ativadas: toque no botão abaixo e escolha "Permitir" para receber na barra de notificações e na tela de bloqueio, mesmo com o app fechado.', '');
   }
   function showSystemNotification(title, body, tag){
     if(!('Notification' in window) || Notification.permission!=='granted') return;
@@ -3598,8 +3545,8 @@ body.owner-mode .wrap{padding-bottom:34px}
   }
   function enablePush(){
     if(!('Notification' in window)){
-      setPushStatus('Push: este navegador não oferece notificações. No iPhone, abra pelo app instalado na tela inicial (iOS 16.4+) e tente de novo.', 'warn');
-      addNotif('bell','Push não disponível neste navegador','Os avisos dentro do app continuam funcionando normalmente.');
+      setPushStatus('Este navegador não oferece notificações. No iPhone, abra pelo app instalado na tela inicial e tente de novo.', 'warn');
+      addNotif('bell','Notificações não disponíveis neste navegador','Os avisos dentro do app continuam funcionando normalmente.');
       return;
     }
     Notification.requestPermission().then(function(perm){
@@ -3612,23 +3559,23 @@ body.owner-mode .wrap{padding-bottom:34px}
       addNotif('bell','Notificações permitidas','Este aparelho pode receber avisos do noBairru na barra de notificações e na tela de bloqueio.');
       if(!FCM_VAPID_KEY){
         updatePushUI();
-        showSystemNotification('noBairru: notificações ativadas neste aparelho','Falta só a chave VAPID no código para o push chegar também com o app fechado.','nobairru-push-local');
+        showSystemNotification('noBairru: notificações ativadas neste aparelho','Você será avisado quando o caminhão sair da garagem e quando estiver perto da sua casa.','nobairru-push-local');
         return;
       }
       var msg = initMessaging();
-      if(!msg){ setPushStatus('Permissão dada, mas o Firebase Messaging não iniciou neste navegador. Os avisos dentro do app continuam.', 'warn'); return; }
+      if(!msg){ setPushStatus('Permissão dada, mas não foi possível ativar as notificações neste navegador. Os avisos dentro do app continuam.', 'warn'); return; }
       var getTok = function(reg){
         msg.getToken({ vapidKey:FCM_VAPID_KEY, serviceWorkerRegistration: reg || swRegistration || undefined }).then(function(token){
           if(token){
             pushToken=token; savePushToken(token);
-            var box=$('pushTokenBox'); if(box){ box.textContent='Token FCM deste aparelho (salvo em pushTokens/ no Firebase): '+token.slice(0,28)+'…'; box.classList.add('show'); }
+            /* notificações ativadas neste aparelho */
             updatePushUI();
-            showSystemNotification('noBairru: push ativado','Você será avisado quando o caminhão sair da garagem e quando estiver perto da sua casa.','nobairru-push-on');
+            showSystemNotification('noBairru: notificações ativadas','Você será avisado quando o caminhão sair da garagem e quando estiver perto da sua casa.','nobairru-push-on');
           } else {
-            setPushStatus('Permissão dada, mas o FCM não devolveu token. Confira a chave VAPID e o Cloud Messaging no console do Firebase.', 'warn');
+            setPushStatus('Permissão dada, mas não foi possível concluir a ativação agora. Tente de novo em instantes.', 'warn');
           }
         }).catch(function(){
-          setPushStatus('Não foi possível gerar o token FCM. Causas comuns: chave VAPID errada, Cloud Messaging desligado ou site fora de HTTPS. Os avisos dentro do app continuam.', 'warn');
+          setPushStatus('Não foi possível concluir a ativação agora. Confira sua conexão e tente de novo. Os avisos dentro do app continuam.', 'warn');
         });
       };
       if(swRegistration) getTok(swRegistration);
@@ -3658,7 +3605,7 @@ body.owner-mode .wrap{padding-bottom:34px}
   function sendDriverPos(pos){
     driver.lastPos=pos; driver.lastSentAt=Date.now();
     var lat=pos.coords.latitude, lng=pos.coords.longitude;
-    setGpsBox('Status: enviando GPS ao vivo ✓<br>Última posição: '+lat.toFixed(5)+', '+lng.toFixed(5)+(pos.coords.accuracy ? ' (±'+Math.round(pos.coords.accuracy)+' m)' : '')+'<br>Enviado às '+nowTime()+' • Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
+    setGpsBox('Status: enviando GPS ao vivo ✓<br>Última posição: '+lat.toFixed(5)+', '+lng.toFixed(5)+(pos.coords.accuracy ? ' (±'+Math.round(pos.coords.accuracy)+' m)' : '')+'<br>Enviado às '+nowTime()+' • Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
     /* Eco local: neste mesmo aparelho o morador já vê AO VIVO sem esperar o banco voltar */
     live.lat=lat; live.lng=lng; live.ts=Date.now(); live.status='em_rota';
     if(liveFresh()) activateLive();
@@ -3668,33 +3615,33 @@ body.owner-mode .wrap{padding-bottom:34px}
       posicao:{ lat:lat, lng:lng, precisao: pos.coords.accuracy ? Math.round(pos.coords.accuracy) : null, atualizadoEm: Date.now() },
       atualizadoEm: Date.now()
     }).catch(function(err){
-      setGpsBox('Status: o GPS está ok, mas o Firebase recusou o envio'+(err && err.code ? ' ('+err.code+')' : '')+'. Confira se o Realtime Database ainda está em modo de teste.');
+      setGpsBox('Status: sua posição foi identificada, mas não foi possível enviar agora. Confira sua conexão e tente novamente.');
     });
   }
   function startDriverGps(){
     if(driver.sending) return;
     if(!isDriverAuthorized()){
       gpsToastMsg('Bloqueado: a função de motorista desta conta ainda não foi liberada pelo administrador. O GPS não será enviado.');
-      setGpsBox('Status: envio BLOQUEADO — função de motorista não liberada. Só quem o administrador autorizou pelo código pode enviar o GPS.<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
+      setGpsBox('Status: envio BLOQUEADO — função de motorista não liberada. Só quem o administrador autorizou pelo código pode enviar o GPS.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
       updateDriverAuthBanner();
       return;
     }
     if(!('geolocation' in navigator)){
       gpsToastMsg('Este aparelho não oferece geolocalização — nada será enviado.');
-      setGpsBox('Status: aparelho sem geolocalização — nada será enviado.<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
+      setGpsBox('Status: aparelho sem geolocalização — nada será enviado.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
       return;
     }
     var freshStart=!driver.paused; /* retomar após a pausa NÃO reinicia o relógio da rota */
     driver.sending=true; driver.paused=false;
     driverRouteUI();
-    setGpsBox('Status: pedindo permissão de localização…<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
+    setGpsBox('Status: pedindo permissão de localização…<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
     driver.watchId = navigator.geolocation.watchPosition(function(pos){
       if(Date.now()-driver.lastSentAt>=3500 || !driver.lastPos) sendDriverPos(pos);
       else driver.lastPos=pos;
     }, function(err){
       driver.sending=false; driver.paused=false;
       driverRouteUI();
-      setGpsBox('Status: localização '+(err && err.code===1 ? 'negada' : 'indisponível')+' — nada foi enviado ao Firebase. Os moradores continuam vendo o caminhão na garagem.<br>Firebase: '+(fbOk ? 'conectado' : 'indisponível'));
+      setGpsBox('Status: localização '+(err && err.code===1 ? 'negada' : 'indisponível')+' — nada foi enviado. Os moradores continuam vendo o caminhão na garagem.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
       gpsToastMsg('GPS não autorizado — nada foi enviado aos moradores.');
     }, { enableHighAccuracy:true, maximumAge:3000, timeout:15000 });
     navigator.geolocation.getCurrentPosition(function(pos){ if(driver.sending) sendDriverPos(pos); }, function(){}, { enableHighAccuracy:true, timeout:15000 });
@@ -3722,7 +3669,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     if(driver.watchId!=null && navigator.geolocation) navigator.geolocation.clearWatch(driver.watchId);
     driver.watchId=null; driver.sending=false; driver.paused=true;
     driverRouteUI();
-    setGpsBox('Status: localização PAUSADA — nenhum envio novo. A rota continua aberta; os moradores veem a última posição até você retomar.<br>Firebase: '+(fbOk ? 'conectado (projeto nobairru)' : 'indisponível'));
+    setGpsBox('Status: localização PAUSADA — nenhum envio novo. A rota continua aberta; os moradores veem a última posição até você retomar.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
     gpsToastMsg('Localização pausada. Toque em “Retomar localização” para voltar a enviar o GPS.');
   }
   function stopDriverGps(writeGarage){
@@ -3731,7 +3678,7 @@ body.owner-mode .wrap{padding-bottom:34px}
     driverRouteUI();
     if(writeGarage && truckRef) truckRef.update({ status:'garagem', posicao:null, motoristaUid:null, motoristaNome:null, rotaIniciadaEm:null, atualizadoEm: Date.now() }).catch(function(){});
     if(writeGarage && fbDb && session.uid) fbDb.ref('motoristas/'+session.uid).update({ emRota:false }).catch(function(){});
-    setGpsBox('Status: envio parado.<br>Firebase: '+(fbOk ? 'conectado (projeto nobairru)' : 'indisponível'));
+    setGpsBox('Status: envio parado.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
     mountDriverMap(); /* sem posição, o mapa do motorista volta ao aviso de "você ainda não aparece" */
   }
 
@@ -4695,13 +4642,13 @@ body.owner-mode .wrap{padding-bottom:34px}
       if(reg.update) reg.update().catch(function(){});
       swRegistration = reg; /* usado pelo FCM (getToken) e para mostrar a notificação com o app em 2º plano/fechado */
       var sw = reg.active || reg.installing || reg.waiting;
-      $('swState').textContent = sw ? 'Registrado' : 'Registrando…';
+      var swEl = $('swState'); if(swEl) swEl.textContent = sw ? 'Registrado' : 'Registrando…';
       if(reg.installing) reg.installing.addEventListener('statechange', function(){
-        $('swState').textContent = reg.active ? 'Ativo' : 'Registrado';
+        var swEl2 = $('swState'); if(swEl2) swEl2.textContent = reg.active ? 'Ativo' : 'Registrado';
       });
-    }).catch(function(){ $('swState').textContent = 'Não registrado neste navegador'; });
+    }).catch(function(){ var swEl3 = $('swState'); if(swEl3) swEl3.textContent = 'Não registrado neste navegador'; });
   } else {
-    $('swState').textContent = 'Não suportado neste navegador';
+    var swEl4 = $('swState'); if(swEl4) swEl4.textContent = 'Não suportado neste navegador';
   }
   window.addEventListener('appinstalled', function(){
     $('displayMode').textContent='Instalado (tela cheia)';
@@ -4753,7 +4700,7 @@ body.owner-mode .wrap{padding-bottom:34px}
   }, 5000);
   var enablePushBtnEl=$('enablePushBtn'); if(enablePushBtnEl) enablePushBtnEl.addEventListener('click', enablePush);
   var testPushBtnEl=$('testPushBtn'); if(testPushBtnEl) testPushBtnEl.addEventListener('click', function(){
-    showSystemNotification('noBairru: notificação de teste','Se você está vendo isto na barra ou na tela de bloqueio, o aviso do sistema funciona neste aparelho. O push com o app fechado ainda depende do enviador (Cloud Function) no Firebase.','nobairru-teste-push');
+    showSystemNotification('noBairru: notificação de teste','Se você está vendo isto na barra ou na tela de bloqueio, os avisos estão funcionando neste aparelho.','nobairru-teste-push');
     addNotif('bell','Notificação de teste enviada','Confira a barra de notificações / tela de bloqueio deste aparelho. Se nada aparecer, verifique a permissão de notificações do navegador.');
   });
   initFirebase(); setSourceUI();
