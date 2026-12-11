@@ -552,7 +552,12 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .diagram.norte::before{background:#2563EB}
 .diagram.sul::before{background:#C2570B}
 .d-station{display:flex;gap:13px;align-items:flex-start;padding:8px 0;position:relative}
-.d-dot{width:32px;height:32px;border-radius:50%;background:var(--surface);border:3.5px solid var(--muted);display:grid;place-items:center;flex-shrink:0;z-index:1;font-size:10px;font-weight:800;color:var(--muted)}
+/* O seletor precisa ser ".d-station .d-dot" (e não só ".d-dot"): a regra
+   ".d-station span" logo abaixo tem especificidade maior que ".d-dot" e
+   anulava o display de centralização, deixando o número no canto da
+   bolinha. Com o seletor reforçado, o número fica no centro exato da
+   bolinha nos modos claro e escuro. */
+.d-station .d-dot{width:32px;height:32px;border-radius:50%;background:var(--surface);border:3.5px solid var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;padding:0;flex-shrink:0;z-index:1;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted)}
 .diagram.norte .d-dot{border-color:#2563EB;color:#2563EB}
 .diagram.sul .d-dot{border-color:#C2570B;color:#9A4A08}
 .d-station.term .d-dot{background:#2563EB;color:#fff}
