@@ -1461,9 +1461,156 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   #screen-inicio.active{max-width:960px;margin-left:auto;margin-right:auto}
   #screen-admcad.active,#screen-donocad.active,#screen-donocadmot.active,#screen-donodetalhe.active,#screen-cadastro.active,#screen-app.active{max-width:700px;margin-left:auto;margin-right:auto}
   #screen-motorista.active,#screen-casa.active,#screen-alertas.active{max-width:780px;margin-left:auto;margin-right:auto}
-  #screen-busca.active{max-width:940px;margin-left:auto;margin-right:auto}
-  #screen-admmapa.active{max-width:1040px;margin-left:auto;margin-right:auto}
+  #screen-busca.active,#screen-historico.active,#screen-auditoria.active{max-width:940px;margin-left:auto;margin-right:auto}
+  #screen-admmapa.active{max-width:1240px;margin-left:auto;margin-right:auto}
 }
+
+/* ══════════ Dashboards de gerenciamento — casca única (dono/adm/empresa) ══════════
+   Mesma casca para os três papéis; muda só o menu (contexto) e os números.
+   PC (≥1024px): barra lateral fixa à esquerda — logo no topo, menu agrupado
+   com item ativo em pílula, usuário e Sair no rodapé — e conteúdo em cards
+   com respiro, largura máxima própria (nada esticado de ponta a ponta).
+   Celular: saudação + contexto, busca sempre visível, números em grade 2×2,
+   lista empilhada e navegação simples embaixo. Uma ação primária: Cadastrar.
+   Só aparece nas telas de gerenciamento (body.mgmt-mode.on-mgmt, ligado em
+   applySessionUI/switchScreen); morador, motorista e VLT não são tocados. */
+.mgmt-shell,.mgmt-mobilebar{display:none}
+body.mgmt-mode.on-mgmt .app-head{display:none}
+body.mgmt-mode.on-mgmt .wrap{padding-top:20px;padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+.mgmt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.mgmt-head>div{min-width:0}
+.mgmt-context{margin:0 0 5px;color:var(--primary-dark);font-size:13px;font-weight:800}
+.mgmt-greet{font-size:27px;line-height:1.12;margin:0}
+.mgmt-head .screen-sub{margin:7px 0 0;max-width:560px}
+.mgmt-primary{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;border:0;background:var(--accent);color:var(--on-accent);border-radius:999px;min-height:50px;padding:0 20px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(38,84,75,.40)}
+.mgmt-primary svg{width:19px;height:19px}
+.mgmt-primary:active{transform:scale(.97)}
+.mgmt-search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:6px 6px 6px 16px;margin-top:18px;box-shadow:var(--shadow-sm)}
+.mgmt-search>svg{width:20px;height:20px;color:var(--muted);flex-shrink:0}
+.mgmt-search input{flex:1;min-width:0;border:0;background:transparent;min-height:46px;font:inherit;color:var(--text);outline:none}
+.mgmt-search button{flex-shrink:0;border:0;background:var(--primary);color:#fff;border-radius:13px;min-height:46px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+body.mgmt-mode .clean-summary,body.mgmt-mode .owner-summary{grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+body.mgmt-mode .clean-stat{padding:16px;border-radius:18px}
+body.mgmt-mode .clean-stat b{font-size:30px}
+.mgmt-quick{display:flex;flex-direction:column;gap:11px;margin-top:16px}
+.mgmt-quick-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);padding:16px;cursor:pointer;font:inherit;color:var(--text)}
+.mgmt-quick-row:active{transform:scale(.99)}
+.mgmt-quick-row .q-ic{width:46px;height:46px;border-radius:15px;background:var(--primary-soft);color:var(--primary-dark);display:grid;place-items:center;flex-shrink:0}
+.mgmt-quick-row .q-ic svg{width:22px;height:22px}
+.mgmt-quick-row .q-main{flex:1;min-width:0}
+.mgmt-quick-row b{display:block;font-size:15.5px;letter-spacing:-.01em}
+.mgmt-quick-row small{display:block;margin-top:3px;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.45}
+.mgmt-quick-row .q-chev{color:var(--muted);flex-shrink:0;display:grid;place-items:center}
+.mgmt-quick-row .q-chev svg{width:19px;height:19px}
+/* Navegação de baixo (celular/tablet): Início, Pesquisar, Cadastrar, Sair */
+body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 12px);z-index:60;width:min(94vw,520px);gap:4px;background:var(--forest);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 18px 40px rgba(3,5,6,.50)}
+.mgmt-mobilebar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;color:#9AB6A7;border-radius:999px;min-height:54px;padding:6px 4px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.mgmt-mobilebar button svg{width:21px;height:21px}
+.mgmt-mobilebar button.on{background:var(--primary);color:#fff}
+.mgmt-mobilebar button.is-primary{background:var(--accent);color:var(--on-accent)}
+@media(min-width:700px) and (max-width:1023px){
+  body.mgmt-mode.on-mgmt .wrap{max-width:820px;padding-left:24px;padding-right:24px}
+}
+/* ——— PC: barra lateral fixa + conteúdo com respiro ——— */
+@media(min-width:1024px){
+  body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:none}
+  body.mgmt-mode.on-mgmt .wrap{max-width:none;margin:0 0 0 264px;padding:36px 42px 60px}
+  body.mgmt-mode.on-mgmt .screen.active{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
+  body.mgmt-mode #screen-admin.active,body.mgmt-mode #screen-dono.active,body.mgmt-mode #screen-empresa.active{max-width:1180px;margin-left:auto;margin-right:auto}
+  .mgmt-greet{font-size:34px}
+  .mgmt-search{max-width:760px}
+  body.mgmt-mode .clean-summary,body.mgmt-mode .owner-summary{grid-template-columns:repeat(4,1fr);gap:14px}
+  body.mgmt-mode .clean-stat{padding:20px}
+  body.mgmt-mode .clean-stat b{font-size:36px}
+  .mgmt-quick{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  body.mgmt-mode.on-mgmt .mgmt-shell{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:264px;z-index:60;background:var(--forest);border-right:1px solid var(--forest-mid);padding:26px 18px calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .mgmt-brand{display:flex;align-items:center;gap:12px;padding:2px 8px 0}
+  .mgmt-brand .b-mark{width:46px;height:46px;border-radius:15px;background:var(--primary);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
+  .mgmt-brand .b-mark svg{width:25px;height:25px}
+  .mgmt-brand b{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.1}
+  .mgmt-brand span{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;font-weight:700}
+  .mgmt-group{margin:26px 12px 8px;color:var(--muted);font-size:12px;font-weight:800}
+  .mgmt-nav{display:flex;flex-direction:column;gap:4px}
+  .mgmt-nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;color:#C0D9CB;border-radius:999px;min-height:50px;padding:0 16px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  .mgmt-nav button svg{width:20px;height:20px;flex-shrink:0}
+  .mgmt-nav button:hover{background:var(--forest-mid);color:#fff}
+  .mgmt-nav button.on{background:var(--primary);color:#fff}
+  .mgmt-nav button.is-primary{background:var(--accent);color:var(--on-accent)}
+  .mgmt-nav button.is-primary:hover{background:var(--accent);color:var(--on-accent)}
+  .mgmt-nav button.is-primary.on{box-shadow:inset 0 0 0 2px #fff}
+  .mgmt-side-foot{margin-top:auto;border-top:1px solid var(--forest-mid);padding-top:16px}
+  .mgmt-side-user{display:flex;align-items:center;gap:11px;padding:0 8px;min-width:0}
+  .mgmt-side-user .u-av{width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+  .mgmt-side-user>div{min-width:0}
+  .mgmt-side-user b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mgmt-side-user span{display:block;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mgmt-logout{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;border:1.5px solid var(--line);background:transparent;color:var(--text);border-radius:999px;min-height:46px;padding:0 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+  .mgmt-logout svg{width:18px;height:18px}
+  .mgmt-logout:hover{background:var(--forest-mid)}
+}
+@media(max-width:430px){
+  .mgmt-head{flex-direction:column}
+  .mgmt-primary{width:100%;justify-content:center;min-height:54px}
+  .mgmt-search button{padding:0 14px}
+}
+/* ——— Parte 2: mapa ao vivo (todos os caminhões do escopo) + histórico ———
+   PC: mapa grande à esquerda, lista dos caminhões em rota ao lado.
+   Celular: mapa em cima, lista logo abaixo. Tocar num caminhão da lista
+   (ou no pino dele) destaca o pino e centra o mapa nele; "Ver todos"
+   volta a enquadrar o conjunto. Mesmas cores da casca. */
+.live-layout{display:flex;flex-direction:column;gap:14px}
+.live-map-card{margin-top:0}
+.live-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.live-side .panel{margin-top:0}
+.live-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.live-list-head h3{margin:0}
+.live-fitall{flex-shrink:0;border:1.5px solid var(--line);background:var(--surface2);color:var(--text);border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.live-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.live-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;cursor:pointer;font:inherit;color:var(--text)}
+.live-item:active{transform:scale(.99)}
+.live-item.on{border-color:var(--accent);background:var(--primary-soft);box-shadow:0 0 0 1px var(--accent)}
+.live-item .li-main{flex:1;min-width:0}
+.live-item b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-item .li-meta{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.45}
+.live-item .li-age{display:block;margin-top:2px;color:var(--primary-dark);font-size:12.5px;font-weight:800}
+.live-item .d-av,.live-item .status-pill{flex-shrink:0}
+.live-empty{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.6;padding:8px 2px 2px}
+.status-pill.pausada{background:var(--amber-soft);color:#F2D492;border:1px solid var(--amber)}
+.status-pill.aguardando{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.truck-pins-layer .truck-pin-overlay{pointer-events:auto;cursor:pointer}
+.truck-pin-overlay.is-selected{z-index:6}
+.nb-map-pin--selected .nb-map-pin-badge{background:var(--accent);color:var(--on-accent);width:60px;height:60px;box-shadow:0 10px 24px rgba(3,5,6,.45),0 0 0 5px rgba(145,208,189,.35)}
+.nb-map-pin--selected .nb-map-pin-badge svg{width:32px;height:32px}
+.nb-map-pin--selected .nb-map-pin-label{background:var(--accent);color:var(--on-accent);font-size:12px;padding:4px 10px}
+.hist-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.hist-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow-sm)}
+.hist-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hist-head b{font-size:15.5px;display:block;line-height:1.25}
+.hist-meta{margin-top:3px;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.5}
+.hist-dur{flex-shrink:0;background:var(--primary-soft);color:var(--primary-dark);border:1px solid var(--primary);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.hist-times{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:13px}
+.hist-times>div{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:10px 11px;min-width:0}
+.hist-times span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.hist-times b{font-size:13.5px;letter-spacing:-.01em;line-height:1.35}
+.hist-more{width:100%;margin-top:14px}
+/* Registro de atividades (auditoria): reaproveita os cartões do
+   histórico; a pílula mostra o tipo da ação e o meta, quem fez. */
+.audit-act{flex-shrink:0;background:var(--primary-soft);color:var(--primary-dark);border:1px solid var(--primary);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.audit-act.danger{background:#3A1712;color:#FF9D94;border-color:#6E2A22}
+/* Confirmação reforçada de exclusão: segundo passo com digitação */
+.end-confirm .confirm-type{margin-top:12px}
+.end-confirm .confirm-type label{color:#E8B4AE}
+.end-confirm .confirm-type input{margin-top:6px}
+.end-confirm .btn-row{margin-top:12px}
+.end-confirm .btn[disabled]{opacity:.45;cursor:not-allowed}
+/* Painel do vínculo do adm (unidade/empresa dele) */
+.adm-own{margin-top:16px}
+.adm-own .kv:last-of-type{border-bottom:0}
+@media(min-width:1024px){
+  .live-layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;align-items:start}
+  #adminMap{height:min(68vh,640px)}
+}
+
 @media(min-width:1024px){
   /* Login e carregamento com respiro no topo, como as boas-vindas */
   #screen-boot.active,#screen-login.active{margin-top:4vh}
@@ -1838,21 +1985,55 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
        Quem entra como administrador cai direto aqui e não vê a área
        do morador (classe "admin-mode" no <body> + trava em switchScreen). -->
   <main class="screen" id="screen-admin">
-    <h2 class="screen-title">Gerenciamento</h2>
-    <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cadastrar ou pesquisar — é na Pesquisa, com filtros, que você lista e gerencia motoristas, administradores e unidades.</p>
+    <div class="mgmt-head">
+      <div>
+        <p class="mgmt-context" data-mgmt-context>Administrador</p>
+        <h2 class="screen-title mgmt-greet" data-mgmt-greet>Gerenciamento</h2>
+        <p class="screen-sub">Motoristas, unidades e administradores do seu escopo, num lugar só.</p>
+      </div>
+      <button type="button" class="mgmt-primary" data-goto="cadastro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Cadastrar</span></button>
+    </div>
+    <form class="mgmt-search" data-mgmt-search role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" autocomplete="off" placeholder="Pesquisar motorista, unidade ou administrador…" aria-label="Pesquisar motorista, unidade ou administrador">
+      <button type="submit">Buscar</button>
+    </form>
+
     <section class="clean-summary" aria-label="Resumo dos motoristas">
       <div class="clean-stat"><b id="countAutorizado">0</b><span>Motoristas autorizados</span></div>
       <div class="clean-stat"><b id="countEmRota">0</b><span>Em rota agora</span></div>
       <div class="clean-stat"><b id="countPendente">0</b><span>Pedidos pendentes</span></div>
+      <div class="clean-stat"><b id="admCountUni">0</b><span>Unidades</span></div>
     </section>
-    <div class="hub-grid">
-      <button class="hub-btn" data-goto="cadastro">
-        <span class="hub-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
-        <span><b>Cadastrar</b><small>Um botão só: escolha motorista ou unidade e o formulário muda.</small></span>
+    <section class="card panel adm-own" id="admOwnPanel" aria-label="Sua unidade e sua empresa">
+      <span class="who admin">Seu vínculo</span>
+      <h3 id="admOwnTitle">Sua unidade</h3>
+      <div class="kv"><span>Unidade</span><b id="admOwnUnidade">—</b></div>
+      <div class="kv"><span>Empresa</span><b id="admOwnEmpresa">—</b></div>
+      <div class="kv"><span>Motoristas autorizados na sua unidade</span><b id="admOwnMotoristas">0</b></div>
+      <div class="kv"><span>Em rota agora na sua unidade</span><b id="admOwnEmRota">0</b></div>
+      <p class="desc" id="admOwnHint" style="margin-top:10px"></p>
+    </section>
+    <div class="mgmt-quick">
+      <button type="button" class="mgmt-quick-row" data-goto="busca">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <span class="q-main"><b>Pesquisar e gerenciar</b><small>Busca com filtros: todos os motoristas, unidades e administradores — ou um só, pelo nome ou código. Editar, excluir e aprovar ficam em cada item.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
-      <button class="hub-btn" data-goto="busca">
-        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-        <span><b>Pesquisar</b><small>Busca com filtros: puxe todos os motoristas, unidades e administradores — ou um só, pelo nome ou código.</small></span>
+      <button type="button" class="mgmt-quick-row" data-goto="admmapa">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="q-main"><b>Mapa ao vivo</b><small>Todos os caminhões em rota agora, dentro do seu escopo, num mapa só — toque num caminhão para destacar ele.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="mgmt-quick-row" data-goto="historico">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span>
+        <span class="q-main"><b>Histórico de rotas</b><small>Rotas encerradas do seu escopo: quem dirigiu, unidade, empresa, veículo, saída, encerramento e duração.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="mgmt-quick-row" data-goto="auditoria">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg></span>
+        <span class="q-main"><b>Registro de atividades</b><small>Quem cadastrou, excluiu, liberou ou recusou motorista e deu ou tirou administrador — com data e hora, dentro do seu escopo.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
     </div>
     <details class="card accordion mgmt-how" style="margin-top:16px">
@@ -1862,7 +2043,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="accordion-body">
-      <p class="desc">1) A pessoa cria a conta normal no noBairru — toda conta nasce <b>morador</b> e recebe um <b>código próprio</b> (em Minha Casa → Minha conta). 2) Ela passa esse código para você. 3) Você toca em “Cadastrar”, escolhe “Motorista”, digita o código, confere o nome e cadastra — a função de motorista é liberada na hora; o número do veículo é <b>opcional</b>. 4) Em “Cadastrar → Unidade” você cadastra as unidades, e em “Pesquisar” você vê, edita e exclui motoristas e unidades — é o único lugar de listas e gerenciamento. 5) Quando o motorista toca em “Avisar saída da garagem”, o cartão dele, na Pesquisa, mostra <b>“Em rota desde HH:MM”</b> e o botão <b>“Ver localização no mapa”</b>; pedidos pendentes também são aprovados ou recusados lá, no cartão do motorista. 6) <b>Privacidade:</b> a localização do motorista só aparece neste painel enquanto ele está em rota, em serviço — fora da rota, o mapa de localização não abre para ninguém. 7) “Excluir” apaga o cadastro de motorista da conta na hora, sem apagar a conta de morador dela. Só quem tem papel de administrador, de empresa ou de dono vê este gerenciamento; quem entra como administrador cai direto aqui e não vê a área do morador.</p>
+      <p class="desc">1) A pessoa cria a conta normal no noBairru — toda conta nasce <b>morador</b> e recebe um <b>código próprio</b> (em Minha Casa → Minha conta). 2) Ela passa esse código para você. 3) Você toca em “Cadastrar”, escolhe “Motorista”, digita o código, confere o nome e cadastra — a função de motorista é liberada na hora; o número do veículo é <b>opcional</b>. 4) Em “Cadastrar → Unidade” você cadastra as unidades, e em “Pesquisar” você vê, edita e exclui motoristas e unidades — é o único lugar de listas e gerenciamento. 5) Quando o motorista toca em “Avisar saída da garagem”, o cartão dele, na Pesquisa, mostra <b>“Em rota desde HH:MM”</b> e o botão <b>“Ver localização no mapa”</b>; pedidos pendentes também são aprovados ou recusados lá, no cartão do motorista. Em <b>“Mapa ao vivo”</b> você vê todos os caminhões em rota do seu escopo num mapa só, e em <b>“Histórico de rotas”</b> as rotas já encerradas, com saída, encerramento e duração. 6) <b>Privacidade:</b> a localização do motorista só aparece neste painel enquanto ele está em rota, em serviço — fora da rota, o mapa ao vivo não mostra posição de ninguém. 7) “Excluir” apaga o cadastro de motorista da conta na hora, sem apagar a conta de morador dela. Só quem tem papel de administrador, de empresa ou de dono vê este gerenciamento; quem entra como administrador cai direto aqui e não vê a área do morador. 8) <b>Registro de atividades:</b> cadastros, exclusões e liberações/recusas de motorista ficam registrados com quem fez e a data e hora — você vê os do seu escopo. Toda exclusão pede confirmação em dois passos, para um toque errado nunca apagar nada.</p>
       </div>
     </details>
   </main>
@@ -1893,35 +2074,89 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     </section>
   </main>
 
-  <!-- ══════════ TELA: LOCALIZAÇÃO DO MOTORISTA (ADMINISTRADOR) ══════════
-       Mapa grande com a folha de dados embaixo. Só mostra posição com
-       um motorista EM ROTA: a localização de quem trabalha só aparece
-       durante o serviço, para o administrador responsável — fora da
-       rota, esta tela mostra apenas o aviso de que não há rota aberta. -->
+  <!-- ══════════ TELA: MAPA AO VIVO (dono, adm e empresa) ══════════
+       Todos os caminhões EM ROTA dentro do escopo de quem entrou, num
+       mapa só: dono vê todos, empresa só os dela, adm só os da
+       empresa/unidade dele (scopedLiveRoutes). Lista dos caminhões ao
+       lado (PC) ou abaixo (celular); tocar num caminhão da lista — ou
+       no pino dele — destaca o pino e centra o mapa nele. PRIVACIDADE:
+       posição só existe aqui enquanto o caminhão está em rota, em
+       serviço — fora da rota, nenhum mapa é montado. -->
   <main class="screen" id="screen-admmapa">
     <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
-    <h2 class="screen-title">Localização do motorista</h2>
-    <p class="screen-sub">A posição ao vivo de quem está em rota agora. Fora da rota, a localização do motorista não é mostrada.</p>
-    <section class="card map-card" style="margin-top:0" aria-label="Mapa com a localização do motorista em rota">
-      <div class="map-body">
-        <div class="driver-map-wrap" style="margin-top:0">
-          <div id="adminMap" role="img" aria-label="Mapa com a posição ao vivo do motorista em rota"></div>
-          <div class="truck-pin-overlay" id="truckPinAdmin" style="display:none" aria-hidden="true"><div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div></div>
-          <button type="button" class="map-recenter" id="recenterAdmin" style="display:none">Recentrar no caminhão</button>
-          <div class="driver-map-empty" id="admMapEmpty">Nenhum motorista em rota agora.<br>A localização só aparece aqui enquanto o motorista está em serviço, durante a rota.</div>
+    <h2 class="screen-title">Mapa ao vivo</h2>
+    <p class="screen-sub" id="admMapSub">Todos os caminhões em rota agora, dentro do seu escopo. Toque num caminhão para destacar ele no mapa. Fora da rota, a localização do motorista não é mostrada.</p>
+    <div class="live-layout">
+      <section class="card map-card live-map-card" aria-label="Mapa com todos os caminhões em rota">
+        <div class="map-body">
+          <div class="driver-map-wrap" style="margin-top:0">
+            <div id="adminMap" role="img" aria-label="Mapa com a posição ao vivo dos caminhões em rota"></div>
+            <div class="truck-pins-layer" id="truckPinsAdmin" style="display:none"></div>
+            <button type="button" class="map-recenter" id="recenterAdmin" style="display:none">Recentrar nos caminhões</button>
+            <div class="driver-map-empty" id="admMapEmpty">Nenhum caminhão em rota agora.<br>A localização só aparece aqui enquanto o motorista está em serviço, durante a rota.</div>
+          </div>
         </div>
+      </section>
+      <div class="live-side">
+        <section class="card panel" aria-label="Caminhões em rota agora">
+          <div class="live-list-head">
+            <h3 id="admLiveCount">Caminhões em rota</h3>
+            <button type="button" class="live-fitall" id="admFitAll" style="display:none">Ver todos</button>
+          </div>
+          <div class="live-list" id="admRouteList"></div>
+        </section>
+        <section class="card panel" id="admSheet" style="display:none" aria-label="Dados do caminhão destacado">
+          <span class="who admin">Caminhão destacado</span>
+          <h3 id="admMapName">Motorista</h3>
+          <div class="kv"><span>Caminhão</span><b id="admMapTruck">—</b></div>
+          <div class="kv"><span>Unidade</span><b id="admMapUnit">—</b></div>
+          <div class="kv"><span>Empresa</span><b id="admMapEmpresa">—</b></div>
+          <div class="kv"><span>Rota iniciada</span><b id="admMapStart">—</b></div>
+          <div class="kv"><span>Sinal do GPS</span><b id="admMapSignal">—</b></div>
+          <div class="kv"><span>Última posição</span><b id="admMapUpdated">—</b></div>
+          <div class="kv"><span>Coordenadas</span><b id="admMapCoords" style="font-family:'JetBrains Mono',monospace;font-size:12.5px">—</b></div>
+        </section>
       </div>
-    </section>
-    <section class="card panel" id="admSheet" style="display:none" aria-label="Dados do motorista em rota">
-      <span class="who admin">Em rota agora</span>
-      <h3 id="admMapName">Motorista</h3>
-      <div class="kv"><span>Caminhão</span><b id="admMapTruck">NB-LIXO-01</b></div>
-      <div class="kv"><span>Unidade</span><b id="admMapUnit">—</b></div>
-      <div class="kv"><span>Rota iniciada</span><b id="admMapStart">—</b></div>
-      <div class="kv"><span>Sinal do GPS</span><b id="admMapSignal">—</b></div>
-      <div class="kv"><span>Última posição</span><b id="admMapUpdated">—</b></div>
-      <div class="kv"><span>Coordenadas</span><b id="admMapCoords" style="font-family:'JetBrains Mono',monospace;font-size:12.5px">—</b></div>
-    </section>
+    </div>
+  </main>
+
+  <!-- ══════════ TELA: HISTÓRICO DE ROTAS (dono, adm e empresa) ══════════
+       Quando o motorista encerra a rota, o app grava o registro em
+       historicoRotas/ (motorista, unidade, empresa, veículo, saída,
+       encerramento e duração). Aqui ficam as rotas recentes dentro do
+       escopo de quem entrou — dono vê todas, empresa só as dela, adm
+       só as da empresa/unidade dele — com busca simples por motorista,
+       unidade, empresa ou veículo. -->
+  <main class="screen" id="screen-historico">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Histórico de rotas</h2>
+    <p class="screen-sub">As rotas já encerradas, dentro do seu escopo: quem dirigiu, de qual unidade e empresa, com qual veículo, que horas saiu, que horas encerrou e quanto tempo ficou em rota.</p>
+    <div class="dir-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="histSearch" autocomplete="off" placeholder="Buscar por motorista, unidade, empresa ou veículo…" aria-label="Buscar no histórico por motorista, unidade, empresa ou veículo">
+    </div>
+    <div class="auth-status" id="histStatus" role="status" style="margin-top:14px">Carregando o histórico…</div>
+    <div class="hist-list" id="histList"></div>
+    <button type="button" class="btn btn-ghost hist-more" id="histMore" style="display:none">Mostrar mais rotas</button>
+  </main>
+
+  <!-- ══════════ TELA: REGISTRO DE ATIVIDADES (dono, adm e empresa) ══
+       Auditoria do gerenciamento: cada cadastro, exclusão, liberação
+       ou recusa de motorista e cada dar/tirar administrador grava um
+       registro em auditoria/ (quem fez, o que fez, em quem, data e
+       hora, empresa/unidade do escopo). O dono vê tudo; empresa e adm
+       veem só os registros do escopo deles. -->
+  <main class="screen" id="screen-auditoria">
+    <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
+    <h2 class="screen-title">Registro de atividades</h2>
+    <p class="screen-sub">Quem fez o quê no gerenciamento, dentro do seu escopo: cadastros, exclusões, liberações e recusas de motorista, e dar ou tirar administrador — com data e hora.</p>
+    <div class="dir-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="auditSearch" autocomplete="off" placeholder="Buscar por pessoa, ação, unidade ou empresa…" aria-label="Buscar no registro de atividades por pessoa, ação, unidade ou empresa">
+    </div>
+    <div class="auth-status" id="auditStatus" role="status" style="margin-top:14px">Carregando o registro…</div>
+    <div class="hist-list" id="auditList"></div>
+    <button type="button" class="btn btn-ghost hist-more" id="auditMore" style="display:none">Mostrar mais registros</button>
   </main>
 
   <!-- ══════════ TELA: PAINEL DO DONO (PARTE 2) ══════════
@@ -1938,26 +2173,46 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
        área do morador (classe "owner-mode" no <body> + trava em
        switchScreen). Privacidade: só nome, código e papel. -->
   <main class="screen" id="screen-dono">
-    <h2 class="screen-title">Painel do dono</h2>
-    <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cadastrar ou pesquisar — é na Pesquisa, com filtros, que você lista e gerencia moradores, empresas, administradores, motoristas e unidades.</p>
-    <div class="session-line" id="donoSessionLine" style="display:none">
-      <span class="s-av" id="donoAvatar" style="background:linear-gradient(135deg,#26544B,#03211B)">?</span>
-      <div><b id="donoNameLine">Dono</b><span>Dono • este painel é a sua tela ao entrar — a área do morador não aparece para você</span></div>
+    <div class="mgmt-head">
+      <div>
+        <p class="mgmt-context" data-mgmt-context>Dono</p>
+        <h2 class="screen-title mgmt-greet" data-mgmt-greet>Painel do dono</h2>
+        <p class="screen-sub">Empresas, administradores, motoristas e unidades — a visão geral de tudo.</p>
+      </div>
+      <button type="button" class="mgmt-primary" data-goto="cadastro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Cadastrar</span></button>
     </div>
+    <form class="mgmt-search" data-mgmt-search role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" autocomplete="off" placeholder="Pesquisar morador, empresa, adm, motorista ou unidade…" aria-label="Pesquisar morador, empresa, administrador, motorista ou unidade">
+      <button type="submit">Buscar</button>
+    </form>
+
     <section class="owner-summary" aria-label="Resumo geral">
       <div class="clean-stat"><b id="ownerCountAutorizado">0</b><span>Motoristas autorizados</span></div>
       <div class="clean-stat"><b id="ownerCountEmRota">0</b><span>Em rota agora</span></div>
       <div class="clean-stat"><b id="ownerCountPendente">0</b><span>Pedidos pendentes</span></div>
       <div class="clean-stat"><b id="ownerCountAdmins">—</b><span>Empresas e adm</span></div>
     </section>
-    <div class="hub-grid">
-      <button class="hub-btn" data-goto="cadastro">
-        <span class="hub-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
-        <span><b>Cadastrar</b><small>Um botão só: escolha morador, empresa, administrador, motorista ou unidade — e o formulário muda.</small></span>
+    <div class="mgmt-quick">
+      <button type="button" class="mgmt-quick-row" data-goto="busca">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <span class="q-main"><b>Pesquisar e gerenciar</b><small>Busca com filtros: todos os moradores, empresas, administradores, motoristas e unidades — ou um só, pelo nome ou código. Editar, excluir e aprovar ficam em cada item.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
-      <button class="hub-btn" data-goto="busca">
-        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-        <span><b>Pesquisar</b><small>Busca com filtros: puxe todos os moradores, empresas, administradores, motoristas e unidades — ou um só, pelo nome ou código.</small></span>
+      <button type="button" class="mgmt-quick-row" data-goto="admmapa">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="q-main"><b>Mapa ao vivo</b><small>Todos os caminhões em rota agora, dentro do seu escopo, num mapa só — toque num caminhão para destacar ele.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="mgmt-quick-row" data-goto="historico">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span>
+        <span class="q-main"><b>Histórico de rotas</b><small>Rotas encerradas do seu escopo: quem dirigiu, unidade, empresa, veículo, saída, encerramento e duração.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="mgmt-quick-row" data-goto="auditoria">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg></span>
+        <span class="q-main"><b>Registro de atividades</b><small>Quem cadastrou, excluiu, liberou ou recusou motorista e deu ou tirou administrador — com data e hora, dentro do seu escopo.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
     </div>
     <details class="card accordion mgmt-how" style="margin-top:16px">
@@ -1966,7 +2221,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         <span><b>Como a hierarquia funciona</b><small>Toque para ver quem vê o quê</small></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="accordion-body">
-      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — e-mail e senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando a empresa, um administrador ou você libera pelo código dele — o número do veículo é opcional, porque o motorista pode pegar o carro disponível no dia. 4) <b>Empresa</b> (cadastrada por você): ao entrar, cai direto no painel dela — cadastra, edita e exclui os administradores dela <b>por unidade</b> (ex.: Natal, Parnamirim), os motoristas e as unidades dela. 5) <b>Administrador</b> (vinculado a uma unidade): ao entrar, cai direto no gerenciamento dele — vê, cadastra, edita e exclui unidades e motoristas, e acompanha quem está em rota. Quem cadastra o adm pode ser a empresa (o caminho normal, por unidade) <b>ou você, dono, direto no seu “Cadastrar”</b> — escolhendo a unidade de uma empresa, o adm nasce vinculado a ela. 6) <b>Dono</b> (só a sua conta): acesso a tudo — cadastra moradores, empresas, administradores, motoristas e unidades, e na Pesquisa lista e gerencia qualquer cadastro. 7) <b>Privacidade:</b> a localização do motorista só aparece enquanto ele está em rota, em serviço; e a Pesquisa mostra só nome, código e papel das contas — nenhum dado pessoal além do necessário para gerenciar.</p>
+      <p class="desc">1) <b>Todo mundo entra igual:</b> mesmo login — e-mail e senha — sem escolher papel e sem senha mestre. 2) <b>Morador</b> (papel padrão de toda conta nova): vê só a rota, o mapa, Minha Casa e os alertas. 3) <b>Motorista autorizado:</b> continua morador e ganha a função motorista quando a empresa, um administrador ou você libera pelo código dele — o número do veículo é opcional, porque o motorista pode pegar o carro disponível no dia. 4) <b>Empresa</b> (cadastrada por você): ao entrar, cai direto no painel dela — cadastra, edita e exclui os administradores dela <b>por unidade</b> (ex.: Natal, Parnamirim), os motoristas e as unidades dela. 5) <b>Administrador</b> (vinculado a uma unidade): ao entrar, cai direto no gerenciamento dele — vê, cadastra, edita e exclui unidades e motoristas, e acompanha quem está em rota. Quem cadastra o adm pode ser a empresa (o caminho normal, por unidade) <b>ou você, dono, direto no seu “Cadastrar”</b> — escolhendo a unidade de uma empresa, o adm nasce vinculado a ela. 6) <b>Dono</b> (só a sua conta): acesso a tudo — cadastra moradores, empresas, administradores, motoristas e unidades, e na Pesquisa lista e gerencia qualquer cadastro. 7) <b>Mapa ao vivo e histórico:</b> no “Mapa ao vivo” você vê todos os caminhões em rota de todas as empresas num mapa só; no “Histórico de rotas”, as rotas encerradas com saída, encerramento e duração. 8) <b>Privacidade:</b> a localização do motorista só aparece enquanto ele está em rota, em serviço; e a Pesquisa mostra só nome, código e papel das contas — nenhum dado pessoal além do necessário para gerenciar. 9) <b>Editar, excluir e registro:</b> nos detalhes de cada conta você edita empresa e administrador por completo (inclusive a unidade do adm), vê o resumo da empresa e pode <b>excluir a conta</b> de morador, empresa ou administrador — com confirmação reforçada; o app apaga perfil, código e cadastro de motorista, mas <b>não apaga o login do Firebase</b> (isso só no console do Firebase). Toda exclusão pede confirmação em dois passos, e o <b>“Registro de atividades”</b> guarda quem cadastrou, excluiu, liberou ou recusou motorista e deu ou tirou administrador, com data e hora.</p>
       </div>
     </details>
   </main>
@@ -2032,11 +2287,11 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   <main class="screen" id="screen-donodetalhe">
     <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">Detalhes da conta</h2>
-    <p class="screen-sub">As informações desta conta e as ações dela — editar, dar ou tirar acesso e excluir a função de motorista.</p>
+    <p class="screen-sub">As informações desta conta e as ações dela — editar, dar ou tirar acesso, excluir a função de motorista e excluir a conta.</p>
     <section class="card panel" id="ownerDetailPanel" style="margin-top:0">
       <span class="who owner">Selecionado</span>
       <h3>Empresa / administrador / morador</h3>
-      <p class="empty" id="ownerDetailEmpty">Toque numa empresa, num administrador ou numa conta da lista para ver aqui as informações: a conta, a função de motorista e a rota — só o necessário para gerenciar.</p>
+      <p class="empty" id="ownerDetailEmpty">Toque numa empresa, num administrador ou numa conta da lista para ver aqui as informações: a conta, a unidade e a empresa dela, a função de motorista e a rota — só o necessário para gerenciar.</p>
       <div id="ownerDetailBody" style="display:none">
         <div class="driver-card-head">
           <span class="d-av owner" id="ownerDetailAvatar">?</span>
@@ -2045,6 +2300,14 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         </div>
         <div class="kv"><span>Código noBairru</span><b id="ownerDetailCodigo" style="font-family:'JetBrains Mono',monospace;font-size:13px">—</b></div>
         <div class="kv"><span>Conta criada em</span><b id="ownerDetailCriada">—</b></div>
+        <div class="kv"><span>Unidade</span><b id="ownerDetailUnidade">—</b></div>
+        <div class="kv"><span>Empresa</span><b id="ownerDetailEmpresa">—</b></div>
+        <div id="ownerDetailResumo" style="display:none">
+          <div class="kv"><span>Administradores da empresa</span><b id="ownerDetailResAdm">0</b></div>
+          <div class="kv"><span>Motoristas autorizados da empresa</span><b id="ownerDetailResMot">0</b></div>
+          <div class="kv"><span>Unidades da empresa</span><b id="ownerDetailResUni">0</b></div>
+          <div class="kv"><span>Em rota agora</span><b id="ownerDetailResRota">0</b></div>
+        </div>
         <div class="kv"><span>Função de motorista</span><b id="ownerDetailDriver">Não cadastrada</b></div>
         <div class="kv"><span>Caminhão</span><b id="ownerDetailTruck">—</b></div>
         <div id="ownerDetailRoute"></div>
@@ -2064,26 +2327,46 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
        (ex.: Natal, Parnamirim) — e ela vê, cadastra, edita e exclui
        tudo o que é dela: administradores, motoristas e unidades. -->
   <main class="screen" id="screen-empresa">
-    <h2 class="screen-title">Painel da empresa</h2>
-    <p class="screen-sub">O essencial está aqui em cima. Toque num botão para abrir a função: cadastrar ou pesquisar — é na Pesquisa, com filtros, que você lista e gerencia administradores, motoristas e unidades da empresa.</p>
-    <div class="session-line" id="empresaSessionLine" style="display:none">
-      <span class="s-av" id="empresaAvatar" style="background:linear-gradient(135deg,#26544B,#03211B)">?</span>
-      <div><b id="empresaNameLine">Empresa</b><span>Empresa • este painel é a sua tela ao entrar — a área do morador não aparece para você</span></div>
+    <div class="mgmt-head">
+      <div>
+        <p class="mgmt-context" data-mgmt-context>Empresa</p>
+        <h2 class="screen-title mgmt-greet" data-mgmt-greet>Painel da empresa</h2>
+        <p class="screen-sub">Administradores, motoristas e unidades da sua empresa, num lugar só.</p>
+      </div>
+      <button type="button" class="mgmt-primary" data-goto="cadastro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Cadastrar</span></button>
     </div>
+    <form class="mgmt-search" data-mgmt-search role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" autocomplete="off" placeholder="Pesquisar administrador, motorista ou unidade…" aria-label="Pesquisar administrador, motorista ou unidade">
+      <button type="submit">Buscar</button>
+    </form>
+
     <section class="owner-summary" aria-label="Resumo da empresa">
       <div class="clean-stat"><b id="empCountAdm">0</b><span>Administradores da empresa</span></div>
       <div class="clean-stat"><b id="empCountMot">0</b><span>Motoristas autorizados</span></div>
       <div class="clean-stat"><b id="empCountUni">0</b><span>Unidades</span></div>
       <div class="clean-stat"><b id="empCountRota">0</b><span>Em rota agora</span></div>
     </section>
-    <div class="hub-grid">
-      <button class="hub-btn" data-goto="cadastro">
-        <span class="hub-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
-        <span><b>Cadastrar</b><small>Um botão só: escolha administrador (por unidade), motorista ou unidade — e o formulário muda.</small></span>
+    <div class="mgmt-quick">
+      <button type="button" class="mgmt-quick-row" data-goto="busca">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <span class="q-main"><b>Pesquisar e gerenciar</b><small>Busca com filtros: todos os administradores, motoristas e unidades da empresa — ou um só, pelo nome ou código. Editar e excluir ficam em cada item.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
-      <button class="hub-btn" data-goto="busca">
-        <span class="hub-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-        <span><b>Pesquisar</b><small>Busca com filtros: puxe todos os administradores, motoristas e unidades da empresa — ou um só, pelo nome ou código. Editar e excluir ficam em cada item.</small></span>
+      <button type="button" class="mgmt-quick-row" data-goto="admmapa">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="q-main"><b>Mapa ao vivo</b><small>Todos os caminhões em rota agora, dentro do seu escopo, num mapa só — toque num caminhão para destacar ele.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="mgmt-quick-row" data-goto="historico">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span>
+        <span class="q-main"><b>Histórico de rotas</b><small>Rotas encerradas do seu escopo: quem dirigiu, unidade, empresa, veículo, saída, encerramento e duração.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="mgmt-quick-row" data-goto="auditoria">
+        <span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg></span>
+        <span class="q-main"><b>Registro de atividades</b><small>Quem cadastrou, excluiu, liberou ou recusou motorista e deu ou tirou administrador — com data e hora, dentro do seu escopo.</small></span>
+        <span class="q-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
     </div>
     <details class="card accordion mgmt-how" style="margin-top:16px">
@@ -2093,7 +2376,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="accordion-body">
-      <p class="desc">1) A sua empresa foi cadastrada pelo dono do app — é por isso que você entra direto neste painel. 2) Cadastre primeiro as <b>unidades</b> da empresa (ex.: Natal, Parnamirim) em “Cadastrar → Unidade”. 3) Depois cadastre os <b>administradores</b> em “Cadastrar → Administrador”, escolhendo a unidade de cada um: o adm entra direto no gerenciamento dele e cuida das unidades e dos motoristas. 4) <b>Motoristas</b> são liberados pelo código noBairru da pessoa, em “Cadastrar → Motorista” — o número do veículo é <b>opcional</b>, porque o motorista pode pegar o carro disponível no dia. 5) Em “Pesquisar” você vê, edita e exclui tudo o que é da sua empresa: administradores, motoristas e unidades. 6) <b>Privacidade:</b> a localização do motorista só aparece enquanto ele está em rota, em serviço — e as listas mostram só nome, código e papel.</p>
+      <p class="desc">1) A sua empresa foi cadastrada pelo dono do app — é por isso que você entra direto neste painel. 2) Cadastre primeiro as <b>unidades</b> da empresa (ex.: Natal, Parnamirim) em “Cadastrar → Unidade”. 3) Depois cadastre os <b>administradores</b> em “Cadastrar → Administrador”, escolhendo a unidade de cada um: o adm entra direto no gerenciamento dele e cuida das unidades e dos motoristas. 4) <b>Motoristas</b> são liberados pelo código noBairru da pessoa, em “Cadastrar → Motorista” — o número do veículo é <b>opcional</b>, porque o motorista pode pegar o carro disponível no dia. 5) Em “Pesquisar” você vê, edita e exclui tudo o que é da sua empresa: administradores, motoristas e unidades. 6) Em <b>“Mapa ao vivo”</b> você vê todos os caminhões da sua empresa em rota num mapa só, e em <b>“Histórico de rotas”</b> as rotas encerradas dela, com saída, encerramento e duração. 7) <b>Privacidade:</b> a localização do motorista só aparece enquanto ele está em rota, em serviço — e as listas mostram só nome, código e papel. 8) <b>Editar, excluir e registro:</b> o administrador da empresa pode ser editado por completo (nome e unidade) e excluído com confirmação reforçada digitando EXCLUIR — o app apaga perfil, código e cadastro de motorista, mas <b>não apaga o login do Firebase</b>; se ele entrar de novo, volta como morador. O <b>“Registro de atividades”</b> guarda quem fez o quê na sua empresa, com data e hora.</p>
       </div>
     </details>
   </main>
@@ -2434,6 +2717,44 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   </main>
 </div>
 
+
+<!-- ═══ Casca dos dashboards de gerenciamento (dono, adm e empresa) ═══
+     PC: barra lateral fixa (logo, menu agrupado, usuário/Sair no rodapé).
+     Celular: navegação simples embaixo. Mesma casca para os três papéis —
+     o JS (renderMgmtShell) troca só o contexto/nome de cada um. -->
+<aside class="mgmt-shell" aria-label="Menu de gerenciamento">
+  <div class="mgmt-brand">
+    <span class="b-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+    <div><b>noBairru</b><span id="mgmtBrandSub">Gerenciamento</span></div>
+  </div>
+  <p class="mgmt-group">Visão geral</p>
+  <nav class="mgmt-nav" aria-label="Visão geral">
+    <button type="button" data-mgmt-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg><span>Visão geral</span></button>
+  </nav>
+  <p class="mgmt-group">Gerenciar</p>
+  <nav class="mgmt-nav" aria-label="Gerenciar">
+    <button type="button" class="is-primary" data-mgmt-nav="cadastro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Cadastrar</span></button>
+    <button type="button" data-mgmt-nav="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Pesquisar</span></button>
+    <button type="button" data-mgmt-nav="admmapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Mapa ao vivo</span></button>
+    <button type="button" data-mgmt-nav="historico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>Histórico de rotas</span></button>
+    <button type="button" data-mgmt-nav="auditoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg><span>Registro de atividades</span></button>
+  </nav>
+  <div class="mgmt-side-foot">
+    <div class="mgmt-side-user">
+      <span class="u-av" id="mgmtSideAvatar" aria-hidden="true">?</span>
+      <div><b id="mgmtSideName">—</b><span id="mgmtSideRole">—</span></div>
+    </div>
+    <button type="button" class="mgmt-logout" data-mgmt-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Sair</span></button>
+  </div>
+</aside>
+<nav class="mgmt-mobilebar" aria-label="Navegação do gerenciamento">
+  <button type="button" data-mgmt-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg><span>Início</span></button>
+  <button type="button" data-mgmt-nav="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Pesquisar</span></button>
+  <button type="button" class="is-primary" data-mgmt-nav="cadastro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Cadastrar</span></button>
+  <button type="button" data-mgmt-nav="admmapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Mapa</span></button>
+  <button type="button" data-mgmt-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Sair</span></button>
+</nav>
+
 <!-- ——— Barra inferior em carrossel ——— -->
 <nav class="tabbar" aria-label="Serviços do noBairru — deslize para o lado">
   <div class="tabbar-inner" id="tabbarInner">
@@ -2505,6 +2826,49 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   var navMute = false;
   var navHistOk = false;
   var DONO_SUBSCREENS = ['donocad','donocadmot','donodetalhe'];
+  /* ── Casca dos dashboards (dono/adm/empresa): sidebar no PC, barra
+     embaixo no celular. Só nas telas de gerenciamento; o item ativo
+     acompanha a tela (subtelas de cadastro contam como Cadastrar,
+     detalhes como Pesquisar). ── */
+  var MGMT_SCREENS = ['admin','dono','empresa','cadastro','busca','admmapa','historico','auditoria','admcad','donocad','donocadmot','donodetalhe'];
+  function mgmtHomeScreen(){
+    return session.papel==='dono' ? 'dono' : (session.papel==='empresa' ? 'empresa' : 'admin');
+  }
+  function updateMgmtShell(name){
+    var isMgmt = (session.papel==='administrador' || session.papel==='dono' || session.papel==='empresa');
+    var onMgmt = isMgmt && MGMT_SCREENS.indexOf(name)>=0;
+    document.body.classList.toggle('on-mgmt', onMgmt);
+    var active = (name==='admin' || name==='dono' || name==='empresa') ? 'home'
+      : (name==='cadastro' || name==='admcad' || name==='donocad' || name==='donocadmot') ? 'cadastro'
+      : (name==='busca' || name==='donodetalhe') ? 'busca'
+      : (name==='admmapa') ? 'admmapa'
+      : (name==='historico') ? 'historico'
+      : (name==='auditoria') ? 'auditoria' : '';
+    document.querySelectorAll('[data-mgmt-nav]').forEach(function(b){
+      var on = b.getAttribute('data-mgmt-nav')===active;
+      b.classList.toggle('on', on);
+      if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+  }
+  function renderMgmtShell(){
+    var isMgmt = (session.papel==='administrador' || session.papel==='dono' || session.papel==='empresa');
+    document.body.classList.toggle('mgmt-mode', isMgmt);
+    if(!isMgmt){ document.body.classList.remove('on-mgmt'); return; }
+    var roleLabel = session.papel==='dono' ? 'Dono' : (session.papel==='empresa' ? 'Empresa' : 'Administrador');
+    var brand = $('mgmtBrandSub');
+    if(brand) brand.textContent = session.papel==='dono' ? 'Painel do dono' : (session.papel==='empresa' ? 'Painel da empresa' : 'Gerenciamento');
+    var av=$('mgmtSideAvatar'); if(av) av.textContent = (session.name||roleLabel).trim().charAt(0).toUpperCase();
+    var nm=$('mgmtSideName'); if(nm) nm.textContent = session.name || roleLabel;
+    var rl=$('mgmtSideRole'); if(rl) rl.textContent = roleLabel + (session.unidadeNome ? ' • '+session.unidadeNome : (session.empresaNome && session.papel!=='empresa' ? ' • '+session.empresaNome : ''));
+    var context = roleLabel
+      + (session.papel==='administrador' && session.unidadeNome ? ' • Unidade '+session.unidadeNome : '')
+      + (session.papel==='administrador' && !session.unidadeNome && session.empresaNome ? ' • '+session.empresaNome : '')
+      + (session.papel==='dono' ? ' • visão geral de tudo' : '');
+    document.querySelectorAll('[data-mgmt-context]').forEach(function(el){ el.textContent=context; });
+    var first = session.name ? session.name.trim().split(' ')[0] : '';
+    if(first) document.querySelectorAll('[data-mgmt-greet]').forEach(function(el){ el.textContent=greetingPrefix()+', '+first; });
+    updateMgmtShell(currentScreen);
+  }
   function switchScreen(name){
     /* A tela de abertura (boot) é só o ponto de partida: ninguém
        navega de volta para ela. */
@@ -2521,6 +2885,8 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     if(name==='admin' && !session.isAdmin) name='inicio';
     if(name==='empresa' && !session.isEmpresa) name='inicio';
     if(name==='admmapa' && !session.isAdmin && !session.isEmpresa) name='inicio';
+    if(name==='historico' && !session.isAdmin && !session.isEmpresa) name='inicio';
+    if(name==='auditoria' && !session.isAdmin && !session.isEmpresa) name='inicio';
     if(name==='admcad' && !session.isAdmin && !session.isEmpresa) name='inicio';
     if((name==='cadastro' || name==='busca') && !session.isAdmin && !session.isEmpresa) name='inicio';
     if(name==='dono' && !session.isOwner) name='inicio';
@@ -2581,10 +2947,13 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       if(on && b.scrollIntoView) b.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
     });
     document.querySelectorAll('.dash-pill[data-goto]').forEach(function(p){ p.classList.toggle('is-active', p.getAttribute('data-goto')===name); });
+    updateMgmtShell(name);
     if(name==='alertas'){ unread = 0; renderBadges(); }
     if(name==='rota') refreshMapVisibility(); /* remonta o mapa já com a tela visível, para a prévia/interativo sair no tamanho certo */
     if(name==='motorista') mountDriverMap(); /* monta o mapa do motorista já com a tela visível, centrado na posição dele */
-    if(name==='admmapa') mountAdminMap(); /* monta o mapa do administrador já com a tela visível, na posição do motorista em rota */
+    if(name==='admmapa') mountAdminMap(); /* monta o mapa ao vivo já com a tela visível, com todos os caminhões do escopo */
+    if(name==='historico') renderRouteHistory(); /* lista as rotas encerradas do escopo, com a busca atual */
+    if(name==='auditoria') renderAuditoria(); /* lista o registro de atividades do escopo, com a busca atual */
     if(name==='vlt') mountVltMap(); /* monta o mapa das linhas do VLT já com a tela visível */
     window.scrollTo({top:0, behavior:'smooth'});
   }
@@ -2816,6 +3185,8 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     document.body.classList.toggle('admin-mode', session.papel==='administrador');
     document.body.classList.toggle('owner-mode', session.papel==='dono');
     document.body.classList.toggle('empresa-mode', session.papel==='empresa');
+    renderMgmtShell();
+    renderAdmOwnInfo();
     var first = session.name ? session.name.trim().split(' ')[0] : '';
     $('greeting').textContent = greetingPrefix() + (first ? ', ' + first : '');
     var hgEl=$('homeGreeting'); if(hgEl) hgEl.textContent = greetingPrefix() + (first ? ', ' + first : '') + '!';
@@ -2897,7 +3268,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     document.querySelectorAll('[data-goto="empresa"]').forEach(function(el){
       el.style.display = session.isEmpresa ? '' : 'none';
     });
-    document.querySelectorAll('[data-goto="cadastro"],[data-goto="busca"]').forEach(function(el){
+    document.querySelectorAll('[data-goto="cadastro"],[data-goto="busca"],[data-goto="admmapa"],[data-goto="historico"],[data-goto="auditoria"]').forEach(function(el){
       el.style.display = (session.isAdmin || session.isEmpresa) ? '' : 'none';
     });
     var dmb=$('driverModeBtn'); if(dmb) dmb.style.display = canDriver ? '' : 'none';
@@ -2919,8 +3290,139 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       session.driverEmpresaUid = v && v.empresaUid ? v.empresaUid : null;
       applySessionUI();
       if(prev && prev!==session.driverStatus && session.driverStatus==='autorizado') addNotif('check','Função de motorista liberada!','O administrador liberou a função de motorista na sua conta, pelo seu código. Use o botão “Função motorista” quando for trabalhar.');
-      if(prev==='autorizado' && session.driverStatus!=='autorizado' && typeof stopDriverGps==='function' && window.__nbDriver && window.__nbDriver.sending) stopDriverGps(true);
+      if(prev==='autorizado' && session.driverStatus!=='autorizado' && typeof stopDriverGps==='function' && window.__nbDriver && window.__nbDriver.sending) stopDriverGps(true, true);
     }, function(){ session.driverStatus=null; updateDriverAuthBanner(); });
+  }
+  /* ════════════════════════════════════════════════════════════════
+     PARTE 3 — EDIÇÃO COMPLETA, EXCLUSÃO REFORÇADA E AUDITORIA
+     • Resumo de empresa/unidade contado dos cadastros já carregados
+       (adms, motoristas, unidades, em rota) — sem leitura extra.
+     • logAudit grava em auditoria/ quem fez o quê no gerenciamento:
+       cadastrou, excluiu, liberou/recusou motorista, deu/tirou
+       administrador e editou — com data/hora e o escopo (empresa/
+       unidade) para empresa e adm verem só o que é deles.
+     • strongConfirmBox é a confirmação REFORÇADA de toda exclusão:
+       dois passos sempre; excluir CONTA ainda exige digitar EXCLUIR.
+     ════════════════════════════════════════════════════════════════ */
+  function empresaNomeByUid(uid){
+    if(!uid) return '';
+    var u=(typeof ownerUsersCache!=='undefined' && ownerUsersCache) ? ownerUsersCache[uid] : null;
+    if(u && u.nome) return u.nome;
+    if(session.isEmpresa && uid===session.uid) return session.name||'';
+    return '';
+  }
+  function empresaResumo(uid){
+    var r={ adms:0, motoristas:0, unidades:0, emRota:0 };
+    if(!uid) return r;
+    Object.keys(ownerUsersCache||{}).forEach(function(k){
+      var u=ownerUsersCache[k]||{};
+      if(u.papel==='administrador' && u.empresaUid===uid) r.adms++;
+    });
+    Object.keys(adminAllCache||{}).forEach(function(k){
+      var d=adminAllCache[k]||{};
+      if(d.empresaUid===uid){
+        if(d.status==='autorizado') r.motoristas++;
+        if(d.status==='autorizado' && driverRouteInfo(k,d)) r.emRota++;
+      }
+    });
+    Object.keys(unidadesCache||{}).forEach(function(id){
+      var u=unidadesCache[id]||{};
+      if(u.empresaUid===uid) r.unidades++;
+    });
+    return r;
+  }
+  function unidadeResumo(id, u){
+    var r={ adms:0, motoristas:0, emRota:0 };
+    var nome=(u && u.nome) || '';
+    Object.keys(ownerUsersCache||{}).forEach(function(k){
+      var x=ownerUsersCache[k]||{};
+      if(x.papel==='administrador' && ((id && x.unidadeId===id) || (nome && x.unidadeNome && normUnitName(x.unidadeNome)===normUnitName(nome)))) r.adms++;
+    });
+    Object.keys(adminAllCache||{}).forEach(function(k){
+      var d=adminAllCache[k]||{};
+      var daUnidade=(id && d.unidadeId===id) || (nome && d.unidadeNome && normUnitName(d.unidadeNome)===normUnitName(nome));
+      if(daUnidade){
+        if(d.status==='autorizado') r.motoristas++;
+        if(d.status==='autorizado' && driverRouteInfo(k,d)) r.emRota++;
+      }
+    });
+    return r;
+  }
+  function logAudit(acao, descricao, opts){
+    if(!fbDb || !session.uid) return;
+    opts=opts||{};
+    var empUid=('empresaUid' in opts) ? (opts.empresaUid||null)
+      : ((typeof scopeEmpresaUid==='function') ? scopeEmpresaUid() : null);
+    var rec={
+      acao:acao,
+      descricao:descricao,
+      atorUid:session.uid,
+      atorNome:session.name||'',
+      atorPapel:session.papel||'morador',
+      alvoNome:opts.alvoNome||'',
+      alvoUid:opts.alvoUid||null,
+      empresaUid:empUid,
+      empresaNome:opts.empresaNome || empresaNomeByUid(empUid) || '',
+      unidadeId:opts.unidadeId||null,
+      unidadeNome:opts.unidadeNome||'',
+      ts:Date.now()
+    };
+    try{ fbDb.ref('auditoria').push(rec).catch(function(){}); }catch(e){}
+  }
+  /* Confirmação reforçada de exclusão — usada em TODAS as exclusões do
+     gerenciamento (motorista, administrador, unidade e conta):
+     passo 1 explica o que acontece; passo 2 pede a certeza de novo e,
+     quando typeWord vem preenchido (excluir conta), só libera o botão
+     final depois de digitar a palavra. Um toque errado nunca exclui. */
+  function strongConfirmBox(opts){
+    var cf=document.createElement('div'); cf.className='end-confirm'; cf.setAttribute('role','alertdialog');
+    function step1(){
+      cf.innerHTML='';
+      var cp=document.createElement('p');
+      var cb=document.createElement('b'); cb.textContent=opts.title;
+      cp.appendChild(cb);
+      if(opts.desc) cp.appendChild(document.createTextNode(' '+opts.desc));
+      cf.appendChild(cp);
+      var brow=document.createElement('div'); brow.className='btn-row';
+      var go=document.createElement('button'); go.className='btn btn-confirm-end'; go.textContent='Continuar';
+      go.addEventListener('click', step2);
+      var no=document.createElement('button'); no.className='btn btn-ghost'; no.textContent='Cancelar';
+      no.addEventListener('click', function(){ cf.remove(); });
+      brow.appendChild(go); brow.appendChild(no); cf.appendChild(brow);
+    }
+    function step2(){
+      cf.innerHTML='';
+      var cp=document.createElement('p');
+      var cb=document.createElement('b'); cb.textContent=opts.finalTitle || 'Tem certeza mesmo?';
+      cp.appendChild(cb);
+      var finalDesc=opts.finalDesc || opts.desc;
+      if(finalDesc) cp.appendChild(document.createTextNode(' '+finalDesc));
+      cf.appendChild(cp);
+      var brow=document.createElement('div'); brow.className='btn-row';
+      var yes=document.createElement('button'); yes.className='btn btn-confirm-end';
+      yes.textContent=opts.confirmLabel || 'Sim, excluir de vez';
+      yes.addEventListener('click', function(){ cf.remove(); if(opts.onYes) opts.onYes(); });
+      var no=document.createElement('button'); no.className='btn btn-ghost'; no.textContent='Cancelar';
+      no.addEventListener('click', function(){ cf.remove(); });
+      if(opts.typeWord){
+        var wrap=document.createElement('div'); wrap.className='confirm-type';
+        var lb=document.createElement('label');
+        lb.textContent='Para confirmar, digite '+opts.typeWord+' abaixo:';
+        var inp=document.createElement('input'); inp.type='text'; inp.setAttribute('autocomplete','off');
+        inp.setAttribute('placeholder', opts.typeWord);
+        inp.style.textTransform='uppercase';
+        lb.appendChild(inp); wrap.appendChild(lb); cf.appendChild(wrap);
+        yes.disabled=true;
+        inp.addEventListener('input', function(){
+          yes.disabled = (inp.value||'').trim().toUpperCase() !== String(opts.typeWord).toUpperCase();
+        });
+        setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 60);
+      }
+      brow.appendChild(yes); brow.appendChild(no); cf.appendChild(brow);
+      cf.scrollIntoView({block:'nearest', behavior:'smooth'});
+    }
+    step1();
+    return cf;
   }
   /* ── Gerenciamento (administrador): lista motoristas e muda status ── */
   function setDriverStatus(uid, status){
@@ -2928,6 +3430,10 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     var ops=[fbDb.ref('motoristas/'+uid).update({ status:status, atualizadoEm:Date.now(), aprovadoPor:'administrador' })];
     if(status!=='autorizado') ops.push(fbDb.ref('rotas/'+uid).remove()); /* sem autorização, a rota ao vivo dele sai do ar */
     Promise.all(ops).then(function(){
+      var dAud=(adminAllCache && adminAllCache[uid]) || {};
+      logAudit(status==='autorizado' ? 'liberou motorista' : 'recusou motorista',
+        (status==='autorizado' ? 'Liberou o motorista ' : 'Recusou o motorista ')+(dAud.nome||'sem nome')+(dAud.unidadeNome?' (unidade '+dAud.unidadeNome+')':'')+'.',
+        { alvoNome:dAud.nome||'', alvoUid:uid, empresaUid:dAud.empresaUid||scopeEmpresaUid(), unidadeId:dAud.unidadeId||null, unidadeNome:dAud.unidadeNome||'' });
       var as=$('dirStatus'); if(as){ as.textContent='Status atualizado: motorista marcado como '+status+'.'; as.classList.add('is-ok'); }
     }).catch(function(err){
       var as=$('dirStatus'); if(as){ as.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as.classList.remove('is-ok'); }
@@ -2964,11 +3470,15 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   }
   function deleteDriver(uid, nome){
     if(!fbDb || !(session.isAdmin || session.isEmpresa)) return Promise.resolve(false);
+    var dAud=(adminAllCache && adminAllCache[uid]) || {};
     return Promise.all([
       fbDb.ref('motoristas/'+uid).remove(),
       fbDb.ref('rotas/'+uid).remove(),
       fbDb.ref('usuarios/'+uid).update({ motoristaAutorizado:false })
     ]).then(function(){
+      logAudit('excluiu motorista',
+        'Excluiu o cadastro de motorista de '+(nome||dAud.nome||'uma conta')+(dAud.unidadeNome?' (unidade '+dAud.unidadeNome+')':'')+'. A conta de morador continua.',
+        { alvoNome:nome||dAud.nome||'', alvoUid:uid, empresaUid:dAud.empresaUid||scopeEmpresaUid(), unidadeId:dAud.unidadeId||null, unidadeNome:dAud.unidadeNome||'' });
       var as=$('dirStatus'); if(as){ as.textContent='Motorista excluído: '+(nome||'a conta')+' perdeu a função de motorista. A conta de morador continua intacta.'; as.classList.add('is-ok'); }
       var ods=$('dirStatus'); if(ods){ ods.textContent='Motorista excluído: '+(nome||'a conta')+' perdeu a função de motorista. A conta de morador continua intacta.'; ods.classList.add('is-ok'); }
       return true;
@@ -2985,7 +3495,8 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     var av=document.createElement('span'); av.className='d-av'; av.textContent=(d.nome||'M').trim().charAt(0).toUpperCase();
     var left=document.createElement('div'); left.style.flex='1'; left.style.minWidth='0';
     var b=document.createElement('b'); b.textContent=d.nome || 'Motorista sem nome';
-    var p=document.createElement('p'); p.textContent=(d.email||'')+' • '+truckLabel(d.caminhao)+(d.unidadeNome?' • Unidade '+d.unidadeNome:'')+(d.codigo?' • Código '+d.codigo:'')+(when?' • pediu em '+when:'');
+    var empNomeCard=d.empresaNome || empresaNomeByUid(d.empresaUid);
+    var p=document.createElement('p'); p.textContent=(d.email||'')+' • '+truckLabel(d.caminhao)+(d.unidadeNome?' • Unidade '+d.unidadeNome:'')+(empNomeCard?' • '+empNomeCard:'')+(d.codigo?' • Código '+d.codigo:'')+(when?' • pediu em '+when:'');
     left.appendChild(b); left.appendChild(p);
     var pill=document.createElement('span'); pill.className='status-pill '+(d.status||'pendente'); pill.textContent=d.status||'pendente';
     head.appendChild(av); head.appendChild(left); head.appendChild(pill); wrap.appendChild(head);
@@ -3088,18 +3599,12 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       var del=document.createElement('button'); del.className='btn btn-delete'; del.textContent='Excluir motorista';
       del.addEventListener('click', function(){
         if(wrap.querySelector('.end-confirm')) return;
-        var cf=document.createElement('div'); cf.className='end-confirm'; cf.setAttribute('role','alertdialog');
-        var cp=document.createElement('p');
-        var cb=document.createElement('b'); cb.textContent='Excluir '+(d.nome||'este motorista')+'?';
-        cp.appendChild(cb);
-        cp.appendChild(document.createTextNode(' O cadastro de motorista é apagado e a função de motorista some da conta dele na hora. A conta de morador continua intacta.'));
-        cf.appendChild(cp);
-        var brow=document.createElement('div'); brow.className='btn-row';
-        var yes=document.createElement('button'); yes.className='btn btn-confirm-end'; yes.textContent='Sim, excluir';
-        yes.addEventListener('click', function(){ deleteDriver(uid, d.nome||''); });
-        var no=document.createElement('button'); no.className='btn btn-ghost'; no.textContent='Cancelar';
-        no.addEventListener('click', function(){ cf.remove(); });
-        brow.appendChild(yes); brow.appendChild(no); cf.appendChild(brow);
+        var cf=strongConfirmBox({
+          title:'Excluir '+(d.nome||'este motorista')+'?',
+          desc:'O cadastro de motorista é apagado e a função de motorista some da conta dele na hora. A conta de morador continua intacta.',
+          finalDesc:'Excluir o cadastro de motorista de '+(d.nome||'esta conta')+' agora? Para liberar de novo, é só cadastrar pelo código outra vez.',
+          onYes:function(){ deleteDriver(uid, d.nome||''); }
+        });
         wrap.appendChild(cf);
         cf.scrollIntoView({block:'nearest', behavior:'smooth'});
       });
@@ -3187,7 +3692,8 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
        é a Pesquisa (renderDirectory), com os mesmos cartões. */
     renderOwnerDetail();
     renderDirectory();
-    renderEmpresaSummary();
+    renderEmpresaSummary(); renderAdmOwnInfo();
+    updateAdminMapUI(); renderRouteHistory();
   }
   function listenAdminDrivers(){
     if(adminDriversRef){ try{ adminDriversRef.off(); }catch(e){} adminDriversRef=null; }
@@ -3212,7 +3718,13 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   }
   function setUserPapel(uid, papel){
     if(!fbDb || !session.isOwner) return Promise.resolve(false);
-    return fbDb.ref('usuarios/'+uid).update({ papel:papel }).then(function(){ return true; }).catch(function(){ return false; });
+    return fbDb.ref('usuarios/'+uid).update({ papel:papel }).then(function(){
+      var uAud=(ownerUsersCache && ownerUsersCache[uid]) || {};
+      logAudit(papel==='administrador' ? 'deu administrador' : 'tirou administrador',
+        (papel==='administrador' ? 'Deu acesso de administrador para ' : 'Tirou o acesso de administrador de ')+(uAud.nome||'uma conta')+(uAud.unidadeNome?' (unidade '+uAud.unidadeNome+')':'')+'.',
+        { alvoNome:uAud.nome||'', alvoUid:uid, empresaUid:uAud.empresaUid||null, unidadeId:uAud.unidadeId||null, unidadeNome:uAud.unidadeNome||'' });
+      return true;
+    }).catch(function(){ return false; });
   }
   /* ── Painel do dono (Parte 2): empresas/adm e contas ──
      As listas do dono são LINHAS SELECIONÁVEIS, sem botão nenhum:
@@ -3260,7 +3772,8 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     if(ownerSelUid && !ownerUsersCache[ownerSelUid]) ownerSelUid=null;
     renderOwnerDetail();
     renderDirectory();
-    renderEmpresaSummary();
+    renderEmpresaSummary(); renderAdmOwnInfo();
+    updateAdminMapUI(); renderRouteHistory();
     if(typeof renderCadEmpresas==='function') renderCadEmpresas();
   }
   /* ── Painel "Selecionado" do dono ──
@@ -3306,6 +3819,36 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       if(dv) dv.textContent='Não cadastrada';
       if(tk) tk.textContent='—';
     }
+    /* Unidade e empresa da pessoa, em qualquer conta: adm mostra o
+       vínculo dele; motorista, o do cadastro de motorista; morador, a
+       unidade que ele escolheu em Minha Casa. Empresa mostra o resumo
+       dela: quantos adms, motoristas, unidades e em rota agora. */
+    var unEl=$('ownerDetailUnidade');
+    if(unEl){
+      unEl.textContent = u.unidadeNome ? ('Unidade '+u.unidadeNome)
+        : (papel==='empresa' ? '— (esta conta é a empresa)'
+        : (d && d.unidadeNome) ? ('Unidade '+d.unidadeNome+' (motorista)')
+        : u.unidadeMoradorNome ? ('Unidade '+u.unidadeMoradorNome+' (escolhida pelo morador)')
+        : 'Sem unidade definida');
+    }
+    var emEl=$('ownerDetailEmpresa');
+    if(emEl){
+      emEl.textContent = papel==='empresa' ? ((u.nome||'Empresa')+' (esta conta)')
+        : (u.empresaNome || empresaNomeByUid(u.empresaUid)
+        || (d ? (d.empresaNome || empresaNomeByUid(d.empresaUid)) : '')
+        || 'Sem empresa vinculada');
+    }
+    var resEl=$('ownerDetailResumo');
+    if(resEl){
+      if(papel==='empresa'){
+        var res=empresaResumo(uid);
+        resEl.style.display='';
+        var rA=$('ownerDetailResAdm'); if(rA) rA.textContent=String(res.adms);
+        var rM=$('ownerDetailResMot'); if(rM) rM.textContent=String(res.motoristas);
+        var rU=$('ownerDetailResUni'); if(rU) rU.textContent=String(res.unidades);
+        var rR=$('ownerDetailResRota'); if(rR) rR.textContent=String(res.emRota);
+      } else resEl.style.display='none';
+    }
     var st=$('ownerDetailStatus'); if(st){ st.style.display='none'; st.textContent=''; }
     var btn=$('ownerDetailPapelBtn');
     if(btn){
@@ -3332,32 +3875,111 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         btn.style.display='none'; btn.onclick=null;
       }
     }
-    /* Ações da conta nesta tela de detalhes: EDITAR o nome e, quando a
-       pessoa tem a função de motorista cadastrada, EXCLUIR esse
-       cadastro (a conta de morador continua). Um lugar só para as
-       ações desta conta — nada duplicado nas listas. */
+    /* Ações da conta nesta tela de detalhes, num lugar só:
+       • EDITAR completo — empresa: nome (propaga para unidades, adms
+         e motoristas dela); administrador: nome E unidade (trocar a
+         unidade troca junto a empresa do vínculo); morador: nome.
+       • EXCLUIR MOTORISTA, quando há cadastro, com confirmação
+         reforçada em dois passos.
+       • EXCLUIR CONTA (morador, empresa ou administrador), com
+         confirmação reforçada digitando EXCLUIR — apaga perfil,
+         código e cadastro de motorista; o login do Firebase NÃO é
+         apagado pelo app (ver deleteAccountByOwner). */
     var acts=$('ownerDetailActions');
     if(acts){
       acts.innerHTML='';
+      function detailStatus(msg, ok){
+        var sEl=$('ownerDetailStatus');
+        if(sEl){ sEl.style.display=''; sEl.textContent=msg; sEl.classList.toggle('is-ok', !!ok); sEl.classList.toggle('is-err', !ok); sEl.classList.toggle('is-warn', false); }
+      }
       var erow=document.createElement('div'); erow.className='driver-actions-row';
-      var eb=document.createElement('button'); eb.className='btn btn-edit'; eb.textContent='Editar nome';
+      var eb=document.createElement('button'); eb.className='btn btn-edit';
+      eb.textContent = papel==='empresa' ? 'Editar empresa' : (papel==='administrador' ? 'Editar administrador' : 'Editar nome');
       eb.addEventListener('click', function(){
         if(acts.querySelector('.edit-box')) return;
         var box=document.createElement('div'); box.className='edit-box';
-        var lb=document.createElement('label'); lb.textContent='Nome da conta'; lb.setAttribute('for','ownerEditNameInput');
+        var lb=document.createElement('label');
+        lb.textContent = papel==='empresa' ? 'Nome da empresa' : 'Nome da conta';
+        lb.setAttribute('for','ownerEditNameInput');
         var inp=document.createElement('input'); inp.type='text'; inp.id='ownerEditNameInput'; inp.value=u.nome||''; inp.setAttribute('autocomplete','off');
         box.appendChild(lb); box.appendChild(inp);
+        var usel=null;
+        if(papel==='administrador'){
+          var ulb=document.createElement('label'); ulb.textContent='Unidade deste administrador'; ulb.setAttribute('for','ownerEditUnitSelect'); ulb.style.marginTop='12px';
+          usel=document.createElement('select'); usel.id='ownerEditUnitSelect';
+          var unitList=unidadesDeEmpresaDoEscopo();
+          usel.innerHTML='';
+          var o0=document.createElement('option'); o0.value='';
+          o0.textContent = unitList.length ? 'Escolha a unidade' : 'Nenhuma unidade de empresa cadastrada ainda';
+          usel.appendChild(o0);
+          unitList.forEach(function(pair){
+            var o=document.createElement('option'); o.value=pair[0];
+            o.textContent=(pair[1].nome||'Unidade')+(pair[1].cidade?' — '+pair[1].cidade:'')+(pair[1].empresaNome?' ('+pair[1].empresaNome+')':'');
+            usel.appendChild(o);
+          });
+          usel.disabled=!unitList.length;
+          var atualId=null;
+          unitList.forEach(function(pair){
+            if(u.unidadeId && pair[0]===u.unidadeId) atualId=pair[0];
+            else if(!atualId && u.unidadeNome && normUnitName(pair[1].nome)===normUnitName(u.unidadeNome)) atualId=pair[0];
+          });
+          if(atualId) usel.value=atualId;
+          box.appendChild(ulb); box.appendChild(usel);
+          var uhint=document.createElement('p'); uhint.className='field-hint';
+          uhint.textContent='Trocar a unidade troca junto a empresa do vínculo: o adm passa a enxergar e gerenciar só o que é da nova unidade/empresa.';
+          box.appendChild(uhint);
+        }
         var brow=document.createElement('div'); brow.className='btn-row';
-        var sv=document.createElement('button'); sv.className='btn btn-approve'; sv.textContent='Salvar nome';
+        var sv=document.createElement('button'); sv.className='btn btn-approve';
+        sv.textContent = papel==='empresa' ? 'Salvar empresa' : (papel==='administrador' ? 'Salvar administrador' : 'Salvar nome');
         sv.addEventListener('click', function(){
           var val=(inp.value||'').trim();
           if(!val || !fbDb){ box.remove(); return; }
-          var writes=[ fbDb.ref('usuarios/'+uid).update({ nome:val }) ];
+          var upd={ nome:val };
+          var novaUnidade=null;
+          if(papel==='administrador'){
+            var selVal=usel ? (usel.value||'') : '';
+            if(selVal && unidadesCache[selVal]){
+              novaUnidade=unidadesCache[selVal];
+              upd.unidadeId=selVal;
+              upd.unidadeNome=novaUnidade.nome||'';
+              upd.empresaUid=novaUnidade.empresaUid||null;
+              upd.empresaNome=novaUnidade.empresaNome||empresaNomeByUid(novaUnidade.empresaUid)||'';
+            } else if(!u.unidadeId){
+              detailStatus('Escolha a unidade deste administrador: adm sem unidade de empresa enxergaria tudo. Se ainda não existe unidade de empresa, cadastre a empresa e a unidade dela primeiro.', false);
+              return;
+            }
+          }
+          if(papel==='empresa') upd.empresaNome=val;
+          var writes=[ fbDb.ref('usuarios/'+uid).update(upd) ];
           if(adminAllCache && adminAllCache[uid]) writes.push(fbDb.ref('motoristas/'+uid).update({ nome:val }));
+          if(papel==='empresa' && val!==(u.nome||'')){
+            /* Renomear a empresa atualiza o nome gravado nas unidades,
+               nos adms e nos motoristas dela — nada fica com nome velho. */
+            Object.keys(unidadesCache||{}).forEach(function(id){
+              if(unidadesCache[id] && unidadesCache[id].empresaUid===uid) writes.push(fbDb.ref('unidades/'+id).update({ empresaNome:val }));
+            });
+            Object.keys(ownerUsersCache||{}).forEach(function(k){
+              if(k!==uid && ownerUsersCache[k] && ownerUsersCache[k].empresaUid===uid) writes.push(fbDb.ref('usuarios/'+k).update({ empresaNome:val }));
+            });
+            Object.keys(adminAllCache||{}).forEach(function(k){
+              if(adminAllCache[k] && adminAllCache[k].empresaUid===uid) writes.push(fbDb.ref('motoristas/'+k).update({ empresaNome:val }));
+            });
+          }
           Promise.all(writes).then(function(){
-            var s3=$('ownerDetailStatus'); if(s3){ s3.style.display=''; s3.textContent='Nome atualizado para '+val+'.'; s3.classList.add('is-ok'); s3.classList.remove('is-err'); }
+            if(papel==='empresa'){
+              logAudit('editou empresa', 'Editou a empresa '+(u.nome||'')+(val!==(u.nome||'')?' — agora se chama '+val:'')+'.',
+                { alvoNome:val, alvoUid:uid, empresaUid:uid, empresaNome:val });
+              detailStatus('Empresa atualizada: '+val+'. O nome novo já vale nas unidades, nos administradores e nos motoristas dela.', true);
+            } else if(papel==='administrador'){
+              logAudit('editou administrador', 'Editou o administrador '+val+(upd.unidadeNome?' — unidade '+upd.unidadeNome+(upd.empresaNome?' ('+upd.empresaNome+')':''):'')+'.',
+                { alvoNome:val, alvoUid:uid, empresaUid:upd.empresaUid||u.empresaUid||null, unidadeId:upd.unidadeId||u.unidadeId||null, unidadeNome:upd.unidadeNome||u.unidadeNome||'' });
+              detailStatus('Administrador atualizado: '+val+(upd.unidadeNome?' • Unidade '+upd.unidadeNome+(upd.empresaNome?' • '+upd.empresaNome:''):'')+'.', true);
+            } else {
+              detailStatus('Nome atualizado para '+val+'.', true);
+            }
           }).catch(function(){
-            var s4=$('ownerDetailStatus'); if(s4){ s4.style.display=''; s4.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; s4.classList.remove('is-ok'); s4.classList.add('is-err'); }
+            detailStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.', false);
           });
           box.remove();
         });
@@ -3373,25 +3995,75 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         var db=document.createElement('button'); db.className='btn btn-delete'; db.textContent='Excluir motorista';
         db.addEventListener('click', function(){
           if(acts.querySelector('.end-confirm')) return;
-          var cf=document.createElement('div'); cf.className='end-confirm'; cf.setAttribute('role','alertdialog');
-          var cp=document.createElement('p');
-          var cb=document.createElement('b'); cb.textContent='Excluir o cadastro de motorista de '+(u.nome||'esta conta')+'?';
-          cp.appendChild(cb);
-          cp.appendChild(document.createTextNode(' A função de motorista some da conta na hora. A conta de morador continua intacta.'));
-          cf.appendChild(cp);
-          var brow2=document.createElement('div'); brow2.className='btn-row';
-          var yes=document.createElement('button'); yes.className='btn btn-confirm-end'; yes.textContent='Sim, excluir';
-          yes.addEventListener('click', function(){ deleteDriver(uid, u.nome||''); cf.remove(); });
-          var no=document.createElement('button'); no.className='btn btn-ghost'; no.textContent='Cancelar';
-          no.addEventListener('click', function(){ cf.remove(); });
-          brow2.appendChild(yes); brow2.appendChild(no); cf.appendChild(brow2);
+          var cf=strongConfirmBox({
+            title:'Excluir o cadastro de motorista de '+(u.nome||'esta conta')+'?',
+            desc:'A função de motorista some da conta na hora. A conta de morador continua intacta.',
+            finalDesc:'Excluir o cadastro de motorista de '+(u.nome||'esta conta')+' agora? Para liberar de novo, é só cadastrar pelo código outra vez.',
+            onYes:function(){ deleteDriver(uid, u.nome||''); }
+          });
           acts.appendChild(cf);
           cf.scrollIntoView({block:'nearest', behavior:'smooth'});
         });
         erow.appendChild(db);
       }
       acts.appendChild(erow);
+      if(uid!==session.uid && papel!=='dono'){
+        var papelTxt = papel==='empresa' ? 'empresa' : (papel==='administrador' ? 'administrador' : 'morador');
+        var delAcc=document.createElement('button'); delAcc.className='btn btn-delete';
+        delAcc.style.cssText='width:100%;margin-top:10px';
+        delAcc.textContent='Excluir conta ('+papelTxt+')';
+        delAcc.addEventListener('click', function(){
+          if(acts.querySelector('.end-confirm')) return;
+          var extraEmpresa='';
+          if(papel==='empresa'){
+            var res2=empresaResumo(uid);
+            extraEmpresa=' Os '+res2.adms+' administrador(es), '+res2.motoristas+' motorista(s) e '+res2.unidades+' unidade(s) dela NÃO são apagados: eles continuam existindo, mas sem a empresa no app — vincule as unidades a outra empresa na Pesquisa ou exclua um a um.';
+          }
+          var cf2=strongConfirmBox({
+            title:'Excluir a conta de '+(u.nome||'esta pessoa')+' ('+papelTxt+')?',
+            desc:'O perfil, o código noBairru'+(d?' e o cadastro de motorista':'')+' são apagados do app na hora.'+extraEmpresa,
+            finalTitle:'Excluir a conta de vez?',
+            finalDesc:'Atenção: o app apaga o perfil, o código'+(d?' e o cadastro de motorista':'')+', mas NÃO apaga a conta de login do Firebase (e-mail e senha) — isso só dá para fazer no console do Firebase, em Authentication. Se a pessoa entrar de novo com o mesmo e-mail e senha, ela volta como morador, com um código novo.',
+            typeWord:'EXCLUIR',
+            confirmLabel:'Sim, excluir a conta',
+            onYes:function(){ deleteAccountByOwner(uid, u); }
+          });
+          acts.appendChild(cf2);
+          cf2.scrollIntoView({block:'nearest', behavior:'smooth'});
+        });
+        acts.appendChild(delAcc);
+      }
     }
+  }
+  /* ── Excluir conta pelo dono ──
+     Apaga do app o perfil (usuarios/), o código (codigos/), o
+     cadastro de motorista (motoristas/) e a rota ao vivo (rotas/).
+     A conta de LOGIN do Firebase Authentication NÃO é apagada pelo
+     app — o Firebase não deixa apagar o login de outra pessoa pelo
+     app; isso só no console do Firebase. Se a pessoa entrar de novo
+     com o mesmo e-mail e senha, o perfil nasce de novo como morador,
+     com código novo. Nunca exclui a conta do dono nem a própria. */
+  function deleteAccountByOwner(uid, u){
+    if(!fbDb || !session.isOwner || !uid || uid===session.uid) return;
+    u=u || (ownerUsersCache && ownerUsersCache[uid]) || {};
+    var papel=u.papel||'morador';
+    if(papel==='dono') return;
+    var writes=[ fbDb.ref('usuarios/'+uid).remove(), fbDb.ref('rotas/'+uid).remove() ];
+    if(u.codigo) writes.push(fbDb.ref('codigos/'+normalizeCodigo(u.codigo)).remove());
+    if(adminAllCache && adminAllCache[uid]) writes.push(fbDb.ref('motoristas/'+uid).remove());
+    Promise.all(writes).then(function(){
+      logAudit('excluiu conta',
+        'Excluiu a conta de '+(u.nome||'uma pessoa')+' ('+papel+') — perfil, código e cadastro de motorista apagados. O login do Firebase não é apagado pelo app.',
+        { alvoNome:u.nome||'', alvoUid:uid, empresaUid: papel==='empresa' ? uid : (u.empresaUid||null), unidadeId:u.unidadeId||null, unidadeNome:u.unidadeNome||'' });
+      ownerSelUid=null;
+      dirFlashStatus='Conta excluída: '+(u.nome||'a conta')+' ('+papel+') saiu do app — perfil, código e cadastro de motorista apagados. O login (e-mail e senha) continua no Firebase: se a pessoa entrar de novo, volta como morador, com código novo.';
+      renderOwnerDetail();
+      switchScreen('busca');
+      dirSetStatus(dirFlashStatus);
+    }).catch(function(){
+      var sEl=$('ownerDetailStatus');
+      if(sEl){ sEl.style.display=''; sEl.textContent='Não foi possível excluir a conta agora. Confira sua conexão e tente novamente.'; sEl.classList.remove('is-ok'); sEl.classList.add('is-err'); }
+    });
   }
   function listenOwnerUsers(){
     if(ownerUsersRef){ try{ ownerUsersRef.off(); }catch(e){} ownerUsersRef=null; }
@@ -3452,6 +4124,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   });
   var ownerDrvAuthorizeBtnEl=$('ownerDrvAuthorizeBtn');
   if(ownerDrvAuthorizeBtnEl) ownerDrvAuthorizeBtnEl.addEventListener('click', function(){
+    resetRevokePending();
     if(!session.isOwner){ setOwnerDrvStatus('Só o dono cadastra motoristas por aqui.','err'); return; }
     if(!normalizeCodigo($('ownerDrvCodeInput').value)){ setOwnerDrvStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
     setOwnerDrvStatus('Procurando a conta deste código…','warn');
@@ -3463,24 +4136,52 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         fbDb.ref('motoristas/'+f.uid).set(rec),
         fbDb.ref('usuarios/'+f.uid).update({ motoristaAutorizado:true })
       ]).then(function(){
+        logAudit('liberou motorista',
+          'Liberou o motorista '+(f.nome||'sem nome')+(rec.unidadeNome?' (unidade '+rec.unidadeNome+')':'')+' — '+truckLabel(truck).toLowerCase()+'.',
+          { alvoNome:f.nome||'', alvoUid:f.uid, empresaUid:rec.empresaUid||null, unidadeId:rec.unidadeId||null, unidadeNome:rec.unidadeNome||'' });
         setOwnerDrvStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado — '+truckLabel(truck).toLowerCase()+'. A função de motorista já aparece para ela — sem perder a função de morador.','ok');
       }).catch(function(err){
         setOwnerDrvStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.','err');
       });
     });
   });
+  /* Excluir motorista pelo código também é exclusão: confirmação
+     reforçada em dois toques — o primeiro toque acha a conta e pede a
+     confirmação (o botão muda de texto); só o segundo toque, no mesmo
+     código, exclui. Trocar o código digitado cancela a confirmação. */
+  var revokePendingKey='';
+  function resetRevokePending(){
+    revokePendingKey='';
+    ['ownerDrvRevokeBtn','adminRevokeBtn'].forEach(function(id){
+      var b=$(id); if(b) b.textContent='Excluir motorista deste código';
+    });
+  }
+  ['ownerDrvCodeInput','adminCodeInput'].forEach(function(id){
+    var el=$(id); if(el) el.addEventListener('input', resetRevokePending);
+  });
+  function revokeByCodeFlow(btn, setStatus, findFn, codeVal){
+    if(!normalizeCodigo(codeVal)){ setStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
+    setStatus('Procurando a conta deste código…','warn');
+    findFn().then(function(f){
+      if(!f){ resetRevokePending(); setStatus('Nenhuma conta encontrada com este código — nada foi excluído.','err'); return; }
+      var key=normalizeCodigo(codeVal)+':'+f.uid;
+      if(revokePendingKey===key){
+        resetRevokePending();
+        setStatus('Excluindo o cadastro de motorista de '+(f.nome||'esta conta')+'…','warn');
+        deleteDriver(f.uid, f.nome||'').then(function(ok){
+          setStatus(ok ? ('Pronto: o cadastro de motorista de '+(f.nome||'a conta')+' foi excluído. A conta de morador continua intacta.') : 'Não foi possível concluir agora. Confira sua conexão e tente novamente.', ok?'ok':'err');
+        });
+      } else {
+        revokePendingKey=key;
+        if(btn) btn.textContent='Confirmar exclusão de '+(f.nome||'motorista');
+        setStatus('Confirme a exclusão: o cadastro de motorista de '+(f.nome||'esta conta')+' será apagado e a função de motorista some da conta dela na hora. A conta de morador continua intacta. Toque de novo no botão vermelho para excluir de vez — ou troque o código para cancelar.','warn');
+      }
+    });
+  }
   var ownerDrvRevokeBtnEl=$('ownerDrvRevokeBtn');
   if(ownerDrvRevokeBtnEl) ownerDrvRevokeBtnEl.addEventListener('click', function(){
     if(!session.isOwner){ setOwnerDrvStatus('Só o dono exclui motoristas por aqui.','err'); return; }
-    if(!normalizeCodigo($('ownerDrvCodeInput').value)){ setOwnerDrvStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
-    setOwnerDrvStatus('Procurando a conta deste código…','warn');
-    findByCodigoFor($('ownerDrvCodeInput').value).then(function(f){
-      if(!f){ setOwnerDrvStatus('Nenhuma conta encontrada com este código — nada foi excluído.','err'); return; }
-      setOwnerDrvStatus('Excluindo o cadastro de motorista de '+(f.nome||'esta conta')+'…','warn');
-      deleteDriver(f.uid, f.nome||'').then(function(ok){
-        setOwnerDrvStatus(ok ? ('Pronto: o cadastro de motorista de '+(f.nome||'a conta')+' foi excluído. A conta de morador continua intacta.') : 'Não foi possível concluir agora. Confira sua conexão e tente novamente.', ok?'ok':'err');
-      });
-    });
+    revokeByCodeFlow(ownerDrvRevokeBtnEl, setOwnerDrvStatus, function(){ return findByCodigoFor($('ownerDrvCodeInput').value); }, $('ownerDrvCodeInput').value);
   });
   var ownerCreateBtnEl=$('ownerCreateBtn');
   if(ownerCreateBtnEl) ownerCreateBtnEl.addEventListener('click', function(){
@@ -3498,12 +4199,13 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
        o perfil (papel e código) é gravado em seguida com a sessão do
        dono, e o app secundário é encerrado e apagado. */
     var codigo=genCodigo();
+    var createdUid=null;
     var secApp=null;
     try{ secApp=window.firebase.initializeApp(firebaseConfig, 'ownerCreate'+Date.now()); }catch(e){ secApp=null; }
     if(!secApp){ setOwnerStatus('ownerCreateStatus','Não foi possível iniciar a criação da conta neste aparelho. Recarregue a página e tente de novo.','err'); return; }
     var secAuth=window.firebase.auth(secApp);
     secAuth.createUserWithEmailAndPassword(email, senha).then(function(cred){
-      var uid=cred.user.uid;
+      var uid=cred.user.uid; createdUid=uid;
       var profile={ nome:name, email:email, papel:papel, codigo:codigo, criadoEm:Date.now(), criadoPor:'dono' };
       if(papel==='empresa'){ profile.empresaUid=uid; profile.empresaNome=name; }
       return Promise.all([
@@ -3513,6 +4215,8 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     }).then(function(){
       return secAuth.signOut().catch(function(){}).then(function(){ try{ return secApp.delete(); }catch(e){ return null; } });
     }).then(function(){
+      logAudit('cadastrou conta', 'Cadastrou a conta de '+name+' como '+papel+'.',
+        { alvoNome:name, alvoUid:createdUid, empresaUid: papel==='empresa' ? createdUid : null });
       setOwnerStatus('ownerCreateStatus','Conta criada! '+name+' já pode entrar com '+email+' e a senha inicial que você definiu — a conta nasceu como '+papel+', com o código '+codigo+'. Passe o e-mail e a senha inicial para a pessoa.','ok');
       $('ownerNewName').value=''; $('ownerNewEmail').value=''; $('ownerNewPassword').value='';
     }).catch(function(err){
@@ -3568,6 +4272,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   });
   var adminAuthorizeBtnEl=$('adminAuthorizeBtn');
   if(adminAuthorizeBtnEl) adminAuthorizeBtnEl.addEventListener('click', function(){
+    resetRevokePending();
     if(!(session.isAdmin || session.isEmpresa)){ setAdminCodeStatus('Só o administrador ou a empresa liberam motoristas.','err'); return; }
     if(!normalizeCodigo($('adminCodeInput').value)){ setAdminCodeStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
     setAdminCodeStatus('Procurando a conta deste código…','warn');
@@ -3579,6 +4284,9 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         fbDb.ref('motoristas/'+f.uid).update(rec),
         fbDb.ref('usuarios/'+f.uid).update({ motoristaAutorizado:true })
       ]).then(function(){
+        logAudit('liberou motorista',
+          'Liberou o motorista '+(f.nome||'sem nome')+(rec.unidadeNome?' (unidade '+rec.unidadeNome+')':'')+' — '+truckLabel(truck).toLowerCase()+'.',
+          { alvoNome:f.nome||'', alvoUid:f.uid, empresaUid:rec.empresaUid||null, unidadeId:rec.unidadeId||null, unidadeNome:rec.unidadeNome||'' });
         setAdminCodeStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado — '+truckLabel(truck).toLowerCase()+'. A função de motorista já aparece para ela — sem perder a função de morador.','ok');
       }).catch(function(err){
         setAdminCodeStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.','err');
@@ -3588,14 +4296,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   var adminRevokeBtnEl=$('adminRevokeBtn');
   if(adminRevokeBtnEl) adminRevokeBtnEl.addEventListener('click', function(){
     if(!(session.isAdmin || session.isEmpresa)){ setAdminCodeStatus('Só o administrador ou a empresa excluem motoristas.','err'); return; }
-    if(!normalizeCodigo($('adminCodeInput').value)){ setAdminCodeStatus('Digite o código noBairru da pessoa primeiro.','warn'); return; }
-    findByCodigo().then(function(f){
-      if(!f){ setAdminCodeStatus('Nenhuma conta encontrada com este código — nada foi excluído.','err'); return; }
-      setAdminCodeStatus('Excluindo o cadastro de motorista de '+(f.nome||'esta conta')+'…','warn');
-      deleteDriver(f.uid, f.nome||'').then(function(ok){
-        setAdminCodeStatus(ok ? ('Pronto: o cadastro de motorista de '+(f.nome||'a conta')+' foi excluído. A conta de morador continua intacta.') : 'Não foi possível concluir agora. Confira sua conexão e tente novamente.', ok?'ok':'err');
-      });
-    });
+    revokeByCodeFlow(adminRevokeBtnEl, setAdminCodeStatus, findByCodigo, $('adminCodeInput').value);
   });
 
   /* ── Menu de funções dos painéis: botões que abrem telas ──
@@ -3642,7 +4343,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       unidadesCache = snap.val()||{};
       unidadesLoaded=true;
       if(unidadesWaitTimer){ clearTimeout(unidadesWaitTimer); unidadesWaitTimer=null; }
-      renderUnidades(); renderDirectory(); renderEmpresaSummary();
+      renderUnidades(); renderDirectory(); renderEmpresaSummary(); renderAdmOwnInfo(); updateAdminMapUI(); renderRouteHistory();
       /* A lista chegou depois da posição do caminhão: reavalia se a
          rota é da unidade escolhida pelo morador. */
       if(typeof refreshResidentRoute==='function') refreshResidentRoute(false);
@@ -3824,6 +4525,39 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     Object.keys(unidadesCache||{}).forEach(function(id){ if(unidadeInScope(unidadesCache[id])) uni++; });
     var a=$('empCountAdm'); if(a) a.textContent=String(adm);
     var b=$('empCountUni'); if(b) b.textContent=String(uni);
+    var c=$('admCountUni'); if(c) c.textContent=String(uni);
+  }
+  /* ── Painel do adm: a própria unidade/empresa ──
+     O adm vê no painel dele a qual unidade e empresa pertence e
+     quantos motoristas autorizados (e em rota agora) tem na unidade
+     dele. Sem vínculo, o painel avisa em vez de mostrar número errado. */
+  function renderAdmOwnInfo(){
+    var panel=$('admOwnPanel'); if(!panel) return;
+    if(session.papel!=='administrador'){ panel.style.display='none'; return; }
+    panel.style.display='';
+    var uniNome=session.unidadeNome || (session.unidadeId && unidadesCache[session.unidadeId] ? (unidadesCache[session.unidadeId].nome||'') : '');
+    var empNome=session.empresaNome || empresaNomeByUid(session.empresaUid);
+    var title=$('admOwnTitle'); if(title) title.textContent=uniNome ? ('Unidade '+uniNome) : 'Seu vínculo';
+    var unEl=$('admOwnUnidade'); if(unEl) unEl.textContent=uniNome ? ('Unidade '+uniNome) : 'Sem unidade definida';
+    var emEl=$('admOwnEmpresa'); if(emEl) emEl.textContent=empNome || 'Sem empresa vinculada';
+    var mot=0, rota=0;
+    if(session.unidadeId || uniNome){
+      var res=unidadeResumo(session.unidadeId, { nome:uniNome });
+      mot=res.motoristas; rota=res.emRota;
+    } else {
+      Object.keys(adminAllCache||{}).forEach(function(k){
+        var d=adminAllCache[k]||{};
+        if(driverInScope(d) && d.status==='autorizado'){ mot++; if(driverRouteInfo(k,d)) rota++; }
+      });
+    }
+    var mEl=$('admOwnMotoristas'); if(mEl) mEl.textContent=String(mot);
+    var rEl=$('admOwnEmRota'); if(rEl) rEl.textContent=String(rota);
+    var hint=$('admOwnHint');
+    if(hint){
+      hint.textContent = (!uniNome && !empNome)
+        ? 'Sua conta de administrador ainda não está vinculada a uma empresa ou unidade. Peça ao dono ou à empresa para vincular sua conta a uma unidade — é esse vínculo que define o que você enxerga e gerencia.'
+        : 'É este vínculo que define o seu escopo: você vê e gerencia os motoristas e as unidades'+(empNome?' de '+empNome:'')+(uniNome?', a partir da unidade '+uniNome:'')+'.';
+    }
   }
   /* ── Criar conta (morador / empresa / administrador) ──
      O mesmo mecanismo que o dono já usava: um app Firebase secundário
@@ -3851,6 +4585,9 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         ]).then(function(){ return { uid:uid, codigo:codigo }; });
       }).then(function(r){
         cleanup();
+        logAudit('cadastrou conta',
+          'Cadastrou a conta de '+opts.nome+' como '+opts.papel+(opts.unidadeNome?' (unidade '+opts.unidadeNome+')':'')+'.',
+          { alvoNome:opts.nome, alvoUid:r.uid, empresaUid: opts.papel==='empresa' ? r.uid : (opts.empresaUid||null), unidadeId:opts.unidadeId||null, unidadeNome:opts.unidadeNome||'' });
         resolve({ ok:true, uid:r.uid, codigo:r.codigo });
       }).catch(function(err){
         cleanup();
@@ -3935,7 +4672,10 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         else { recU.empresaUid=null; recU.empresaNome=''; }
       }
       setCadStatus('Cadastrando a unidade…','warn');
-      fbDb.ref('unidades').push(recU).then(function(){
+      fbDb.ref('unidades').push(recU).then(function(refU){
+        logAudit('cadastrou unidade',
+          'Cadastrou a unidade '+un+(uc?' ('+uc+')':'')+(recU.empresaNome?' — vinculada à empresa '+recU.empresaNome:'')+'.',
+          { alvoNome:un, empresaUid:recU.empresaUid||null, empresaNome:recU.empresaNome||'', unidadeId:(refU && refU.key) || null, unidadeNome:un });
         setCadStatus('Unidade cadastrada: '+un+(uc?' ('+uc+')':'')+(recU.empresaNome?' — vinculada à empresa '+recU.empresaNome:'')+'. Ela já aparece na Pesquisa e no cadastro de administrador.','ok');
         $('cadUniNome').value=''; $('cadUniCidade').value='';
         var empSel2=$('cadUniEmpresa'); if(empSel2) empSel2.value='';
@@ -3964,6 +4704,9 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
           fbDb.ref('motoristas/'+f.uid).set(rec),
           fbDb.ref('usuarios/'+f.uid).update({ motoristaAutorizado:true })
         ]).then(function(){
+          logAudit('liberou motorista',
+            'Liberou o motorista '+(f.nome||'sem nome')+(rec.unidadeNome?' (unidade '+rec.unidadeNome+')':'')+' — '+truckLabel(truck).toLowerCase()+'.',
+            { alvoNome:f.nome||'', alvoUid:f.uid, empresaUid:empUid, unidadeId:rec.unidadeId||null, unidadeNome:rec.unidadeNome||'' });
           setCadStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado — '+truckLabel(truck).toLowerCase()+(rec.unidadeNome?', unidade '+rec.unidadeNome:'')+'. A função de motorista já aparece para ela.','ok');
           $('cadCodigo').value=''; $('cadVeiculo').value='';
         }).catch(function(){ setCadStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.','err'); });
@@ -4011,6 +4754,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   });
   /* ── Tela Pesquisar: filtros + busca + "Ver todos" ── */
   var dirFilter='todos', dirQuery='';
+  var dirFlashStatus=''; /* aviso de exclusão: mostrado uma vez, sem a contagem apagar */
   function normTxt(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
   function dirSetStatus(t){ var el=$('dirStatus'); if(el) el.textContent=t; }
   function dirRowBase(nome, meta, pillTxt, pillCls){
@@ -4025,17 +4769,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     return { row:row, main:main };
   }
   function dirConfirmBox(texto, onYes){
-    var cf=document.createElement('div'); cf.className='end-confirm'; cf.setAttribute('role','alertdialog');
-    var cp=document.createElement('p');
-    var cb=document.createElement('b'); cb.textContent=texto;
-    cp.appendChild(cb); cf.appendChild(cp);
-    var brow=document.createElement('div'); brow.className='btn-row';
-    var yes=document.createElement('button'); yes.className='btn btn-confirm-end'; yes.textContent='Sim, excluir';
-    yes.addEventListener('click', function(){ cf.remove(); onYes(); });
-    var no=document.createElement('button'); no.className='btn btn-ghost'; no.textContent='Cancelar';
-    no.addEventListener('click', function(){ cf.remove(); });
-    brow.appendChild(yes); brow.appendChild(no); cf.appendChild(brow);
-    return cf;
+    return strongConfirmBox({ title:texto, desc:'', finalDesc:'Essa exclusão vale na hora e entra no registro de atividades.', onYes:onYes });
   }
   function dirEditNameBox(uid, atual, isDriver){
     var box=document.createElement('div'); box.className='edit-box';
@@ -4056,17 +4790,81 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     brow.appendChild(sv); brow.appendChild(cn); box.appendChild(brow);
     return box;
   }
-  /* Excluir a conta de um administrador DA EMPRESA: apaga o perfil e o
-     código dele (e o cadastro de motorista, se houver). A conta de
-     acesso deixa de ter perfil no app — na prática, ele sai da equipe. */
+  /* Edição COMPLETA do administrador pela empresa: nome E unidade
+     (só unidades da própria empresa). Trocar a unidade mantém o adm
+     dentro da empresa, enxergando a nova unidade. */
+  function dirEditAdmBox(uid, u){
+    var box=document.createElement('div'); box.className='edit-box';
+    var lb=document.createElement('label'); lb.textContent='Nome do administrador';
+    var inp=document.createElement('input'); inp.type='text'; inp.value=(u && u.nome)||''; inp.setAttribute('autocomplete','off');
+    box.appendChild(lb); box.appendChild(inp);
+    var ulb=document.createElement('label'); ulb.textContent='Unidade deste administrador'; ulb.style.marginTop='12px';
+    var usel=document.createElement('select');
+    var unitList=unidadesDoEscopo().filter(function(pair){ return pair[1] && pair[1].empresaUid===session.uid; });
+    usel.innerHTML='';
+    var o0=document.createElement('option'); o0.value='';
+    o0.textContent=unitList.length ? 'Escolha a unidade' : 'Nenhuma unidade da empresa cadastrada ainda';
+    usel.appendChild(o0);
+    unitList.forEach(function(pair){
+      var o=document.createElement('option'); o.value=pair[0];
+      o.textContent=(pair[1].nome||'Unidade')+(pair[1].cidade?' — '+pair[1].cidade:'');
+      usel.appendChild(o);
+    });
+    usel.disabled=!unitList.length;
+    var atualId=null;
+    unitList.forEach(function(pair){
+      if(u && u.unidadeId && pair[0]===u.unidadeId) atualId=pair[0];
+      else if(!atualId && u && u.unidadeNome && normUnitName(pair[1].nome)===normUnitName(u.unidadeNome)) atualId=pair[0];
+    });
+    if(atualId) usel.value=atualId;
+    box.appendChild(ulb); box.appendChild(usel);
+    var brow=document.createElement('div'); brow.className='btn-row';
+    var sv=document.createElement('button'); sv.className='btn btn-approve'; sv.textContent='Salvar administrador';
+    sv.addEventListener('click', function(){
+      var val=(inp.value||'').trim();
+      if(!val || !fbDb){ box.remove(); return; }
+      var upd={ nome:val };
+      var selVal=usel.value||'';
+      if(selVal && unidadesCache[selVal]){
+        upd.unidadeId=selVal;
+        upd.unidadeNome=unidadesCache[selVal].nome||'';
+        upd.empresaUid=session.uid;
+        upd.empresaNome=session.name||'';
+      } else if(!(u && u.unidadeId)){
+        dirSetStatus('Escolha a unidade deste administrador: adm sem unidade enxergaria tudo.');
+        return;
+      }
+      var writes=[ fbDb.ref('usuarios/'+uid).update(upd) ];
+      if(adminAllCache && adminAllCache[uid]) writes.push(fbDb.ref('motoristas/'+uid).update({ nome:val }));
+      Promise.all(writes).then(function(){
+        logAudit('editou administrador', 'Editou o administrador '+val+(upd.unidadeNome?' — unidade '+upd.unidadeNome:'')+'.',
+          { alvoNome:val, alvoUid:uid, empresaUid:session.uid, unidadeId:upd.unidadeId||(u && u.unidadeId)||null, unidadeNome:upd.unidadeNome||(u && u.unidadeNome)||'' });
+        dirFlashStatus='Administrador atualizado: '+val+(upd.unidadeNome?' • Unidade '+upd.unidadeNome:'')+'.';
+        renderDirectory();
+      }).catch(function(){ dirSetStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.'); });
+      box.remove();
+    });
+    var cn=document.createElement('button'); cn.className='btn btn-ghost'; cn.textContent='Cancelar';
+    cn.addEventListener('click', function(){ box.remove(); });
+    brow.appendChild(sv); brow.appendChild(cn); box.appendChild(brow);
+    return box;
+  }
+  /* Excluir a conta de um administrador DA EMPRESA: apaga o perfil, o
+     código e o cadastro de motorista (se houver) e a rota ao vivo.
+     O login do Firebase NÃO é apagado pelo app: se ele entrar de novo
+     com o mesmo e-mail e senha, volta como morador, com código novo. */
   function deleteTeamAccount(uid, nome){
     if(!fbDb) return;
     var u=ownerUsersCache[uid]||{};
-    var writes=[ fbDb.ref('usuarios/'+uid).remove() ];
+    var writes=[ fbDb.ref('usuarios/'+uid).remove(), fbDb.ref('rotas/'+uid).remove() ];
     if(u.codigo) writes.push(fbDb.ref('codigos/'+normalizeCodigo(u.codigo)).remove());
     if(adminAllCache && adminAllCache[uid]) writes.push(fbDb.ref('motoristas/'+uid).remove());
     Promise.all(writes).then(function(){
-      dirSetStatus('Conta excluída: '+(nome||'a conta')+' saiu da equipe. O perfil e o código dela foram apagados.');
+      logAudit('excluiu conta',
+        'Excluiu a conta do administrador '+(nome||u.nome||'sem nome')+(u.unidadeNome?' (unidade '+u.unidadeNome+')':'')+' — perfil, código e cadastro de motorista apagados. O login do Firebase não é apagado pelo app.',
+        { alvoNome:nome||u.nome||'', alvoUid:uid, empresaUid:u.empresaUid||scopeEmpresaUid(), unidadeId:u.unidadeId||null, unidadeNome:u.unidadeNome||'' });
+      dirFlashStatus='Conta excluída: '+(nome||'a conta')+' saiu da equipe — perfil, código e cadastro de motorista apagados. O login (e-mail e senha) continua no Firebase: se ele entrar de novo, volta como morador.';
+      renderDirectory();
     }).catch(function(){ dirSetStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.'); });
   }
   function renderDirectory(){
@@ -4079,18 +4877,48 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       var papel=u.papel||'morador';
       if(!userInScope(u) && !session.isOwner) return;
       if(session.isEmpresa && papel==='morador') return; /* a empresa não gerencia moradores */
-      items.push({ tipo:papel, uid:uid, nome:u.nome||'Conta sem nome', codigo:u.codigo||'', meta:(u.codigo?'Código '+u.codigo:'Sem código')+(u.unidadeNome?' • Unidade '+u.unidadeNome:'')+(u.empresaNome && papel==='administrador' ? ' • '+u.empresaNome : ''), u:u });
+      /* Linha rica: unidade, empresa e status sem precisar abrir. */
+      var dConta=(adminAllCache && adminAllCache[uid]) || null;
+      var statusConta='';
+      if(dConta){
+        statusConta = dConta.status==='autorizado'
+          ? (driverRouteInfo(uid,dConta) ? 'Em rota agora' : 'Motorista autorizado')
+          : (dConta.status==='recusado' ? 'Motorista recusado' : 'Pedido de motorista pendente');
+      }
+      var metaConta;
+      if(papel==='empresa'){
+        var resE=empresaResumo(uid);
+        metaConta=(u.codigo?'Código '+u.codigo:'Sem código')
+          +' • '+resE.adms+' adm(s) • '+resE.motoristas+' motorista(s) • '+resE.unidades+' unidade(s)'
+          +(resE.emRota?' • '+resE.emRota+' em rota agora':'');
+      } else if(papel==='administrador'){
+        metaConta=(u.codigo?'Código '+u.codigo:'Sem código')
+          +(u.unidadeNome?' • Unidade '+u.unidadeNome:' • Sem unidade definida')
+          +((u.empresaNome||empresaNomeByUid(u.empresaUid))?' • '+(u.empresaNome||empresaNomeByUid(u.empresaUid)):' • Sem empresa vinculada')
+          +(statusConta?' • '+statusConta:'');
+      } else {
+        metaConta=(u.codigo?'Código '+u.codigo:'Sem código')
+          +(u.unidadeMoradorNome?' • Unidade '+u.unidadeMoradorNome:'')
+          +((dConta && (dConta.empresaNome||empresaNomeByUid(dConta.empresaUid)))?' • '+(dConta.empresaNome||empresaNomeByUid(dConta.empresaUid)):'')
+          +(statusConta?' • '+statusConta:'');
+      }
+      items.push({ tipo:papel, uid:uid, nome:u.nome||'Conta sem nome', codigo:u.codigo||'', meta:metaConta, u:u });
     });
     /* Motoristas */
     Object.keys(adminAllCache||{}).forEach(function(uid){
       var d=adminAllCache[uid]||{};
       if(!driverInScope(d)) return;
-      items.push({ tipo:'motorista', uid:uid, nome:d.nome||'Motorista sem nome', codigo:d.codigo||'', meta:(d.codigo?'Código '+d.codigo+' • ':'')+truckLabel(d.caminhao)+(d.unidadeNome?' • Unidade '+d.unidadeNome:'')+' • '+(d.status||'pendente'), d:d });
+      var statusMot = d.status==='autorizado'
+        ? (driverRouteInfo(uid,d) ? 'Em rota agora' : 'Autorizado')
+        : (d.status==='recusado' ? 'Recusado' : 'Pendente');
+      var empMot=d.empresaNome || empresaNomeByUid(d.empresaUid);
+      items.push({ tipo:'motorista', uid:uid, nome:d.nome||'Motorista sem nome', codigo:d.codigo||'', meta:(d.codigo?'Código '+d.codigo+' • ':'')+truckLabel(d.caminhao)+(d.unidadeNome?' • Unidade '+d.unidadeNome:' • Sem unidade definida')+(empMot?' • '+empMot:'')+' • '+statusMot, d:d });
     });
     /* Unidades */
     unidadesDoEscopo().forEach(function(pair){
       var u=pair[1];
-      items.push({ tipo:'unidade', id:pair[0], nome:u.nome||'Unidade', codigo:'', meta:(u.cidade||'Sem cidade')+(u.empresaNome?' • '+u.empresaNome:''), u:u });
+      var resU=unidadeResumo(pair[0], u);
+      items.push({ tipo:'unidade', id:pair[0], nome:u.nome||'Unidade', codigo:'', meta:(u.cidade||'Sem cidade')+' • '+(u.empresaNome||empresaNomeByUid(u.empresaUid)||'Sem empresa vinculada')+' • '+resU.motoristas+' motorista(s) • '+resU.adms+' adm(s)'+(resU.emRota?' • '+resU.emRota+' em rota agora':''), u:u });
     });
     var filtered=items.filter(function(it){
       if(dirFilter!=='todos' && it.tipo!==dirFilter) return false;
@@ -4101,10 +4929,11 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     box.innerHTML='';
     if(!filtered.length){
       box.innerHTML='<p class="empty">Nada encontrado aqui. Troque o filtro ou limpe a pesquisa para ver todos.</p>';
-      dirSetStatus('Nenhum cadastro neste filtro.');
+      dirSetStatus(dirFlashStatus || 'Nenhum cadastro neste filtro.'); dirFlashStatus='';
       return;
     }
-    dirSetStatus(filtered.length+(filtered.length===1?' cadastro encontrado.':' cadastros encontrados.')+(dirFilter!=='todos' ? ' Filtro: '+dirFilter+'.' : '')+(q ? ' Pesquisa: “'+dirQuery+'”.' : ''));
+    if(dirFlashStatus){ dirSetStatus(dirFlashStatus); dirFlashStatus=''; }
+    else dirSetStatus(filtered.length+(filtered.length===1?' cadastro encontrado.':' cadastros encontrados.')+(dirFilter!=='todos' ? ' Filtro: '+dirFilter+'.' : '')+(q ? ' Pesquisa: “'+dirQuery+'”.' : ''));
     filtered.forEach(function(it){
       if(it.tipo==='unidade'){
         var rU=dirRowBase(it.nome, it.meta, 'unidade', 'empresa');
@@ -4118,11 +4947,62 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
           var l2=document.createElement('label'); l2.textContent='Cidade'; l2.style.marginTop='10px';
           var i2=document.createElement('input'); i2.type='text'; i2.value=it.u.cidade||''; i2.setAttribute('autocomplete','off');
           bx.appendChild(l1); bx.appendChild(i1); bx.appendChild(l2); bx.appendChild(i2);
+          var empSel=null;
+          if(session.isOwner){
+            /* Dono troca a empresa de uma unidade já criada: a unidade
+               entra na gestão da nova empresa, e os adms/motoristas
+               dela acompanham o vínculo. */
+            var l3=document.createElement('label'); l3.textContent='Empresa desta unidade'; l3.style.marginTop='10px';
+            empSel=document.createElement('select');
+            var empresas=[];
+            Object.keys(ownerUsersCache||{}).forEach(function(k){
+              var x=ownerUsersCache[k]||{};
+              if(x.papel==='empresa') empresas.push([k,x]);
+            });
+            empresas.sort(function(a,b){ return String(a[1].nome||'').localeCompare(String(b[1].nome||'')); });
+            var oSem=document.createElement('option'); oSem.value=''; oSem.textContent='Sem empresa (fica só com o dono)';
+            empSel.appendChild(oSem);
+            empresas.forEach(function(pair){
+              var o=document.createElement('option'); o.value=pair[0];
+              o.textContent=pair[1].nome||'Empresa';
+              empSel.appendChild(o);
+            });
+            empSel.value=it.u.empresaUid||'';
+            bx.appendChild(l3); bx.appendChild(empSel);
+            var ehint=document.createElement('p'); ehint.className='field-hint';
+            ehint.textContent='Trocar a empresa move a unidade para a gestão da nova empresa — os administradores e motoristas desta unidade acompanham o vínculo.';
+            bx.appendChild(ehint);
+          }
           var br=document.createElement('div'); br.className='btn-row';
           var sv=document.createElement('button'); sv.className='btn btn-approve'; sv.textContent='Salvar';
           sv.addEventListener('click', function(){
             var nv=(i1.value||'').trim(); if(!nv || !fbDb){ bx.remove(); return; }
-            fbDb.ref('unidades/'+it.id).update({ nome:nv, cidade:(i2.value||'').trim() }).then(function(){ dirSetStatus('Unidade atualizada: '+nv+'.'); }).catch(function(){ dirSetStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.'); });
+            var updU={ nome:nv, cidade:(i2.value||'').trim() };
+            var writesU=[];
+            if(session.isOwner && empSel){
+              var novoEmpUid=empSel.value||null;
+              var novoEmpNome=novoEmpUid ? ((ownerUsersCache[novoEmpUid]||{}).nome||'') : '';
+              updU.empresaUid=novoEmpUid;
+              updU.empresaNome=novoEmpNome;
+              if(novoEmpUid!==(it.u.empresaUid||null)){
+                Object.keys(ownerUsersCache||{}).forEach(function(k){
+                  var x=ownerUsersCache[k]||{};
+                  if(x.papel==='administrador' && x.unidadeId===it.id) writesU.push(fbDb.ref('usuarios/'+k).update({ empresaUid:novoEmpUid, empresaNome:novoEmpNome }));
+                });
+                Object.keys(adminAllCache||{}).forEach(function(k){
+                  var d2=adminAllCache[k]||{};
+                  if(d2.unidadeId===it.id) writesU.push(fbDb.ref('motoristas/'+k).update({ empresaUid:novoEmpUid, empresaNome:novoEmpNome }));
+                });
+              }
+            }
+            writesU.push(fbDb.ref('unidades/'+it.id).update(updU));
+            Promise.all(writesU).then(function(){
+              logAudit('editou unidade',
+                'Editou a unidade '+nv+(updU.cidade?' ('+updU.cidade+')':'')+('empresaNome' in updU ? (updU.empresaNome?' — empresa '+updU.empresaNome:' — sem empresa vinculada') : '')+'.',
+                { alvoNome:nv, empresaUid:('empresaUid' in updU ? updU.empresaUid : (it.u.empresaUid||scopeEmpresaUid())), empresaNome:updU.empresaNome||'', unidadeId:it.id, unidadeNome:nv });
+              dirFlashStatus='Unidade atualizada: '+nv+(updU.empresaNome?' • '+updU.empresaNome:('empresaNome' in updU?' • sem empresa vinculada':''))+'.';
+              renderDirectory();
+            }).catch(function(){ dirSetStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.'); });
             bx.remove();
           });
           var cn=document.createElement('button'); cn.className='btn btn-ghost'; cn.textContent='Cancelar';
@@ -4133,9 +5013,20 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         var delU=document.createElement('button'); delU.className='btn btn-delete'; delU.textContent='Excluir';
         delU.addEventListener('click', function(){
           if(rU.row.parentNode.querySelector('.end-confirm')) return;
-          var cf=dirConfirmBox('Excluir a unidade '+(it.u.nome||'')+'?', function(){
-            if(!fbDb) return;
-            fbDb.ref('unidades/'+it.id).remove().then(function(){ dirSetStatus('Unidade excluída: '+(it.u.nome||'')+'.'); }).catch(function(){ dirSetStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.'); });
+          var resDel=unidadeResumo(it.id, it.u);
+          var cf=strongConfirmBox({
+            title:'Excluir a unidade '+(it.u.nome||'')+'?',
+            desc:resDel.motoristas+' motorista(s) e '+resDel.adms+' administrador(es) estão vinculados a ela. Eles NÃO são apagados, mas ficam apontando para uma unidade que não existe — depois edite cada um e escolha outra unidade.',
+            finalDesc:'Excluir a unidade '+(it.u.nome||'')+' agora? Os moradores que escolheram esta unidade deixam de ver caminhão até escolherem outra em Minha Casa.',
+            onYes:function(){
+              if(!fbDb) return;
+              fbDb.ref('unidades/'+it.id).remove().then(function(){
+                logAudit('excluiu unidade', 'Excluiu a unidade '+(it.u.nome||'')+(it.u.empresaNome?' (empresa '+it.u.empresaNome+')':'')+'.',
+                  { alvoNome:it.u.nome||'', empresaUid:it.u.empresaUid||scopeEmpresaUid(), unidadeId:it.id, unidadeNome:it.u.nome||'' });
+                dirFlashStatus='Unidade excluída: '+(it.u.nome||'')+'.';
+                renderDirectory();
+              }).catch(function(){ dirSetStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.'); });
+            }
           });
           rU.row.parentNode.insertBefore(cf, rU.row.nextSibling);
         });
@@ -4169,13 +5060,20 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         edC.addEventListener('click', function(ev){
           ev.stopPropagation();
           if(rC.row.parentNode.querySelector('.edit-box')) return;
-          rC.row.parentNode.insertBefore(dirEditNameBox(it.uid, it.u.nome, false), rC.row.nextSibling);
+          rC.row.parentNode.insertBefore(dirEditAdmBox(it.uid, it.u), rC.row.nextSibling);
         });
         var delC=document.createElement('button'); delC.className='btn btn-delete'; delC.textContent='Excluir';
         delC.addEventListener('click', function(ev){
           ev.stopPropagation();
           if(rC.row.parentNode.querySelector('.end-confirm')) return;
-          rC.row.parentNode.insertBefore(dirConfirmBox('Excluir o administrador '+(it.u.nome||'')+' da empresa?', function(){ deleteTeamAccount(it.uid, it.u.nome||''); }), rC.row.nextSibling);
+          rC.row.parentNode.insertBefore(strongConfirmBox({
+            title:'Excluir o administrador '+(it.u.nome||'')+' da empresa?',
+            desc:'O perfil, o código'+(adminAllCache && adminAllCache[it.uid]?' e o cadastro de motorista':'')+' dele são apagados do app na hora.',
+            finalDesc:'Atenção: o app NÃO apaga a conta de login do Firebase (e-mail e senha) — isso só dá para fazer no console do Firebase, em Authentication. Se ele entrar de novo com o mesmo e-mail e senha, volta como morador, com um código novo.',
+            typeWord:'EXCLUIR',
+            confirmLabel:'Sim, excluir a conta',
+            onYes:function(){ deleteTeamAccount(it.uid, it.u.nome||''); }
+          }), rC.row.nextSibling);
         });
         actsC.appendChild(edC); actsC.appendChild(delC);
         rC.row.appendChild(actsC);
@@ -4208,6 +5106,8 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     listenDriverStatus();
     listenAdminDrivers();
     listenOwnerUsers();
+    listenRouteHistory();
+    listenAuditoria();
     listenUnidades();
     renderResidentUnitOptions();
     renderCadTypes();
@@ -4475,11 +5375,13 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     /* Sem login não há sessão para encerrar: o botão fica escondido e,
        se algo o disparar, só volta para a tela inicial. */
     if(!LOGIN_ENABLED){ switchScreen('inicio'); return; }
-    if(window.__nbDriver && window.__nbDriver.sending && typeof stopDriverGps==='function') stopDriverGps(true);
+    if(window.__nbDriver && window.__nbDriver.sending && typeof stopDriverGps==='function') stopDriverGps(true, true);
     if(driverStatusRef){ try{ driverStatusRef.off(); }catch(e){} driverStatusRef=null; }
     if(adminDriversRef){ try{ adminDriversRef.off(); }catch(e){} adminDriversRef=null; }
     var auth=ensureAuth(); if(auth) auth.signOut().catch(function(){});
     if(ownerUsersRef){ try{ ownerUsersRef.off(); }catch(e){} ownerUsersRef=null; }
+    stopRouteHistory();
+    stopAuditoria();
     if(unidadesRef){ try{ unidadesRef.off(); }catch(e){} unidadesRef=null; }
     session.role=null; session.papel='morador'; session.name=''; session.uid=null; session.email=''; session.driverStatus=null; session.codigo=''; session.isAdmin=false; session.isOwner=false; session.isEmpresa=false; session.empresaUid=null; session.empresaNome=''; session.unidadeId=null; session.unidadeNome=''; session.unidadeMoradorId=null; session.unidadeMoradorNome=''; session.driverUnidadeId=null; session.driverUnidadeNome=''; session.driverEmpresaUid=null;
     /* Ao sair, os avisos desta sessão somem junto: nada do que foi
@@ -4489,6 +5391,8 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     document.body.classList.remove('admin-mode');
     document.body.classList.remove('owner-mode');
     document.body.classList.remove('empresa-mode');
+    document.body.classList.remove('mgmt-mode');
+    document.body.classList.remove('on-mgmt');
     document.body.classList.add('locked');
     /* O botão de entrar ficou ocupado ("Entrando…") até a entrada se
        completar — ao sair, ele volta ao normal para o próximo login. */
@@ -4522,7 +5426,11 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
          cada um escreve só no próprio nó.
        caminhao/lixo01 — nó ANTIGO, só leitura (compatibilidade): se
          houver uma rota antiga nele, ela continua aparecendo até
-         terminar; nenhum motorista novo escreve mais nele. */
+         terminar; nenhum motorista novo escreve mais nele.
+       historicoRotas/{motoristaUid}_{saidaEm} — registro de cada rota
+         ENCERRADA (motorista, unidade, empresa, veículo, saída,
+         encerramento e duração), gravado pelo celular do motorista ao
+         encerrar e lido pelos painéis dentro do escopo de cada papel. */
   var firebaseConfig = {
     apiKey: "AIzaSyDMZ5IWnYHL613pfYzkANd-8RKpqE3cTos",
     authDomain: "nobairru.firebaseapp.com",
@@ -4553,7 +5461,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   var lastRotasRaw=null, lastLegacyRaw=null;
   var rotasLoaded=false, legacyLoaded=false;
   var knownResidentKeys={}, announcedRouteKeys={};
-  var driver={ sending:false, paused:false, watchId:null, lastPos:null, lastSentAt:0, heartbeatId:null, retryTimer:null, wakeLock:null, routeStartedAt:0 };
+  var driver={ sending:false, paused:false, watchId:null, lastPos:null, lastSentAt:0, heartbeatId:null, retryTimer:null, wakeLock:null, routeStartedAt:0, historyRecordedFor:0 };
   window.__nbDriver = driver;
   /* Pausa curta do sinal (celular bloqueado por um instante, túnel, GPS
        recalculando) NÃO apaga nem acinzenta o caminhão: ele só é tratado
@@ -4594,7 +5502,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       motoristaNome:v.motoristaNome||'',
       rotaIniciadaEm:v.rotaIniciadaEm||0,
       unidadeId:v.unidadeId||null, unidadeNome:v.unidadeNome||'',
-      empresaUid:v.empresaUid||null, caminhao:v.caminhao||'',
+      empresaUid:v.empresaUid||null, empresaNome:v.empresaNome||'', caminhao:v.caminhao||'',
       pausada:!!v.pausada
     };
   }
@@ -4659,36 +5567,325 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     for(var i=0;i<liveRoutes.length;i++) if(liveRoutes[i].legacy && !liveRoutes[i].motoristaUid) return liveRoutes[i];
     return null;
   }
-  /* Escopo dos painéis: dono e adm sem empresa veem todas as rotas;
-     empresa e adm vinculado só as da empresa deles (pelo empresaUid da
-     rota, do cadastro do motorista ou da unidade da rota). */
-  function routeInScope(r){
-    var sc=(typeof scopeEmpresaUid==='function') ? scopeEmpresaUid() : null;
-    if(!sc) return true;
+  /* Escopo dos painéis (mapa ao vivo e histórico de rotas, mesma regra):
+     • dono vê tudo;
+     • empresa só o que é dela (pelo empresaUid do registro, do cadastro
+       do motorista ou da unidade);
+     • adm vinculado a uma empresa só o que é daquela empresa; adm preso
+       a uma unidade (sem empresa no perfil) só o da unidade dele;
+     • adm sem empresa nem unidade no perfil não vê caminhão nem
+       histórico de ninguém aqui — a tela mostra o aviso de vínculo
+       ausente até o dono/empresa vincular a conta dele. */
+  function recordInScope(r){
     if(!r) return false;
-    if(r.empresaUid) return r.empresaUid===sc;
+    var sc=(typeof scopeEmpresaUid==='function') ? scopeEmpresaUid() : null;
     var d=(typeof adminAllCache!=='undefined' && adminAllCache && r.motoristaUid) ? adminAllCache[r.motoristaUid] : null;
-    if(d && d.empresaUid) return d.empresaUid===sc;
     var u=(r.unidadeId && typeof unidadesCache!=='undefined' && unidadesCache) ? unidadesCache[r.unidadeId] : null;
-    return !!(u && u.empresaUid===sc);
-  }
-  function scopedLiveRoutes(){ return liveRoutes.filter(function(r){ return routeInScope(r); }); }
-  function adminRoute(){
-    if(typeof adminMapUid!=='undefined' && adminMapUid){
-      var r=routeForDriver(adminMapUid);
-      if(r) return r;
-      var rec=(typeof adminAllCache!=='undefined' && adminAllCache) ? adminAllCache[adminMapUid] : null;
-      if(rec && !rec.emRota) return null;
-      return legacyRouteNoUid();
+    if(sc){
+      if(r.empresaUid) return r.empresaUid===sc;
+      if(d && d.empresaUid) return d.empresaUid===sc;
+      return !!(u && u.empresaUid===sc);
     }
+    if(session.papel==='dono') return true;
+    if(session.papel==='administrador' && (session.unidadeId || session.unidadeNome)){
+      if(r.unidadeId && session.unidadeId) return r.unidadeId===session.unidadeId;
+      if(d && d.unidadeId && session.unidadeId) return d.unidadeId===session.unidadeId;
+      var nomeR=r.unidadeNome || (u && u.nome) || (d && d.unidadeNome) || '';
+      return !!(nomeR && session.unidadeNome && typeof normUnitName==='function' && normUnitName(nomeR)===normUnitName(session.unidadeNome));
+    }
+    return false;
+  }
+  function mgmtSemVinculo(){
+    return session.papel==='administrador' && !session.empresaUid && !session.unidadeId && !session.unidadeNome;
+  }
+  function routeInScope(r){ return recordInScope(r); }
+  function scopedLiveRoutes(){ return liveRoutes.filter(function(r){ return routeInScope(r); }); }
+  /* Nomes para a lista do mapa e para o histórico: o registro guarda o
+     que sabia na hora; o que faltar é completado pelo cadastro do
+     motorista, pela unidade e pela conta da empresa. */
+  function motoristaNomeOf(r){
+    var d=(r && r.motoristaUid && typeof adminAllCache!=='undefined' && adminAllCache) ? adminAllCache[r.motoristaUid] : null;
+    return (r && (r.motoristaNome || r.nome)) || (d && d.nome) || 'Motorista';
+  }
+  function unidadeNomeOf(r){
+    var u=(r && r.unidadeId && typeof unidadesCache!=='undefined' && unidadesCache) ? unidadesCache[r.unidadeId] : null;
+    var d=(r && r.motoristaUid && typeof adminAllCache!=='undefined' && adminAllCache) ? adminAllCache[r.motoristaUid] : null;
+    return (r && r.unidadeNome) || (u && u.nome) || (d && d.unidadeNome) || '';
+  }
+  function empresaNomeOf(r){
+    if(r && r.empresaNome) return r.empresaNome;
+    var u=(r && r.unidadeId && typeof unidadesCache!=='undefined' && unidadesCache) ? unidadesCache[r.unidadeId] : null;
+    if(u && u.empresaNome) return u.empresaNome;
+    var empUid=(r && r.empresaUid) || (u && u.empresaUid) || null;
+    var emp=(empUid && typeof ownerUsersCache!=='undefined' && ownerUsersCache) ? ownerUsersCache[empUid] : null;
+    if(emp && emp.nome) return emp.nome;
+    if(session.isEmpresa && empUid && empUid===session.uid) return session.name||'';
+    return '';
+  }
+  /* O caminhão destacado no mapa ao vivo: o que a pessoa tocou na lista
+     (adminMapUid, guardado também para o botão "Ver localização no
+     mapa" do cartão do motorista), se ele estiver em rota e dentro do
+     escopo; senão, o primeiro do escopo com posição — e, sem posição
+     ainda, o primeiro do escopo (aguardando GPS). */
+  function adminRoute(){
     var scoped=scopedLiveRoutes();
-    for(var i=0;i<scoped.length;i++) if(scoped[i].lat!=null) return scoped[i];
+    if(typeof adminMapUid!=='undefined' && adminMapUid){
+      for(var i=0;i<scoped.length;i++){
+        if(scoped[i].motoristaUid===adminMapUid || scoped[i].key===adminMapUid) return scoped[i];
+      }
+      var rec=(typeof adminAllCache!=='undefined' && adminAllCache) ? adminAllCache[adminMapUid] : null;
+      if(rec && rec.emRota){
+        var legacy=legacyRouteNoUid();
+        if(legacy && routeInScope(legacy)) return legacy;
+      }
+      if(!scoped.length) return null;
+    }
+    for(var j=0;j<scoped.length;j++) if(scoped[j].lat!=null) return scoped[j];
     return scoped[0]||null;
   }
   function adminRouteSignature(){
     if(typeof liveRoutes==='undefined' || !liveRoutes) return '';
     return liveRoutes.map(function(r){ return routeKeyOf(r)+':'+(r.lat!=null?'1':'0'); }).sort().join('|');
   }
+  /* ── Histórico de rotas ──
+     Ao encerrar a rota de verdade ("Sim, encerrar", sair da conta com a
+     rota aberta ou perder a liberação em rota), o celular do motorista
+     grava UM registro em historicoRotas/{motoristaUid}_{saidaEm}:
+     motorista, unidade, empresa, veículo, hora de saída, hora de
+     encerramento e duração. A chave determinística evita duplicar se o
+     encerramento disparar duas vezes. Rota que nem chegou a enviar GPS
+     (permissão negada) NÃO entra no histórico. Os painéis leem as 200
+     rotas encerradas mais recentes e filtram pelo escopo de quem
+     entrou (recordInScope) — dono tudo, empresa só as dela, adm só as
+     da empresa/unidade dele. */
+  var historicoRef=null, historicoCache=[], historicoLoaded=false, historicoErro=false;
+  var histQuery='', histLimit=30;
+  function fmtDateTime(ts){
+    if(!ts) return '—';
+    var d=new Date(ts);
+    return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' • '+fmtClock(ts);
+  }
+  function fmtDateTimeShort(ts){
+    if(!ts) return '—';
+    var d=new Date(ts);
+    return pad(d.getDate())+'/'+pad(d.getMonth()+1)+' • '+fmtClock(ts);
+  }
+  function duracaoText(ms){
+    var min=Math.max(0, Math.round((ms||0)/60000));
+    if(min<1) return 'menos de 1 min';
+    if(min<60) return min+' min';
+    return Math.floor(min/60)+'h'+pad(min%60)+'min';
+  }
+  function recordRouteHistory(startedAt, endedAt){
+    if(!fbDb || !session.uid || !startedAt || !endedAt || endedAt<startedAt) return;
+    if(driver.historyRecordedFor===startedAt) return;
+    driver.historyRecordedFor=startedAt;
+    var uni=(typeof currentRouteUnit==='function') ? currentRouteUnit() : { id:null, nome:'', empresaUid:null, empresaNome:'' };
+    var rec={
+      motoristaUid:session.uid,
+      motoristaNome:session.name||'',
+      unidadeId:uni.id||null,
+      unidadeNome:uni.nome||'',
+      empresaUid:uni.empresaUid||null,
+      empresaNome:uni.empresaNome||session.empresaNome||'',
+      caminhao:session.truck||'',
+      saidaEm:startedAt,
+      encerradaEm:endedAt,
+      duracaoMs:endedAt-startedAt
+    };
+    fbDb.ref('historicoRotas/'+session.uid+'_'+startedAt).set(rec).catch(function(){});
+  }
+  function listenRouteHistory(){
+    if(historicoRef){ try{ historicoRef.off(); }catch(e){} historicoRef=null; }
+    if(!fbDb || !(session.isAdmin || session.isEmpresa)) return;
+    historicoRef=fbDb.ref('historicoRotas').orderByChild('encerradaEm').limitToLast(200);
+    historicoRef.on('value', function(snap){
+      var all=snap.val()||{};
+      historicoCache=Object.keys(all).map(function(k){
+        var r=all[k]||{}; r._key=k; return r;
+      }).filter(function(r){ return r.encerradaEm; });
+      historicoCache.sort(function(a,b){ return (b.encerradaEm||0)-(a.encerradaEm||0); });
+      historicoLoaded=true; historicoErro=false;
+      renderRouteHistory();
+    }, function(){
+      historicoLoaded=true; historicoErro=true; historicoCache=[];
+      renderRouteHistory();
+    });
+  }
+  function stopRouteHistory(){
+    if(historicoRef){ try{ historicoRef.off(); }catch(e){} historicoRef=null; }
+    historicoCache=[]; historicoLoaded=false; historicoErro=false; histQuery=''; histLimit=30;
+    var hs=$('histSearch'); if(hs) hs.value='';
+  }
+  function normSearch(v){
+    return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  }
+  function renderRouteHistory(){
+    var list=$('histList'), status=$('histStatus'), more=$('histMore');
+    if(!list || !status) return;
+    var scoped=historicoCache.filter(function(r){ return recordInScope(r); });
+    var q=normSearch(histQuery);
+    var found=scoped.filter(function(r){
+      if(!q) return true;
+      var hay=normSearch([motoristaNomeOf(r), unidadeNomeOf(r), empresaNomeOf(r), r.caminhao||'', fmtDateTime(r.saidaEm), fmtDateTime(r.encerradaEm)].join(' '));
+      return hay.indexOf(q)>=0;
+    });
+    list.innerHTML='';
+    if(!historicoLoaded){
+      status.textContent='Carregando o histórico…';
+      status.classList.remove('is-ok','is-warn','is-err');
+    } else if(historicoErro){
+      status.textContent='Não foi possível carregar o histórico agora. Confira sua conexão e tente de novo.';
+      status.classList.remove('is-ok'); status.classList.add('is-warn');
+    } else if(!scoped.length){
+      status.textContent=mgmtSemVinculo()
+        ? 'Sua conta de administrador ainda não está vinculada a uma empresa ou unidade, por isso o histórico aparece vazio. Peça ao dono ou à empresa para vincular sua conta a uma unidade.'
+        : 'Nenhuma rota encerrada ainda no seu escopo. Quando um motorista encerrar a rota, ela aparece aqui com saída, encerramento e duração.';
+      status.classList.remove('is-ok','is-warn','is-err');
+    } else if(!found.length){
+      status.textContent='Nenhuma rota encontrada para “'+histQuery+'”. Tente outro motorista, unidade, empresa ou veículo.';
+      status.classList.remove('is-ok','is-err'); status.classList.add('is-warn');
+    } else {
+      status.textContent=found.length+(found.length===1?' rota encerrada':' rotas encerradas')+(q?' para “'+histQuery+'”':' no seu escopo')+', da mais recente para a mais antiga.';
+      status.classList.remove('is-warn','is-err'); status.classList.add('is-ok');
+    }
+    found.slice(0, histLimit).forEach(function(r){
+      var durMs=(typeof r.duracaoMs==='number') ? r.duracaoMs : ((r.encerradaEm||0)-(r.saidaEm||0));
+      var item=document.createElement('article'); item.className='hist-item';
+      var head=document.createElement('div'); head.className='hist-head';
+      var left=document.createElement('div'); left.style.minWidth='0';
+      var b=document.createElement('b'); b.textContent=motoristaNomeOf(r);
+      var meta=document.createElement('div'); meta.className='hist-meta';
+      var parts=[];
+      if(unidadeNomeOf(r)) parts.push('Unidade '+unidadeNomeOf(r));
+      if(empresaNomeOf(r)) parts.push(empresaNomeOf(r));
+      parts.push(truckLabel(r.caminhao));
+      meta.textContent=parts.join(' • ');
+      left.appendChild(b); left.appendChild(meta);
+      var pill=document.createElement('span'); pill.className='hist-dur'; pill.textContent=duracaoText(durMs)+' em rota';
+      head.appendChild(left); head.appendChild(pill); item.appendChild(head);
+      var times=document.createElement('div'); times.className='hist-times';
+      [['Saída da garagem', fmtDateTimeShort(r.saidaEm)], ['Encerramento', fmtDateTimeShort(r.encerradaEm)], ['Duração', duracaoText(durMs)]].forEach(function(pair){
+        var cell=document.createElement('div');
+        var sp=document.createElement('span'); sp.textContent=pair[0];
+        var bb=document.createElement('b'); bb.textContent=pair[1];
+        cell.appendChild(sp); cell.appendChild(bb); times.appendChild(cell);
+      });
+      item.appendChild(times);
+      list.appendChild(item);
+    });
+    if(more) more.style.display = found.length>histLimit ? '' : 'none';
+  }
+  var histSearchEl=$('histSearch');
+  if(histSearchEl) histSearchEl.addEventListener('input', function(){
+    histQuery=histSearchEl.value||''; histLimit=30; renderRouteHistory();
+  });
+  var histMoreEl=$('histMore');
+  if(histMoreEl) histMoreEl.addEventListener('click', function(){
+    histLimit+=30; renderRouteHistory();
+  });
+  /* ── Registro de atividades (auditoria) ──
+     logAudit grava cada ação do gerenciamento em auditoria/. Aqui os
+     painéis leem os 200 registros mais recentes e filtram pelo escopo
+     de quem entrou: o dono vê tudo; a empresa vê só os da empresa
+     dela (inclusive os que o dono fez nela); o adm vê os da
+     empresa/unidade dele — e sempre os que ele mesmo fez. */
+  var auditoriaRef=null, auditoriaCache=[], auditoriaLoaded=false, auditoriaErro=false;
+  var auditQuery='', auditLimit=30;
+  function auditInScope(r){
+    if(!r) return false;
+    if(session.isOwner) return true;
+    if(r.atorUid && session.uid && r.atorUid===session.uid) return true;
+    var sc=(typeof scopeEmpresaUid==='function') ? scopeEmpresaUid() : null;
+    if(sc) return r.empresaUid===sc;
+    if(session.papel==='administrador' && (session.unidadeId || session.unidadeNome)){
+      if(r.unidadeId && session.unidadeId) return r.unidadeId===session.unidadeId;
+      return !!(r.unidadeNome && session.unidadeNome && normUnitName(r.unidadeNome)===normUnitName(session.unidadeNome));
+    }
+    return false;
+  }
+  function listenAuditoria(){
+    if(auditoriaRef){ try{ auditoriaRef.off(); }catch(e){} auditoriaRef=null; }
+    if(!fbDb || !(session.isAdmin || session.isEmpresa)) return;
+    auditoriaRef=fbDb.ref('auditoria').orderByChild('ts').limitToLast(200);
+    auditoriaRef.on('value', function(snap){
+      var all=snap.val()||{};
+      auditoriaCache=Object.keys(all).map(function(k){
+        var r=all[k]||{}; r._key=k; return r;
+      }).filter(function(r){ return r.ts; });
+      auditoriaCache.sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+      auditoriaLoaded=true; auditoriaErro=false;
+      renderAuditoria();
+    }, function(){
+      auditoriaLoaded=true; auditoriaErro=true; auditoriaCache=[];
+      renderAuditoria();
+    });
+  }
+  function stopAuditoria(){
+    if(auditoriaRef){ try{ auditoriaRef.off(); }catch(e){} auditoriaRef=null; }
+    auditoriaCache=[]; auditoriaLoaded=false; auditoriaErro=false; auditQuery=''; auditLimit=30;
+    var as=$('auditSearch'); if(as) as.value='';
+  }
+  function renderAuditoria(){
+    var list=$('auditList'), status=$('auditStatus'), more=$('auditMore');
+    if(!list || !status) return;
+    var scoped=auditoriaCache.filter(function(r){ return auditInScope(r); });
+    var q=normSearch(auditQuery);
+    var found=scoped.filter(function(r){
+      if(!q) return true;
+      var hay=normSearch([r.descricao||'', r.acao||'', r.atorNome||'', r.alvoNome||'', r.unidadeNome||'', r.empresaNome||'', fmtDateTime(r.ts)].join(' '));
+      return hay.indexOf(q)>=0;
+    });
+    list.innerHTML='';
+    if(!auditoriaLoaded){
+      status.textContent='Carregando o registro…';
+      status.classList.remove('is-ok','is-warn','is-err');
+    } else if(auditoriaErro){
+      status.textContent='Não foi possível carregar o registro agora. Confira sua conexão e tente de novo.';
+      status.classList.remove('is-ok'); status.classList.add('is-warn');
+    } else if(!scoped.length){
+      status.textContent=mgmtSemVinculo()
+        ? 'Sua conta de administrador ainda não está vinculada a uma empresa ou unidade, por isso o registro aparece vazio. Peça ao dono ou à empresa para vincular sua conta a uma unidade.'
+        : 'Nenhuma atividade registrada ainda no seu escopo. Cadastros, exclusões, liberações e recusas de motorista e dar/tirar administrador passam a aparecer aqui, com quem fez e a data e hora.';
+      status.classList.remove('is-ok','is-warn','is-err');
+    } else if(!found.length){
+      status.textContent='Nenhum registro encontrado para “'+auditQuery+'”. Tente outro nome, ação, unidade ou empresa.';
+      status.classList.remove('is-ok','is-err'); status.classList.add('is-warn');
+    } else {
+      status.textContent=found.length+(found.length===1?' registro':' registros')+(q?' para “'+auditQuery+'”':' no seu escopo')+', do mais recente para o mais antigo.';
+      status.classList.remove('is-warn','is-err'); status.classList.add('is-ok');
+    }
+    var papelLabel={ dono:'dono', empresa:'empresa', administrador:'administrador', morador:'morador' };
+    found.slice(0, auditLimit).forEach(function(r){
+      var item=document.createElement('article'); item.className='hist-item';
+      var head=document.createElement('div'); head.className='hist-head';
+      var left=document.createElement('div'); left.style.minWidth='0';
+      var b=document.createElement('b'); b.textContent=r.descricao || r.acao || 'Atividade';
+      var meta=document.createElement('div'); meta.className='hist-meta';
+      var parts=[];
+      parts.push('Por '+(r.atorNome||'alguém')+(r.atorPapel?' ('+(papelLabel[r.atorPapel]||r.atorPapel)+')':''));
+      parts.push(fmtDateTime(r.ts));
+      if(r.unidadeNome) parts.push('Unidade '+r.unidadeNome);
+      if(r.empresaNome) parts.push(r.empresaNome);
+      meta.textContent=parts.join(' • ');
+      left.appendChild(b); left.appendChild(meta);
+      var pill=document.createElement('span');
+      var acaoTxt=r.acao||'atividade';
+      pill.className='audit-act'+(/^(excluiu|recusou|tirou)/.test(acaoTxt) ? ' danger' : '');
+      pill.textContent=acaoTxt;
+      head.appendChild(left); head.appendChild(pill); item.appendChild(head);
+      list.appendChild(item);
+    });
+    if(more) more.style.display = found.length>auditLimit ? '' : 'none';
+  }
+  var auditSearchEl=$('auditSearch');
+  if(auditSearchEl) auditSearchEl.addEventListener('input', function(){
+    auditQuery=auditSearchEl.value||''; auditLimit=30; renderAuditoria();
+  });
+  var auditMoreEl=$('auditMore');
+  if(auditMoreEl) auditMoreEl.addEventListener('click', function(){
+    auditLimit+=30; renderAuditoria();
+  });
   function myRouteRef(){ return (fbDb && session.uid) ? fbDb.ref('rotas/'+session.uid) : null; }
   /* Se ESTE motorista ainda tinha rota no nó antigo, ela é encerrada lá
      ao iniciar/encerrar a rota nova — senão o caminhão antigo ficava
@@ -5164,7 +6361,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       var alvo=normUnitName(nome), list=allUnidades();
       for(var i=0;i<list.length;i++){ if(normUnitName(list[i][1].nome)===alvo){ id=list[i][0]; nome=list[i][1].nome||nome; break; } }
     }
-    return { id:id||null, nome:nome||'', empresaUid: session.driverEmpresaUid || session.empresaUid || (id && unidadesCache[id] ? (unidadesCache[id].empresaUid||null) : null) };
+    return { id:id||null, nome:nome||'', empresaUid: session.driverEmpresaUid || session.empresaUid || (id && unidadesCache[id] ? (unidadesCache[id].empresaUid||null) : null), empresaNome: (id && unidadesCache[id] ? (unidadesCache[id].empresaNome||'') : '') || session.empresaNome || '' };
   }
   function sendDriverPos(pos){
     driver.lastPos=pos; driver.lastSentAt=Date.now();
@@ -5180,7 +6377,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       lastRotasRaw[session.uid]={
         status:'em_rota',
         posicao:{ lat:lat, lng:lng, precisao: pos.coords.accuracy ? Math.round(pos.coords.accuracy) : null, atualizadoEm: Date.now() },
-        sinalEm:Date.now(), unidadeId:uni.id, unidadeNome:uni.nome||null, empresaUid:uni.empresaUid,
+        sinalEm:Date.now(), unidadeId:uni.id, unidadeNome:uni.nome||null, empresaUid:uni.empresaUid, empresaNome:uni.empresaNome||null,
         motoristaUid:session.uid, motoristaNome:session.name||'', caminhao:session.truck||'',
         rotaIniciadaEm:driver.routeStartedAt||prevEcho.rotaIniciadaEm||Date.now(),
         pausada:false, atualizadoEm:Date.now()
@@ -5193,7 +6390,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       status:'em_rota',
       posicao:{ lat:lat, lng:lng, precisao: pos.coords.accuracy ? Math.round(pos.coords.accuracy) : null, atualizadoEm: Date.now() },
       sinalEm: Date.now(),
-      unidadeId: uni.id, unidadeNome: uni.nome || null, empresaUid: uni.empresaUid,
+      unidadeId: uni.id, unidadeNome: uni.nome || null, empresaUid: uni.empresaUid, empresaNome: uni.empresaNome || null,
       motoristaUid: session.uid, motoristaNome: session.name || '', caminhao: session.truck || '',
       pausada:false, atualizadoEm: Date.now()
     };
@@ -5215,7 +6412,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     if(ref){
       var upd={
         status:'em_rota', sinalEm:Date.now(), atualizadoEm:Date.now(), pausada:false,
-        unidadeId:uni.id, unidadeNome:uni.nome||null, empresaUid:uni.empresaUid,
+        unidadeId:uni.id, unidadeNome:uni.nome||null, empresaUid:uni.empresaUid, empresaNome:uni.empresaNome||null,
         motoristaUid:session.uid, motoristaNome:session.name||'', caminhao:session.truck||''
       };
       if(driver.routeStartedAt) upd.rotaIniciadaEm=driver.routeStartedAt;
@@ -5338,7 +6535,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
          para a posição nova nunca ser apagada por esta limpeza.
          Retomar após a pausa NÃO reinicia o relógio da rota. */
       var startUpd={ status:'em_rota', sinalEm:Date.now(), atualizadoEm:Date.now(), pausada:false,
-        unidadeId:uni.id, unidadeNome:uni.nome||null, empresaUid:uni.empresaUid,
+        unidadeId:uni.id, unidadeNome:uni.nome||null, empresaUid:uni.empresaUid, empresaNome:uni.empresaNome||null,
         motoristaUid:session.uid, motoristaNome:session.name||'', caminhao:session.truck||'',
         rotaIniciadaEm:driver.routeStartedAt };
       if(freshStart) startUpd.posicao=null;
@@ -5376,7 +6573,11 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     setGpsBox('Status: localização PAUSADA — nenhum envio novo. A rota continua aberta; os moradores veem a última posição até você retomar.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
     gpsToastMsg('Localização pausada. Toque em “Retomar localização” para voltar a enviar o GPS.');
   }
-  function stopDriverGps(writeGarage){
+  function stopDriverGps(writeGarage, recordHistory){
+    /* Histórico: só rota de verdade encerrada (enviando ou pausada, com
+       hora de saída conhecida) vira registro — ver recordRouteHistory. */
+    var histStartedAt = driver.routeStartedAt || ((routeForDriver(session.uid)||{}).rotaIniciadaEm) || 0;
+    var histWasActive = driver.sending || driver.paused;
     if(driver.watchId!=null && navigator.geolocation) navigator.geolocation.clearWatch(driver.watchId);
     driver.watchId=null; driver.sending=false; driver.paused=false; driver.lastPos=null;
     stopHeartbeat(); releaseWakeLock();
@@ -5396,6 +6597,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       }
     }
     driver.routeStartedAt=0;
+    if(writeGarage && recordHistory && histWasActive && histStartedAt) recordRouteHistory(histStartedAt, Date.now());
     if(writeGarage && fbDb && session.uid) fbDb.ref('motoristas/'+session.uid).update({ emRota:false }).catch(function(){});
     setGpsBox('Status: envio parado.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
     mountDriverMap(); /* sem posição, o mapa do motorista volta ao aviso de "você ainda não aparece" */
@@ -5474,7 +6676,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   $('cancelEndBtn').addEventListener('click', hideEndConfirm);
   $('confirmEndBtn').addEventListener('click',function(){
     hideEndConfirm();
-    stopDriverGps(true); /* para o GPS e marca "garagem" no nó deste motorista */
+    stopDriverGps(true, true); /* para o GPS, marca "garagem" no nó deste motorista e grava a rota no histórico */
     state.alerted=false; state.passed=false; state.wasNear=false;
     banner.classList.remove('show');
     /* Outros caminhões da mesma unidade podem continuar em rota:
@@ -5703,6 +6905,31 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   document.querySelectorAll('[data-goto]').forEach(function(b){
     b.addEventListener('click', function(){ switchScreen(b.getAttribute('data-goto')); });
   });
+  /* Casca dos dashboards: menu da sidebar/barra de baixo, Sair e a busca
+     sempre visível do painel (leva o termo para a Pesquisa de verdade). */
+  document.querySelectorAll('[data-mgmt-nav]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t=b.getAttribute('data-mgmt-nav');
+      switchScreen(t==='home' ? mgmtHomeScreen() : t);
+    });
+  });
+  document.querySelectorAll('[data-mgmt-logout]').forEach(function(b){
+    b.addEventListener('click', function(){ var l=$('logoutBtn'); if(l) l.click(); });
+  });
+  document.querySelectorAll('[data-mgmt-search]').forEach(function(f){
+    f.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var input=f.querySelector('input');
+      var q=input ? input.value.trim() : '';
+      switchScreen('busca');
+      var dir=$('dirSearch');
+      if(dir){
+        dir.value=q;
+        dir.dispatchEvent(new Event('input', {bubbles:true}));
+        if(!q) dir.focus();
+      }
+    });
+  });
 
   /* ───────── Mapa real + geolocalização ───────── */
   var realHandle=null;
@@ -5916,22 +7143,73 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         setPin(dp, driverView, pos.lat, pos.lng, hostD);
       } else { dp.style.display='none'; dp._placed=false; driverView.placed=false; }
     }
-    var ap=$('truckPinAdmin');
-    if(ap){
+    var apBox=$('truckPinsAdmin');
+    if(apBox){
+      /* Mapa ao vivo dos painéis: um pino por caminhão em rota DENTRO DO
+         ESCOPO de quem entrou (dono todos, empresa só os dela, adm só
+         os da empresa/unidade dele), deslizando sobre a base fixa. O
+         caminhão tocado na lista (ou no pino) fica destacado. */
       var scrA=$('screen-admmapa');
-      var ar=adminRoute();
-      var showA = !!(scrA && scrA.classList.contains('active') && ar && ar.lat!=null && adminView.center && !adminView.userMoved);
+      var scopedA=scopedLiveRoutes();
+      var posA=scopedA.filter(function(r){ return r.lat!=null && r.lng!=null; });
+      var selA=adminRoute();
+      var selKeyA=selA ? routeKeyOf(selA) : '';
+      var showA = !!(scrA && scrA.classList.contains('active') && posA.length && adminView.center && !adminView.userMoved);
+      apBox.style.display = showA ? '' : 'none';
       if(showA){
-        var hostA=$('adminMap'), posA={ lat:ar.lat, lng:ar.lng };
-        if(!adminView.reframing && hostA && hostA.clientWidth && needsFrame(adminView, [posA], hostA, { center:posA, zoom:adminView.zoom }) && frameThrottleOk(adminView, false)){
-          adminView.reframing=true;
-          mountAdminMap(true);
-          adminView.reframing=false;
-          return;
+        var hostA=$('adminMap');
+        var framePtsA=(adminMapUid && selA && selA.lat!=null) ? [{ lat:selA.lat, lng:selA.lng }] : posA.map(function(r){ return { lat:r.lat, lng:r.lng }; });
+        if(!adminView.reframing && hostA && hostA.clientWidth && framePtsA.length){
+          var desiredA=(adminMapUid && selA && selA.lat!=null)
+            ? { center:{ lat:selA.lat, lng:selA.lng }, zoom:adminView.zoom }
+            : frameFor(framePtsA, hostA, 15);
+          if(needsFrame(adminView, framePtsA, hostA, desiredA) && frameThrottleOk(adminView, false)){
+            adminView.reframing=true;
+            mountAdminMap(true); /* reenquadra: no destacado, ou em todos */
+            adminView.reframing=false;
+            return;
+          }
         }
-        ap.classList.toggle('stale', !routeFresh(ar));
-        setPin(ap, adminView, ar.lat, ar.lng, hostA);
-      } else { ap.style.display='none'; ap._placed=false; ap.classList.remove('stale'); adminView.placed=false; }
+        var seenA={};
+        posA.forEach(function(r){
+          var k=routeKeyOf(r); seenA[k]=true;
+          var el=adminPinEls[k];
+          if(!el){
+            el=document.createElement('div');
+            el.className='truck-pin-overlay';
+            el.setAttribute('role','button');
+            el.setAttribute('tabindex','0');
+            apBox.appendChild(el);
+            adminPinEls[k]=el;
+          }
+          el._routeKey=r.motoristaUid||r.key;
+          if(!el._bound){
+            el._bound=true;
+            el.addEventListener('click', function(){ selectAdminRoute(el._routeKey); });
+            el.addEventListener('keydown', function(ev){
+              if(ev.key==='Enter' || ev.key===' '){ ev.preventDefault(); selectAdminRoute(el._routeKey); }
+            });
+          }
+          var nomeA=motoristaNomeOf(r);
+          var labelA=nomeA ? nomeA.trim().split(' ')[0] : 'Caminhão';
+          var isSelA=(k===selKeyA);
+          var sigA=labelA+'|'+(isSelA?'1':'0');
+          if(el._sig!==sigA){
+            el.innerHTML=truckPinHTML(labelA).replace('nb-map-pin--truck', 'nb-map-pin--truck'+(isSelA?' nb-map-pin--selected':''));
+            el._sig=sigA;
+          }
+          el.setAttribute('aria-label', 'Destacar o caminhão de '+nomeA+' no mapa');
+          el.classList.toggle('is-selected', isSelA);
+          el.classList.toggle('stale', !routeFresh(r));
+          setPin(el, adminView, r.lat, r.lng, hostA);
+        });
+        Object.keys(adminPinEls).forEach(function(k){
+          if(!seenA[k]){ adminPinEls[k].remove(); delete adminPinEls[k]; }
+        });
+      } else {
+        Object.keys(adminPinEls).forEach(function(k){ adminPinEls[k].remove(); delete adminPinEls[k]; });
+        adminView.placed=false;
+      }
     }
   }
   /* Gestos no mapa (arrastar/zoom) quebram a referência da projeção:
@@ -5986,7 +7264,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   }
   watchMapGestures($('realMap'), realView, $('truckPinsReal'), $('recenterReal'), function(){ mountRealMap(true); });
   watchMapGestures($('driverMap'), driverView, $('truckPinDriver'), $('recenterDriver'), function(){ mountDriverMap(true); });
-  watchMapGestures($('adminMap'), adminView, $('truckPinAdmin'), $('recenterAdmin'), function(){ mountAdminMap(true); });
+  watchMapGestures($('adminMap'), adminView, $('truckPinsAdmin'), $('recenterAdmin'), function(){ mountAdminMap(true); });
 
   /* ───────── Mapa do motorista: ele se vê dirigindo ─────────
      Fica na área do motorista e mostra o caminhão (ele) na posição GPS
@@ -6022,60 +7300,171 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     placeTruckPins();
   }
 
-  /* ───────── Mapa do administrador: a localização de quem está em rota ─────────
-     Tela separada (screen-admmapa): mapa grande com o caminhão deslizando
-     sobre a base fixa (mesma técnica dos outros mapas, sem piscar) e a
-     folha de dados embaixo. PRIVACIDADE: só existe posição aqui enquanto
-     o caminhão está EM ROTA (hasTruckPos) — fora da rota, a tela mostra
-     só o aviso de que não há rota aberta e nenhum mapa é montado. */
-  var adminMapHandle=null, adminMapUid=null;
+  /* ───────── Mapa ao vivo dos painéis: todos os caminhões do escopo ─────────
+     Tela separada (screen-admmapa): mapa grande com TODOS os caminhões
+     em rota dentro do escopo de quem entrou deslizando sobre a base
+     fixa (mesma técnica dos outros mapas, sem piscar), a lista deles ao
+     lado/abaixo e a folha de dados do caminhão destacado. Tocar num
+     caminhão da lista — ou no pino dele — destaca o pino e centra o
+     mapa nele; "Ver todos" volta a enquadrar o conjunto. PRIVACIDADE:
+     só existe posição aqui enquanto o caminhão está EM ROTA — fora da
+     rota, a tela mostra só o aviso e nenhum mapa é montado. */
+  var adminMapHandle=null, adminMapUid=null, adminPinEls={}, adminListSig='';
+  function liveStatusOf(r){
+    if(r.pausada) return ['Pausada','pausada'];
+    if(r.lat==null) return ['Aguardando GPS','aguardando'];
+    return routeFresh(r) ? ['Ao vivo','emrota'] : ['Última posição','aguardando'];
+  }
+  function selectAdminRoute(key){
+    adminMapUid=key||null;
+    adminView.userMoved=false;
+    mountAdminMap(true); /* centra e destaca o caminhão tocado */
+    updateAdminMapUI();
+  }
+  function fitAllAdminRoutes(){
+    adminMapUid=null;
+    adminView.userMoved=false;
+    mountAdminMap(true); /* enquadra todos os caminhões do escopo */
+    updateAdminMapUI();
+  }
+  var admFitAllEl=$('admFitAll');
+  if(admFitAllEl) admFitAllEl.addEventListener('click', fitAllAdminRoutes);
+  function adminFrameSig(scoped){
+    var sel=adminRoute();
+    if(adminMapUid && sel && sel.lat!=null) return 'sel:'+routeKeyOf(sel);
+    return 'all:'+scoped.filter(function(r){ return r.lat!=null; }).map(routeKeyOf).join('|');
+  }
+  function syncAdminEmpty(scoped, withPos){
+    var empty=$('admMapEmpty');
+    if(!empty) return;
+    if(withPos.length){ empty.style.display='none'; return; }
+    empty.style.display='';
+    empty.innerHTML = scoped.length
+      ? 'Caminhão em rota, aguardando o GPS.<br>Assim que a posição chegar, ele aparece aqui no mapa.'
+      : 'Nenhum caminhão em rota agora.<br>A localização só aparece aqui enquanto o motorista está em serviço, durante a rota.';
+  }
+  function renderAdminRouteList(){
+    var list=$('admRouteList'), count=$('admLiveCount'), fit=$('admFitAll');
+    if(!list) return;
+    var scoped=scopedLiveRoutes();
+    var sel=adminRoute();
+    var selKey=sel ? routeKeyOf(sel) : '';
+    if(count) count.textContent = !scoped.length ? 'Caminhões em rota'
+      : (scoped.length===1 ? '1 caminhão em rota' : scoped.length+' caminhões em rota');
+    if(fit) fit.style.display = (scoped.length>1 && adminMapUid) ? '' : 'none';
+    var sig=scoped.map(function(r){
+      return routeKeyOf(r)+':'+liveStatusOf(r)[0]+':'+motoristaNomeOf(r)+':'+unidadeNomeOf(r)+':'+empresaNomeOf(r)+':'+(r.caminhao||'');
+    }).join('|')+'#'+selKey;
+    if(sig===adminListSig){
+      /* Nada mudou de verdade: só as idades andam (sem remontar a lista
+         debaixo do dedo de quem vai tocar num caminhão). */
+      list.querySelectorAll('.js-live-age').forEach(function(el){
+        var ts=parseInt(el.getAttribute('data-ts')||'0',10);
+        if(ts) el.textContent=routeAgeText(ts);
+      });
+      return;
+    }
+    adminListSig=sig;
+    list.innerHTML='';
+    if(!scoped.length){
+      var empty=document.createElement('div'); empty.className='live-empty';
+      empty.textContent=mgmtSemVinculo()
+        ? 'Sua conta de administrador ainda não está vinculada a uma empresa ou unidade, por isso nenhum caminhão aparece aqui. Peça ao dono ou à empresa para vincular sua conta a uma unidade.'
+        : 'Nenhum caminhão em rota agora dentro do seu escopo. Quando um motorista avisar a saída da garagem, ele aparece aqui e no mapa.';
+      list.appendChild(empty);
+      return;
+    }
+    scoped.forEach(function(r){
+      var nome=motoristaNomeOf(r);
+      var st=liveStatusOf(r);
+      var item=document.createElement('button');
+      item.type='button'; item.className='live-item'+(routeKeyOf(r)===selKey?' on':'');
+      item.setAttribute('aria-pressed', routeKeyOf(r)===selKey ? 'true' : 'false');
+      item.setAttribute('aria-label', 'Destacar o caminhão de '+nome+' no mapa');
+      var av=document.createElement('span'); av.className='d-av'; av.textContent=(nome||'M').trim().charAt(0).toUpperCase();
+      var main=document.createElement('span'); main.className='li-main';
+      var b=document.createElement('b'); b.textContent=nome;
+      var meta=document.createElement('span'); meta.className='li-meta';
+      var parts=[truckLabel((adminAllCache && r.motoristaUid && adminAllCache[r.motoristaUid] && adminAllCache[r.motoristaUid].caminhao) || r.caminhao)];
+      if(unidadeNomeOf(r)) parts.push('Unidade '+unidadeNomeOf(r));
+      if(empresaNomeOf(r)) parts.push(empresaNomeOf(r));
+      meta.textContent=parts.join(' • ');
+      main.appendChild(b); main.appendChild(meta);
+      if(r.rotaIniciadaEm){
+        var age=document.createElement('span'); age.className='li-age js-live-age';
+        age.setAttribute('data-ts', String(r.rotaIniciadaEm));
+        age.textContent=routeAgeText(r.rotaIniciadaEm);
+        main.appendChild(age);
+      }
+      var pill=document.createElement('span'); pill.className='status-pill '+st[1]; pill.textContent=st[0];
+      item.appendChild(av); item.appendChild(main); item.appendChild(pill);
+      item.addEventListener('click', function(){ selectAdminRoute(r.motoristaUid||r.key); });
+      list.appendChild(item);
+    });
+  }
+  function fillAdminSheet(){
+    var sheet=$('admSheet');
+    var ar=adminRoute();
+    if(sheet) sheet.style.display = ar ? '' : 'none';
+    if(!ar) return;
+    var rec = ar.motoristaUid && adminAllCache ? adminAllCache[ar.motoristaUid] : null;
+    var nomeEl=$('admMapName'); if(nomeEl) nomeEl.textContent = motoristaNomeOf(ar);
+    var truckEl=$('admMapTruck'); if(truckEl) truckEl.textContent = truckLabel((rec && rec.caminhao) || ar.caminhao);
+    var unitEl=$('admMapUnit'); if(unitEl) unitEl.textContent = unidadeNomeOf(ar) || '—';
+    var empEl=$('admMapEmpresa'); if(empEl) empEl.textContent = empresaNomeOf(ar) || '—';
+    var since = ar.rotaIniciadaEm || (rec && rec.rotaIniciadaEm) || 0;
+    var startEl=$('admMapStart'); if(startEl) startEl.textContent = since ? (fmtClock(since)+' • há '+durText(since)) : '—';
+    var ago = ar.ts ? Math.max(0, Math.round((Date.now()-ar.ts)/1000)) : null;
+    var sigEl=$('admMapSignal');
+    if(sigEl) sigEl.textContent = ar.pausada ? 'Pausada pelo motorista'
+      : (ar.lat==null ? 'Aguardando GPS' : (routeFresh(ar) ? 'Ao vivo' : 'Última posição recebida'));
+    var updEl=$('admMapUpdated'); if(updEl) updEl.textContent = (ar.lat==null || ago==null) ? '—' : ('há '+ago+' s');
+    var coEl=$('admMapCoords'); if(coEl) coEl.textContent = ar.lat==null ? 'Aguardando GPS' : (ar.lat.toFixed(5)+', '+ar.lng.toFixed(5));
+  }
   function mountAdminMap(force){
     var el=$('adminMap'); if(!el) return;
-    var empty=$('admMapEmpty');
-    var ar=adminRoute();
-    var has=!!(ar && ar.lat!=null);
-    if(empty) empty.style.display = has ? 'none' : '';
-    var sheet=$('admSheet'); if(sheet) sheet.style.display = has ? '' : 'none';
-    if(!has){
+    var scoped=scopedLiveRoutes();
+    var withPos=scoped.filter(function(r){ return r.lat!=null && r.lng!=null; });
+    syncAdminEmpty(scoped, withPos);
+    renderAdminRouteList(); fillAdminSheet();
+    if(!withPos.length){
       if(adminMapHandle){ try{ adminMapHandle.destroy(); }catch(e){} adminMapHandle=null; el.innerHTML=''; }
       adminView.center=null; adminView.sceneKey=''; adminView.placed=false; adminView.framedRouteKey='';
-      var ap0=$('truckPinAdmin'); if(ap0){ ap0.style.display='none'; ap0._placed=false; }
+      var box0=$('truckPinsAdmin'); if(box0) box0.style.display='none';
+      Object.keys(adminPinEls).forEach(function(k){ adminPinEls[k].remove(); delete adminPinEls[k]; });
       return;
     }
     if(!window.MapHelpers) return;
     var scr=$('screen-admmapa');
     if(!scr || !scr.classList.contains('active')) return; /* monta com a tela visível */
-    if(adminMapHandle && !force && adminView.framedRouteKey===routeKeyOf(ar)){ placeTruckPins(); updateAdminMapUI(); return; } /* base pronta: só o pino anda */
+    var sig=adminFrameSig(scoped);
+    if(adminMapHandle && !force && adminView.framedRouteKey===sig){ placeTruckPins(); return; } /* base pronta: só os pinos andam */
     if(adminMapHandle){ try{ adminMapHandle.destroy(); }catch(e){} adminMapHandle=null; el.innerHTML=''; }
-    adminView.center={ lat:ar.lat, lng:ar.lng }; adminView.zoom=15; adminView.mode='admin'; adminView.userMoved=false; adminView.placed=false; adminView.lastFrameAt=Date.now();
-    adminView.framedRouteKey=routeKeyOf(ar);
+    var sel=adminRoute();
+    var frame=(adminMapUid && sel && sel.lat!=null)
+      ? { center:{ lat:sel.lat, lng:sel.lng }, zoom:15 }
+      : frameFor(withPos.map(function(r){ return { lat:r.lat, lng:r.lng }; }), el, 15);
+    adminView.center=frame.center; adminView.zoom=frame.zoom; adminView.mode='admin';
+    adminView.userMoved=false; adminView.placed=false; adminView.lastFrameAt=Date.now();
+    adminView.framedRouteKey=sig;
     var rcA=$('recenterAdmin'); if(rcA) rcA.style.display='none';
     adminMapHandle = MapHelpers.mountMap(el, {
-      places:[], center:{lat:ar.lat, lng:ar.lng}, zoom:15, baseStyle:'light'
+      places:[], center:frame.center, zoom:frame.zoom, baseStyle:'light'
     }, function(){ adminMapHandle=null; });
-    placeTruckPins(); updateAdminMapUI();
+    placeTruckPins(); renderAdminRouteList(); fillAdminSheet();
   }
   function updateAdminMapUI(){
     var scr=$('screen-admmapa'); if(!scr || !scr.classList.contains('active')) return;
-    var ar=adminRoute();
-    var has=!!(ar && ar.lat!=null);
-    var empty=$('admMapEmpty'); if(empty) empty.style.display = has ? 'none' : '';
-    var sheet=$('admSheet'); if(sheet) sheet.style.display = has ? '' : 'none';
-    if(!has){
-      if(adminMapHandle) mountAdminMap(); /* rota acabou com o mapa aberto: desmonta e volta ao aviso */
+    var scoped=scopedLiveRoutes();
+    var withPos=scoped.filter(function(r){ return r.lat!=null && r.lng!=null; });
+    syncAdminEmpty(scoped, withPos);
+    if(!withPos.length){
+      if(adminMapHandle) mountAdminMap(); /* última rota acabou com o mapa aberto: desmonta e volta ao aviso */
+      else { renderAdminRouteList(); fillAdminSheet(); }
       return;
     }
-    if(!adminMapHandle || adminView.framedRouteKey!==routeKeyOf(ar)) mountAdminMap();
-    var rec = ar.motoristaUid && adminAllCache ? adminAllCache[ar.motoristaUid] : null;
-    var nomeEl=$('admMapName'); if(nomeEl) nomeEl.textContent = (rec && rec.nome) || ar.motoristaNome || 'Motorista em rota';
-    var truckEl=$('admMapTruck'); if(truckEl) truckEl.textContent = truckLabel((rec && rec.caminhao) || ar.caminhao);
-    var unitEl=$('admMapUnit'); if(unitEl) unitEl.textContent = ar.unidadeNome || (rec && rec.unidadeNome) || '—';
-    var since = ar.rotaIniciadaEm || (rec && rec.rotaIniciadaEm) || 0;
-    var startEl=$('admMapStart'); if(startEl) startEl.textContent = since ? (fmtClock(since)+' • há '+durText(since)) : '—';
-    var ago = ar.ts ? Math.max(0, Math.round((Date.now()-ar.ts)/1000)) : null;
-    var sigEl=$('admMapSignal'); if(sigEl) sigEl.textContent = routeFresh(ar) ? 'Ao vivo' : 'Última posição recebida';
-    var updEl=$('admMapUpdated'); if(updEl) updEl.textContent = ago==null ? '—' : ('há '+ago+' s');
-    var coEl=$('admMapCoords'); if(coEl) coEl.textContent = ar.lat.toFixed(5)+', '+ar.lng.toFixed(5);
+    if(!adminMapHandle || adminView.framedRouteKey!==adminFrameSig(scoped)) mountAdminMap();
+    else { placeTruckPins(); renderAdminRouteList(); fillAdminSheet(); }
   }
 
   function circleCoords(lat,lng,rMeters){
@@ -6879,7 +8268,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     /* Painel do administrador: as idades "há X min" dos cartões de quem
        está em rota e a folha de dados do mapa de localização se mantêm
        atuais sem recarregar a lista. */
-    document.querySelectorAll('.js-route-age').forEach(function(el){
+    document.querySelectorAll('.js-route-age,.js-live-age').forEach(function(el){
       var ts=parseInt(el.getAttribute('data-ts')||'0',10);
       if(ts) el.textContent=routeAgeText(ts);
     });
