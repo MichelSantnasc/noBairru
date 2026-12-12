@@ -1319,6 +1319,114 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
 @media(min-width:1024px) and (prefers-color-scheme:dark){
   body.on-vlt .screen.active{background:#150D70}
 }
+
+/* ══════════ VLT Natal — leitura simples (sentido → próximo trem → partidas) ══════════
+   Um sentido por vez, como nos apps de trem/ônibus/avião: cartão grande
+   de sentido (De estação → Para terminal, com botão de trocar), próximo
+   trem em uma frase só, partidas em lista vertical (uma por linha, hora
+   grande) e "Todos os horários do dia" recolhido. Cores: as mesmas de
+   antes — índigo #150D70 e #5E72EB, com os tons derivados já usados. */
+#screen-vlt .vlt-hero-grid{display:block}
+.vlt-hero-inner{display:flex;flex-direction:column}
+.vlt-q h3{margin:0;font-size:25px;letter-spacing:-.02em;line-height:1.15}
+.vlt-q p{margin:6px 0 0;color:#C9CFFF;font-size:14.5px;line-height:1.5;font-weight:600}
+#screen-vlt .vh-lab{color:#C9CFFF;text-transform:none;letter-spacing:0;font-size:13.5px;margin:18px 0 8px}
+#screen-vlt .vlt-days{margin-top:16px}
+#screen-vlt .vlt-seg button{font-size:15px;padding:13px 8px}
+#screen-vlt .vlt-seg button small{font-size:11.5px}
+.vd-panel{margin-top:16px;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.30);border-radius:22px;padding:18px;position:relative;z-index:1}
+.vd-label{display:block;font-size:13.5px;font-weight:800;color:#C9CFFF}
+.vd-sense{font-size:clamp(29px,7.5vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-top:3px}
+.vd-route{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:8px;align-items:end;margin-top:16px}
+.vd-end{min-width:0}
+.vd-end>span,.vd-end>label{display:block;font-size:13px;font-weight:800;color:#C9CFFF;margin:0 0 7px}
+.vd-end .vlt-field select{min-height:58px;font-size:16.5px;padding-left:15px}
+.vd-dest{min-height:58px;display:flex;align-items:center;background:#150D70;border:1.5px solid #5E72EB;border-radius:16px;padding:10px 15px;font-size:17px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.vd-arrow{display:grid;place-items:center;height:58px;font-size:27px;font-weight:800;color:#FFFFFF}
+.vd-swap{width:100%;margin-top:14px;border:0;background:#5E72EB;color:#FFFFFF;border-radius:16px;min-height:56px;padding:10px 16px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;box-shadow:0 8px 20px rgba(10,6,48,.35)}
+.vd-swap:active{transform:scale(.98)}
+.vd-swap small{font-size:13px;font-weight:700;color:#E3E6FF}
+.vd-swap svg{width:20px;height:20px;flex-shrink:0}
+#screen-vlt .vlt-result{background:#FFFFFF;border:0;color:#150D70;border-radius:22px;padding:19px;margin-top:16px}
+.vn-label{display:block;font-size:13.5px;font-weight:800;color:#453BB5}
+.vn-main{font-size:clamp(29px,7.5vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin-top:5px}
+.vn-main .vn-time{font-family:"JetBrains Mono",monospace;letter-spacing:-.03em}
+.vn-route{margin:11px 0 0;font-size:16.5px;font-weight:800;line-height:1.4;color:#150D70}
+.vn-sub{margin:7px 0 0;font-size:13.5px;line-height:1.55;font-weight:600;color:#251A8A}
+.vlt-deps{margin-top:22px;position:relative;z-index:1}
+.vlt-deps h4{margin:0;font-size:20px;letter-spacing:-.015em}
+.vlt-deps>p{margin:4px 0 0;color:#C9CFFF;font-size:13.5px;font-weight:600;line-height:1.5}
+.vlt-dep-list{display:flex;flex-direction:column;gap:9px;margin-top:13px}
+.vlt-dep-row{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);border-radius:17px;padding:13px 16px}
+.vlt-dep-row.is-next{background:#FFFFFF;color:#150D70;border-color:#FFFFFF}
+.vlt-dep-time{font-family:"JetBrains Mono",monospace;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1;min-width:88px}
+.vlt-dep-main{flex:1;min-width:0}
+.vlt-dep-main b{display:block;font-size:15px;line-height:1.35}
+.vlt-dep-main span{display:block;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.45;color:#C9CFFF}
+.vlt-dep-row.is-next .vlt-dep-main span{color:#251A8A}
+.vlt-dep-pill{flex-shrink:0;background:#5E72EB;color:#FFFFFF;font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 11px;white-space:nowrap}
+.vlt-dep-row.is-next .vlt-dep-pill{background:#150D70}
+.vlt-dep-empty{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);border-radius:17px;padding:15px 16px;font-size:14.5px;font-weight:700;line-height:1.55}
+.vlt-alert-card{margin-top:18px;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.30);border-radius:22px;padding:18px;position:relative;z-index:1}
+.vlt-alert-head{display:flex;gap:12px;align-items:flex-start}
+.vlt-alert-ic{width:44px;height:44px;border-radius:14px;background:#5E72EB;color:#FFFFFF;display:grid;place-items:center;flex-shrink:0}
+.vlt-alert-ic svg{width:21px;height:21px}
+.vlt-alert-head b{font-size:16.5px;display:block;line-height:1.3}
+.vlt-alert-head p{margin:3px 0 0;color:#E3E6FF;font-size:13.5px;line-height:1.55;font-weight:600}
+.vlt-alert-btn{width:100%;margin-top:14px;border:0;background:#FFFFFF;color:#150D70;border-radius:16px;min-height:54px;padding:10px 16px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
+.vlt-alert-btn:active{transform:scale(.98)}
+.vlt-alert-btn[aria-pressed="true"]{background:#5E72EB;color:#FFFFFF;box-shadow:inset 0 0 0 2px #FFFFFF}
+.vlt-alert-note{display:flex;gap:9px;margin-top:13px;color:#C9CFFF;font-size:13px;line-height:1.6;font-weight:600}
+.vlt-alert-note svg{width:17px;height:17px;flex-shrink:0;margin-top:2px}
+.vlt-alert-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.vlt-alert-list:empty{display:none}
+.vlt-alert-chip{display:inline-flex;align-items:center;gap:8px;background:#150D70;border:1px solid #5E72EB;color:#FFFFFF;border-radius:999px;padding:7px 8px 7px 13px;font-size:12.5px;font-weight:800}
+.vlt-alert-chip button{border:0;background:#5E72EB;color:#FFFFFF;width:26px;height:26px;min-height:26px;border-radius:50%;font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:grid;place-items:center;line-height:1}
+.vlt-alert-banner{display:none;margin-top:14px;background:#FFFFFF;color:#150D70;border-radius:18px;padding:15px 16px;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.vlt-alert-banner.show{display:flex}
+.vlt-alert-banner b{font-size:16px;display:block;line-height:1.35}
+.vlt-alert-banner p{margin:3px 0 0;font-size:13px;line-height:1.55;font-weight:600;color:#251A8A}
+.vlt-alert-banner button{margin-left:auto;flex-shrink:0;border:0;background:#150D70;color:#FFFFFF;border-radius:999px;min-height:38px;padding:0 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+#screen-vlt .accordion summary b{font-size:17px}
+#screen-vlt .accordion summary small{font-size:13px;line-height:1.45}
+.vlt-all-sub{margin:12px 0 0;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.55}
+.vlt-all-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.vlt-all-row{display:flex;align-items:center;gap:14px;background:var(--surface2);border:1px solid var(--line);border-radius:17px;padding:13px 16px}
+.vlt-all-row.is-next{border-color:#5E72EB;background:#251A8A}
+.vlt-all-row.is-past{opacity:.48}
+.vlt-all-time{font-family:"JetBrains Mono",monospace;font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1;min-width:88px;color:#FFFFFF}
+.vlt-all-main{flex:1;min-width:0}
+.vlt-all-main b{display:block;font-size:14.5px;line-height:1.4}
+.vlt-all-main span{display:block;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.5;color:#C9CFFF}
+.vlt-all-tag{flex-shrink:0;background:#5E72EB;color:#FFFFFF;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 10px;white-space:nowrap}
+#screen-vlt .vlt-st-head{display:block}
+#screen-vlt .vlt-st-head h3{font-size:21px}
+#screen-vlt .vlt-st-head p{margin:5px 0 0;color:var(--muted);font-size:14px;font-weight:600;line-height:1.55}
+#screen-vlt .d-station.is-board>div{background:#251A8A;border-color:#5E72EB}
+#screen-vlt .d-station.is-board .d-dot{background:#5E72EB;border-color:#5E72EB;color:#FFFFFF;box-shadow:0 0 0 5px rgba(138,150,245,.22)}
+#screen-vlt .d-station.is-end>div{border-color:#8A96F5}
+.d-board-tag{display:inline-flex;margin-top:8px;background:#5E72EB;color:#FFFFFF;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px;line-height:1.3}
+.d-end-tag{display:inline-flex;margin-top:8px;background:#FFFFFF;color:#150D70;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px;line-height:1.3}
+@media(max-width:430px){
+  .vd-route{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:6px}
+  .vd-panel{padding:15px}
+  .vd-end .vlt-field select{font-size:15px;padding-left:12px;padding-right:34px}
+  .vd-dest{font-size:15.5px;padding:10px 12px}
+  .vlt-dep-time,.vlt-all-time{font-size:23px;min-width:76px}
+  .vlt-dep-row,.vlt-all-row{gap:10px;padding:12px 13px}
+  .vlt-dep-pill{font-size:11.5px;padding:5px 9px}
+}
+@media(min-width:900px){
+  .vlt-hero-inner{display:grid;grid-template-columns:minmax(360px,1fr) minmax(360px,1fr);gap:30px;align-items:start}
+  #screen-vlt .vlt-result{margin-top:0}
+  .vd-sense{font-size:40px}
+}
+@media(max-width:430px){
+  .vlt-dep-row,.vlt-all-row{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:7px}
+  .vlt-dep-time,.vlt-all-time{grid-column:1}
+  .vlt-dep-pill,.vlt-all-tag{grid-column:2;justify-self:end;align-self:center}
+  .vlt-dep-main,.vlt-all-main{grid-column:1/-1}
+}
 </style>
 </head>
 <!-- Login ATIVO: o app abre na tela de carregamento neutro (classe
@@ -2105,20 +2213,16 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   <main class="screen" id="screen-vlt">
     <div class="svc-hero">
       <span class="ic" style="background:#150D70;color:#8A96F5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16"/><path d="M9 21l1.5-4M15 21l-1.5-4"/><circle cx="8.5" cy="13.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>
-      <div><h2>VLT Natal</h2><p>Trens urbanos da CBTU • Linhas Norte e Sul</p></div>
-    </div>
-    <div class="vlt-stats" aria-label="Resumo do VLT Natal">
-      <span><b>28</b> estações</span>
-      <span><b>80,2 km</b> de trilhos</span>
-      <span><b>2</b> linhas</span>
-      <span>Segunda a sábado</span>
-      <span class="fare">Passagem <b>R$ 2,50</b></span>
+      <div><h2>VLT Natal</h2><p>Trens urbanos da CBTU • passagem R$ 2,50 • segunda a sábado</p></div>
     </div>
 
-    <section class="vlt-hero" aria-label="Próximo trem na sua estação">
-      <div class="vlt-hero-grid">
-        <div class="vlt-controls">
-          <div class="vh-kicker"><span class="live-dot" aria-hidden="true"></span>Próximo trem</div>
+    <section class="vlt-hero" aria-label="Sentido, próximo trem e próximas partidas">
+      <div class="vlt-hero-inner">
+        <div>
+          <div class="vlt-q">
+            <h3>Para onde você vai?</h3>
+            <p>Escolha o dia, a linha e o sentido. Depois, a estação onde você embarca.</p>
+          </div>
           <div class="vlt-days" id="vltDays" role="group" aria-label="Dia da viagem">
             <button type="button" data-day="auto" class="on">Hoje</button>
             <button type="button" data-day="wd">Seg–Sex</button>
@@ -2130,17 +2234,83 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
             <button type="button" data-line="norte" class="on">Linha Norte<small>Natal ↔ Ceará-Mirim</small></button>
             <button type="button" data-line="sul">Linha Sul<small>Natal ↔ Nísia Floresta</small></button>
           </div>
-          <span class="vh-lab" id="vltDirLab">Sentido</span>
-          <div class="vlt-seg" id="vltDirSeg" role="group" aria-labelledby="vltDirLab"></div>
-          <label class="vh-lab" for="vltStation">Sua estação de embarque</label>
-          <div class="vlt-field">
-            <select id="vltStation"></select>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+
+          <div class="vd-panel" aria-label="Sentido da viagem">
+            <span class="vd-label">Sentido</span>
+            <div class="vd-sense" id="vltSense">Sentido Ceará-Mirim</div>
+            <div class="vd-route">
+              <div class="vd-end">
+                <label for="vltStation">De — sua estação</label>
+                <div class="vlt-field">
+                  <select id="vltStation" aria-label="Sua estação de embarque"></select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+              <div class="vd-arrow" aria-hidden="true">→</div>
+              <div class="vd-end">
+                <span>Para — fim da linha</span>
+                <div class="vd-dest" id="vltDest">Ceará-Mirim</div>
+              </div>
+            </div>
+            <button type="button" class="vd-swap" id="vltSwapDir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>Trocar sentido<small id="vltSwapHint">para ir sentido Natal (Ribeira)</small></button>
           </div>
         </div>
-        <div class="vlt-result" id="vltResult" role="status"></div>
+
+        <div>
+          <div class="vlt-result" id="vltResult" role="status"></div>
+
+          <div class="vlt-alert-banner" id="vltAlertBanner" role="alert">
+            <div><b id="vltAlertBannerTitle"></b><p id="vltAlertBannerText"></p></div>
+            <button type="button" id="vltAlertBannerClose">Entendi</button>
+          </div>
+
+          <div class="vlt-deps">
+            <h4>Próximas partidas</h4>
+            <p id="vltDepsSub"></p>
+            <div class="vlt-dep-list" id="vltTrips"></div>
+          </div>
+
+          <div class="vlt-alert-card" aria-label="Aviso de saída do trem">
+            <div class="vlt-alert-head">
+              <span class="vlt-alert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+              <div>
+                <b>Aviso de saída</b>
+                <p id="vltAlertText">Ative para ser avisado quando o trem estiver saindo da sua estação.</p>
+              </div>
+            </div>
+            <button type="button" class="vlt-alert-btn" id="vltAlertBtn" aria-pressed="false">Avisar nesta estação</button>
+            <div class="vlt-alert-list" id="vltAlertList" aria-label="Estações com aviso ativado"></div>
+            <p class="vlt-alert-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>O horário é o da <b>tabela oficial da CBTU</b> — <b>não é ao vivo</b>. Se o trem atrasar, o aviso sai no horário da tabela mesmo assim. O aviso chega com o app aberto ou em segundo plano neste aparelho.</span></p>
+          </div>
+        </div>
       </div>
-      <div class="vlt-rail" id="vltTrips" aria-label="Horários do dia neste sentido, na sua estação"></div>
+    </section>
+
+    <details class="card accordion" id="vltSchedAcc">
+      <summary>
+        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <span><b>Todos os horários do dia</b><small>Todos os horários de saída do dia, do primeiro ao último trem</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="accordion-body">
+        <p class="desc">Aqui estão <b>todos os horários de saída do dia, do primeiro ao último trem</b>, no sentido e na estação que você escolheu acima. Para ver o outro sentido, toque em <b>“Trocar sentido”</b>. Aos domingos não há trem.</p>
+        <p class="vlt-all-sub" id="vltAllSub"></p>
+        <div class="vlt-all-list" id="vltAllTimes"></div>
+      <div class="vlt-warn">
+        <b>Grade reduzida por obras — confira antes de sair</b>
+        Desde 1º de junho de 2026, quatro viagens da Linha Norte estão suspensas por tempo indeterminado para a construção de novas estações (as de 9h30 e 12h20 saindo de Natal e as de 10h55 e 13h45 saindo de Ceará-Mirim) — a grade acima já é a grade <b>sem</b> essas viagens. Na Linha Sul, a nova Estação Esperança foi entregue em junho de 2026, e a Estação Baraúna — que vai substituir a Padre João Maria, nas Quintas — estava em fase de conclusão em novembro de 2026. Em semanas de obra, a CBTU pode suspender viagens pontuais: antes de uma viagem importante, confirme no Instagram oficial <b>@cbtunatal</b> ou no app Trem de Bolso.
+      </div>
+      <p class="vlt-source">Fonte: grade oficial “Grade Natal 2026” da CBTU Natal (gov.br, publicada em 28/07/2026), comunicados da CBTU Natal de maio e novembro de 2026 e a grade restabelecida em 23/11/2026. Informações consultadas e organizadas em 10/12/2026. Horários podem mudar por obras, manutenção ou feriados — a palavra final é sempre a da CBTU: <a href="https://www.gov.br/cbtu/pt-br/servicos/cbtu-natal/copy3_of_grade2app.png" target="_blank" rel="noopener">grade oficial (gov.br)</a> • <a href="https://portalunibus.com.br/2026/05/29/cbtu-natal-linha-sul/" target="_blank" rel="noopener">mudanças de junho/2026 (Portal UNIBUS)</a> • <a href="https://play.google.com/store/apps/details?id=br.gov.cbtu.natal.tremdebolso&hl=pt_BR" target="_blank" rel="noopener">app oficial Trem de Bolso</a>.</p>
+      </div>
+    </details>
+
+    <section class="vlt-stations" aria-label="Estações neste sentido">
+      <div class="vlt-st-head">
+        <h3>Estações neste sentido</h3>
+        <p id="vltStationsSub"></p>
+      </div>
+      <p class="vlt-line-meta" id="vltLineMeta"></p>
+      <div class="diagram norte" id="vltDiagram"></div>
     </section>
 
     <section class="vlt-mapwrap" aria-label="Mapa das linhas do VLT Natal">
@@ -2153,45 +2323,9 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
           <span><i class="legend-dot" style="background:#150D70"></i>Linha Sul</span>
           <span><i class="legend-dot" style="background:#FFFFFF"></i>Estação Natal (integração)</span>
         </div>
-        <p class="real-note" id="vltMapNote">Mapa real da Grande Natal com as estações das duas linhas: azul é a <b>Linha Norte</b> (até Ceará-Mirim) e laranja é a <b>Linha Sul</b> (até Nísia Floresta). A Estação Natal, na Ribeira, é onde as duas linhas se encontram — é lá que se troca de linha. Todas as 28 estações estão no mapa, na ordem certa das linhas — a linha do tempo das estações, logo abaixo, mostra a mesma sequência.</p>
+        <p class="real-note" id="vltMapNote">Mapa real da Grande Natal com as estações das duas linhas: a <b>Linha Norte</b> (até Ceará-Mirim) está no azul vivo e a <b>Linha Sul</b> (até Nísia Floresta) no índigo escuro. A Estação Natal, na Ribeira, é onde as duas linhas se encontram — é lá que se troca de linha. Todas as 28 estações estão no mapa, na ordem certa das linhas — a lista de estações, logo acima, mostra a mesma sequência no sentido escolhido.</p>
       </div>
     </section>
-
-    <section class="vlt-stations" aria-label="Estações das linhas do VLT Natal">
-      <div class="vlt-st-head">
-        <h3>Estações</h3>
-        <div class="vlt-seg light" id="vltLineTabs" role="group" aria-label="Escolher a linha das estações">
-          <button type="button" data-line="norte" class="on">Linha Norte</button>
-          <button type="button" data-line="sul">Linha Sul</button>
-        </div>
-      </div>
-      <div id="lineBlockNorte">
-        <p class="vlt-line-meta"><span class="line-tag norte"><span class="dot"></span>Linha Norte</span><b>Natal ↔ Ceará-Mirim</b><span>38,5 km • 14 estações • viagem completa de 1h23 a 1h27 • Natal, Extremoz e Ceará-Mirim</span></p>
-        <div class="diagram norte" id="diagramNorte"></div>
-      </div>
-      <div id="lineBlockSul" hidden>
-        <p class="vlt-line-meta"><span class="line-tag sul"><span class="dot"></span>Linha Sul</span><b>Natal ↔ Nísia Floresta</b><span>41,7 km • 15 estações • viagem completa de 1h27 a 1h32 • Natal, Parnamirim, São José de Mipibu e Nísia Floresta</span></p>
-        <div class="diagram sul" id="diagramSul"></div>
-      </div>
-    </section>
-
-    <details class="card accordion" id="vltSchedAcc">
-      <summary>
-        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <span><b>Grade completa de saídas</b><small>Horários oficiais dos terminais • CBTU Natal</small></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </summary>
-      <div class="accordion-body">
-      <p class="desc">Estes são os horários oficiais de <b>partida dos terminais</b>, da grade da CBTU Natal. Nas estações do meio do caminho, o trem passa alguns minutos depois da saída — use o “Próximo trem” no topo desta tela para estimar a passagem na sua estação. <b>Aos domingos não há operação.</b></p>
-      <div id="schedNorte"></div>
-      <div id="schedSul" style="margin-top:20px"></div>
-      <div class="vlt-warn">
-        <b>Grade reduzida por obras — confira antes de sair</b>
-        Desde 1º de junho de 2026, quatro viagens da Linha Norte estão suspensas por tempo indeterminado para a construção de novas estações (as de 9h30 e 12h20 saindo de Natal e as de 10h55 e 13h45 saindo de Ceará-Mirim) — a grade acima já é a grade <b>sem</b> essas viagens. Na Linha Sul, a nova Estação Esperança foi entregue em junho de 2026, e a Estação Baraúna — que vai substituir a Padre João Maria, nas Quintas — estava em fase de conclusão em novembro de 2026. Em semanas de obra, a CBTU pode suspender viagens pontuais: antes de uma viagem importante, confirme no Instagram oficial <b>@cbtunatal</b> ou no app Trem de Bolso.
-      </div>
-      <p class="vlt-source">Fonte: grade oficial “Grade Natal 2026” da CBTU Natal (gov.br, publicada em 28/07/2026), comunicados da CBTU Natal de maio e novembro de 2026 e a grade restabelecida em 23/11/2026. Informações consultadas e organizadas em 10/12/2026. Horários podem mudar por obras, manutenção ou feriados — a palavra final é sempre a da CBTU: <a href="https://www.gov.br/cbtu/pt-br/servicos/cbtu-natal/copy3_of_grade2app.png" target="_blank" rel="noopener">grade oficial (gov.br)</a> • <a href="https://portalunibus.com.br/2026/05/29/cbtu-natal-linha-sul/" target="_blank" rel="noopener">mudanças de junho/2026 (Portal UNIBUS)</a> • <a href="https://play.google.com/store/apps/details?id=br.gov.cbtu.natal.tremdebolso&hl=pt_BR" target="_blank" rel="noopener">app oficial Trem de Bolso</a>.</p>
-      </div>
-    </details>
 
     <section class="card panel" aria-label="Informações úteis para o passageiro">
       <span class="who">Passageiro</span>
@@ -5189,10 +5323,17 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     var fracFromOrigin = dirIdx===0 ? f : (1-f);
     return vltMin(trip.dep) + fracFromOrigin*(vltMin(trip.arr)-vltMin(trip.dep));
   }
-  /* Estado dos controles do herói: faixa de dias, linha e sentido são
-     botões segmentados (a estação continua num <select>, pela lista
-     longa de 14/15 nomes). O estimador lê daqui, não de <select>s. */
+  /* Estado dos controles: dia, linha e sentido — um sentido por vez.
+     O cartão de sentido mostra sempre "De [estação] → Para [terminal]"
+     e "Sentido [terminal]"; quando o terminal é Natal, o nome vem com
+     "(Ribeira)", porque Natal é origem de um sentido e destino do
+     outro — só "Natal" confundia. A estação de embarque nunca é o
+     terminal de destino (não dá para embarcar no fim da linha). */
   var vltSel = { line:'norte', dir:0, day:'auto' };
+  var vltAlerts = [];   /* avisos de saída ativados, um por estação/sentido */
+  var vltFired = {};    /* avisos já disparados nesta sessão (sem repetir) */
+  function vltDestLabel(dir){ return dir.to==='Natal' ? 'Natal (Ribeira)' : dir.to; }
+  function vltStationLabel(name){ return name==='Natal' ? 'Natal (Ribeira)' : name; }
   function vltDayTypeResolved(){
     var sel=vltSel.day;
     if(sel!=='auto') return { type:sel, isToday:false };
@@ -5203,184 +5344,355 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     if(!container) return;
     var btns=container.querySelectorAll('button');
     for(var i=0;i<btns.length;i++){
-      var b=btns[i];
-      var v=b.getAttribute('data-line')||b.getAttribute('data-dir')||b.getAttribute('data-day');
-      b.classList.toggle('on', v===String(value));
+      var btn=btns[i];
+      var v=btn.getAttribute('data-line')||btn.getAttribute('data-dir')||btn.getAttribute('data-day');
+      btn.classList.toggle('on', v===String(value));
     }
   }
-  /* Mostra a linha do tempo de estações da linha escolhida (a outra
-     fica guardada — os dois diagramas continuam no DOM, então o
-     destaque da estação do próximo trem segue funcionando nos dois). */
-  function vltShowLine(lineKey){
-    var n=$('lineBlockNorte'), s=$('lineBlockSul');
-    if(n) n.hidden = lineKey!=='norte';
-    if(s) s.hidden = lineKey!=='sul';
-    vltSyncSeg($('vltLineTabs'), lineKey);
+  function vltCurrent(){
+    var line=VLT_LINES[vltSel.line];
+    var dir=line.dirs[vltSel.dir];
+    var stSel=$('vltStation');
+    var station=(stSel && stSel.value) || dir.from;
+    return { lineKey:vltSel.line, line:line, dirIdx:vltSel.dir, dir:dir, station:station };
   }
-  function vltRenderDiagram(elId, lineKey){
-    var el=$(elId); if(!el) return;
-    var line=VLT_LINES[lineKey];
+  function vltWaitText(diffMin){
+    var d=Math.round(diffMin);
+    if(d<=0) return 'saindo agora';
+    if(d<60) return 'em '+d+' min';
+    var h=Math.floor(d/60), m=d%60;
+    return 'em '+h+'h'+(m?pad(m)+'min':'');
+  }
+  function vltSyncControls(){
+    var line=VLT_LINES[vltSel.line];
+    if(vltSel.dir>=line.dirs.length) vltSel.dir=0;
+    var dir=line.dirs[vltSel.dir];
+    var other=line.dirs[1-vltSel.dir];
+    vltSyncSeg($('vltDays'), vltSel.day);
+    vltSyncSeg($('vltLineSeg'), vltSel.line);
+    var sense=$('vltSense'); if(sense) sense.textContent='Sentido '+vltDestLabel(dir);
+    var dest=$('vltDest'); if(dest) dest.textContent=vltDestLabel(dir);
+    var hint=$('vltSwapHint'); if(hint) hint.textContent='para ir sentido '+vltDestLabel(other);
+    var stSel=$('vltStation'); if(!stSel) return;
+    var prev=stSel.value;
+    var ordered=(vltSel.dir===0 ? line.stations : line.stations.slice().reverse())
+      .filter(function(st){ return st.n!==dir.to; });
+    stSel.innerHTML='';
+    ordered.forEach(function(st){
+      var o=document.createElement('option');
+      o.value=st.n;
+      o.textContent = st.n==='Natal' ? 'Natal (Ribeira)' : st.n+' — '+st.c.split('•')[0].trim();
+      stSel.appendChild(o);
+    });
+    stSel.value = ordered.some(function(st){ return st.n===prev; }) ? prev : dir.from;
+    vltUpdateNext();
+  }
+  /* A linha desenhada como sequência de estações NO SENTIDO escolhido:
+     começa na origem, a estação de embarque vem destacada e o terminal
+     de destino é a última estação, marcada como fim da linha. */
+  function vltRenderDiagram(cur, boardLabel){
+    var el=$('vltDiagram'); if(!el) return;
+    el.className='diagram '+cur.lineKey;
+    var ordered=cur.dirIdx===0 ? cur.line.stations : cur.line.stations.slice().reverse();
     el.innerHTML='';
-    line.stations.forEach(function(s, i){
+    ordered.forEach(function(st, i){
+      var isEnd=i===ordered.length-1;
+      var isBoard=st.n===cur.station;
       var row=document.createElement('div');
-      row.className='d-station'+((i===0||i===line.stations.length-1)?' term':'');
-      row.setAttribute('data-station', s.n);
+      row.className='d-station'+((i===0||isEnd)?' term':'')+(isBoard?' is-board':'')+(isEnd?' is-end':'');
+      row.setAttribute('data-station', st.n);
       var dot=document.createElement('span'); dot.className='d-dot'; dot.textContent=(i+1);
       var txt=document.createElement('div');
-      var b=document.createElement('b'); b.textContent=s.n;
-      if(s.badge){ var bd=document.createElement('span'); bd.className='d-badge'; bd.textContent=s.badge; b.appendChild(bd); }
-      var sp=document.createElement('span'); sp.textContent=s.c+(s.note ? ' • '+s.note : '');
-      var nx=document.createElement('span'); nx.className='d-next'; nx.style.display='none';
-      txt.appendChild(b); txt.appendChild(sp); txt.appendChild(nx);
+      var b=document.createElement('b'); b.textContent=vltStationLabel(st.n);
+      if(st.badge && st.badge!=='Terminal'){
+        var bd=document.createElement('span'); bd.className='d-badge'; bd.textContent=st.badge; b.appendChild(bd);
+      }
+      var sp=document.createElement('span'); sp.textContent=st.c+(st.note ? ' • '+st.note : '');
+      txt.appendChild(b); txt.appendChild(sp);
+      if(isBoard){
+        var tag=document.createElement('span'); tag.className='d-board-tag';
+        tag.textContent=boardLabel || 'Você embarca aqui';
+        txt.appendChild(document.createElement('br')); txt.appendChild(tag);
+      }
+      if(isEnd){
+        var end=document.createElement('span'); end.className='d-end-tag';
+        end.textContent='Fim da linha — sentido '+vltDestLabel(cur.dir);
+        txt.appendChild(document.createElement('br')); txt.appendChild(end);
+      }
       row.appendChild(dot); row.appendChild(txt);
       el.appendChild(row);
     });
+    var sub=$('vltStationsSub');
+    if(sub) sub.textContent='De '+vltStationLabel(cur.dir.from)+' até '+vltDestLabel(cur.dir)+', na ordem em que o trem passa. A última estação é o fim da linha.';
+    var meta=$('vltLineMeta');
+    if(meta){
+      var extra=cur.lineKey==='norte'
+        ? 'viagem completa de 1h23 a 1h27 • Natal, Extremoz e Ceará-Mirim'
+        : 'viagem completa de 1h27 a 1h32 • Natal, Parnamirim, São José de Mipibu e Nísia Floresta';
+      meta.innerHTML='<span class="line-tag '+cur.lineKey+'"><span class="dot"></span>'+cur.line.label+'</span><b>'+vltStationLabel(cur.dir.from)+' → '+vltDestLabel(cur.dir)+'</b><span>'+cur.line.km+' • '+cur.line.stations.length+' estações • '+extra+'</span>';
+    }
   }
-  /* Destaca, na linha do tempo vertical do diagrama, a estação escolhida
-     no estimador — é onde o próximo trem passa. Só muda o visual: a
-     estimativa continua sendo calculada do mesmo jeito. */
-  function vltMarkDiagram(lineKey, station, label){
-    [['diagramNorte','norte'],['diagramSul','sul']].forEach(function(pair){
-      var box=$(pair[0]); if(!box) return;
-      var rows=box.querySelectorAll('.d-station');
-      for(var i=0;i<rows.length;i++){
-        var on = pair[1]===lineKey && rows[i].getAttribute('data-station')===station;
-        rows[i].classList.toggle('is-next', !!on);
-        var tag=rows[i].querySelector('.d-next');
-        if(tag){ tag.textContent = on ? (label||'') : ''; tag.style.display = (on && label) ? 'inline-flex' : 'none'; }
+  /* "Todos os horários do dia": lista simples, uma partida por linha,
+     só do sentido e da estação escolhidos — sem misturar os sentidos. */
+  function vltRenderAllTimes(cur, items, subText){
+    var box=$('vltAllTimes'), sub=$('vltAllSub');
+    if(sub) sub.textContent=subText||'';
+    if(!box) return;
+    box.innerHTML='';
+    items.forEach(function(it){
+      var t=it.trip, dur=vltMin(t.arr)-vltMin(t.dep);
+      var row=document.createElement('div');
+      row.className='vlt-all-row'+(it.state==='next'?' is-next':it.state==='past'?' is-past':'');
+      var tag = it.state==='next' ? '<span class="vlt-all-tag">Próximo</span>'
+        : it.state==='past' ? '<span class="vlt-all-tag">Já passou</span>'
+        : (t.days==='both' ? '<span class="vlt-all-tag">Seg a sáb</span>' : '');
+      row.innerHTML='<span class="vlt-all-time">'+it.when+'</span>'
+        +'<span class="vlt-all-main"><b>De '+vltStationLabel(cur.station)+' → para '+vltDestLabel(cur.dir)+'</b>'
+        +'<span>Sai de '+vltStationLabel(cur.dir.from)+' às '+t.dep+' • chega a '+vltDestLabel(cur.dir)+' às '+(t.arrEst?'~':'')+t.arr+' • '+Math.floor(dur/60)+'h'+pad(dur%60)+' de viagem'+(t.arrEst?' • chegada estimada':'')+'</span></span>'
+        +tag;
+      box.appendChild(row);
+    });
+  }
+  function vltNextOccurrence(lineKey, dirIdx, station){
+    var line=VLT_LINES[lineKey], dir=line.dirs[dirIdx], now=new Date();
+    for(var off=0; off<8; off++){
+      var date=new Date(now.getFullYear(), now.getMonth(), now.getDate()+off);
+      var dow=date.getDay();
+      if(dow===0) continue;
+      var type=dow===6 ? 'sat' : 'wd';
+      var trips=vltTripsFor(dir, type);
+      for(var i=0;i<trips.length;i++){
+        var est=vltEstPass(lineKey, dirIdx, station, trips[i]);
+        var when=new Date(date.getTime()+est*60000);
+        if(when.getTime() > now.getTime()-60000){
+          return { when:when, estMin:est, trip:trips[i], dayOffset:off, isTerminal:station===dir.from };
+        }
       }
-    });
+    }
+    return null;
   }
-  function vltRenderSchedules(){
-    [['schedNorte','norte'],['schedSul','sul']].forEach(function(pair){
-      var box=$(pair[0]); if(!box) return;
-      var line=VLT_LINES[pair[1]];
-      box.innerHTML='';
-      var head=document.createElement('div'); head.className='sched-head';
-      head.innerHTML='<span class="line-tag '+pair[1]+'"><span class="dot"></span>'+line.label+'</span><b>'+line.dirs[0].from+' ↔ '+line.dirs[0].to+'</b><span>'+line.km+'</span>';
-      box.appendChild(head);
-      line.dirs.forEach(function(dir){
-        [['wd','Segunda a sexta'],['sat','Sábado']].forEach(function(dg){
-          var trips=vltTripsFor(dir, dg[0]);
-          if(!trips.length) return;
-          var blk=document.createElement('div'); blk.className='sched-block';
-          var h=document.createElement('div'); h.className='sched-head';
-          h.innerHTML='<b>'+dir.from+' → '+dir.to+'</b><span>'+dg[1]+' • '+trips.length+(trips.length===1?' viagem':' viagens')+'</span>';
-          blk.appendChild(h);
-          var rail=document.createElement('div'); rail.className='sched-rail';
-          trips.forEach(function(t){
-            var dur=vltMin(t.arr)-vltMin(t.dep);
-            var chip=document.createElement('div'); chip.className='sched-chip';
-            chip.innerHTML='<b>'+t.dep+'</b><small>chega '+(t.arrEst?'~':'')+t.arr+' a '+dir.to+'<br>'+Math.floor(dur/60)+'h'+pad(dur%60)+' de viagem</small>'
-              +(t.days==='both'?'<span class="tag">Seg a sáb</span>':'')
-              +(t.arrEst?'<span class="tag">Chegada estimada</span>':'');
-            rail.appendChild(chip);
-          });
-          blk.appendChild(rail);
-          box.appendChild(blk);
-        });
-      });
-    });
-  }
-  function vltSyncDirStations(){
-    var lineKey=vltSel.line, line=VLT_LINES[lineKey];
-    var dirSeg=$('vltDirSeg'), stSel=$('vltStation');
-    if(!dirSeg || !stSel) return;
-    if(vltSel.dir>=line.dirs.length) vltSel.dir=0;
-    dirSeg.innerHTML='';
-    line.dirs.forEach(function(d, i){
-      var b=document.createElement('button'); b.type='button';
-      b.setAttribute('data-dir', i);
-      if(i===vltSel.dir) b.className='on';
-      b.innerHTML='Sentido '+d.to+'<small>sai de '+d.from+'</small>';
-      b.addEventListener('click', function(){ vltSel.dir=i; vltSyncDirStations(); });
-      dirSeg.appendChild(b);
-    });
-    var dirIdx=vltSel.dir, prevSt=stSel.value;
-    var ordered = dirIdx===0 ? line.stations : line.stations.slice().reverse();
-    stSel.innerHTML='';
-    ordered.forEach(function(s){
-      var o=document.createElement('option'); o.value=s.n; o.textContent=s.n+' — '+s.c.split('•')[0].trim();
-      stSel.appendChild(o);
-    });
-    if(prevSt && line.stations.some(function(s){ return s.n===prevSt; })) stSel.value=prevSt;
-    vltUpdateNext();
-  }
-  function vltFmtDur(min){
-    min=Math.max(0, Math.round(min));
-    if(min<60) return { num:String(min), unit:'min' };
-    var h=Math.floor(min/60), m=min%60;
-    return { num: h+'h'+(m?pad(m):''), unit: m?'min':'' };
+  function vltOccurrenceDayText(occ){
+    if(!occ) return '';
+    if(occ.dayOffset===0) return 'hoje';
+    if(occ.dayOffset===1) return 'amanhã';
+    return ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][occ.when.getDay()];
   }
   function vltUpdateNext(){
-    var res=$('vltResult'), rail=$('vltTrips');
-    if(!res) return;
-    var lineKey=vltSel.line, line=VLT_LINES[lineKey];
-    var dirIdx=vltSel.dir, dir=line.dirs[dirIdx];
-    var stSel=$('vltStation');
-    var station=(stSel && stSel.value) || dir.from;
+    var res=$('vltResult'), list=$('vltTrips');
+    if(!res || !list) return;
+    var cur=vltCurrent(), dir=cur.dir, station=cur.station;
     var day=vltDayTypeResolved();
-    var dayLabel = day.type==='wd' ? 'segunda a sexta' : day.type==='sat' ? 'sábado' : 'domingo';
-    var labelDay = day.isToday ? 'hoje ('+dayLabel+')' : 'em dia de '+dayLabel;
-    var isTerminal = station===dir.from;
-    rail.innerHTML='';
+    var dayLabel=day.type==='wd' ? 'segunda a sexta' : day.type==='sat' ? 'sábado' : 'domingo';
+    var isTerminal=station===dir.from;
+    var routeHtml='De '+vltStationLabel(station)+' → para '+vltDestLabel(dir);
+    var depsSub=$('vltDepsSub');
+    list.innerHTML='';
+
     if(day.type==='sun'){
       var monTrips=vltTripsFor(dir,'wd');
       var first=monTrips[0];
-      var estFirst=first ? vltHHMM(vltEstPass(lineKey, dirIdx, station, first)) : '—';
-      res.innerHTML='<span class="vh-label">Domingo — sem operação</span><div class="vh-big">Sem trem hoje</div><p class="vh-when">Os trens da CBTU Natal circulam de <b>segunda a sábado</b>.</p><p class="vh-sub">Na segunda, a primeira viagem no sentido '+dir.to+' sai de '+dir.from+' às '+(first?first.dep:'—')+' e a passagem estimada por '+station+' é às <b>'+estFirst+'</b>.</p>';
-      rail.innerHTML='<div class="vlt-trip"><b>'+(first?first.dep:'—')+'</b><small>segunda • sai de '+dir.from+'</small></div>';
-      vltMarkDiagram(lineKey, station, first ? 'Próximo trem: segunda, ~'+estFirst : '');
+      var estFirst=first ? vltHHMM(vltEstPass(cur.lineKey, cur.dirIdx, station, first)) : '—';
+      res.innerHTML='<span class="vn-label">Domingo</span><div class="vn-main">Sem trem no domingo</div>'
+        +'<p class="vn-route">'+routeHtml+'</p>'
+        +'<p class="vn-sub">Os trens circulam de <b>segunda a sábado</b>. Na segunda, o primeiro trem passa em '+vltStationLabel(station)+' às <b>'+(isTerminal?'':'~')+estFirst+'</b> (sai de '+vltStationLabel(dir.from)+' às '+(first?first.dep:'—')+').</p>';
+      if(depsSub) depsSub.textContent='Na segunda-feira, de '+vltStationLabel(station)+' para '+vltDestLabel(dir)+':';
+      monTrips.forEach(function(t){
+        var est=vltEstPass(cur.lineKey, cur.dirIdx, station, t);
+        var row=document.createElement('div'); row.className='vlt-dep-row';
+        row.innerHTML='<span class="vlt-dep-time">'+vltHHMM(est)+'</span>'
+          +'<span class="vlt-dep-main"><b>'+routeHtml+'</b><span>Segunda-feira • sai de '+vltStationLabel(dir.from)+' às '+t.dep+'</span></span>'
+          +'<span class="vlt-dep-pill">segunda</span>';
+        list.appendChild(row);
+      });
+      vltRenderAllTimes(cur, monTrips.map(function(t){
+        return { trip:t, when:vltHHMM(vltEstPass(cur.lineKey, cur.dirIdx, station, t)), state:'future' };
+      }), 'Segunda a sexta, de '+vltStationLabel(station)+' para '+vltDestLabel(dir)+' — do primeiro ao último trem. '+(isTerminal?'Horários oficiais de saída do terminal.':'Horários estimados de passagem pela sua estação, calculados da tabela oficial.'));
+      vltRenderDiagram(cur, 'Você embarca aqui • segunda, ~'+estFirst);
+      vltUpdateAlertUI();
       return;
     }
+
     var trips=vltTripsFor(dir, day.type);
     var now=new Date(), nowMin=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
-    var nextIdx=-1;
-    trips.forEach(function(t, i){
-      var est=vltEstPass(lineKey, dirIdx, station, t);
-      var chip=document.createElement('div'); chip.className='vlt-trip';
-      var small;
-      if(day.isToday){
-        var d=Math.round(est-nowMin);
-        if(est < nowMin-2){ chip.classList.add('past'); small='já passou'; }
-        else { if(nextIdx<0) nextIdx=i; small = d<=0 ? 'saindo agora' : ('em '+(d>=60 ? Math.floor(d/60)+'h'+pad(d%60)+'min' : d+' min')); }
-      } else {
-        small='sai de '+dir.from+' às '+t.dep;
-      }
-      chip.innerHTML='<b>'+vltHHMM(est)+'</b><small>'+small+'</small>';
-      chip.title='Sai de '+dir.from+' às '+t.dep+' • chega a '+dir.to+' às '+(t.arrEst?'~':'')+t.arr;
-      rail.appendChild(chip);
+    var items=trips.map(function(t){
+      var est=vltEstPass(cur.lineKey, cur.dirIdx, station, t);
+      return { trip:t, est:est, when:vltHHMM(est), state:'future' };
     });
+    var nextIdx=-1;
+    if(day.isToday){
+      items.forEach(function(it, i){
+        if(it.est < nowMin-2) it.state='past';
+        else if(nextIdx<0){ nextIdx=i; it.state='next'; }
+      });
+    }
+
     if(day.isToday && nextIdx<0){
-      res.innerHTML='<span class="vh-label">Hoje não há mais trem neste sentido</span><div class="vh-big">Já passou</div><p class="vh-when">As '+trips.length+' viagens de hoje no sentido '+dir.to+' já saíram de '+dir.from+'.</p><p class="vh-sub">A primeira viagem do próximo dia de operação sai às '+trips[0].dep+' — abra a grade completa abaixo e programe-se. Estimativas de passagem por '+station+', calculadas da grade oficial de saídas dos terminais.</p>';
-      vltMarkDiagram(lineKey, station, 'Hoje não há mais trem neste sentido');
+      var occ=vltNextOccurrence(cur.lineKey, cur.dirIdx, station);
+      res.innerHTML='<span class="vn-label">Próximo trem</span><div class="vn-main">Sem mais trens hoje</div>'
+        +'<p class="vn-route">'+routeHtml+'</p>'
+        +'<p class="vn-sub">As '+trips.length+' viagens de hoje neste sentido já passaram. '
+        +(occ ? 'O próximo trem passa em '+vltStationLabel(station)+' <b>'+vltOccurrenceDayText(occ)+' às '+(occ.isTerminal?'':'~')+vltHHMM(occ.estMin)+'</b>.' : '')
+        +'</p>';
+      if(depsSub) depsSub.textContent='Hoje não há mais partidas de '+vltStationLabel(station)+' para '+vltDestLabel(dir)+'.';
+      list.innerHTML='<div class="vlt-dep-empty">Sem mais trens hoje neste sentido.'
+        +(occ ? ' O próximo é <b>'+vltOccurrenceDayText(occ)+' às '+(occ.isTerminal?'':'~')+vltHHMM(occ.estMin)+'</b>.' : '')
+        +'</div>';
+      vltRenderAllTimes(cur, items, 'Hoje ('+dayLabel+'), de '+vltStationLabel(station)+' para '+vltDestLabel(dir)+' — do primeiro ao último trem.');
+      vltRenderDiagram(cur, 'Você embarca aqui • sem mais trens hoje');
+      vltUpdateAlertUI();
       return;
     }
-    var showIdx = day.isToday ? nextIdx : 0;
-    var t=trips[showIdx];
-    if(!t){ res.innerHTML='<span class="vh-label">Sem viagens</span><div class="vh-big">—</div><p class="vh-sub">Não há viagens neste sentido '+labelDay+'.</p>'; vltMarkDiagram(lineKey, station, ''); return; }
-    var estP=vltEstPass(lineKey, dirIdx, station, t);
-    var whenTxt = isTerminal ? t.dep : vltHHMM(estP);
-    if(rail.children[showIdx]) rail.children[showIdx].classList.add('next');
+
+    var showIdx=day.isToday ? nextIdx : 0;
+    var it=items[showIdx], t=it.trip;
     if(day.isToday){
-      var faltam=estP-nowMin;
-      var head = faltam<=1
-        ? '<div class="vh-big">'+(isTerminal?'Saindo agora':'Passando agora')+'</div>'
-        : (function(){ var fd=vltFmtDur(faltam); return '<div class="vh-count"><span class="num">'+fd.num+'</span>'+(fd.unit?'<span class="unit">'+fd.unit+'</span>':'')+'</div>'; })();
-      res.innerHTML='<span class="vh-label">Próximo trem — '+(isTerminal?'saída oficial':'estimativa de passagem')+' em '+station+'</span>'
-        + head
-        +'<p class="vh-when">'+(isTerminal?'Sai':'Passa')+' às <b>'+(isTerminal?'':'~')+whenTxt+'</b> em '+station+' • sentido '+dir.to+'</p>'
-        +'<p class="vh-sub">Sai de <b>'+dir.from+' às '+t.dep+'</b> e chega a <b>'+dir.to+' às '+(t.arrEst?'~':'')+t.arr+'</b> '+labelDay+'. '+(isTerminal?'Você embarca no terminal: este é o horário oficial de saída da grade da CBTU.':'Estimativa calculada da grade oficial (saída do terminal + tempo de trajeto até '+station+'). O trem pode passar alguns minutos antes ou depois — chegue com antecedência.')+'</p>';
+      res.innerHTML='<span class="vn-label">Próximo trem</span>'
+        +'<div class="vn-main"><span class="vn-time">'+it.when+'</span> — '+vltWaitText(it.est-nowMin)+'</div>'
+        +'<p class="vn-route">'+routeHtml+'</p>'
+        +'<p class="vn-sub">Sai de '+vltStationLabel(dir.from)+' às <b>'+t.dep+'</b> e chega a '+vltDestLabel(dir)+' às <b>'+(t.arrEst?'~':'')+t.arr+'</b>. '
+        +(isTerminal
+          ? 'Você embarca no terminal: este é o horário oficial de saída da tabela da CBTU.'
+          : 'O horário em '+vltStationLabel(station)+' é estimado a partir da tabela oficial da CBTU — chegue alguns minutos antes.')
+        +' Horário da tabela, não é ao vivo.</p>';
     } else {
-      res.innerHTML='<span class="vh-label">Primeira viagem — '+dayLabel+'</span>'
-        +'<div class="vh-count"><span class="num">'+whenTxt+'</span></div>'
-        +'<p class="vh-when">'+(isTerminal?'Saída oficial de '+dir.from:'Passagem estimada por '+station)+' • sentido '+dir.to+'</p>'
-        +'<p class="vh-sub">Sai de <b>'+dir.from+' às '+t.dep+'</b> e chega a <b>'+dir.to+' às '+(t.arrEst?'~':'')+t.arr+'</b>. Toque em “Hoje” na faixa de dias para ver a contagem regressiva ao vivo.</p>';
+      res.innerHTML='<span class="vn-label">Primeiro trem — '+dayLabel+'</span>'
+        +'<div class="vn-main"><span class="vn-time">'+it.when+'</span></div>'
+        +'<p class="vn-route">'+routeHtml+'</p>'
+        +'<p class="vn-sub">Sai de '+vltStationLabel(dir.from)+' às <b>'+t.dep+'</b> e chega a '+vltDestLabel(dir)+' às <b>'+(t.arrEst?'~':'')+t.arr+'</b>. Toque em “Hoje” para ver quanto falta para o próximo trem.</p>';
     }
-    vltMarkDiagram(lineKey, station, (isTerminal ? 'Próximo trem sai às ' : 'Próximo trem ~') + whenTxt);
+
+    if(depsSub){
+      depsSub.textContent=(day.isToday ? 'Hoje, ' : 'Em dia de '+dayLabel+', ')
+        +'de '+vltStationLabel(station)+' para '+vltDestLabel(dir)
+        +(isTerminal ? ' (horário oficial de saída):' : ' (horário estimado de passagem):');
+    }
+    var upcoming=day.isToday ? items.slice(nextIdx) : items;
+    upcoming.forEach(function(u, i){
+      var row=document.createElement('div');
+      row.className='vlt-dep-row'+(i===0?' is-next':'');
+      var pill=day.isToday ? vltWaitText(u.est-nowMin) : dayLabel;
+      row.innerHTML='<span class="vlt-dep-time">'+u.when+'</span>'
+        +'<span class="vlt-dep-main"><b>'+routeHtml+'</b>'
+        +'<span>'+(i===0 && day.isToday ? 'Próximo trem • ' : '')+'sai de '+vltStationLabel(dir.from)+' às '+u.trip.dep+' • chega às '+(u.trip.arrEst?'~':'')+u.trip.arr+'</span></span>'
+        +'<span class="vlt-dep-pill">'+pill+'</span>';
+      list.appendChild(row);
+    });
+
+    vltRenderAllTimes(cur, items,
+      (day.isToday ? 'Hoje ('+dayLabel+')' : 'Em dia de '+dayLabel)
+      +', de '+vltStationLabel(station)+' para '+vltDestLabel(dir)+' — do primeiro ao último trem. '
+      +(isTerminal ? 'Horários oficiais de saída do terminal.' : 'Horários estimados de passagem pela sua estação, calculados da tabela oficial de saídas dos terminais.'));
+    vltRenderDiagram(cur, 'Você embarca aqui • próximo trem '+(isTerminal?'':'~')+it.when);
+    vltUpdateAlertUI();
   }
-  /* Fiação dos controles novos: faixa de dias, segmentos de linha e
-     sentido, <select> da estação e as abas da linha do tempo. */
+
+  /* ——— Aviso de saída por estação (como o aviso da rota) ———
+     A pessoa ativa o aviso na estação e no sentido escolhidos (pode
+     ativar em mais de uma estação). Na hora da tabela, o app mostra o
+     aviso na tela e, com a permissão dada, a notificação do sistema:
+     "VLT saindo da estação X". É horário da tabela oficial da CBTU,
+     não é ao vivo — se o trem atrasar, o aviso sai no horário da
+     tabela, e isso fica escrito no cartão do aviso. */
+  function vltAlertKey(a){ return a.line+'|'+a.dir+'|'+a.station; }
+  function vltCurrentAlert(){
+    var cur=vltCurrent();
+    return { line:cur.lineKey, dir:cur.dirIdx, station:cur.station };
+  }
+  function vltUpdateAlertUI(){
+    var btn=$('vltAlertBtn'), txt=$('vltAlertText'), listEl=$('vltAlertList');
+    if(!btn || !txt) return;
+    var cur=vltCurrent(), mine=vltCurrentAlert(), key=vltAlertKey(mine);
+    var on=vltAlerts.some(function(a){ return vltAlertKey(a)===key; });
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent=on ? 'Aviso ativado nesta estação — tocar para desligar' : 'Avisar nesta estação';
+    if(on){
+      var occ=vltNextOccurrence(mine.line, mine.dir, mine.station);
+      txt.innerHTML='Vamos avisar quando o trem estiver saindo de <b>'+vltStationLabel(mine.station)+'</b>, sentido '+vltDestLabel(cur.dir)
+        +(occ ? ' — o próximo aviso é <b>'+vltOccurrenceDayText(occ)+' às '+(occ.isTerminal?'':'~')+vltHHMM(occ.estMin)+'</b>.' : '.');
+    } else {
+      txt.innerHTML='Ative para ser avisado quando o trem estiver saindo de <b>'+vltStationLabel(mine.station)+'</b>, sentido '+vltDestLabel(cur.dir)+'. Dá para ativar em mais de uma estação: é só trocar a estação e ativar de novo.';
+    }
+    if(!('Notification' in window)){
+      txt.innerHTML+=' Este navegador não mostra notificação do sistema, então o aviso aparece só dentro do app.';
+    } else if(Notification.permission==='denied'){
+      txt.innerHTML+=' A permissão de notificações está negada neste navegador, então o aviso aparece só dentro do app — libere nas configurações do navegador para receber na tela de bloqueio.';
+    }
+    if(listEl){
+      listEl.innerHTML='';
+      vltAlerts.forEach(function(a){
+        var dir=VLT_LINES[a.line].dirs[a.dir];
+        var chip=document.createElement('span'); chip.className='vlt-alert-chip';
+        var label=document.createElement('span');
+        label.textContent=vltStationLabel(a.station)+' → '+vltDestLabel(dir);
+        var x=document.createElement('button'); x.type='button';
+        x.textContent='×'; x.setAttribute('data-vlt-alert-remove', vltAlertKey(a));
+        x.setAttribute('aria-label','Desligar aviso de '+vltStationLabel(a.station)+' sentido '+vltDestLabel(dir));
+        chip.appendChild(label); chip.appendChild(x);
+        listEl.appendChild(chip);
+      });
+    }
+  }
+  function vltFireAlert(alert, trip, estMin){
+    var dir=VLT_LINES[alert.line].dirs[alert.dir];
+    var title='VLT saindo da estação '+vltStationLabel(alert.station);
+    var body='Sentido '+vltDestLabel(dir)+' • horário '+(alert.station===dir.from?'':'estimado ')+'da tabela oficial da CBTU ('+vltHHMM(estMin)+'), não é ao vivo — se o trem atrasar, este aviso sai no horário da tabela.';
+    var banner=$('vltAlertBanner');
+    if(banner){
+      $('vltAlertBannerTitle').textContent=title;
+      $('vltAlertBannerText').textContent=body;
+      banner.classList.add('show');
+    }
+    showSystemNotification(title, body, 'nobairru-vlt-'+vltAlertKey(alert));
+    if(navigator.vibrate) navigator.vibrate(180);
+  }
+  function vltCheckAlerts(){
+    if(!vltAlerts.length) return;
+    var now=new Date(), dow=now.getDay();
+    if(dow===0) return;
+    var type=dow===6 ? 'sat' : 'wd';
+    vltAlerts.forEach(function(alert){
+      var dir=VLT_LINES[alert.line].dirs[alert.dir];
+      vltTripsFor(dir, type).forEach(function(trip){
+        var est=vltEstPass(alert.line, alert.dir, alert.station, trip);
+        var when=new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0).getTime()+est*60000;
+        var diff=now.getTime()-when;
+        var fireKey=vltAlertKey(alert)+'|'+now.toDateString()+'|'+trip.dep;
+        if(diff>=-60000 && diff<=120000 && !vltFired[fireKey]){
+          vltFired[fireKey]=true;
+          vltFireAlert(alert, trip, est);
+        }
+      });
+    });
+  }
+  var vltAlertBtnEl=$('vltAlertBtn');
+  if(vltAlertBtnEl) vltAlertBtnEl.addEventListener('click', function(){
+    var mine=vltCurrentAlert(), key=vltAlertKey(mine);
+    var idx=vltAlerts.findIndex(function(a){ return vltAlertKey(a)===key; });
+    if(idx>=0){
+      vltAlerts.splice(idx,1);
+      vltUpdateAlertUI();
+      return;
+    }
+    vltAlerts.push(mine);
+    vltUpdateAlertUI();
+    vltCheckAlerts();
+    if(('Notification' in window) && Notification.permission==='default'){
+      Notification.requestPermission().then(function(){ vltUpdateAlertUI(); }).catch(function(){ vltUpdateAlertUI(); });
+    }
+  });
+  var vltAlertListEl=$('vltAlertList');
+  if(vltAlertListEl) vltAlertListEl.addEventListener('click', function(e){
+    var b=e.target.closest('button[data-vlt-alert-remove]'); if(!b) return;
+    var key=b.getAttribute('data-vlt-alert-remove');
+    vltAlerts=vltAlerts.filter(function(a){ return vltAlertKey(a)!==key; });
+    vltUpdateAlertUI();
+  });
+  var vltBannerClose=$('vltAlertBannerClose');
+  if(vltBannerClose) vltBannerClose.addEventListener('click', function(){
+    var banner=$('vltAlertBanner'); if(banner) banner.classList.remove('show');
+  });
+
+  /* Fiação dos controles: dia, linha, trocar sentido e estação. */
   var vltStationEl=$('vltStation');
   if(vltStationEl) vltStationEl.addEventListener('change', vltUpdateNext);
   var vltDaysEl=$('vltDays');
@@ -5394,21 +5706,17 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   if(vltLineSegEl) vltLineSegEl.addEventListener('click', function(e){
     var b=e.target.closest('button[data-line]'); if(!b) return;
     vltSel.line=b.getAttribute('data-line');
-    vltSyncSeg(vltLineSegEl, vltSel.line);
-    vltShowLine(vltSel.line);
-    vltSyncDirStations();
+    vltSyncControls();
   });
-  var vltLineTabsEl=$('vltLineTabs');
-  if(vltLineTabsEl) vltLineTabsEl.addEventListener('click', function(e){
-    var b=e.target.closest('button[data-line]'); if(!b) return;
-    vltShowLine(b.getAttribute('data-line'));
+  var vltSwapEl=$('vltSwapDir');
+  if(vltSwapEl) vltSwapEl.addEventListener('click', function(){
+    vltSel.dir=1-vltSel.dir;
+    vltSyncControls();
   });
-  vltRenderDiagram('diagramNorte','norte');
-  vltRenderDiagram('diagramSul','sul');
-  vltRenderSchedules();
-  vltShowLine('norte');
-  vltSyncDirStations();
-  setInterval(function(){ var s=$('screen-vlt'); if(s && s.classList.contains('active')) vltUpdateNext(); }, 30000);
+  vltSyncControls();
+  setInterval(function(){ var scr=$('screen-vlt'); if(scr && scr.classList.contains('active')) vltUpdateNext(); }, 30000);
+  setInterval(vltCheckAlerts, 15000);
+  vltCheckAlerts();
 
   /* Mapa real das linhas do VLT: pinos das estações com coordenada
      confirmada + o traçado das duas linhas ligando as estações na ordem. */
