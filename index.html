@@ -358,6 +358,9 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 /* ——— Pino do caminhão sobre o mapa fixo: desliza sem remontar o mapa ——— */
 .truck-pin-overlay{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-100%);transition:left 3.2s linear,top 3.2s linear,opacity .3s ease;will-change:left,top}
 .truck-pin-overlay.stale{opacity:.72;filter:grayscale(.45)}
+/* Vários caminhões da mesma unidade: um pino por rota, todos sobre o
+   mesmo mapa-base, cada um deslizando na sua posição. */
+.truck-pins-layer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 /* ——— Escolha da unidade: SÓ em Minha Casa (cadastro da casa), junto do
    endereço — na tela da Rota do Lixo não há seletor. A unidade do
    motorista vem do cadastro dele, ele não escolhe. ——— */
@@ -1445,6 +1448,29 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   .vlt-dep-pill{grid-column:2;justify-self:end;align-self:center}
   .vlt-dep-main{grid-column:1/-1}
 }
+/* ══════════ Largura confortável no PC / tela grande ══════════
+   No celular nada muda (a coluna de sempre, até 560px). Em tela
+   grande, as telas de formulário, cartão e lista param de esticar
+   de ponta a ponta: cada uma ganha uma largura máxima própria e
+   fica centralizada. Ficam de fora, de propósito, as telas que já
+   foram desenhadas para o PC e funcionam largas: as boas-vindas
+   (landing centrada), a Rota do Lixo (cartão + mapa lado a lado),
+   o VLT Natal e os painéis de administrador, dono e empresa. */
+@media(min-width:700px){
+  #screen-boot.active,#screen-login.active{max-width:560px;margin-left:auto;margin-right:auto}
+  #screen-inicio.active{max-width:960px;margin-left:auto;margin-right:auto}
+  #screen-admcad.active,#screen-donocad.active,#screen-donocadmot.active,#screen-donodetalhe.active,#screen-cadastro.active,#screen-app.active{max-width:700px;margin-left:auto;margin-right:auto}
+  #screen-motorista.active,#screen-casa.active,#screen-alertas.active{max-width:780px;margin-left:auto;margin-right:auto}
+  #screen-busca.active{max-width:940px;margin-left:auto;margin-right:auto}
+  #screen-admmapa.active{max-width:1040px;margin-left:auto;margin-right:auto}
+}
+@media(min-width:1024px){
+  /* Login e carregamento com respiro no topo, como as boas-vindas */
+  #screen-boot.active,#screen-login.active{margin-top:4vh}
+  /* Na tela de escolha dos serviços, o cabeçalho acompanha a
+     largura dos dois cartões em vez de ir de ponta a ponta */
+  body.on-inicio .app-head{max-width:960px;margin-left:auto;margin-right:auto}
+}
 </style>
 </head>
 <!-- Login ATIVO (LOGIN_ENABLED = true, no script no fim da página):
@@ -1701,14 +1727,14 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
                 <p id="geoMsg" style="margin:12px 0 0;display:none"></p>
               </div>
             </div>
-            <div class="truck-pin-overlay" id="truckPinReal" style="display:none" aria-hidden="true"><div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div></div>
+            <div class="truck-pins-layer" id="truckPinsReal" style="display:none" aria-hidden="true"></div>
             <button type="button" class="map-recenter" id="recenterReal" style="display:none">Recentrar mapa</button>
           </div>
           <p class="real-note" id="realNote" style="display:none">Mapa real das suas ruas. O pino azul é a sua casa e o círculo é o seu raio de alerta. A garagem não é marcada no mapa — ela aparece só como aviso de status no card de rastreio (“Na garagem” / “saiu da garagem”). Quando o motorista está enviando o GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo dele.</p>
         </div>
       </div>
       <div class="map-legend">
-        <span><i class="legend-dot" style="background:#26544B"></i>Caminhão</span>
+        <span><i class="legend-dot" style="background:#26544B"></i>Caminhões da sua unidade</span>
         <span><i class="legend-dot" style="background:#91D0BD"></i>Sua casa + raio</span>
       </div>
     </section>
@@ -1890,6 +1916,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       <span class="who admin">Em rota agora</span>
       <h3 id="admMapName">Motorista</h3>
       <div class="kv"><span>Caminhão</span><b id="admMapTruck">NB-LIXO-01</b></div>
+      <div class="kv"><span>Unidade</span><b id="admMapUnit">—</b></div>
       <div class="kv"><span>Rota iniciada</span><b id="admMapStart">—</b></div>
       <div class="kv"><span>Sinal do GPS</span><b id="admMapSignal">—</b></div>
       <div class="kv"><span>Última posição</span><b id="admMapUpdated">—</b></div>
@@ -2100,7 +2127,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         <div id="cadUnidadeField" style="display:none">
           <label for="cadUnidade">Unidade deste administrador</label>
           <select id="cadUnidade"></select>
-          <p class="field-hint">O administrador fica vinculado a esta unidade da empresa (ex.: Natal, Parnamirim). Se a unidade ainda não existe, cadastre a unidade primeiro — é rapidinho, aqui mesmo em “Cadastrar → Unidade”.</p>
+          <p class="field-hint" id="cadUnidadeHint">Obrigatório: o administrador nasce preso a esta unidade da empresa (ex.: Natal, Parnamirim) e só enxerga o que é dela. Se ainda não existe unidade de empresa, cadastre a empresa e a unidade dela primeiro — aqui mesmo em “Cadastrar”.</p>
         </div>
       </div>
 
@@ -2111,6 +2138,9 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         <label for="cadVeiculo">Veículo dele <span class="opt-tag">Opcional</span></label>
         <input type="text" id="cadVeiculo" autocomplete="off" placeholder="Opcional — ex.: NB-LIXO-01">
         <p class="field-hint">Pode deixar vazio: se o motorista pega o carro disponível no dia, ele trabalha sem veículo fixo.</p>
+        <label for="cadMotUnidade">Unidade deste motorista</label>
+        <select id="cadMotUnidade"></select>
+        <p class="field-hint" id="cadMotUnidadeHint">É a unidade da rota dele: ao avisar a saída da garagem, só os moradores desta unidade veem o caminhão. Escolha já no cadastro para ele não nascer sem unidade.</p>
       </div>
 
       <div id="cadUnidadeFields" style="display:none">
@@ -2118,6 +2148,11 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         <input type="text" id="cadUniNome" autocomplete="off" placeholder="Ex.: Unidade Natal">
         <label for="cadUniCidade">Cidade</label>
         <input type="text" id="cadUniCidade" autocomplete="off" placeholder="Ex.: Natal, Parnamirim…">
+        <div id="cadUniEmpresaField" style="display:none">
+          <label for="cadUniEmpresa">Empresa desta unidade <span class="opt-tag">Opcional</span></label>
+          <select id="cadUniEmpresa"></select>
+          <p class="field-hint">Vinculando a uma empresa, a unidade aparece na gestão dela (e os administradores dela podem ser cadastrados nela). Sem vínculo, ela fica só com você, dono.</p>
+        </div>
       </div>
 
       <div class="auth-status" id="cadStatus" role="status">Escolha o tipo de cadastro acima e preencha o formulário.</div>
@@ -2890,7 +2925,9 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   /* ── Gerenciamento (administrador): lista motoristas e muda status ── */
   function setDriverStatus(uid, status){
     if(!fbDb || !(session.isAdmin || session.isEmpresa)) return;
-    fbDb.ref('motoristas/'+uid).update({ status:status, atualizadoEm:Date.now(), aprovadoPor:'administrador' }).then(function(){
+    var ops=[fbDb.ref('motoristas/'+uid).update({ status:status, atualizadoEm:Date.now(), aprovadoPor:'administrador' })];
+    if(status!=='autorizado') ops.push(fbDb.ref('rotas/'+uid).remove()); /* sem autorização, a rota ao vivo dele sai do ar */
+    Promise.all(ops).then(function(){
       var as=$('dirStatus'); if(as){ as.textContent='Status atualizado: motorista marcado como '+status+'.'; as.classList.add('is-ok'); }
     }).catch(function(err){
       var as=$('dirStatus'); if(as){ as.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as.classList.remove('is-ok'); }
@@ -2913,18 +2950,23 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   }
   function routeAgeText(ts){ return 'Em rota desde '+fmtClock(ts)+' • há '+durText(ts); }
   function driverRouteInfo(uid, d){
-    var since=(d && d.rotaIniciadaEm) || 0;
-    if(live.motoristaUid && live.motoristaUid===uid && live.rotaIniciadaEm) since=live.rotaIniciadaEm;
-    var on = !!((d && d.emRota) || (live.motoristaUid && live.motoristaUid===uid && hasTruckPosRaw()));
+    /* Cada motorista tem a SUA rota ao vivo (rotas/{uid}): o cartão dele
+       mostra a rota dele, mesmo com outros caminhões em rota ao mesmo
+       tempo. Rota antiga sem motoristaUid (nó caminhao/lixo01) só é
+       atribuída a quem está marcado emRota no cadastro. */
+    var r = (typeof routeForDriver==='function') ? routeForDriver(uid) : null;
+    var legacy = (!r && typeof legacyRouteNoUid==='function') ? legacyRouteNoUid() : null;
+    var since = (r && r.rotaIniciadaEm) || (d && d.rotaIniciadaEm) || 0;
+    var on = !!((d && d.emRota) || r);
     if(!on) return null;
-    /* O mapa só abre se o caminhão que está ao vivo é o DESTE motorista */
-    var canMap = hasTruckPosRaw() && (!live.motoristaUid || live.motoristaUid===uid);
-    return { since:since, canMap:canMap };
+    var canMap = !!((r && r.lat!=null) || (legacy && legacy.lat!=null && d && d.emRota));
+    return { since:since, canMap:canMap, route:r||legacy };
   }
   function deleteDriver(uid, nome){
     if(!fbDb || !(session.isAdmin || session.isEmpresa)) return Promise.resolve(false);
     return Promise.all([
       fbDb.ref('motoristas/'+uid).remove(),
+      fbDb.ref('rotas/'+uid).remove(),
       fbDb.ref('usuarios/'+uid).update({ motoristaAutorizado:false })
     ]).then(function(){
       var as=$('dirStatus'); if(as){ as.textContent='Motorista excluído: '+(nome||'a conta')+' perdeu a função de motorista. A conta de morador continua intacta.'; as.classList.add('is-ok'); }
@@ -2978,14 +3020,58 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
         var lb=document.createElement('label'); lb.textContent='Veículo deste motorista (opcional — vazio = sem veículo fixo)'; lb.setAttribute('for','editTruck-'+uid);
         var inp=document.createElement('input'); inp.type='text'; inp.id='editTruck-'+uid; inp.value=d.caminhao||''; inp.setAttribute('autocomplete','off'); inp.setAttribute('placeholder','Opcional — ex.: NB-LIXO-01');
         box.appendChild(lb); box.appendChild(inp);
+        /* Unidade do motorista: o mesmo seletor do cadastro de
+           administrador (unidades do escopo de quem está gerenciando),
+           já com a unidade atual dele selecionada. É esta unidade que
+           vale quando ele avisa a saída da garagem — só os moradores
+           dela veem o caminhão. Se a unidade atual não está na lista
+           (ex.: foi excluída, ou é de outra empresa), ela entra como
+           opção "(atual)" para um Salvar só do veículo não apagá-la
+           sem querer. */
+        var ulb=document.createElement('label'); ulb.textContent='Unidade deste motorista'; ulb.setAttribute('for','editUnit-'+uid); ulb.style.marginTop='12px';
+        var usel=document.createElement('select'); usel.id='editUnit-'+uid;
+        var unitList=unidadesDoEscopo();
+        fillUnitSelect(usel, unitList, unitList.length ? 'Sem unidade definida' : 'Nenhuma unidade cadastrada ainda');
+        var unitAtual=null;
+        unitList.forEach(function(pair){ if(d.unidadeId && pair[0]===d.unidadeId) unitAtual=pair[0]; });
+        if(!unitAtual && d.unidadeNome){
+          var alvoU=normUnitName(d.unidadeNome);
+          unitList.forEach(function(pair){ if(!unitAtual && normUnitName(pair[1].nome)===alvoU) unitAtual=pair[0]; });
+        }
+        if(unitAtual) usel.value=unitAtual;
+        else if(d.unidadeId || d.unidadeNome){
+          var oAtual=document.createElement('option'); oAtual.value='__atual__';
+          oAtual.textContent=(d.unidadeNome ? 'Unidade '+d.unidadeNome : 'Unidade atual')+' (atual)';
+          usel.appendChild(oAtual); usel.value='__atual__';
+        }
+        box.appendChild(ulb); box.appendChild(usel);
+        var uhint=document.createElement('p'); uhint.className='field-hint';
+        uhint.textContent=unitList.length ? 'É a unidade da rota dele: ao avisar a saída da garagem, só os moradores desta unidade veem o caminhão.' : 'Nenhuma unidade cadastrada ainda — cadastre em “Cadastrar → Unidade” e depois escolha aqui.';
+        box.appendChild(uhint);
         var brow2=document.createElement('div'); brow2.className='btn-row';
         var sv=document.createElement('button'); sv.className='btn btn-approve'; sv.textContent='Salvar';
         sv.addEventListener('click', function(){
           var val=(inp.value||'').trim().toUpperCase();
           if(!fbDb){ box.remove(); return; }
-          fbDb.ref('motoristas/'+uid).update({ caminhao:val, atualizadoEm:Date.now() }).then(function(){
-            var as2=$('dirStatus'); if(as2){ as2.textContent='Veículo de '+(d.nome||'motorista')+' atualizado para '+(val||'sem veículo fixo')+'.'; as2.classList.add('is-ok'); }
-            var ods2=$('dirStatus'); if(ods2){ ods2.textContent='Veículo de '+(d.nome||'motorista')+' atualizado para '+(val||'sem veículo fixo')+'.'; ods2.classList.add('is-ok'); }
+          /* Unidade escolhida no seletor, salva no cadastro do
+             motorista (unidadeId + unidadeNome, como no cadastro).
+             "__atual__" = manter a unidade que ele já tinha; vazio =
+             sem unidade definida. Escolhendo uma unidade de uma
+             empresa, o motorista passa a ser gerenciado também por
+             ela (empresaUid da unidade), igual ao cadastro de
+             administrador feito pelo dono. */
+          var upd={ caminhao:val, atualizadoEm:Date.now() };
+          var unitSelVal=usel.value||'';
+          if(unitSelVal==='__atual__'){ upd.unidadeId=d.unidadeId||null; upd.unidadeNome=d.unidadeNome||''; }
+          else if(unitSelVal && unidadesCache[unitSelVal]){
+            upd.unidadeId=unitSelVal; upd.unidadeNome=unidadesCache[unitSelVal].nome||'';
+            if(unidadesCache[unitSelVal].empresaUid) upd.empresaUid=unidadesCache[unitSelVal].empresaUid;
+          }
+          else { upd.unidadeId=null; upd.unidadeNome=''; }
+          fbDb.ref('motoristas/'+uid).update(upd).then(function(){
+            var msg='Cadastro de '+(d.nome||'motorista')+' atualizado: '+(val||'sem veículo fixo')+(upd.unidadeNome ? ' • Unidade '+upd.unidadeNome : ' • sem unidade definida')+'.';
+            var as2=$('dirStatus'); if(as2){ as2.textContent=msg; as2.classList.add('is-ok'); }
+            var ods2=$('dirStatus'); if(ods2){ ods2.textContent=msg; ods2.classList.add('is-ok'); }
           }).catch(function(err){
             var as3=$('dirStatus'); if(as3){ as3.textContent='Não foi possível concluir agora. Confira sua conexão e tente novamente.'; as3.classList.remove('is-ok'); }
           });
@@ -3054,20 +3140,34 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     if(session.isEmpresa && u.papel==='empresa') return false; /* a empresa não lista empresas */
     return u.empresaUid===sc || (session.isEmpresa && u.papel==='administrador' && u.empresaUid===sc);
   }
-  var adminAllCache=null, adminRenderedEmRota=-1;
+  var adminAllCache=null, adminRenderedEmRota=-1, adminRenderedRouteSig='';
   function renderAdminDrivers(all){
     adminAllCache=all||{};
     var groups={ pendente:[], autorizado:[], recusado:[] };
     var scoped={ pendente:[], autorizado:[], recusado:[] };
-    var emRota=0, emRotaScoped=0;
+    var emRota=0, emRotaScoped=0, countedAll={}, countedScoped={};
     Object.keys(all||{}).forEach(function(uid){
       var d=all[uid]||{}; var st=d.status||'pendente';
       if(!groups[st]) groups[st]=[];
       groups[st].push([uid,d]);
       var inScope=driverInScope(d);
       if(inScope){ if(!scoped[st]) scoped[st]=[]; scoped[st].push([uid,d]); }
-      if(st==='autorizado' && driverRouteInfo(uid,d)){ emRota++; if(inScope) emRotaScoped++; }
+      if(st==='autorizado' && driverRouteInfo(uid,d)){
+        emRota++; countedAll[uid]=true;
+        if(inScope){ emRotaScoped++; countedScoped[uid]=true; }
+      }
     });
+    /* Várias rotas ao vivo ao mesmo tempo: entram na conta também as
+       rotas de quem não apareceu na lista de motoristas (ex.: rota
+       antiga no nó caminhao/lixo01) — no escopo de quem está vendo. */
+    if(typeof liveRoutes!=='undefined' && liveRoutes){
+      liveRoutes.forEach(function(r){
+        var key=r.motoristaUid||'__legado__';
+        if(!countedAll[key]){ countedAll[key]=true; emRota++; }
+        var scopedRoute=(typeof routeInScope==='function') ? routeInScope(r) : true;
+        if(scopedRoute && !countedScoped[key]){ countedScoped[key]=true; emRotaScoped++; }
+      });
+    }
     function setCount(id, n){ var e=$(id); if(e) e.textContent=n; }
     /* Painel do adm e da empresa: números do escopo de quem entrou. */
     setCount('countPendente', scoped.pendente.length);
@@ -3082,6 +3182,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     setCount('ownerCountAutorizado', groups.autorizado.length);
     setCount('ownerCountEmRota', emRota);
     adminRenderedEmRota=emRota;
+    adminRenderedRouteSig=(typeof adminRouteSignature==='function') ? adminRouteSignature() : '';
     /* Sem telas de lista separadas: quem lista e gerencia motoristas
        é a Pesquisa (renderDirectory), com os mesmos cartões. */
     renderOwnerDetail();
@@ -3160,6 +3261,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     renderOwnerDetail();
     renderDirectory();
     renderEmpresaSummary();
+    if(typeof renderCadEmpresas==='function') renderCadEmpresas();
   }
   /* ── Painel "Selecionado" do dono ──
      Mostra as informações da empresa/adm/conta escolhida na Pesquisa:
@@ -3207,7 +3309,9 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     var st=$('ownerDetailStatus'); if(st){ st.style.display='none'; st.textContent=''; }
     var btn=$('ownerDetailPapelBtn');
     if(btn){
-      if(uid!==session.uid && papel!=='dono'){
+      /* Conta empresa nunca vira administrador por aqui: o botão nem
+         aparece para ela (um toque errado tiraria o painel dela). */
+      if(uid!==session.uid && papel!=='dono' && papel!=='empresa'){
         btn.style.display='';
         if(papel==='administrador'){
           btn.className='btn btn-revoke'; btn.style.cssText='display:block;width:100%;margin-top:12px'; btn.textContent='Voltar esta conta para morador';
@@ -3566,16 +3670,25 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
        de nenhuma unidade até ele escolher a dele.
      • Ainda não existe unidade cadastrada: comportamento de antes, a
        rota atual aparece (não há outra unidade para confundir). */
-  function routeUnitMatches(){
+  /* A mesma regra, rota por rota: com várias rotas ao vivo ao mesmo
+     tempo, o morador vê TODAS as da unidade que ele escolheu (e só
+     elas) — inclusive mais de um caminhão da mesma unidade. */
+  function routeUnitMatchesRoute(r){
+    if(!r) return false;
     if(residentUnitChosen()){
-      if(live.unidadeId && session.unidadeMoradorId && live.unidadeId===session.unidadeMoradorId) return true;
-      var rotaNome = live.unidadeNome || (live.unidadeId && unidadesCache[live.unidadeId] ? unidadesCache[live.unidadeId].nome : '');
+      if(r.unidadeId && session.unidadeMoradorId && r.unidadeId===session.unidadeMoradorId) return true;
+      var rotaNome = r.unidadeNome || (r.unidadeId && unidadesCache[r.unidadeId] ? unidadesCache[r.unidadeId].nome : '');
       return !!(rotaNome && session.unidadeMoradorNome && normUnitName(rotaNome)===normUnitName(session.unidadeMoradorNome));
     }
     if(unidadesLoaded && Object.keys(unidadesCache||{}).length>0) return false;
     if(!unidadesLoaded && fbDb) return false; /* espera a lista: não mostra unidade errada no susto */
     return true;
   }
+  function residentRoutes(){
+    if(typeof liveRoutes==='undefined' || !liveRoutes) return [];
+    return liveRoutes.filter(function(r){ return routeUnitMatchesRoute(r); });
+  }
+  function routeUnitMatches(){ return residentRoutes().length>0; }
   function fillUnitSelect(sel, list, placeholder){
     if(!sel) return;
     sel.innerHTML='';
@@ -3617,21 +3730,74 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     out.sort(function(a,b){ return String(a[1].nome||'').localeCompare(String(b[1].nome||'')); });
     return out;
   }
+  /* Unidades que podem receber um administrador: só as que pertencem
+     a uma empresa (dentro do escopo de quem está cadastrando). Adm
+     nunca nasce sem empresa/unidade — senão ele enxergaria tudo. */
+  function unidadesDeEmpresaDoEscopo(){
+    return unidadesDoEscopo().filter(function(pair){ return !!(pair[1] && pair[1].empresaUid); });
+  }
   function renderUnidades(){
-    /* O seletor de unidade do cadastro de administrador. */
-    var sel=$('cadUnidade'); if(!sel) return;
+    /* O seletor de unidade do cadastro de administrador: obrigatório
+       e só com unidades de empresa. */
+    var sel=$('cadUnidade');
+    if(sel){
+      var prev=sel.value;
+      var list=unidadesDeEmpresaDoEscopo();
+      sel.innerHTML='';
+      var o0=document.createElement('option'); o0.value=''; o0.textContent = list.length ? 'Escolha a unidade' : 'Nenhuma unidade de empresa cadastrada ainda';
+      sel.appendChild(o0);
+      list.forEach(function(pair){
+        var o=document.createElement('option'); o.value=pair[0];
+        o.textContent=(pair[1].nome||'Unidade')+(pair[1].cidade?' — '+pair[1].cidade:'')+(pair[1].empresaNome?' ('+pair[1].empresaNome+')':'');
+        sel.appendChild(o);
+      });
+      sel.disabled = !list.length;
+      if(prev) sel.value=prev;
+      var hint=$('cadUnidadeHint');
+      if(hint) hint.textContent = list.length
+        ? 'Obrigatório: o administrador nasce preso a esta unidade da empresa (ex.: Natal, Parnamirim) e só enxerga o que é dela.'
+        : 'Ainda não existe unidade de empresa cadastrada. Cadastre a empresa e uma unidade dela primeiro — aqui mesmo em “Cadastrar” — e só depois o administrador.';
+    }
+    /* O seletor de unidade do cadastro de motorista (dono, empresa e
+       adm, dentro do escopo de cada um): o motorista já nasce com a
+       unidade da rota dele. */
+    var msel=$('cadMotUnidade');
+    if(msel){
+      var mprev=msel.value;
+      var mlist=unidadesDoEscopo();
+      fillUnitSelect(msel, mlist, mlist.length ? 'Sem unidade definida' : 'Nenhuma unidade cadastrada ainda');
+      msel.disabled = !mlist.length;
+      if(mprev && unidadesCache[mprev]) msel.value=mprev;
+      else if(session.unidadeId && unidadesCache[session.unidadeId]) msel.value=session.unidadeId;
+      var mhint=$('cadMotUnidadeHint');
+      if(mhint) mhint.textContent = mlist.length
+        ? 'É a unidade da rota dele: ao avisar a saída da garagem, só os moradores desta unidade veem o caminhão. Escolha já no cadastro para ele não nascer sem unidade.'
+        : 'Nenhuma unidade cadastrada ainda — cadastre em “Cadastrar → Unidade” e escolha aqui, senão a rota dele não aparece para o morador.';
+    }
+    renderResidentUnitOptions();
+  }
+  /* Seletor de empresa do cadastro de unidade (só o dono): vincular a
+     unidade que ele cria a uma empresa, para ela entrar na gestão
+     dela. Opcional — sem vínculo, a unidade fica só com o dono. */
+  function renderCadEmpresas(){
+    var sel=$('cadUniEmpresa'); if(!sel) return;
     var prev=sel.value;
-    var list=unidadesDoEscopo();
+    var list=[];
+    Object.keys(ownerUsersCache||{}).forEach(function(uid){
+      var u=ownerUsersCache[uid]||{};
+      if(u.papel==='empresa') list.push([uid,u]);
+    });
+    list.sort(function(a,b){ return String(a[1].nome||'').localeCompare(String(b[1].nome||'')); });
     sel.innerHTML='';
-    var o0=document.createElement('option'); o0.value=''; o0.textContent = list.length ? 'Sem unidade definida' : 'Nenhuma unidade cadastrada ainda';
+    var o0=document.createElement('option'); o0.value=''; o0.textContent = list.length ? 'Sem empresa (fica só com o dono)' : 'Nenhuma empresa cadastrada ainda';
     sel.appendChild(o0);
     list.forEach(function(pair){
       var o=document.createElement('option'); o.value=pair[0];
-      o.textContent=(pair[1].nome||'Unidade')+(pair[1].cidade?' — '+pair[1].cidade:'');
+      o.textContent=pair[1].nome||'Empresa';
       sel.appendChild(o);
     });
+    sel.disabled = !list.length;
     if(prev) sel.value=prev;
-    renderResidentUnitOptions();
   }
   function onResidentUnitChange(el){
     var id=el.value||'';
@@ -3741,7 +3907,11 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     var ni=$('cadNome'); if(ni) ni.setAttribute('placeholder', cadTipo==='empresa' ? 'Ex.: Coleta Limpa Natal LTDA' : 'Nome completo');
     var who=$('cadWho'); if(who) who.textContent = session.isOwner ? 'Dono' : (session.isEmpresa ? 'Empresa' : 'Administrador');
     var sb=$('cadSubmitBtn'); if(sb) sb.textContent = CAD_TIPO_INFO[cadTipo].submit;
-    if(cadTipo==='administrador') renderUnidades();
+    /* Vincular a unidade a uma empresa é só do dono: empresa e adm
+       cadastram a unidade já dentro do escopo deles. */
+    var ef=$('cadUniEmpresaField'); if(ef) ef.style.display = (cadTipo==='unidade' && session.isOwner) ? '' : 'none';
+    if(cadTipo==='administrador' || cadTipo==='motorista') renderUnidades();
+    if(cadTipo==='unidade' && session.isOwner) renderCadEmpresas();
   }
   var cadSubmitBtnEl=$('cadSubmitBtn');
   if(cadSubmitBtnEl) cadSubmitBtnEl.addEventListener('click', function(){
@@ -3755,11 +3925,20 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       var recU={ nome:un, cidade:uc, criadoEm:Date.now(), criadoPorUid:session.uid||null };
       var scU=scopeEmpresaUid();
       if(scU){ recU.empresaUid=scU; recU.empresaNome= session.isEmpresa ? session.name : (session.empresaNome||''); }
-      else if(session.isOwner){ recU.empresaUid=null; recU.empresaNome=''; }
+      else if(session.isOwner){
+        /* Dono pode vincular a unidade a uma empresa (opcional): com
+           vínculo, ela entra na gestão da empresa; sem, fica só dele. */
+        var empSel=$('cadUniEmpresa');
+        var empUidU=empSel ? (empSel.value||'') : '';
+        var empU=empUidU ? (ownerUsersCache||{})[empUidU] : null;
+        if(empUidU && empU && empU.papel==='empresa'){ recU.empresaUid=empUidU; recU.empresaNome=empU.nome||''; }
+        else { recU.empresaUid=null; recU.empresaNome=''; }
+      }
       setCadStatus('Cadastrando a unidade…','warn');
       fbDb.ref('unidades').push(recU).then(function(){
-        setCadStatus('Unidade cadastrada: '+un+(uc?' ('+uc+')':'')+'. Ela já aparece na Pesquisa e no cadastro de administrador.','ok');
+        setCadStatus('Unidade cadastrada: '+un+(uc?' ('+uc+')':'')+(recU.empresaNome?' — vinculada à empresa '+recU.empresaNome:'')+'. Ela já aparece na Pesquisa e no cadastro de administrador.','ok');
         $('cadUniNome').value=''; $('cadUniCidade').value='';
+        var empSel2=$('cadUniEmpresa'); if(empSel2) empSel2.value='';
       }).catch(function(){ setCadStatus('Não foi possível cadastrar a unidade agora. Confira a conexão e tente de novo.','err'); });
       return;
     }
@@ -3771,19 +3950,36 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       findByCodigoFor(cod).then(function(f){
         if(!f){ setCadStatus('Nenhuma conta encontrada com este código. Confira se a pessoa digitou o código certo — ele fica em Minha Casa → Minha conta no app dela.','err'); return; }
         var truck=($('cadVeiculo').value||'').trim().toUpperCase();
-        var empUid = scopeEmpresaUid() || f.empresaUid || null;
-        var rec={ nome:f.nome||'', email:f.email||'', codigo:f.codigo||'', caminhao:truck, status:'autorizado', atualizadoEm:Date.now(), liberadoPor: session.isOwner ? 'dono' : (session.isEmpresa ? 'empresa' : 'administrador'), empresaUid:empUid, unidadeId: f.unidadeId || session.unidadeId || null, unidadeNome: f.unidadeNome || session.unidadeNome || '' };
+        /* Unidade escolhida já no cadastro (dentro do escopo de quem
+           cadastra): o motorista nasce com ela, e é ela que faz a rota
+           aparecer para o morador daquela unidade. Sem escolha, vale
+           o de antes (unidade da conta/adm). Escolhendo unidade de uma
+           empresa, o motorista passa a ser gerenciado também por ela. */
+        var motUniSel=$('cadMotUnidade');
+        var motUniId=motUniSel ? (motUniSel.value||'') : '';
+        var motUni=(motUniId && unidadesCache[motUniId]) ? unidadesCache[motUniId] : null;
+        var empUid = (motUni && motUni.empresaUid) || scopeEmpresaUid() || f.empresaUid || null;
+        var rec={ nome:f.nome||'', email:f.email||'', codigo:f.codigo||'', caminhao:truck, status:'autorizado', atualizadoEm:Date.now(), liberadoPor: session.isOwner ? 'dono' : (session.isEmpresa ? 'empresa' : 'administrador'), empresaUid:empUid, unidadeId: motUni ? motUniId : (f.unidadeId || session.unidadeId || null), unidadeNome: motUni ? (motUni.nome||'') : (f.unidadeNome || session.unidadeNome || '') };
         Promise.all([
           fbDb.ref('motoristas/'+f.uid).set(rec),
           fbDb.ref('usuarios/'+f.uid).update({ motoristaAutorizado:true })
         ]).then(function(){
-          setCadStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado — '+truckLabel(truck).toLowerCase()+'. A função de motorista já aparece para ela.','ok');
+          setCadStatus('Pronto! '+(f.nome||'A conta')+' ('+(f.codigo||'código')+') agora é motorista autorizado — '+truckLabel(truck).toLowerCase()+(rec.unidadeNome?', unidade '+rec.unidadeNome:'')+'. A função de motorista já aparece para ela.','ok');
           $('cadCodigo').value=''; $('cadVeiculo').value='';
         }).catch(function(){ setCadStatus('Não foi possível concluir agora. Confira sua conexão e tente novamente.','err'); });
       });
       return;
     }
     /* ——— Contas: morador / empresa / administrador ——— */
+    if(cadTipo==='administrador'){
+      /* Adm sempre preso a uma empresa/unidade: sem unidade de empresa
+         escolhida, nada é criado — adm sem vínculo enxergaria tudo. */
+      var uniDisp=unidadesDeEmpresaDoEscopo();
+      if(!uniDisp.length){ setCadStatus('Antes de cadastrar um administrador, cadastre uma empresa e uma unidade dela — o administrador precisa nascer vinculado a uma unidade de empresa. Use “Cadastrar → Empresa” e depois “Cadastrar → Unidade” (vinculando a unidade à empresa).','warn'); return; }
+      var uniEscolhida=($('cadUnidade') ? $('cadUnidade').value : '')||'';
+      var uniOk=uniDisp.some(function(pair){ return pair[0]===uniEscolhida; });
+      if(!uniOk){ setCadStatus('Escolha a unidade deste administrador: ele nasce preso a uma unidade de empresa e só enxerga o que é dela.','warn'); return; }
+    }
     var nome=($('cadNome').value||'').trim();
     var email=($('cadEmail').value||'').trim().toLowerCase();
     var senha=($('cadSenha').value||'');
@@ -3796,11 +3992,11 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       var uniId=($('cadUnidade') ? $('cadUnidade').value : '')||'';
       if(uniId && unidadesCache[uniId]){
         opts.unidadeId=uniId; opts.unidadeNome=unidadesCache[uniId].nome||'';
-        /* Dono cadastrando adm direto: se a unidade escolhida é de uma
-           empresa, o adm nasce vinculado a essa empresa — e ela passa
-           a vê-lo e gerenciá-lo no painel dela, como os adms que ela
-           mesma cadastra. */
-        if(session.isOwner && unidadesCache[uniId].empresaUid){ opts.empresaUid=unidadesCache[uniId].empresaUid; opts.empresaNome=unidadesCache[uniId].empresaNome||''; }
+        /* A unidade escolhida é sempre de uma empresa (obrigatório
+           acima): o adm nasce vinculado a essa empresa e a essa
+           unidade — e a empresa passa a vê-lo e gerenciá-lo no painel
+           dela, como os adms que ela mesma cadastra. */
+        if(unidadesCache[uniId].empresaUid){ opts.empresaUid=unidadesCache[uniId].empresaUid; opts.empresaNome=unidadesCache[uniId].empresaNome||''; }
       }
     }
     setCadStatus('Criando a conta de '+nome+'…','warn');
@@ -4315,8 +4511,18 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
 
   /* ───────── Firebase + GPS ao vivo (passo 1) ─────────
      Configuração web do projeto noBairru (a mesma colada do console).
-     Caminho no Realtime Database: caminhao/lixo01
-       { status: "garagem"|"em_rota", posicao: {lat, lng, precisao, atualizadoEm}, atualizadoEm } */
+     Caminhos no Realtime Database:
+       rotas/{motoristaUid} — a rota ao vivo de CADA motorista:
+         { status: "garagem"|"em_rota", posicao: {lat, lng, precisao,
+           atualizadoEm}, sinalEm, unidadeId, unidadeNome, empresaUid,
+           motoristaUid, motoristaNome, caminhao, rotaIniciadaEm,
+           pausada, atualizadoEm }
+         Vários caminhões (de unidades diferentes, ou mais de um da
+         mesma unidade) ficam em rota ao mesmo tempo sem se apagar:
+         cada um escreve só no próprio nó.
+       caminhao/lixo01 — nó ANTIGO, só leitura (compatibilidade): se
+         houver uma rota antiga nele, ela continua aparecendo até
+         terminar; nenhum motorista novo escreve mais nele. */
   var firebaseConfig = {
     apiKey: "AIzaSyDMZ5IWnYHL613pfYzkANd-8RKpqE3cTos",
     authDomain: "nobairru.firebaseapp.com",
@@ -4337,9 +4543,17 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
      página onde a chave entra; o service worker não precisa dela.
      ════════════════════════════════════════════════════════════════ */
   var FCM_VAPID_KEY = "BJP3ugzTDRbDtCzCapFp6NEkQC9yx0OjwIXqBu5g1rBX-Bi31C41BSLG4Ywvl7S2yoxMeCi4yg-usjTYNxo51bE";
-  var fbDb=null, truckRef=null, fbOk=false, fbApp=null;
+  var fbDb=null, rotasRef=null, legacyRef=null, fbOk=false, fbApp=null;
+  /* `live` é a projeção da rota do morador mais perto dele (o cartão de
+     rastreio usa ela); `liveRoutes` guarda TODAS as rotas em_rota ao
+     mesmo tempo, já normalizadas e sem duplicar quem está no nó novo
+     e no antigo ao mesmo tempo. */
   var live={ active:false, lat:null, lng:null, ts:0, posTs:0, sinalTs:0, status:null, motoristaUid:null, motoristaNome:'', rotaIniciadaEm:0, unidadeId:null, unidadeNome:'', empresaUid:null };
-  var driver={ sending:false, paused:false, watchId:null, lastPos:null, lastSentAt:0, heartbeatId:null, retryTimer:null, wakeLock:null };
+  var liveRoutes=[];
+  var lastRotasRaw=null, lastLegacyRaw=null;
+  var rotasLoaded=false, legacyLoaded=false;
+  var knownResidentKeys={}, announcedRouteKeys={};
+  var driver={ sending:false, paused:false, watchId:null, lastPos:null, lastSentAt:0, heartbeatId:null, retryTimer:null, wakeLock:null, routeStartedAt:0 };
   window.__nbDriver = driver;
   /* Pausa curta do sinal (celular bloqueado por um instante, túnel, GPS
        recalculando) NÃO apaga nem acinzenta o caminhão: ele só é tratado
@@ -4348,17 +4562,143 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
        ficar cinza na tela do morador. */
   var LIVE_STALE_MS=180000;
 
-  function liveFresh(){ return !!(live.ts && (Date.now()-live.ts) < LIVE_STALE_MS); }
+  function routeFresh(r){ return !!(r && r.ts && (Date.now()-r.ts) < LIVE_STALE_MS); }
+  function liveFresh(){ return residentRoutesWithPos().some(routeFresh); }
+  function residentRoutesWithPos(){
+    return residentRoutes().filter(function(r){ return r.lat!=null && r.lng!=null; });
+  }
   /* Última posição conhecida com a rota aberta: é ela que o morador vê
      (pino no mapa, distância e estado "perto") mesmo quando o sinal do
      GPS pausa por minutos — a notificação de proximidade disparava,
      mas a tela apagava tudo assim que a posição envelhecia. */
-  function hasTruckPosRaw(){ return live.lat!=null && live.lng!=null && live.status==='em_rota'; }
-  /* Para o morador, o caminhão só existe se a rota for da unidade que
-     ele escolheu — caminhão de outra unidade não aparece no mapa, na
-     distância nem nos avisos dele. Painéis (adm/dono/empresa) usam a
-     versão Raw, acima. */
-  function hasTruckPos(){ return hasTruckPosRaw() && routeUnitMatches(); }
+  function hasTruckPosRaw(){ if(typeof liveRoutes==='undefined' || !liveRoutes) return false; return liveRoutes.some(function(r){ return r.lat!=null && r.lng!=null; }); }
+  /* Para o morador, só existem os caminhões da unidade que ele
+     escolheu — caminhão de outra unidade não aparece no mapa, na
+     distância nem nos avisos dele. Painéis (adm/dono/empresa) usam as
+     rotas do escopo deles (scopedLiveRoutes/adminRoute). */
+  function hasTruckPos(){ return residentRoutesWithPos().length>0; }
+  function routeKeyOf(r){ return (r.key||r.motoristaUid||'')+':'+(r.rotaIniciadaEm||''); }
+  function normalizeRoute(key, v, legacy){
+    if(!v || typeof v!=='object') return null;
+    var hasPos=!!(v.posicao && typeof v.posicao.lat==='number' && typeof v.posicao.lng==='number');
+    var posTs=hasPos ? (v.posicao.atualizadoEm||0) : 0;
+    var sinalTs=v.sinalEm||0;
+    return {
+      key:key, legacy:!!legacy, status:v.status||null,
+      lat:hasPos?v.posicao.lat:null, lng:hasPos?v.posicao.lng:null,
+      posTs:posTs, sinalTs:sinalTs,
+      /* Frescor do sinal = o mais recente entre a posição GPS e o
+         heartbeat do motorista (sinalEm). */
+      ts:Math.max(posTs, sinalTs, v.atualizadoEm||0),
+      motoristaUid:v.motoristaUid||(legacy?null:key),
+      motoristaNome:v.motoristaNome||'',
+      rotaIniciadaEm:v.rotaIniciadaEm||0,
+      unidadeId:v.unidadeId||null, unidadeNome:v.unidadeNome||'',
+      empresaUid:v.empresaUid||null, caminhao:v.caminhao||'',
+      pausada:!!v.pausada
+    };
+  }
+  function rebuildLiveRoutes(){
+    var byDriver={};
+    /* Nó antigo primeiro: se o mesmo motorista já tem nó novo em
+       rotas/, o novo manda — e se o nó novo diz "garagem", a rota
+       antiga dele não ressuscita. */
+    if(lastLegacyRaw){
+      var lr=normalizeRoute('__legado__', lastLegacyRaw, true);
+      if(lr && lr.status==='em_rota') byDriver[lr.motoristaUid||'__legado__']=lr;
+    }
+    Object.keys(lastRotasRaw||{}).forEach(function(k){
+      var r=normalizeRoute(k, lastRotasRaw[k], false);
+      if(!r) return;
+      var id=r.motoristaUid||k;
+      if(r.status==='em_rota') byDriver[id]=r;
+      else if(byDriver[id] && byDriver[id].legacy) delete byDriver[id];
+    });
+    liveRoutes=Object.keys(byDriver).map(function(k){ return byDriver[k]; });
+    liveRoutes.sort(function(a,b){
+      return ((a.rotaIniciadaEm||0)-(b.rotaIniciadaEm||0)) || String(a.key).localeCompare(String(b.key));
+    });
+  }
+  function nearestResidentRoute(){
+    var rs=residentRoutesWithPos();
+    if(!rs.length) return null;
+    rs=rs.slice();
+    if(state.geo){
+      rs.sort(function(a,b){
+        return haversineM(state.geo.lat,state.geo.lng,a.lat,a.lng)-haversineM(state.geo.lat,state.geo.lng,b.lat,b.lng);
+      });
+    } else {
+      rs.sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+    }
+    return rs[0];
+  }
+  function syncLiveProjection(){
+    var near=nearestResidentRoute();
+    var r=near || residentRoutes()[0] || null;
+    if(r){
+      live.lat=r.lat; live.lng=r.lng; live.posTs=r.posTs; live.sinalTs=r.sinalTs; live.ts=r.ts;
+      live.status='em_rota'; live.motoristaUid=r.motoristaUid; live.motoristaNome=r.motoristaNome;
+      live.rotaIniciadaEm=r.rotaIniciadaEm; live.unidadeId=r.unidadeId; live.unidadeNome=r.unidadeNome;
+      live.empresaUid=r.empresaUid;
+    } else {
+      live.lat=null; live.lng=null; live.posTs=0; live.sinalTs=0; live.ts=0;
+      live.status=liveRoutes.length?'em_rota':null;
+      live.motoristaUid=null; live.motoristaNome=''; live.rotaIniciadaEm=0;
+      live.unidadeId=null; live.unidadeNome=''; live.empresaUid=null;
+    }
+    live.active=!!near;
+    return near;
+  }
+  function routeForDriver(uid){
+    if(!uid || typeof liveRoutes==='undefined' || !liveRoutes) return null;
+    for(var i=0;i<liveRoutes.length;i++) if(liveRoutes[i].motoristaUid===uid) return liveRoutes[i];
+    return null;
+  }
+  function legacyRouteNoUid(){
+    if(typeof liveRoutes==='undefined' || !liveRoutes) return null;
+    for(var i=0;i<liveRoutes.length;i++) if(liveRoutes[i].legacy && !liveRoutes[i].motoristaUid) return liveRoutes[i];
+    return null;
+  }
+  /* Escopo dos painéis: dono e adm sem empresa veem todas as rotas;
+     empresa e adm vinculado só as da empresa deles (pelo empresaUid da
+     rota, do cadastro do motorista ou da unidade da rota). */
+  function routeInScope(r){
+    var sc=(typeof scopeEmpresaUid==='function') ? scopeEmpresaUid() : null;
+    if(!sc) return true;
+    if(!r) return false;
+    if(r.empresaUid) return r.empresaUid===sc;
+    var d=(typeof adminAllCache!=='undefined' && adminAllCache && r.motoristaUid) ? adminAllCache[r.motoristaUid] : null;
+    if(d && d.empresaUid) return d.empresaUid===sc;
+    var u=(r.unidadeId && typeof unidadesCache!=='undefined' && unidadesCache) ? unidadesCache[r.unidadeId] : null;
+    return !!(u && u.empresaUid===sc);
+  }
+  function scopedLiveRoutes(){ return liveRoutes.filter(function(r){ return routeInScope(r); }); }
+  function adminRoute(){
+    if(typeof adminMapUid!=='undefined' && adminMapUid){
+      var r=routeForDriver(adminMapUid);
+      if(r) return r;
+      var rec=(typeof adminAllCache!=='undefined' && adminAllCache) ? adminAllCache[adminMapUid] : null;
+      if(rec && !rec.emRota) return null;
+      return legacyRouteNoUid();
+    }
+    var scoped=scopedLiveRoutes();
+    for(var i=0;i<scoped.length;i++) if(scoped[i].lat!=null) return scoped[i];
+    return scoped[0]||null;
+  }
+  function adminRouteSignature(){
+    if(typeof liveRoutes==='undefined' || !liveRoutes) return '';
+    return liveRoutes.map(function(r){ return routeKeyOf(r)+':'+(r.lat!=null?'1':'0'); }).sort().join('|');
+  }
+  function myRouteRef(){ return (fbDb && session.uid) ? fbDb.ref('rotas/'+session.uid) : null; }
+  /* Se ESTE motorista ainda tinha rota no nó antigo, ela é encerrada lá
+     ao iniciar/encerrar a rota nova — senão o caminhão antigo ficava
+     fantasma no mapa depois que ele terminasse. Rota antiga de OUTRO
+     motorista ninguém mexe: ela termina pelo celular dele. */
+  function clearLegacyIfMine(){
+    if(legacyRef && session.uid && lastLegacyRaw && lastLegacyRaw.motoristaUid===session.uid){
+      legacyRef.update({ status:'garagem', posicao:null, sinalEm:null, motoristaUid:null, motoristaNome:null, rotaIniciadaEm:null, unidadeId:null, unidadeNome:null, empresaUid:null, atualizadoEm:Date.now() }).catch(function(){});
+    }
+  }
   function haversineM(lat1,lng1,lat2,lng2){
     var R=6371000, p=Math.PI/180;
     var x=(lat2-lat1)*p, y=(lng2-lng1)*p;
@@ -4381,29 +4721,36 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   function setSourceUI(){
     var pill=$('sourcePill'); if(!pill) return;
     var sd=pill.querySelector('.source-dot'); if(sd) sd.style.background='';
-    var isLive = live.active && liveFresh();
+    var res=residentRoutes(), resPos=residentRoutesWithPos();
+    var isLive=resPos.some(routeFresh);
     pill.classList.toggle('live', isLive);
     if(unidadesLoaded && Object.keys(unidadesCache||{}).length>0 && !residentUnitChosen()){
       $('sourceTitle').textContent='ESCOLHA SUA UNIDADE';
       $('sourceDesc').textContent='Escolha a unidade da sua casa em Minha Casa (botão abaixo) para ver o caminhão dela no mapa e receber os avisos certos.';
       $('liveLine').style.display='none';
-    } else if(live.status==='em_rota' && !routeUnitMatches()){
-      $('sourceTitle').textContent='ROTA DE OUTRA UNIDADE';
-      $('sourceDesc').textContent='O caminhão em rota agora é de outra unidade, por isso ele não aparece para você. Quando o caminhão da unidade '+(session.unidadeMoradorNome||'que você escolheu')+' sair, ele aparece aqui.';
-      $('liveLine').style.display='none';
     } else if(isLive){
-      $('sourceTitle').textContent='AO VIVO — GPS DO MOTORISTA';
-      $('sourceDesc').textContent='Posição real enviada pelo celular do motorista, andando no mapa das suas ruas.';
-    } else if(hasTruckPos()){
+      $('sourceTitle').textContent=resPos.length>1 ? ('AO VIVO — '+resPos.length+' CAMINHÕES DA SUA UNIDADE') : 'AO VIVO — GPS DO MOTORISTA';
+      $('sourceDesc').textContent=resPos.length>1
+        ? 'Posições reais enviadas pelos celulares dos motoristas da sua unidade, andando no mapa das suas ruas. A distância mostrada é a do caminhão mais perto de você.'
+        : 'Posição real enviada pelo celular do motorista, andando no mapa das suas ruas.';
+    } else if(resPos.length){
       $('sourceTitle').textContent='EM ROTA — ÚLTIMA POSIÇÃO DO GPS';
-      $('sourceDesc').textContent='O sinal do GPS pausou, mas a rota continua: o mapa, a distância e o alerta de proximidade usam a última posição recebida do motorista.';
+      $('sourceDesc').textContent=resPos.length>1
+        ? 'O sinal do GPS pausou, mas as rotas continuam: o mapa, a distância e o alerta de proximidade usam as últimas posições recebidas dos motoristas.'
+        : 'O sinal do GPS pausou, mas a rota continua: o mapa, a distância e o alerta de proximidade usam a última posição recebida do motorista.';
     } else if(!fbOk){
       $('sourceTitle').textContent='SEM CONEXÃO COM O GPS';
       $('sourceDesc').textContent='Sem conexão neste aparelho no momento. Quando a internet voltar, a posição ao vivo do motorista aparece aqui.';
       $('liveLine').style.display='none';
-    } else if(live.status==='em_rota' && routeUnitMatches()){
+    } else if(res.length){
       $('sourceTitle').textContent='EM ROTA — AGUARDANDO GPS';
-      $('sourceDesc').textContent='O motorista avisou a saída e a posição está a caminho. Assim que ela chegar, o caminhão aparece no mapa.';
+      $('sourceDesc').textContent=res.length>1
+        ? 'Os motoristas avisaram a saída e as posições estão a caminho. Assim que elas chegarem, os caminhões aparecem no mapa.'
+        : 'O motorista avisou a saída e a posição está a caminho. Assim que ela chegar, o caminhão aparece no mapa.';
+      $('liveLine').style.display='none';
+    } else if(liveRoutes.length){
+      $('sourceTitle').textContent='ROTA DE OUTRA UNIDADE';
+      $('sourceDesc').textContent='Há caminhão em rota agora, mas de outra unidade, por isso ele não aparece para você. Quando o caminhão da unidade '+(session.unidadeMoradorNome||'que você escolheu')+' sair, ele aparece aqui.';
       $('liveLine').style.display='none';
     } else {
       $('sourceTitle').textContent='AGUARDANDO O MOTORISTA';
@@ -4422,14 +4769,16 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     var hMeta=$('homeRotaMeta'); if(hMeta) hMeta.classList.toggle('live', chip.classList.contains('on') || chip.classList.contains('near'));
   }
   function renderIdle(){
-    /* Sem posição ao vivo: nada anda no mapa — o card mostra a garagem ou a espera pelo sinal. */
+    /* Sem posição ao vivo da unidade do morador: nada anda no mapa — o
+       card mostra a garagem, a espera pelo sinal ou a outra unidade. */
+    var res=residentRoutes();
     mapCard.classList.remove('is-near');
     trackProgress.classList.toggle('is-near', false);
     $('liveLine').style.display='none';
     distVal.textContent='—'; updatedVal.textContent='—';
     progressFill.style.width='0%';
     stepGarage.classList.toggle('active', true);
-    stepRoute.classList.toggle('active', live.status==='em_rota' && routeUnitMatches());
+    stepRoute.classList.toggle('active', res.length>0);
     stepNear.classList.toggle('active', false);
     stepDone.classList.toggle('active', state.passed);
     if(state.passed){
@@ -4438,12 +4787,12 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     } else if(unidadesLoaded && Object.keys(unidadesCache||{}).length>0 && !residentUnitChosen()){
       locText.textContent='Escolha sua unidade em Minha Casa';
       setStatus('','Escolha sua unidade');
-    } else if(live.status==='em_rota' && !routeUnitMatches()){
+    } else if(res.length){
+      locText.textContent='Em rota — aguardando a posição GPS do motorista';
+      setStatus('on', res.length>1 ? ('Em rota • '+res.length+' caminhões • sem sinal GPS') : 'Em rota • sem sinal GPS');
+    } else if(liveRoutes.length){
       locText.textContent='Caminhão de outra unidade em rota';
       setStatus('','Outra unidade em rota');
-    } else if(live.status==='em_rota'){
-      locText.textContent='Em rota — aguardando a posição GPS do motorista';
-      setStatus('on','Em rota • sem sinal GPS');
     } else {
       locText.textContent='Garagem';
       setStatus('','Na garagem');
@@ -4451,16 +4800,22 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     syncDash();
   }
   function updateLiveCard(){
-    if(live.lat==null || live.lng==null) return;
-    var ago = live.posTs ? Math.max(0, Math.round((Date.now()-live.posTs)/1000)) : (live.ts ? Math.max(0, Math.round((Date.now()-live.ts)/1000)) : 0);
+    /* Distância, idade do sinal e estado "perto" valem pelo caminhão
+       MAIS PERTO da casa, entre todos os da unidade do morador — o
+       alerta de proximidade dispara por qualquer um deles. */
+    var nearRoute=nearestResidentRoute();
+    if(!nearRoute) return;
+    var resPos=residentRoutesWithPos();
+    var ago = nearRoute.posTs ? Math.max(0, Math.round((Date.now()-nearRoute.posTs)/1000)) : (nearRoute.ts ? Math.max(0, Math.round((Date.now()-nearRoute.ts)/1000)) : 0);
     var ll=$('liveLine'); ll.style.display='';
-    locText.textContent = liveFresh() ? 'Posição GPS ao vivo do motorista' : 'Última posição GPS do motorista';
     var near=false, distM=null;
     if(state.geo){
-      distM=haversineM(state.geo.lat, state.geo.lng, live.lat, live.lng);
+      distM=haversineM(state.geo.lat, state.geo.lng, nearRoute.lat, nearRoute.lng);
       near = distM <= state.radius && !state.passed;
     }
-    ll.textContent=(liveFresh() && ago>20 ? 'Sinal ativo do motorista • última posição GPS há '+ago+' s' : 'Posição atualizada há '+ago+' s')+(state.geo ? '' : ' • ative sua localização (Minha Casa) para ver a distância até você');
+    ll.textContent=(resPos.length>1 ? (resPos.length+' caminhões da sua unidade em rota • distância do mais perto • ') : '')
+      +(routeFresh(nearRoute) && ago>20 ? 'Sinal ativo do motorista • última posição GPS há '+ago+' s' : 'Posição atualizada há '+ago+' s')
+      +(state.geo ? '' : ' • ative sua localização (Minha Casa) para ver a distância até você');
     mapCard.classList.toggle('is-near', near);
     trackProgress.classList.toggle('is-near', near);
     stepGarage.classList.toggle('active', true);
@@ -4473,24 +4828,30 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     if(distM!=null){
       distVal.textContent=fmt(distM);
     } else { distVal.textContent='—'; }
-    var d=new Date(live.posTs||live.ts||Date.now());
+    var d=new Date(nearRoute.posTs||nearRoute.ts||Date.now());
     updatedVal.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
     if(state.passed) locText.textContent='Sua rua — coleta feita';
-    setStatus(near ? 'near' : 'on', near ? 'Perto de você' : (liveFresh() ? 'Ao vivo • em rota' : 'Em rota • última posição'));
+    else if(resPos.length>1) locText.textContent=resPos.length+' caminhões da sua unidade em rota';
+    else locText.textContent=routeFresh(nearRoute) ? 'Posição GPS ao vivo do motorista' : 'Última posição GPS do motorista';
+    setStatus(near ? 'near' : 'on', near ? 'Perto de você'
+      : (resPos.length>1 ? ('Ao vivo • '+resPos.length+' caminhões em rota')
+        : (routeFresh(nearRoute) ? 'Ao vivo • em rota' : 'Em rota • última posição')));
     if(near && !state.alerted){
       state.alerted=true; state.wasNear=true; banner.classList.add('show');
-      addNotif('bell','Caminhão perto de você (GPS ao vivo)','Ele entrou no raio de '+state.radius+' m do seu endereço. Coloque o lixo para fora.');
+      addNotif('bell', resPos.length>1 ? 'Um caminhão perto de você (GPS ao vivo)' : 'Caminhão perto de você (GPS ao vivo)','Ele entrou no raio de '+state.radius+' m do seu endereço. Coloque o lixo para fora.');
       notifyEvent('perto','Caminhão perto da sua casa!','Ele entrou no raio de '+state.radius+' m do seu endereço. Coloque o lixo para fora agora.');
       if(navigator.vibrate) navigator.vibrate(180);
     }
     if(near) state.wasNear=true;
+    /* Coleta feita só quando o caminhão MAIS PERTO já se afastou — ou
+       seja, todos os da unidade saíram do raio. */
     if(state.wasNear && !state.passed && distM!=null && distM > state.radius*1.6 + 150){
       state.passed=true; banner.classList.remove('show');
       stepDone.classList.toggle('active', true);
       addNotif('check','Coleta feita na sua rua','O caminhão entrou no seu raio e já seguiu a rota. Até a próxima coleta!');
     }
     syncDash();
-    placeTruckPins(); /* só desliza o pino do caminhão sobre o mapa fixo — sem remontar */
+    placeTruckPins(); /* só desliza os pinos dos caminhões sobre o mapa fixo — sem remontar */
   }
   function activateLive(){
     live.active=true;
@@ -4509,77 +4870,63 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     renderIdle();
     refreshMapVisibility();
   }
-  var fbInitDone=false, routeActive=false, lastTruckRaw=null, announcedRouteKey='';
-  /* Reavalia a rota com a unidade escolhida pelo morador (troca no
+  var fbInitDone=false, routeActive=false;
+  /* Reavalia as rotas com a unidade escolhida pelo morador (troca no
      seletor, lista de unidades que chegou, escolha salva na conta):
-     reprocessa o último valor recebido do banco sem esperar o próximo
-     envio do motorista. */
+     reprocessa os últimos valores recebidos do banco sem esperar o
+     próximo envio de um motorista. */
   function refreshResidentRoute(fromUnitChange){
-    if(lastTruckRaw!==null) onLiveData(lastTruckRaw, { fromUnitChange: !!fromUnitChange });
-    else { setSourceUI(); renderIdle(); }
+    onRoutesData({ fromUnitChange: !!fromUnitChange });
     if(fromUnitChange) refreshMapVisibility();
   }
-  function onLiveData(v, opts){
+  /* Ponto único de entrada das rotas ao vivo: chamado quando rotas/
+     muda, quando o nó antigo muda, quando a unidade do morador muda e
+     no eco local do próprio motorista. */
+  function onRoutesData(opts){
     opts = opts || {};
-    lastTruckRaw = v;
-    var status = v ? (v.status || null) : null;
-    var hasPos = !!(v && v.posicao && typeof v.posicao.lat==='number' && typeof v.posicao.lng==='number');
-    live.status=status;
-    /* Quem está dirigindo, de qual unidade é a rota e quando ela
-       começou — o painel do administrador mostra os três e a unidade
-       é o que decide se ESTE morador vê este caminhão. */
-    live.motoristaUid = v && v.motoristaUid ? v.motoristaUid : null;
-    live.motoristaNome = v && v.motoristaNome ? v.motoristaNome : '';
-    live.rotaIniciadaEm = v && v.rotaIniciadaEm ? v.rotaIniciadaEm : 0;
-    live.unidadeId = v && v.unidadeId ? v.unidadeId : null;
-    live.unidadeNome = v && v.unidadeNome ? v.unidadeNome : '';
-    live.empresaUid = v && v.empresaUid ? v.empresaUid : null;
-    /* Para o morador, rota de outra unidade (ou sem unidade escolhida)
-       é como se não houvesse rota: nada de pino, distância ou aviso. */
-    var effective = status==='em_rota' && routeUnitMatches();
-    if(effective && !routeActive){
-      routeActive=true;
+    rebuildLiveRoutes();
+    var res=residentRoutes(), resPos=residentRoutesWithPos();
+    var newRoutes=res.filter(function(r){ return !knownResidentKeys[routeKeyOf(r)]; });
+    /* Um caminhão novo da unidade depois que a coleta já passou:
+       o alerta de proximidade vale de novo para ele. */
+    if(fbInitDone && newRoutes.length && !opts.fromUnitChange && state.passed){
       state.alerted=false; state.passed=false; state.wasNear=false; banner.classList.remove('show');
-      var routeKey=(live.motoristaUid||'')+':'+(live.rotaIniciadaEm||'');
-      if(fbInitDone && !opts.fromUnitChange && announcedRouteKey!==routeKey){
-        announcedRouteKey=routeKey;
-        addNotif('truck','Caminhão saiu da garagem','A coleta de hoje começou'+(live.unidadeNome?' na unidade '+live.unidadeNome:'')+'. Você será avisado quando ele estiver perto da sua casa.');
+    }
+    if(fbInitDone && newRoutes.length && !opts.fromUnitChange){
+      var toAnnounce=newRoutes.filter(function(r){
+        return !announcedRouteKeys[routeKeyOf(r)]
+          && !(r.motoristaUid && r.motoristaUid===session.uid && (driver.sending || driver.paused));
+      });
+      if(toAnnounce.length===1){
+        var r0=toAnnounce[0];
+        addNotif('truck','Caminhão saiu da garagem','A coleta de hoje começou'+(r0.unidadeNome?' na unidade '+r0.unidadeNome:'')+'. Você será avisado quando ele estiver perto da sua casa.');
         notifyEvent('saida','Caminhão saiu da garagem','A coleta de hoje começou no seu bairro. Você será avisado de novo quando ele estiver perto da sua casa.');
+      } else if(toAnnounce.length>1){
+        addNotif('truck','Caminhões saíram da garagem',toAnnounce.length+' caminhões da sua unidade começaram a coleta. Você será avisado quando um deles estiver perto da sua casa.');
+        notifyEvent('saida','Caminhões saíram da garagem','A coleta de hoje começou no seu bairro. Você será avisado de novo quando um caminhão estiver perto da sua casa.');
       }
     }
-    if(!effective && routeActive){
-      routeActive=false;
-      if(state.alerted && !state.passed && status!=='em_rota') state.passed=true;
+    knownResidentKeys={}; announcedRouteKeys={};
+    res.forEach(function(r){
+      knownResidentKeys[routeKeyOf(r)]=true;
+      announcedRouteKeys[routeKeyOf(r)]=true;
+    });
+    if(!res.length && routeActive){
+      if(state.alerted && !state.passed) state.passed=true;
       state.alerted=false; state.wasNear=false;
     }
-    if(!hasPos){
-      var was=live.active;
-      live.lat=null; live.lng=null; live.ts=0; live.posTs=0; live.sinalTs=0;
-      if(was) deactivateLive(false); else { setSourceUI(); renderIdle(); }
-      placeTruckPins();
-      updateAdminMapUI();
-      fbInitDone=true;
-      return;
-    }
-    live.lat=v.posicao.lat; live.lng=v.posicao.lng;
-    live.posTs=v.posicao.atualizadoEm || 0;
-    live.sinalTs=v.sinalEm || 0;
-    /* Frescor do sinal = o mais recente entre a posição GPS e o
-       heartbeat do motorista (sinalEm): caminhão parado ou GPS
-       recalculando não acinzenta o pino enquanto o celular dele
-       continua confirmando que está em rota. */
-    live.ts=Math.max(live.posTs, live.sinalTs, v.atualizadoEm || 0);
-    /* Rota da unidade do morador, com posição conhecida: ele VÊ o
-       caminhão (pino, distância e, se for o caso, o estado "perto") a
-       partir da última posição — mesmo que o sinal pause por minutos. */
-    if(effective) activateLive();
-    else if(live.active) deactivateLive(false);
-    else { setSourceUI(); renderIdle(); placeTruckPins(); }
+    routeActive=res.length>0;
+    syncLiveProjection();
+    if(resPos.length) activateLive();
+    else { live.active=false; setSourceUI(); renderIdle(); placeTruckPins(); }
     updateAdminMapUI();
-    fbInitDone=true;
+    /* A primeira carga só termina quando os DOIS nós responderam
+       (rotas/ e o antigo): antes disso, nada de anunciar "saiu da
+       garagem" para rota que já estava aberta ao abrir o app. */
+    if(rotasLoaded && legacyLoaded) fbInitDone=true;
   }
   function initFirebase(){
-    if(fbOk && truckRef) return; /* já conectado: a chamada do evento load não duplica o ouvinte */
+    if(fbOk && rotasRef) return; /* já conectado: a chamada do evento load não duplica os ouvintes */
     if(!window.firebase || !window.firebase.database){
       /* Os scripts do Firebase carregam com "defer" (segundo plano): na
          primeira chamada eles podem ainda não ter chegado — isso NÃO é
@@ -4595,10 +4942,16 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       var app = (window.firebase.apps && window.firebase.apps.length) ? window.firebase.apps[0] : window.firebase.initializeApp(firebaseConfig);
       fbApp = app;
       fbDb = window.firebase.database(app);
-      truckRef = fbDb.ref('caminhao/lixo01');
+      rotasRef = fbDb.ref('rotas');
+      legacyRef = fbDb.ref('caminhao/lixo01');
       fbOk=true; setFbState('conectado');
-      truckRef.on('value', function(snap){ onLiveData(snap.val()); }, function(){
-        fbOk=false; setFbState('indisponível no momento'); setSourceUI();
+      rotasRef.on('value', function(snap){ rotasLoaded=true; lastRotasRaw=snap.val()||{}; onRoutesData(); }, function(){
+        rotasLoaded=true; fbOk=false; setFbState('indisponível no momento'); setSourceUI();
+      });
+      /* Nó antigo, só leitura: rota que já estava aberta nele continua
+         aparecendo até terminar, sem quebrar quem está em rota. */
+      legacyRef.on('value', function(snap){ legacyLoaded=true; lastLegacyRaw=snap.val(); onRoutesData(); }, function(){
+        legacyLoaded=true; onRoutesData();
       });
       listenUnidades(); /* a lista de unidades alimenta o seletor do morador e resolve a unidade do cadastro do motorista */
       /* Restaura a sessão do Firebase Auth: quem já entrou neste aparelho
@@ -4818,20 +5171,34 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     var lat=pos.coords.latitude, lng=pos.coords.longitude;
     var uni=currentRouteUnit();
     setGpsBox('Status: enviando GPS ao vivo ✓'+(uni.nome?' • Unidade '+escHtml(uni.nome):'')+'<br>Última posição: '+lat.toFixed(5)+', '+lng.toFixed(5)+(pos.coords.accuracy ? ' (±'+Math.round(pos.coords.accuracy)+' m)' : '')+'<br>Enviado às '+nowTime()+' • Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
-    /* Eco local: neste mesmo aparelho o morador já vê AO VIVO sem esperar o banco voltar */
-    live.lat=lat; live.lng=lng; live.posTs=Date.now(); live.sinalTs=Date.now(); live.ts=Date.now(); live.status='em_rota';
-    live.unidadeId=uni.id; live.unidadeNome=uni.nome; live.empresaUid=uni.empresaUid;
-    live.motoristaUid=session.uid||live.motoristaUid; live.motoristaNome=session.name||live.motoristaNome;
-    if(routeUnitMatches()) activateLive(); else placeTruckPins();
-    if(!truckRef) return;
-    truckRef.update({
+    /* Eco local no PRÓPRIO nó: neste mesmo aparelho o morador já vê AO
+       VIVO sem esperar o banco voltar — sem tocar na rota de nenhum
+       outro motorista. */
+    if(session.uid){
+      if(!lastRotasRaw) lastRotasRaw={};
+      var prevEcho=lastRotasRaw[session.uid]||{};
+      lastRotasRaw[session.uid]={
+        status:'em_rota',
+        posicao:{ lat:lat, lng:lng, precisao: pos.coords.accuracy ? Math.round(pos.coords.accuracy) : null, atualizadoEm: Date.now() },
+        sinalEm:Date.now(), unidadeId:uni.id, unidadeNome:uni.nome||null, empresaUid:uni.empresaUid,
+        motoristaUid:session.uid, motoristaNome:session.name||'', caminhao:session.truck||'',
+        rotaIniciadaEm:driver.routeStartedAt||prevEcho.rotaIniciadaEm||Date.now(),
+        pausada:false, atualizadoEm:Date.now()
+      };
+      onRoutesData({ fromLocal:true });
+    }
+    var ref=myRouteRef();
+    if(!ref) return;
+    var upd={
       status:'em_rota',
       posicao:{ lat:lat, lng:lng, precisao: pos.coords.accuracy ? Math.round(pos.coords.accuracy) : null, atualizadoEm: Date.now() },
       sinalEm: Date.now(),
       unidadeId: uni.id, unidadeNome: uni.nome || null, empresaUid: uni.empresaUid,
-      motoristaUid: session.uid || null, motoristaNome: session.name || '',
-      atualizadoEm: Date.now()
-    }).catch(function(err){
+      motoristaUid: session.uid, motoristaNome: session.name || '', caminhao: session.truck || '',
+      pausada:false, atualizadoEm: Date.now()
+    };
+    if(driver.routeStartedAt) upd.rotaIniciadaEm=driver.routeStartedAt;
+    ref.update(upd).catch(function(err){
       setGpsBox('Status: sua posição foi identificada, mas não foi possível enviar agora. Confira sua conexão e tente novamente.');
     });
   }
@@ -4844,12 +5211,15 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   function driverHeartbeat(){
     if(!driver.sending) return;
     var uni=currentRouteUnit();
-    if(truckRef){
-      truckRef.update({
-        status:'em_rota', sinalEm:Date.now(), atualizadoEm:Date.now(),
+    var ref=myRouteRef();
+    if(ref){
+      var upd={
+        status:'em_rota', sinalEm:Date.now(), atualizadoEm:Date.now(), pausada:false,
         unidadeId:uni.id, unidadeNome:uni.nome||null, empresaUid:uni.empresaUid,
-        motoristaUid:session.uid||null, motoristaNome:session.name||''
-      }).catch(function(){});
+        motoristaUid:session.uid, motoristaNome:session.name||'', caminhao:session.truck||''
+      };
+      if(driver.routeStartedAt) upd.rotaIniciadaEm=driver.routeStartedAt;
+      ref.update(upd).catch(function(){});
     }
     if(driver.lastPos && Date.now()-driver.lastSentAt>=20000 && navigator.geolocation){
       navigator.geolocation.getCurrentPosition(function(pos){ if(driver.sending) sendDriverPos(pos); }, function(){}, { enableHighAccuracy:true, maximumAge:10000, timeout:15000 });
@@ -4886,9 +5256,10 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       else driver.lastPos=pos;
     }, function(err){
       if(err && err.code===1){
-        /* Permissão negada de verdade: aí sim para tudo. */
-        stopHeartbeat(); releaseWakeLock();
-        driver.sending=false; driver.paused=false; driver.watchId=null;
+        /* Permissão negada de verdade: aí sim para tudo — e a rota que
+           acabou de abrir volta para a garagem, em vez de ficar
+           "em rota aguardando GPS" para sempre no mapa do morador. */
+        stopDriverGps(true);
         driverRouteUI();
         setGpsBox('Status: localização negada — nada foi enviado. Os moradores continuam vendo o caminhão na garagem.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
         gpsToastMsg('GPS não autorizado — nada foi enviado aos moradores.');
@@ -4923,7 +5294,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     if(document.visibilityState==='visible'){
       resumeDriverGps();
       /* Morador voltando ao app: pino, idades e enquadramento em dia. */
-      if(live.active && hasTruckPos()){ setSourceUI(); updateLiveCard(); }
+      if(hasTruckPos()){ setSourceUI(); updateLiveCard(); }
       placeTruckPins();
     }
   });
@@ -4951,25 +5322,39 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     driver.sending=true; driver.paused=false;
     driverRouteUI();
     setGpsBox('Status: pedindo permissão de localização…<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
-    if(truckRef){
-      var startUpd={ status:'em_rota', sinalEm:Date.now(), atualizadoEm:Date.now(),
+    if(freshStart) driver.routeStartedAt=Date.now();
+    else if(!driver.routeStartedAt){
+      var ownRoute=routeForDriver(session.uid);
+      driver.routeStartedAt=(ownRoute && ownRoute.rotaIniciadaEm) || Date.now();
+    }
+    clearLegacyIfMine();
+    var startRef=myRouteRef();
+    if(startRef){
+      /* Início de rota de verdade: registra QUEM está dirigindo, de
+         qual unidade e QUANDO a rota começou — e LIMPA a posição da
+         rota anterior DESTE motorista. Sem limpar, o morador via o
+         caminhão no lugar errado (onde a coleta passada terminou) até
+         o primeiro GPS novo chegar. A escrita vai ANTES de ligar o GPS
+         para a posição nova nunca ser apagada por esta limpeza.
+         Retomar após a pausa NÃO reinicia o relógio da rota. */
+      var startUpd={ status:'em_rota', sinalEm:Date.now(), atualizadoEm:Date.now(), pausada:false,
         unidadeId:uni.id, unidadeNome:uni.nome||null, empresaUid:uni.empresaUid,
-        motoristaUid:session.uid||null, motoristaNome:session.name||'' };
-      if(freshStart){
-        /* Início de rota de verdade: registra QUEM está dirigindo, de
-           qual unidade e QUANDO a rota começou — e LIMPA a posição da
-           rota anterior. Sem limpar, o morador via o caminhão no lugar
-           errado (onde a coleta passada terminou) até o primeiro GPS
-           novo chegar. A escrita vai ANTES de ligar o GPS para a
-           posição nova nunca ser apagada por esta limpeza. */
-        startUpd.rotaIniciadaEm=Date.now();
-        startUpd.posicao=null;
-        live.lat=null; live.lng=null; live.posTs=0; live.rotaIniciadaEm=startUpd.rotaIniciadaEm;
+        motoristaUid:session.uid, motoristaNome:session.name||'', caminhao:session.truck||'',
+        rotaIniciadaEm:driver.routeStartedAt };
+      if(freshStart) startUpd.posicao=null;
+      startRef.update(startUpd).catch(function(){});
+      if(session.uid){
+        if(!lastRotasRaw) lastRotasRaw={};
+        var merged={}, prevStart=lastRotasRaw[session.uid]||{}, k;
+        for(k in prevStart) merged[k]=prevStart[k];
+        for(k in startUpd) merged[k]=startUpd[k];
+        if(freshStart) merged.posicao=null;
+        lastRotasRaw[session.uid]=merged;
+        onRoutesData({ fromLocal:true });
       }
-      truckRef.update(startUpd).catch(function(){});
     }
     if(freshStart && fbDb && session.uid){
-      fbDb.ref('motoristas/'+session.uid).update({ emRota:true, rotaIniciadaEm:Date.now() }).catch(function(){});
+      fbDb.ref('motoristas/'+session.uid).update({ emRota:true, rotaIniciadaEm:driver.routeStartedAt }).catch(function(){});
     }
     startWatch();
     navigator.geolocation.getCurrentPosition(function(pos){ if(driver.sending) sendDriverPos(pos); }, function(){}, { enableHighAccuracy:true, timeout:15000 });
@@ -4984,6 +5369,8 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     if(driver.watchId!=null && navigator.geolocation) navigator.geolocation.clearWatch(driver.watchId);
     driver.watchId=null; driver.sending=false; driver.paused=true;
     stopHeartbeat(); releaseWakeLock();
+    var pauseRef=myRouteRef();
+    if(pauseRef) pauseRef.update({ pausada:true, sinalEm:Date.now(), atualizadoEm:Date.now() }).catch(function(){});
     if(driver.retryTimer){ clearTimeout(driver.retryTimer); driver.retryTimer=null; }
     driverRouteUI();
     setGpsBox('Status: localização PAUSADA — nenhum envio novo. A rota continua aberta; os moradores veem a última posição até você retomar.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
@@ -4995,7 +5382,20 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     stopHeartbeat(); releaseWakeLock();
     if(driver.retryTimer){ clearTimeout(driver.retryTimer); driver.retryTimer=null; }
     driverRouteUI();
-    if(writeGarage && truckRef) truckRef.update({ status:'garagem', posicao:null, sinalEm:null, motoristaUid:null, motoristaNome:null, rotaIniciadaEm:null, unidadeId:null, unidadeNome:null, empresaUid:null, atualizadoEm: Date.now() }).catch(function(){});
+    if(writeGarage){
+      /* Encerra só a rota DESTE motorista (rotas/{uid}) — os outros
+         caminhões em rota continuam no mapa normalmente. */
+      var stopRef=myRouteRef();
+      if(stopRef) stopRef.update({ status:'garagem', posicao:null, sinalEm:null, pausada:false, rotaIniciadaEm:null, atualizadoEm: Date.now() }).catch(function(){});
+      clearLegacyIfMine();
+      if(session.uid){
+        if(!lastRotasRaw) lastRotasRaw={};
+        lastRotasRaw[session.uid]={ status:'garagem', posicao:null, sinalEm:null, pausada:false,
+          motoristaUid:session.uid, motoristaNome:session.name||'', atualizadoEm:Date.now() };
+        onRoutesData({ fromLocal:true });
+      }
+    }
+    driver.routeStartedAt=0;
     if(writeGarage && fbDb && session.uid) fbDb.ref('motoristas/'+session.uid).update({ emRota:false }).catch(function(){});
     setGpsBox('Status: envio parado.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
     mountDriverMap(); /* sem posição, o mapa do motorista volta ao aviso de "você ainda não aparece" */
@@ -5074,11 +5474,13 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   $('cancelEndBtn').addEventListener('click', hideEndConfirm);
   $('confirmEndBtn').addEventListener('click',function(){
     hideEndConfirm();
-    stopDriverGps(true); /* para o GPS e marca "garagem" no Firebase */
-    live.active=false; live.lat=null; live.lng=null; live.ts=0; live.posTs=0; live.sinalTs=0; live.unidadeId=null; live.unidadeNome=''; live.status='garagem'; routeActive=false;
+    stopDriverGps(true); /* para o GPS e marca "garagem" no nó deste motorista */
     state.alerted=false; state.passed=false; state.wasNear=false;
     banner.classList.remove('show');
-    setSourceUI(); renderIdle(); refreshMapVisibility();
+    /* Outros caminhões da mesma unidade podem continuar em rota:
+       reavalia em vez de apagar a tela do morador. */
+    refreshResidentRoute(false);
+    refreshMapVisibility();
     gpsToastMsg('Rota encerrada. Os moradores veem o caminhão na garagem.');
   });
   $('dismissAlert').addEventListener('click',function(){ banner.classList.remove('show'); restoreRealBanner(); });
@@ -5426,33 +5828,39 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
        reserva a altura do selo + círculo.) */
     x=Math.max(30, Math.min(w-30, x));
     y=Math.max(86, Math.min(h-4, y));
-    el.style.transition = view.placed ? '' : 'none'; /* 1ª vez: sem deslizar do canto */
+    el.style.transition = el._placed ? '' : 'none'; /* 1ª vez deste pino: sem deslizar do canto */
     el.style.left=x+'px'; el.style.top=y+'px'; el.style.display='';
-    view.placed=true;
+    el._placed=true; view.placed=true;
     return true;
   }
   function realFramePoints(){
     var pts=[];
     if(state.geo) pts.push({ lat:state.geo.lat, lng:state.geo.lng });
-    if(hasTruckPos()) pts.push({ lat:live.lat, lng:live.lng });
+    residentRoutesWithPos().forEach(function(r){ pts.push({ lat:r.lat, lng:r.lng }); });
     return pts;
   }
+  var realPinEls={};
+  function truckPinHTML(label){
+    return '<div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">'+escHtml(label)+'</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div>';
+  }
   function placeTruckPins(){
-    var rp=$('truckPinReal');
-    if(rp){
-      /* Com a rota aberta, o pino aparece na última posição conhecida —
-         não some quando o sinal pausa; depois de minutos sem sinal ele
-         só ganha o estilo "stale" (mais apagado), e volta ao normal
-         quando o GPS volta. */
-      var showR = !!(live.active && hasTruckPos() && realView.center && !realView.userMoved);
+    var box=$('truckPinsReal');
+    if(box){
+      /* Um pino por caminhão da unidade do morador — com a rota aberta,
+         cada pino aparece na última posição conhecida do seu motorista
+         e não some quando o sinal pausa; depois de minutos sem sinal
+         ele só ganha o estilo "stale" (mais apagado). */
+      var resPos=residentRoutesWithPos();
+      var showR = !!(resPos.length && realView.center && !realView.userMoved);
+      box.style.display = showR ? '' : 'none';
       if(showR){
         /* Caminhão longe/perto demais para a moldura atual: reenquadra
-           (zoom abre mostrando casa+caminhão, fecha ao aproximar) em
-           vez de deixar o pino preso na borda sem se mexer. */
+           (zoom abre mostrando casa+caminhões, fecha ao aproximar) em
+           vez de deixar pino preso na borda sem se mexer. */
         var hostR=$('realMap'), ptsR=realFramePoints();
         if(!realView.reframing && ptsR.length && hostR && hostR.clientWidth){
           var desiredR=frameFor(ptsR, hostR, 15);
-          var routeKey=(live.motoristaUid||'')+':'+(live.rotaIniciadaEm||'');
+          var routeKey=resPos.map(routeKeyOf).join('|');
           if(needsFrame(realView, ptsR, hostR, desiredR) && frameThrottleOk(realView, realView.framedRouteKey!==routeKey)){
             realView.reframing=true;
             mountRealMap();
@@ -5460,17 +5868,40 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
             return;
           }
         }
-        rp.classList.toggle('stale', !liveFresh());
-        /* Desliza o pino sobre a moldura — a cada posição nova ele anda
-           pelo mapa, sem remontar a base. */
-        setPin(rp, realView, live.lat, live.lng, hostR);
-      } else { rp.style.display='none'; rp.classList.remove('stale'); realView.placed=false; }
+        var seen={};
+        resPos.forEach(function(r, i){
+          var k=routeKeyOf(r); seen[k]=true;
+          var el=realPinEls[k];
+          if(!el){
+            el=document.createElement('div');
+            el.className='truck-pin-overlay';
+            el.setAttribute('aria-hidden','true');
+            box.appendChild(el);
+            realPinEls[k]=el;
+          }
+          var label=resPos.length>1 ? ('Caminhão '+(i+1)) : 'Caminhão';
+          if(el._label!==label){ el.innerHTML=truckPinHTML(label); el._label=label; }
+          el.classList.toggle('stale', !routeFresh(r));
+          /* Desliza o pino sobre a moldura — a cada posição nova ele
+             anda pelo mapa, sem remontar a base. */
+          setPin(el, realView, r.lat, r.lng, hostR);
+        });
+        Object.keys(realPinEls).forEach(function(k){
+          if(!seen[k]){ realPinEls[k].remove(); delete realPinEls[k]; }
+        });
+      } else {
+        Object.keys(realPinEls).forEach(function(k){ realPinEls[k].remove(); delete realPinEls[k]; });
+        realView.placed=false;
+      }
     }
     var dp=$('truckPinDriver');
     if(dp){
       var pos=null;
       if(driver.lastPos) pos={ lat:driver.lastPos.coords.latitude, lng:driver.lastPos.coords.longitude };
-      else if(live.lat!=null && liveFresh() && (!live.motoristaUid || live.motoristaUid===session.uid)) pos={ lat:live.lat, lng:live.lng };
+      else {
+        var own=routeForDriver(session.uid);
+        if(own && own.lat!=null) pos={ lat:own.lat, lng:own.lng };
+      }
       /* Primeira posição com a base ainda não montada: monta UMA vez. */
       if(pos && !driverHandle) mountDriverMap();
       var showD = !!(pos && driverView.center && !driverView.userMoved);
@@ -5483,23 +5914,24 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
           return;
         }
         setPin(dp, driverView, pos.lat, pos.lng, hostD);
-      } else { dp.style.display='none'; driverView.placed=false; }
+      } else { dp.style.display='none'; dp._placed=false; driverView.placed=false; }
     }
     var ap=$('truckPinAdmin');
     if(ap){
       var scrA=$('screen-admmapa');
-      var showA = !!(scrA && scrA.classList.contains('active') && hasTruckPosRaw() && adminView.center && !adminView.userMoved);
+      var ar=adminRoute();
+      var showA = !!(scrA && scrA.classList.contains('active') && ar && ar.lat!=null && adminView.center && !adminView.userMoved);
       if(showA){
-        var hostA=$('adminMap'), posA={ lat:live.lat, lng:live.lng };
+        var hostA=$('adminMap'), posA={ lat:ar.lat, lng:ar.lng };
         if(!adminView.reframing && hostA && hostA.clientWidth && needsFrame(adminView, [posA], hostA, { center:posA, zoom:adminView.zoom }) && frameThrottleOk(adminView, false)){
           adminView.reframing=true;
           mountAdminMap(true);
           adminView.reframing=false;
           return;
         }
-        ap.classList.toggle('stale', !liveFresh());
-        setPin(ap, adminView, live.lat, live.lng, hostA);
-      } else { ap.style.display='none'; ap.classList.remove('stale'); adminView.placed=false; }
+        ap.classList.toggle('stale', !routeFresh(ar));
+        setPin(ap, adminView, ar.lat, ar.lng, hostA);
+      } else { ap.style.display='none'; ap._placed=false; ap.classList.remove('stale'); adminView.placed=false; }
     }
   }
   /* Gestos no mapa (arrastar/zoom) quebram a referência da projeção:
@@ -5514,7 +5946,11 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     function moved(){
       if(view.userMoved) return;
       view.userMoved=true;
-      if(pinEl) pinEl.style.display='none';
+      if(pinEl){
+        pinEl.style.display='none';
+        pinEl._placed=false;
+        if(pinEl.children) for(var ci=0;ci<pinEl.children.length;ci++) pinEl.children[ci]._placed=false;
+      }
       view.placed=false;
       if(chipEl) chipEl.style.display='';
     }
@@ -5548,7 +5984,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     hostEl.addEventListener('dblclick', moved);
     if(chipEl) chipEl.addEventListener('click', function(){ chipEl.style.display='none'; remount(); });
   }
-  watchMapGestures($('realMap'), realView, $('truckPinReal'), $('recenterReal'), function(){ mountRealMap(true); });
+  watchMapGestures($('realMap'), realView, $('truckPinsReal'), $('recenterReal'), function(){ mountRealMap(true); });
   watchMapGestures($('driverMap'), driverView, $('truckPinDriver'), $('recenterDriver'), function(){ mountDriverMap(true); });
   watchMapGestures($('adminMap'), adminView, $('truckPinAdmin'), $('recenterAdmin'), function(){ mountAdminMap(true); });
 
@@ -5561,7 +5997,10 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     var el=$('driverMap'); if(!el) return;
     var pos=null;
     if(driver.lastPos) pos={ lat:driver.lastPos.coords.latitude, lng:driver.lastPos.coords.longitude };
-    else if(live.lat!=null && liveFresh() && (!live.motoristaUid || live.motoristaUid===session.uid)) pos={ lat:live.lat, lng:live.lng };
+    else {
+      var own=routeForDriver(session.uid);
+      if(own && own.lat!=null) pos={ lat:own.lat, lng:own.lng };
+    }
     var empty=$('driverMapEmpty');
     if(empty) empty.style.display = pos ? 'none' : '';
     if(!pos){
@@ -5593,46 +6032,50 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
   function mountAdminMap(force){
     var el=$('adminMap'); if(!el) return;
     var empty=$('admMapEmpty');
-    var has=hasTruckPosRaw();
+    var ar=adminRoute();
+    var has=!!(ar && ar.lat!=null);
     if(empty) empty.style.display = has ? 'none' : '';
     var sheet=$('admSheet'); if(sheet) sheet.style.display = has ? '' : 'none';
     if(!has){
       if(adminMapHandle){ try{ adminMapHandle.destroy(); }catch(e){} adminMapHandle=null; el.innerHTML=''; }
-      adminView.center=null; adminView.sceneKey=''; adminView.placed=false;
-      var ap0=$('truckPinAdmin'); if(ap0) ap0.style.display='none';
+      adminView.center=null; adminView.sceneKey=''; adminView.placed=false; adminView.framedRouteKey='';
+      var ap0=$('truckPinAdmin'); if(ap0){ ap0.style.display='none'; ap0._placed=false; }
       return;
     }
     if(!window.MapHelpers) return;
     var scr=$('screen-admmapa');
     if(!scr || !scr.classList.contains('active')) return; /* monta com a tela visível */
-    if(adminMapHandle && !force){ placeTruckPins(); updateAdminMapUI(); return; } /* base pronta: só o pino anda */
+    if(adminMapHandle && !force && adminView.framedRouteKey===routeKeyOf(ar)){ placeTruckPins(); updateAdminMapUI(); return; } /* base pronta: só o pino anda */
     if(adminMapHandle){ try{ adminMapHandle.destroy(); }catch(e){} adminMapHandle=null; el.innerHTML=''; }
-    adminView.center={ lat:live.lat, lng:live.lng }; adminView.zoom=15; adminView.mode='admin'; adminView.userMoved=false; adminView.placed=false; adminView.lastFrameAt=Date.now();
+    adminView.center={ lat:ar.lat, lng:ar.lng }; adminView.zoom=15; adminView.mode='admin'; adminView.userMoved=false; adminView.placed=false; adminView.lastFrameAt=Date.now();
+    adminView.framedRouteKey=routeKeyOf(ar);
     var rcA=$('recenterAdmin'); if(rcA) rcA.style.display='none';
     adminMapHandle = MapHelpers.mountMap(el, {
-      places:[], center:{lat:live.lat, lng:live.lng}, zoom:15, baseStyle:'light'
+      places:[], center:{lat:ar.lat, lng:ar.lng}, zoom:15, baseStyle:'light'
     }, function(){ adminMapHandle=null; });
     placeTruckPins(); updateAdminMapUI();
   }
   function updateAdminMapUI(){
     var scr=$('screen-admmapa'); if(!scr || !scr.classList.contains('active')) return;
-    var has=hasTruckPosRaw();
+    var ar=adminRoute();
+    var has=!!(ar && ar.lat!=null);
     var empty=$('admMapEmpty'); if(empty) empty.style.display = has ? 'none' : '';
     var sheet=$('admSheet'); if(sheet) sheet.style.display = has ? '' : 'none';
     if(!has){
       if(adminMapHandle) mountAdminMap(); /* rota acabou com o mapa aberto: desmonta e volta ao aviso */
       return;
     }
-    if(!adminMapHandle) mountAdminMap();
-    var rec = adminMapUid && adminAllCache ? adminAllCache[adminMapUid] : null;
-    var nomeEl=$('admMapName'); if(nomeEl) nomeEl.textContent = (rec && rec.nome) || live.motoristaNome || 'Motorista em rota';
-    var truckEl=$('admMapTruck'); if(truckEl) truckEl.textContent = truckLabel(rec && rec.caminhao);
-    var since = live.rotaIniciadaEm || (rec && rec.rotaIniciadaEm) || 0;
+    if(!adminMapHandle || adminView.framedRouteKey!==routeKeyOf(ar)) mountAdminMap();
+    var rec = ar.motoristaUid && adminAllCache ? adminAllCache[ar.motoristaUid] : null;
+    var nomeEl=$('admMapName'); if(nomeEl) nomeEl.textContent = (rec && rec.nome) || ar.motoristaNome || 'Motorista em rota';
+    var truckEl=$('admMapTruck'); if(truckEl) truckEl.textContent = truckLabel((rec && rec.caminhao) || ar.caminhao);
+    var unitEl=$('admMapUnit'); if(unitEl) unitEl.textContent = ar.unidadeNome || (rec && rec.unidadeNome) || '—';
+    var since = ar.rotaIniciadaEm || (rec && rec.rotaIniciadaEm) || 0;
     var startEl=$('admMapStart'); if(startEl) startEl.textContent = since ? (fmtClock(since)+' • há '+durText(since)) : '—';
-    var ago = live.ts ? Math.max(0, Math.round((Date.now()-live.ts)/1000)) : null;
-    var sigEl=$('admMapSignal'); if(sigEl) sigEl.textContent = liveFresh() ? 'Ao vivo' : 'Última posição recebida';
+    var ago = ar.ts ? Math.max(0, Math.round((Date.now()-ar.ts)/1000)) : null;
+    var sigEl=$('admMapSignal'); if(sigEl) sigEl.textContent = routeFresh(ar) ? 'Ao vivo' : 'Última posição recebida';
     var updEl=$('admMapUpdated'); if(updEl) updEl.textContent = ago==null ? '—' : ('há '+ago+' s');
-    var coEl=$('admMapCoords'); if(coEl && live.lat!=null) coEl.textContent = live.lat.toFixed(5)+', '+live.lng.toFixed(5);
+    var coEl=$('admMapCoords'); if(coEl) coEl.textContent = ar.lat.toFixed(5)+', '+ar.lng.toFixed(5);
   }
 
   function circleCoords(lat,lng,rMeters){
@@ -5705,7 +6148,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
          demais ou perto o bastante para fechar o zoom). A primeira
          moldura de cada rota é imediata: é ela que coloca o caminhão
          no lugar certo logo que a rota começa. */
-      var routeKey=(live.motoristaUid||'')+':'+(live.rotaIniciadaEm||'');
+      var routeKey=residentRoutesWithPos().map(routeKeyOf).join('|');
       var firstFrame = hasTruckPos() && realView.framedRouteKey!==routeKey;
       if(!desired || !needsFrame(realView, framePts, el, desired) || !frameThrottleOk(realView, firstFrame)){
         placeTruckPins(); return;
@@ -5713,7 +6156,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     }
     if(realHandle){ try{ realHandle.destroy(); }catch(e){} realHandle=null; el.innerHTML=''; }
     realView.center=center; realView.zoom=zoom; realView.mode=mode; realView.sceneKey=sceneKey; realView.userMoved=false; realView.placed=false; realView.lastFrameAt=Date.now();
-    if(hasTruckPos()) realView.framedRouteKey=(live.motoristaUid||'')+':'+(live.rotaIniciadaEm||'');
+    realView.framedRouteKey=hasTruckPos() ? residentRoutesWithPos().map(routeKeyOf).join('|') : '';
     var rcR=$('recenterReal'); if(rcR) rcR.style.display='none';
     var opts={ places:places, marker:realMapMarker, center:center, zoom:zoom, baseStyle:'light' };
     if(overlays) opts.overlays=overlays;
@@ -6449,21 +6892,16 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       || ($('screen-busca') && $('screen-busca').classList.contains('active'))
       || ($('screen-dono') && $('screen-dono').classList.contains('active'))
       || ($('screen-empresa') && $('screen-empresa').classList.contains('active'));
-    if(listaAberta && adminAllCache){
-      var nRota=0;
-      Object.keys(adminAllCache).forEach(function(u){ var d=adminAllCache[u]||{}; if((d.status||'pendente')==='autorizado' && driverRouteInfo(u,d)) nRota++; });
-      if(nRota!==adminRenderedEmRota) renderAdminDrivers(adminAllCache);
+    if(listaAberta && adminAllCache && adminRouteSignature()!==adminRenderedRouteSig){
+      renderAdminDrivers(adminAllCache);
     }
-    if(!live.active) return;
     if(hasTruckPos()){
-      /* Sinal fresco ou pausado, a tela do morador continua mostrando o
-         caminhão a partir da última posição (o selo muda para "ÚLTIMA
-         POSIÇÃO" e a linha mostra há quanto tempo ela chegou). Antes,
-         passar de 45 s apagava pino, distância e estado "perto" — era o
-         "a notificação avisou, mas não mostrava nada". */
+      /* Sinal fresco ou pausado, a tela do morador continua mostrando os
+         caminhões a partir das últimas posições (o selo muda para
+         "ÚLTIMA POSIÇÃO" e a linha mostra há quanto tempo ela chegou). */
       setSourceUI(); updateLiveCard();
     }
-    else deactivateLive(true);
+    else if(live.active) deactivateLive(true);
   }, 5000);
   var enablePushBtnEl=$('enablePushBtn'); if(enablePushBtnEl) enablePushBtnEl.addEventListener('click', enablePush);
   /* O botão do aviso na Rota do Lixo ativa direto, sem sair da tela;
