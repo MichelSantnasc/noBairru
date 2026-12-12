@@ -513,6 +513,14 @@ body.locked .app-head, body.locked .dash-top, body.locked .tabbar, body.locked .
 .mode-switch b{font-size:14.5px;display:block;line-height:1.3}
 .mode-switch p{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.45;font-weight:600}
 .mode-switch .btn{flex-shrink:0;width:auto;min-height:44px;padding:0 14px;font-size:13.5px}
+/* Área do motorista: função morador como linha discreta embaixo,
+   sem competir com o Controle da rota e o mapa no topo. */
+.driver-resident-link{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:11px 14px;background:transparent;border:1px solid var(--line);border-radius:14px;color:var(--muted);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.driver-resident-link svg{width:18px;height:18px;flex-shrink:0}
+.driver-resident-link span{flex:1;min-width:0}
+.driver-resident-link b{display:block;font-size:13.5px;color:var(--text)}
+.driver-resident-link small{display:block;font-size:12px;font-weight:600;margin-top:1px}
+.driver-resident-link .drl-chev{width:16px;height:16px}
 .role-chip.owner{background:#0B3640;color:#5FB8BE}
 .panel .who.owner{background:#0B3640;color:#5FB8BE}
 .panel .who.admin{background:var(--blue-soft);color:var(--blue)}
@@ -1904,28 +1912,23 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
 
   </main>
 
-  <!-- ══════════ TELA: MOTORISTA ══════════ -->
+  <!-- ══════════ TELA: MOTORISTA ══════════
+       Limpa e direta (pedido do dono): o que o motorista usa fica
+       logo no topo, um perto do outro — Controle da rota e a
+       posição dele no mapa. A função morador vira uma linha
+       discreta embaixo, e as informações secundárias (envio da
+       posição, como funciona) ficam recolhidas num accordion.
+       Sem texto de "liberado pelo adm": quem está aqui já tem a
+       função. Todas as funções e cores continuam as mesmas. -->
   <main class="screen" id="screen-motorista">
     <button class="back-arrow" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Voltar</button>
     <h2 class="screen-title">Área do motorista</h2>
-    <p class="screen-sub">Os controles de quem dirige o caminhão: avisar a saída, enviar o GPS durante a rota e encerrar no fim da coleta.</p>
-    <section class="card mode-switch" style="margin:0 0 14px" aria-label="Ir para a função morador">
-      <span class="m-ic" style="background:var(--primary-soft);color:var(--primary-dark)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>
-      <div style="flex:1;min-width:0"><b>Você também tem a função morador</b><p>Fora do trabalho, use a função morador para cadastrar a sua casa e receber o alerta da coleta — ela continua valendo mesmo se um dia você perder o acesso de motorista.</p></div>
-      <button class="btn btn-primary" data-goto="rota" style="width:auto">Função morador</button>
-    </section>
-    <div class="session-line driver" id="driverSessionLine" style="display:none">
+    <div class="session-line driver" id="driverSessionLine" style="display:none;margin-top:12px">
       <span class="s-av" id="driverAvatar">?</span>
       <div><b id="driverNameLine">Motorista</b><span id="driverTruckLine">Caminhão NB-LIXO-01</span></div>
     </div>
-    <div class="driver-auth-banner" id="driverAuthBanner" role="status">
-      <b id="driverAuthTitle">Verificando sua autorização…</b>
-      <p id="driverAuthText" style="margin:4px 0 0">Aguarde — estamos conferindo se o administrador já liberou a função de motorista na sua conta.</p>
-    </div>
-    <section class="card panel" style="margin-top:0">
-      <span class="who driver">Motorista</span>
+    <section class="card panel" style="margin-top:0" aria-label="Controle da rota">
       <h3>Controle da rota</h3>
-      <p class="desc">Os três botões abaixo são os controles da rota, um embaixo do outro: avisar a saída (verde-água), pausar a localização (areia) e encerrar a rota (vermelho). O encerramento pede confirmação, para não encerrar sem querer com um toque acidental.</p>
       <div class="driver-actions">
         <button class="btn-start" id="startBtn" style="border:0;cursor:pointer;font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
@@ -1947,32 +1950,35 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
           </div>
         </div>
       </div>
-      <div class="toast" id="driverToast"></div>
-    </section>
-    <section class="card panel">
-      <span class="who driver">GPS ao vivo</span>
-      <h3>Envio da posição ao vivo</h3>
-      <p class="desc">Na primeira vez, ao tocar em “Avisar saída”, este celular pede a permissão de localização. Depois que você permite, o aparelho lembra: nas próximas rotas não pede de novo — é só tocar em “Avisar saída da garagem” e a sua posição atualiza no mapa, já compartilhando ao vivo durante a rota. É assim que os moradores acompanham o caminhão no mapa. Se a localização for negada ou falhar, os moradores continuam vendo o caminhão na garagem. Para pausar sem encerrar a rota, use o botão areia “Pausar localização” no Controle da rota, acima — tocando nele de novo, o compartilhamento volta. Durante a rota, o app tenta manter a tela acesa para o GPS não pausar; se o celular bloquear mesmo assim, o envio pausa com a tela bloqueada e retoma sozinho assim que você desbloquear ou voltar ao app — a rota não se encerra por isso.</p>
-      <div class="coords show" id="gpsBox">Status: parado — nenhum envio ativo.<br>Conexão: <span id="fbState">conectando…</span></div>
       <div class="toast" id="gpsToast"></div>
     </section>
     <section class="card panel" aria-label="Sua posição ao vivo no mapa">
-      <span class="who driver">Você no mapa</span>
       <h3>Sua posição ao vivo</h3>
-      <p class="desc" id="driverMapNote">Você continua nesta tela ao iniciar a rota. Se a localização já foi permitida neste aparelho, você já aparece aqui antes de sair — nada é enviado aos moradores até você tocar em “Avisar saída da garagem”. Em rota, o caminhão verde-água neste mapa é você: ele acompanha a sua posição enquanto você dirige, e o mapa se atualiza sozinho, sem piscar.</p>
       <div class="driver-map-wrap">
         <div id="driverMap" role="img" aria-label="Mapa com a sua posição ao vivo durante a rota"></div>
         <div class="truck-pin-overlay" id="truckPinDriver" style="display:none" aria-hidden="true"><div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div></div>
         <button type="button" class="map-recenter" id="recenterDriver" style="display:none">Recentrar em mim</button>
         <div class="driver-map-empty" id="driverMapEmpty">Você ainda não aparece no mapa.<br>Se a localização já foi permitida neste aparelho, sua posição aparece aqui sozinha. Senão, toque em “Avisar saída da garagem” e permita a localização — nas próximas vezes, é só iniciar a rota e a posição atualiza no mapa.</div>
       </div>
-      <p class="field-hint" style="margin-top:10px">Pino verde-água “Caminhão” = você, na posição GPS atual deste celular.</p>
     </section>
-    <section class="card panel">
-      <span class="who driver">Durante a rota</span>
-      <h3>Como funciona</h3>
-      <p class="desc">Enquanto você está em rota, sua posição aparece ao vivo no mapa dos moradores, com o selo “AO VIVO”. Se o sinal cair por um momento, eles veem a última posição até o sinal voltar. Ao encerrar a rota, o caminhão volta a aparecer na garagem.</p>
-    </section>
+    <details class="card accordion">
+      <summary>
+        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/></svg></span>
+        <span><b>Envio da posição</b><small>Status do GPS e como funciona</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="accordion-body">
+        <div class="coords show" id="gpsBox" style="margin-top:14px">Status: parado — nenhum envio ativo.<br>Conexão: <span id="fbState">conectando…</span></div>
+        <p class="desc">Na primeira vez, ao tocar em “Avisar saída”, este celular pede a permissão de localização. Depois que você permite, o aparelho lembra: nas próximas rotas não pede de novo — é só tocar em “Avisar saída da garagem” e a sua posição atualiza no mapa, já compartilhando ao vivo durante a rota. É assim que os moradores acompanham o caminhão no mapa. Se a localização for negada ou falhar, os moradores continuam vendo o caminhão na garagem. Para pausar sem encerrar a rota, use o botão areia “Pausar localização” no Controle da rota, acima — tocando nele de novo, o compartilhamento volta. Durante a rota, o app tenta manter a tela acesa para o GPS não pausar; se o celular bloquear mesmo assim, o envio pausa com a tela bloqueada e retoma sozinho assim que você desbloquear ou voltar ao app — a rota não se encerra por isso.</p>
+        <p class="desc">No mapa acima, o pino verde-água “Caminhão” é você. Se a localização já foi permitida neste aparelho, você já aparece nele antes de sair — nada é enviado aos moradores até você tocar em “Avisar saída da garagem”. Em rota, o caminhão acompanha a sua posição enquanto você dirige, e o mapa se atualiza sozinho, sem piscar.</p>
+        <p class="desc"><b>Durante a rota:</b> sua posição aparece ao vivo no mapa dos moradores, com o selo “AO VIVO”. Se o sinal cair por um momento, eles veem a última posição até o sinal voltar. Ao encerrar a rota, o caminhão volta a aparecer na garagem.</p>
+      </div>
+    </details>
+    <button class="driver-resident-link" type="button" data-goto="rota" aria-label="Ir para a função morador">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>
+      <span><b>Função morador</b><small>Cadastrar sua casa e receber o alerta da coleta</small></span>
+      <svg class="drl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
   </main>
 
   <!-- ══════════ TELA: GERENCIAMENTO (ADMINISTRADOR) ══════════
@@ -3168,13 +3174,11 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
   var tabSignInEl=$('tabSignIn'); if(tabSignInEl) tabSignInEl.addEventListener('click', function(){ setAuthMode('entrar'); });
   var tabSignUpEl=$('tabSignUp'); if(tabSignUpEl) tabSignUpEl.addEventListener('click', function(){ setAuthMode('criar'); });
   function isDriverAuthorized(){ return session.driverStatus==='autorizado'; }
+  /* Sem banner de "liberado pelo adm" na área do motorista (pedido
+     do dono): quem entra aqui já tem a função. A função continua
+     existindo só para atualizar os botões da rota quando a
+     autorização muda. */
   function updateDriverAuthBanner(){
-    var b=$('driverAuthBanner'); if(!b) return;
-    var t=$('driverAuthTitle'), p=$('driverAuthText');
-    b.classList.remove('ok','bad');
-    if(session.driverStatus!=='autorizado'){ b.style.display='none'; if(typeof driverRouteUI==='function') driverRouteUI(); return; }
-    b.style.display='';
-    b.classList.add('ok'); t.textContent='✓ Função de motorista liberada pelo administrador'; p.textContent='Sua liberação foi feita pelo seu código noBairru. Você pode avisar a saída da garagem e enviar o GPS do caminhão '+session.truck+' — e continua com a função morador para a sua casa.';
     if(typeof driverRouteUI==='function') driverRouteUI();
   }
   function applySessionUI(){
@@ -3209,7 +3213,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
       $('driverSessionLine').style.display='';
       $('driverAvatar').textContent = (session.name||'M').trim().charAt(0).toUpperCase();
       $('driverNameLine').textContent = session.name;
-      $('driverTruckLine').textContent = authorized ? (truckLabel(session.truck) + ' • liberado pelo administrador') : ((session.isOwner ? 'Dono' : 'Administrador') + ' • você vê esta área, mas enviar GPS continua exigindo liberação de motorista pelo código');
+      $('driverTruckLine').textContent = authorized ? truckLabel(session.truck) : ((session.isOwner ? 'Dono' : 'Administrador') + ' • você vê esta área, mas enviar GPS continua exigindo liberação de motorista pelo código');
       $('trackCode').textContent = '#' + (session.truck || 'LIVRE');
     } else {
       $('driverSessionLine').style.display='none';
@@ -6415,7 +6419,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
       if(driver.sending || driver.paused || !session.uid || !isDriverAuthorized()) return;
       driver.lastPos=pos; driver.geoPreviewAt=Date.now();
       mountDriverMap();
-      setGpsBox('Status: localização já permitida neste aparelho ✓ — você já está no mapa aqui embaixo. Nada é enviado aos moradores até tocar em “Avisar saída da garagem”; aí a posição só atualiza e o envio começa.<br>Sua posição agora: '+pos.coords.latitude.toFixed(5)+', '+pos.coords.longitude.toFixed(5)+(pos.coords.accuracy ? ' (±'+Math.round(pos.coords.accuracy)+' m)' : '')+'<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
+      setGpsBox('Status: localização já permitida neste aparelho ✓ — você já está no mapa acima. Nada é enviado aos moradores até tocar em “Avisar saída da garagem”; aí a posição só atualiza e o envio começa.<br>Sua posição agora: '+pos.coords.latitude.toFixed(5)+', '+pos.coords.longitude.toFixed(5)+(pos.coords.accuracy ? ' (±'+Math.round(pos.coords.accuracy)+' m)' : '')+'<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
     }, function(err){
       driver.geoPreviewBusy=false;
       if(err && err.code===1){ driver.geoPermission='denied'; driver.lastPos=null; driver.geoPreviewAt=0; mountDriverMap(); }
@@ -6776,7 +6780,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
        a tela de rastreio do morador ('rota'), que é a versão de quem acompanha.
        Agora ele acompanha a própria posição no mapa "Sua posição ao vivo",
        aqui mesmo, sem trocar de tela. */
-    if(driver.sending) gpsToastMsg('Rota iniciada — enviando seu GPS. Você aparece no mapa “Sua posição ao vivo” aqui embaixo, sem sair da área do motorista.');
+    if(driver.sending) gpsToastMsg('Rota iniciada — enviando seu GPS. Você aparece no mapa “Sua posição ao vivo” logo abaixo, sem sair da área do motorista.');
   });
   if(pauseBtn) pauseBtn.addEventListener('click',function(){
     if(driver.paused){
