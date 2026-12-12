@@ -369,11 +369,10 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 /* ——— Pino do caminhão sobre o mapa fixo: desliza sem remontar o mapa ——— */
 .truck-pin-overlay{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-100%);transition:left 3.2s linear,top 3.2s linear,opacity .3s ease;will-change:left,top}
 .truck-pin-overlay.stale{opacity:.72;filter:grayscale(.45)}
-/* ——— Escolha da unidade (só o morador escolhe; a do motorista vem do cadastro) ——— */
-.unit-picker{padding:16px 18px;margin-bottom:14px}
-.unit-picker label{margin-top:0}
-.unit-picker select,#residentUnitCasa{font-weight:800}
-.unit-picker .field-hint{margin-bottom:0}
+/* ——— Escolha da unidade: SÓ em Minha Casa (cadastro da casa), junto do
+   endereço — na tela da Rota do Lixo não há seletor. A unidade do
+   motorista vem do cadastro dele, ele não escolhe. ——— */
+#residentUnitCasa{font-weight:800}
 /* Botão de recentrar: só aparece depois que a pessoa arrasta/dá zoom no mapa;
    o mapa NUNCA recentraliza sozinho a cada atualização do GPS. */
 .map-recenter{position:absolute;top:10px;right:10px;z-index:7;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:var(--shadow-sm)}
@@ -651,19 +650,24 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
 .track-steps span.active{color:var(--text)}
 .track-steps span.active::before,.track-progress.is-near .track-steps span.active::before{color:var(--accent)}
 #screen-rota .card{box-shadow:var(--shadow-sm)}
-/* Acordeão “Mais opções”: push, funções e atalhos, fora da vista inicial */
-.rota-more{margin-top:14px}
-.rota-more .accordion-body{padding-top:14px}
-.rota-more .push-cta,.rota-more .mode-switch,.rota-more .quick-grid{margin-top:0}
-.rota-more .mode-switch{margin-top:10px}
-.rota-more .quick-grid{margin-top:12px}
-.rota-more .push-cta,.rota-more .mode-switch{box-shadow:none}
+/* Sem acordeão “Mais opções”: logo abaixo de Minha Casa ficam, direto
+   na tela, o botão Função motorista (só para quem tem permissão), o
+   aviso para ativar as notificações e os atalhos. */
+.rota-actions{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.rota-actions .push-cta,.rota-actions .mode-switch,.rota-actions .quick-grid{margin-top:0}
+/* Função motorista: cor forte e diferente do verde da rota (laranja
+   vivo), largura toda como o Minha Casa — nasce escondido e só aparece
+   para motorista autorizado, adm ou dono (applySessionUI). */
+.btn-driver-strong{width:100%;min-height:56px;font-size:16px;background:#E85D04;color:#FFFFFF;box-shadow:0 10px 24px rgba(232,93,4,.35)}
+.btn-driver-strong:hover{background:#F06A12}
+.btn-driver-strong svg{width:21px;height:21px}
 #screen-rota .mode-switch .m-ic{background:var(--primary-soft)!important;color:var(--primary-dark)!important}
 @media(prefers-color-scheme:dark){#screen-rota .mode-switch .m-ic{color:var(--primary-dark)!important}}
 #screen-rota .mode-switch .btn{background:var(--primary)!important;color:var(--on-primary)!important;box-shadow:none!important}
 .push-cta .p-ic{background:var(--primary-soft);color:var(--primary-dark)}
 @media(prefers-color-scheme:dark){.push-cta .p-ic{color:var(--primary-dark)}}
 .push-cta .btn{background:var(--primary);color:var(--on-primary);box-shadow:none}
+.push-cta .btn:disabled{opacity:.65;cursor:default}
 .quick .q-ic{background:var(--primary-soft)!important;color:var(--primary-dark)!important}
 @media(prefers-color-scheme:dark){.quick .q-ic{color:var(--primary-dark)!important}}
 .accordion summary .acc-ic{background:var(--primary-soft)}
@@ -699,9 +703,9 @@ select{width:100%;border:1.5px solid var(--line);background:var(--surface2);bord
   .dash-summary{grid-template-columns:repeat(3,1fr)}
   .dash-stat b{font-size:26px}
   #dashDonoCta,#dashAdminCta{background:var(--primary)!important;color:var(--on-primary)!important}
-  #screen-rota.active{grid-template-areas:"track map" "casa map" "more map" "how map"}
+  #screen-rota.active{grid-template-areas:"track map" "casa map" "actions map" "how map"}
   #screen-rota .rota-casa-link{grid-area:casa;margin-top:0}
-  #screen-rota .rota-more{grid-area:more;margin-top:0;align-self:start}
+  #screen-rota .rota-actions{grid-area:actions;margin-top:0;align-self:start}
   #screen-rota .accordion#howItWorks{grid-area:how}
 }
 /* ——— Tela inicial pós-login: saudação + os dois serviços ———
@@ -1630,13 +1634,8 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
 
   <!-- ══════════ TELA: ROTA DO LIXO ══════════ -->
   <main class="screen" id="screen-rota">
-    <section class="card unit-picker" aria-label="Sua unidade">
-      <label for="residentUnit">Sua unidade</label>
-      <select id="residentUnit">
-        <option value="">Carregando unidades…</option>
-      </select>
-      <p class="field-hint" id="residentUnitHint">Escolha a unidade da sua casa (ex.: Natal, Parnamirim) — você só vê o caminhão e recebe os avisos da unidade escolhida.</p>
-    </section>
+    <!-- Sem seletor de unidade aqui: a unidade da casa é escolhida só
+         em Minha Casa, junto do endereço. -->
     <section class="track-card" aria-label="Rastreio da coleta de lixo">
       <div class="track-top">
         <div class="track-code"><span id="trackCode">#NB-LIXO-01</span><small>Coleta de lixo • hoje</small></div>
@@ -1649,7 +1648,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       <div class="live-line" id="liveLine" style="display:none"></div>
       <div class="track-loc">
         <span>Local atual do caminhão</span>
-        <b id="locText">Garagem municipal</b>
+        <b id="locText">Garagem</b>
       </div>
       <div class="track-stats">
         <div class="tstat"><span>Distância</span><b id="distVal">—</b></div>
@@ -1673,23 +1672,18 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       </button>
     </div>
 
-    <details class="card accordion rota-more" id="moreOptions">
-      <summary>
-        <span class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg></span>
-        <span><b>Mais opções</b><small>Notificações, suas funções e atalhos</small></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </summary>
-      <div class="accordion-body">
-    <section class="card push-cta" aria-label="Notificações push">
-      <span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
-      <div style="flex:1;min-width:0"><b>Aviso mesmo com o app fechado</b><p data-push-mini>Ative as notificações para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.</p></div>
-      <button class="btn btn-amber" data-goto="alertas" style="width:auto">Ativar</button>
-    </section>
+    <!-- Direto na tela, sem acordeão: Função motorista (só com permissão)
+         logo abaixo de Minha Casa, aviso de notificações e atalhos. -->
+    <div class="rota-actions">
+      <button class="btn btn-driver-strong" id="driverModeBtn" data-goto="motorista" style="display:none" aria-label="Ir para a função motorista">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M3.5 16.5l2.8-1M20.5 16.5l-2.8-1"/></svg>
+        Função motorista
+      </button>
 
-    <section class="card mode-switch" id="driverModeCard" style="display:none" aria-label="Ir para a função motorista">
-      <span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M3.5 16.5l2.8-1M20.5 16.5l-2.8-1"/></svg></span>
-      <div style="flex:1;min-width:0"><b>Você tem acesso à função motorista</b><p>Você está na função morador. Quando precisar, entre na área do motorista para ver os controles da rota e a posição ao vivo do caminhão.</p></div>
-      <button class="btn btn-amber" data-goto="motorista" style="width:auto">Função motorista</button>
+    <section class="card push-cta" aria-label="Ativar notificações">
+      <span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+      <div style="flex:1;min-width:0"><b>Ative as notificações</b><p data-push-mini>Ative as notificações para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto. Se não quiser agora, depois é só tocar no sininho — lá também tem o botão de ativar.</p></div>
+      <button class="btn btn-amber" id="enablePushRotaBtn" type="button" style="width:auto">Ativar</button>
     </section>
     <section class="card mode-switch" id="donoModeCard" style="display:none" aria-label="Ir para a área do dono">
       <span class="m-ic" style="background:#173A33;color:#91D0BD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 4V10l3 3 3-3v4l5-4v10"/></svg></span>
@@ -1703,8 +1697,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       <button class="quick" data-goto="alertas"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>Alertas</button>
       <button class="quick" data-goto="app"><span class="q-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>Instalar App</button>
     </div>
-      </div>
-    </details>
+    </div>
 
     <section class="card map-card" id="mapCard" aria-label="Mapa">
       <div class="map-body">
@@ -2256,7 +2249,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       <h3>Notificações no celular</h3>
       <p class="desc">Quando você permite, este aparelho recebe avisos em dois momentos: <b>1)</b> quando o caminhão <b>sai da garagem</b> e <b>2)</b> quando ele <b>entra no seu raio</b> e fica perto da sua casa. O aviso aparece na barra de notificações e na tela de bloqueio, mesmo com o app fechado — e o aviso dentro do app (banner + lista abaixo) continua funcionando.</p>
       <div class="push-status" id="pushStatus" role="status">Verificando as notificações neste aparelho…</div>
-      <button class="btn btn-primary" id="enablePushBtn" style="margin-top:12px">Permitir e ativar notificações</button>
+      <button class="btn btn-primary" id="enablePushBtn" style="margin-top:12px">Ativar notificações</button>
       <button class="btn btn-ghost" id="testPushBtn" style="width:100%;margin-top:10px" disabled>Enviar notificação de teste</button>
       <div class="coords" id="pushTokenBox" style="display:none" aria-hidden="true"></div>
 
@@ -2888,7 +2881,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     document.querySelectorAll('[data-goto="cadastro"],[data-goto="busca"]').forEach(function(el){
       el.style.display = (session.isAdmin || session.isEmpresa) ? '' : 'none';
     });
-    var dmc=$('driverModeCard'); if(dmc) dmc.style.display = canDriver ? '' : 'none';
+    var dmb=$('driverModeBtn'); if(dmb) dmb.style.display = canDriver ? '' : 'none';
     var amc=$('adminModeCard'); if(amc) amc.style.display = session.isAdmin ? '' : 'none';
     var omc=$('donoModeCard'); if(omc) omc.style.display = session.isOwner ? '' : 'none';
     updateDriverAuthBanner();
@@ -3611,16 +3604,15 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     });
   }
   function renderResidentUnitOptions(){
-    /* Dois seletores, uma escolha só: o da Rota do Lixo e o de
-       Minha Casa (junto do endereço) mostram sempre a mesma
-       unidade — trocar em um troca no outro. */
+    /* Um seletor só: o de Minha Casa, junto do endereço. Na tela da
+       Rota do Lixo não há seletor de unidade. */
     var list=allUnidades();
     var hintText;
     if(!unidadesLoaded) hintText='Carregando as unidades…';
     else if(!list.length) hintText='Nenhuma unidade cadastrada ainda — por enquanto você vê a rota atual. Quando as unidades forem cadastradas, escolha a sua aqui.';
     else if(residentUnitChosen()) hintText='Você está vendo só o caminhão da unidade '+(session.unidadeMoradorNome||'escolhida')+'. Para trocar, escolha outra unidade acima.';
     else hintText='Escolha a unidade da sua casa (ex.: Natal, Parnamirim) — você só vê o caminhão e recebe os avisos da unidade escolhida.';
-    [['residentUnit','residentUnitHint'],['residentUnitCasa','residentUnitCasaHint']].forEach(function(pair){
+    [['residentUnitCasa','residentUnitCasaHint']].forEach(function(pair){
       var sel=$(pair[0]); if(!sel) return;
       fillUnitSelect(sel, list, !unidadesLoaded ? 'Carregando unidades…' : (list.length ? 'Escolha sua unidade' : 'Nenhuma unidade cadastrada ainda'));
       sel.disabled = !list.length;
@@ -3669,7 +3661,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     renderResidentUnitOptions();
     if(typeof refreshResidentRoute==='function') refreshResidentRoute(true);
   }
-  ['residentUnit','residentUnitCasa'].forEach(function(id){
+  ['residentUnitCasa'].forEach(function(id){
     var el=$(id);
     if(el) el.addEventListener('change', function(){ onResidentUnitChange(el); });
   });
@@ -4409,7 +4401,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     pill.classList.toggle('live', isLive);
     if(unidadesLoaded && Object.keys(unidadesCache||{}).length>0 && !residentUnitChosen()){
       $('sourceTitle').textContent='ESCOLHA SUA UNIDADE';
-      $('sourceDesc').textContent='Escolha a unidade da sua casa no seletor acima para ver o caminhão dela no mapa e receber os avisos certos.';
+      $('sourceDesc').textContent='Escolha a unidade da sua casa em Minha Casa (botão abaixo) para ver o caminhão dela no mapa e receber os avisos certos.';
       $('liveLine').style.display='none';
     } else if(live.status==='em_rota' && !routeUnitMatches()){
       $('sourceTitle').textContent='ROTA DE OUTRA UNIDADE';
@@ -4460,7 +4452,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       locText.textContent='Sua rua — coleta feita';
       setStatus('on','Coletado');
     } else if(unidadesLoaded && Object.keys(unidadesCache||{}).length>0 && !residentUnitChosen()){
-      locText.textContent='Escolha sua unidade para ver o caminhão dela';
+      locText.textContent='Escolha sua unidade em Minha Casa';
       setStatus('','Escolha sua unidade');
     } else if(live.status==='em_rota' && !routeUnitMatches()){
       locText.textContent='Caminhão de outra unidade em rota';
@@ -4469,7 +4461,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
       locText.textContent='Em rota — aguardando a posição GPS do motorista';
       setStatus('on','Em rota • sem sinal GPS');
     } else {
-      locText.textContent='Garagem municipal';
+      locText.textContent='Garagem';
       setStatus('','Na garagem');
     }
     syncDash();
@@ -4661,7 +4653,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
 
   /* ═════════ Notificações push — Firebase Cloud Messaging (FCM) ═════════
      Fluxo neste aparelho:
-       1) A pessoa toca em "Permitir e ativar" (tela Alertas) → o navegador
+       1) A pessoa toca em "Ativar" na Rota do Lixo ou em "Ativar notificações" na área do sininho (Alertas) → o navegador
           pede a permissão de notificações.
        2) Com a permissão e a FCM_VAPID_KEY preenchida, o FCM gera o token
           deste aparelho (getToken) e o token é salvo em pushTokens/ no
@@ -4682,10 +4674,16 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     var el=$('pushStatus'); if(el){ el.textContent=text; el.classList.toggle('is-on', mode==='on'); el.classList.toggle('is-warn', mode==='warn'); }
     var appEl=$('pushStateApp'); if(appEl) appEl.textContent = mode==='on' ? 'Ativadas neste aparelho' : (mode==='warn' ? 'Permissão dada — confira o status em Alertas' : text.replace(/^Push:\s*/,''));
     document.querySelectorAll('[data-push-mini]').forEach(function(m){
-      m.textContent = mode==='on' ? 'Notificações ativadas neste aparelho: você será avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.' : 'Ative as notificações para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.';
+      m.textContent = mode==='on' ? 'Notificações ativadas neste aparelho: você será avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto.' : (('Notification' in window) && Notification.permission==='denied' ? 'As notificações estão bloqueadas neste navegador. Libere nas configurações do navegador — ou toque no sininho para ver como ativar.' : 'Ative as notificações para ser avisado na barra e na tela de bloqueio quando o caminhão sair e quando estiver perto. Se não quiser agora, depois é só tocar no sininho — lá também tem o botão de ativar.');
     });
     var tb=$('testPushBtn'); if(tb) tb.disabled = !(('Notification' in window) && Notification.permission==='granted');
     var eb=$('enablePushBtn'); if(eb && ('Notification' in window) && Notification.permission==='granted') eb.textContent='Notificações permitidas neste aparelho ✓';
+    var rb=$('enablePushRotaBtn');
+    if(rb){
+      var granted = ('Notification' in window) && Notification.permission==='granted';
+      rb.textContent = granted ? 'Ativadas ✓' : 'Ativar';
+      rb.disabled = !!granted;
+    }
   }
   function updatePushUI(){
     var vb=$('vapidBox'); if(vb) vb.style.display='none';
@@ -4694,7 +4692,7 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     if(Notification.permission==='granted'){
       if(pushToken){ setPushStatus('Notificações ATIVADAS neste aparelho: os avisos de saída e de proximidade chegam mesmo com o app fechado.', 'on'); }
       else if(!FCM_VAPID_KEY){ setPushStatus('Permissão dada. Por enquanto, os avisos aparecem com o app aberto ou em segundo plano.', 'warn'); }
-      else { setPushStatus('Permissão dada. Toque em "Permitir e ativar" de novo para concluir a ativação neste aparelho.', 'warn'); }
+      else { setPushStatus('Permissão dada. Toque em "Ativar notificações" de novo para concluir a ativação neste aparelho.', 'warn'); }
       return;
     }
     setPushStatus('Notificações ainda não ativadas: toque no botão abaixo e escolha "Permitir" para receber na barra de notificações e na tela de bloqueio, mesmo com o app fechado.', '');
@@ -6476,6 +6474,9 @@ body.on-vlt .vlt-sheet{box-shadow:0 20px 44px rgba(8,5,40,.28)}
     else deactivateLive(true);
   }, 5000);
   var enablePushBtnEl=$('enablePushBtn'); if(enablePushBtnEl) enablePushBtnEl.addEventListener('click', enablePush);
+  /* O botão do aviso na Rota do Lixo ativa direto, sem sair da tela;
+     quem não quiser agora ativa depois pelo sininho (Alertas). */
+  var enablePushRotaBtnEl=$('enablePushRotaBtn'); if(enablePushRotaBtnEl) enablePushRotaBtnEl.addEventListener('click', enablePush);
   var testPushBtnEl=$('testPushBtn'); if(testPushBtnEl) testPushBtnEl.addEventListener('click', function(){
     showSystemNotification('noBairru: notificação de teste','Se você está vendo isto na barra ou na tela de bloqueio, os avisos estão funcionando neste aparelho.','nobairru-teste-push');
     addNotif('bell','Notificação de teste enviada','Confira a barra de notificações / tela de bloqueio deste aparelho. Se nada aparecer, verifique a permissão de notificações do navegador.');
