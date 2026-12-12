@@ -1952,19 +1952,19 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
     <section class="card panel">
       <span class="who driver">GPS ao vivo</span>
       <h3>Envio da posição ao vivo</h3>
-      <p class="desc">Ao tocar em “Avisar saída”, este celular pede a sua localização e passa a compartilhar a sua posição ao vivo durante a rota. É assim que os moradores acompanham o caminhão no mapa. Se a localização for negada ou falhar, os moradores continuam vendo o caminhão na garagem. Para pausar sem encerrar a rota, use o botão areia “Pausar localização” no Controle da rota, acima — tocando nele de novo, o compartilhamento volta. Durante a rota, o app tenta manter a tela acesa para o GPS não pausar; se o celular bloquear mesmo assim, o envio pausa com a tela bloqueada e retoma sozinho assim que você desbloquear ou voltar ao app — a rota não se encerra por isso.</p>
+      <p class="desc">Na primeira vez, ao tocar em “Avisar saída”, este celular pede a permissão de localização. Depois que você permite, o aparelho lembra: nas próximas rotas não pede de novo — é só tocar em “Avisar saída da garagem” e a sua posição atualiza no mapa, já compartilhando ao vivo durante a rota. É assim que os moradores acompanham o caminhão no mapa. Se a localização for negada ou falhar, os moradores continuam vendo o caminhão na garagem. Para pausar sem encerrar a rota, use o botão areia “Pausar localização” no Controle da rota, acima — tocando nele de novo, o compartilhamento volta. Durante a rota, o app tenta manter a tela acesa para o GPS não pausar; se o celular bloquear mesmo assim, o envio pausa com a tela bloqueada e retoma sozinho assim que você desbloquear ou voltar ao app — a rota não se encerra por isso.</p>
       <div class="coords show" id="gpsBox">Status: parado — nenhum envio ativo.<br>Conexão: <span id="fbState">conectando…</span></div>
       <div class="toast" id="gpsToast"></div>
     </section>
     <section class="card panel" aria-label="Sua posição ao vivo no mapa">
       <span class="who driver">Você no mapa</span>
       <h3>Sua posição ao vivo</h3>
-      <p class="desc" id="driverMapNote">Você continua nesta tela ao iniciar a rota. Quando o GPS começar a enviar, o caminhão verde-água neste mapa é você — ele acompanha a sua posição enquanto você dirige, e o mapa se atualiza sozinho, sem piscar.</p>
+      <p class="desc" id="driverMapNote">Você continua nesta tela ao iniciar a rota. Se a localização já foi permitida neste aparelho, você já aparece aqui antes de sair — nada é enviado aos moradores até você tocar em “Avisar saída da garagem”. Em rota, o caminhão verde-água neste mapa é você: ele acompanha a sua posição enquanto você dirige, e o mapa se atualiza sozinho, sem piscar.</p>
       <div class="driver-map-wrap">
         <div id="driverMap" role="img" aria-label="Mapa com a sua posição ao vivo durante a rota"></div>
         <div class="truck-pin-overlay" id="truckPinDriver" style="display:none" aria-hidden="true"><div class="nb-map-pin nb-map-pin--truck"><span class="nb-map-pin-label">Caminhão</span><span class="nb-map-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div></div>
         <button type="button" class="map-recenter" id="recenterDriver" style="display:none">Recentrar em mim</button>
-        <div class="driver-map-empty" id="driverMapEmpty">Você ainda não aparece no mapa.<br>Toque em “Avisar saída da garagem” e permita a localização — assim que o GPS pegar, o caminhão aparece aqui, na sua posição.</div>
+        <div class="driver-map-empty" id="driverMapEmpty">Você ainda não aparece no mapa.<br>Se a localização já foi permitida neste aparelho, sua posição aparece aqui sozinha. Senão, toque em “Avisar saída da garagem” e permita a localização — nas próximas vezes, é só iniciar a rota e a posição atualiza no mapa.</div>
       </div>
       <p class="field-hint" style="margin-top:10px">Pino verde-água “Caminhão” = você, na posição GPS atual deste celular.</p>
     </section>
@@ -2950,7 +2950,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
     updateMgmtShell(name);
     if(name==='alertas'){ unread = 0; renderBadges(); }
     if(name==='rota') refreshMapVisibility(); /* remonta o mapa já com a tela visível, para a prévia/interativo sair no tamanho certo */
-    if(name==='motorista') mountDriverMap(); /* monta o mapa do motorista já com a tela visível, centrado na posição dele */
+    if(name==='motorista'){ syncDriverGeoPermission(); mountDriverMap(); } /* permissão já dada? posição aparece sozinha; monta o mapa já com a tela visível, centrado na posição dele */
     if(name==='admmapa') mountAdminMap(); /* monta o mapa ao vivo já com a tela visível, com todos os caminhões do escopo */
     if(name==='historico') renderRouteHistory(); /* lista as rotas encerradas do escopo, com a busca atual */
     if(name==='auditoria') renderAuditoria(); /* lista o registro de atividades do escopo, com a busca atual */
@@ -4504,10 +4504,20 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
     var id=el.value||'';
     session.unidadeMoradorId = id || null;
     session.unidadeMoradorNome = id && unidadesCache[id] ? (unidadesCache[id].nome||'') : '';
-    /* Logado, a escolha fica salva na conta; sem login (prévia), vale
-       enquanto o app estiver aberto, como o endereço de Minha Casa. */
+    /* Logado, a escolha fica salva NA CONTA (usuarios/{uid}) e volta
+       sozinha no próximo acesso, em qualquer aparelho. A gravação não
+       é mais silenciosa: se falhar, a pessoa é avisada na hora em vez
+       de descobrir depois que a unidade "não salvou". Sem login
+       (prévia), vale enquanto o app estiver aberto. */
     if(fbDb && session.uid){
-      fbDb.ref('usuarios/'+session.uid).update({ unidadeMoradorId:session.unidadeMoradorId, unidadeMoradorNome:session.unidadeMoradorNome }).catch(function(){});
+      var nomeSalvo=session.unidadeMoradorNome;
+      fbDb.ref('usuarios/'+session.uid).update({ unidadeMoradorId:session.unidadeMoradorId, unidadeMoradorNome:session.unidadeMoradorNome }).then(function(){
+        var hint=$('residentUnitCasaHint');
+        if(hint && nomeSalvo) hint.textContent='Unidade salva na sua conta: '+nomeSalvo+' ✓ Você só vê o caminhão e recebe os avisos dela.';
+      }).catch(function(){
+        var hint=$('residentUnitCasaHint');
+        if(hint) hint.textContent='Não deu para salvar a unidade agora — confira a internet e escolha de novo, ou toque em “Salvar meu endereço” abaixo.';
+      });
     }
     renderResidentUnitOptions();
     if(typeof refreshResidentRoute==='function') refreshResidentRoute(true);
@@ -5110,6 +5120,13 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
     listenAuditoria();
     listenUnidades();
     renderResidentUnitOptions();
+    /* Já permitiu a localização neste aparelho e ainda não há casa
+       salva? Ativa sozinho, sem pedir permissão de novo. */
+    maybeAutoGeo();
+    /* E o motorista: se a permissão já foi dada neste aparelho, a
+       área dele já abre reconhecendo isso — iniciar a rota só
+       atualiza a posição no mapa, sem pedir permissão de novo. */
+    syncDriverGeoPermission();
     renderCadTypes();
     if(firstTime){
       /* Nova sessão, lista nova: apaga qualquer aviso deixado pela
@@ -5251,6 +5268,11 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
       } else if(fallback){
         session.name=fallback.nome; session.codigo=fallback.codigo||''; if(fallback.caminhao) session.truck=fallback.caminhao;
       }
+      /* Endereço de casa, raio e ponto no mapa voltam da conta
+         (usuarios/{uid}.casa): quem já salvou não digita de novo nem
+         precisa ativar a localização outra vez. Sem casa salva (conta
+         nova ou outra pessoa neste aparelho), os campos são limpos. */
+      applySavedCasa(profile ? (profile.casa||null) : null);
       if(donoOverride && fbDb && (!profile || profile.papel!=='dono')){
         fbDb.ref('usuarios/'+user.uid).update({ papel:'dono' }).catch(function(){});
       }
@@ -5376,6 +5398,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
        se algo o disparar, só volta para a tela inicial. */
     if(!LOGIN_ENABLED){ switchScreen('inicio'); return; }
     if(window.__nbDriver && window.__nbDriver.sending && typeof stopDriverGps==='function') stopDriverGps(true, true);
+    if(window.__nbDriver){ window.__nbDriver.lastPos=null; window.__nbDriver.geoPreviewAt=0; } /* a posição prévia era da conta que saiu */
     if(driverStatusRef){ try{ driverStatusRef.off(); }catch(e){} driverStatusRef=null; }
     if(adminDriversRef){ try{ adminDriversRef.off(); }catch(e){} adminDriversRef=null; }
     var auth=ensureAuth(); if(auth) auth.signOut().catch(function(){});
@@ -5384,6 +5407,10 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
     stopAuditoria();
     if(unidadesRef){ try{ unidadesRef.off(); }catch(e){} unidadesRef=null; }
     session.role=null; session.papel='morador'; session.name=''; session.uid=null; session.email=''; session.driverStatus=null; session.codigo=''; session.isAdmin=false; session.isOwner=false; session.isEmpresa=false; session.empresaUid=null; session.empresaNome=''; session.unidadeId=null; session.unidadeNome=''; session.unidadeMoradorId=null; session.unidadeMoradorNome=''; session.driverUnidadeId=null; session.driverUnidadeNome=''; session.driverEmpresaUid=null;
+    /* A casa salva é da conta que saiu: limpa endereço, ponto no mapa
+       e raio desta tela para nada aparecer para quem entrar depois
+       neste aparelho (na conta, continua salvo). */
+    applySavedCasa(null);
     /* Ao sair, os avisos desta sessão somem junto: nada do que foi
        gerado para esta conta (login, administração, rota) pode
        aparecer para quem entrar depois neste aparelho. */
@@ -5461,7 +5488,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
   var lastRotasRaw=null, lastLegacyRaw=null;
   var rotasLoaded=false, legacyLoaded=false;
   var knownResidentKeys={}, announcedRouteKeys={};
-  var driver={ sending:false, paused:false, watchId:null, lastPos:null, lastSentAt:0, heartbeatId:null, retryTimer:null, wakeLock:null, routeStartedAt:0, historyRecordedFor:0 };
+  var driver={ sending:false, paused:false, watchId:null, lastPos:null, lastSentAt:0, heartbeatId:null, retryTimer:null, wakeLock:null, routeStartedAt:0, historyRecordedFor:0, geoPermission:'unknown', geoPreviewAt:0, geoPreviewBusy:false };
   window.__nbDriver = driver;
   /* Pausa curta do sinal (celular bloqueado por um instante, túnel, GPS
        recalculando) NÃO apaga nem acinzenta o caminhão: ele só é tratado
@@ -6334,6 +6361,85 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
     if(endConfirm) endConfirm.style.display='none';
     resetBtn.classList.remove('armed');
   }
+  /* ——— Permissão de localização do motorista: pedida UMA vez ———
+     Quem guarda a permissão é o navegador/celular, por aparelho: se o
+     motorista já permitiu, ela continua valendo nas próximas rotas e
+     NÃO pode ser pedida de novo. Antes, a área do motorista nunca
+     consultava isso: o mapa abria vazio mandando "permita a
+     localização" e o início da rota sempre dizia "pedindo permissão",
+     como se nada tivesse ficado salvo. Agora o app consulta o estado
+     real da permissão (Permissions API) ao entrar e ao abrir a área
+     do motorista; estando concedida, a posição dele já aparece no
+     próprio mapa (prévia local, NADA é enviado aos moradores) e tocar
+     em "Avisar saída da garagem" só atualiza a posição e começa o
+     envio. Sem Permissions API (alguns navegadores), o estado fica
+     "unknown" e os textos são neutros — o navegador só mostra o
+     pedido se a permissão ainda não tiver sido dada. */
+  function driverGeoIdleHtml(prefix){
+    var head = prefix ? prefix+'<br>' : '';
+    if(driver.geoPermission==='granted')
+      return head+'Status: localização já permitida neste aparelho ✓ — ao tocar em “Avisar saída da garagem”, sua posição só atualiza no mapa e o envio começa, sem pedir permissão de novo.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível');
+    if(driver.geoPermission==='denied')
+      return head+'Status: localização bloqueada neste aparelho — libere a localização nas configurações do navegador para poder enviar o GPS da rota.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível');
+    if(driver.geoPermission==='prompt')
+      return head+'Status: parado — nenhum envio ativo. Na primeira rota, o celular pede a permissão de localização; depois de permitida, ele lembra e não pede de novo.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível');
+    return head+'Status: parado — nenhum envio ativo.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível');
+  }
+  function updateDriverGeoUI(){
+    if(driver.sending || driver.paused) return; /* em rota, quem manda no status é o envio */
+    setGpsBox(driverGeoIdleHtml(''));
+    var empty=$('driverMapEmpty');
+    if(empty && !driver.lastPos){
+      if(driver.geoPermission==='granted')
+        empty.innerHTML='Localização já permitida neste aparelho ✓<br>Buscando sua posição para mostrar você aqui no mapa — nada é enviado aos moradores até você iniciar a rota.';
+      else if(driver.geoPermission==='denied')
+        empty.innerHTML='Localização bloqueada neste aparelho.<br>Libere a localização nas configurações do navegador e volte aqui — aí sua posição aparece no mapa e a rota pode começar.';
+      else
+        empty.innerHTML='Você ainda não aparece no mapa.<br>Se a localização já foi permitida neste aparelho, sua posição aparece aqui sozinha. Senão, toque em “Avisar saída da garagem” e permita a localização — nas próximas vezes, é só iniciar a rota e a posição atualiza no mapa.';
+    }
+  }
+  /* Prévia da própria posição no mapa do motorista, só quando a
+     permissão JÁ está concedida (nunca dispara o pedido do navegador)
+     e só na tela dele: é leitura local, sem escrever nada no banco —
+     morador e painéis continuam sem ver posição fora da rota. */
+  function refreshDriverGeoPreview(force){
+    if(driver.geoPermission!=='granted' || driver.sending || driver.paused || driver.geoPreviewBusy) return;
+    if(!session.uid || !isDriverAuthorized() || !navigator.geolocation) return;
+    var scr=$('screen-motorista');
+    if(!scr || !scr.classList.contains('active')) return;
+    if(!force && driver.lastPos && Date.now()-driver.geoPreviewAt<20000) return;
+    driver.geoPreviewBusy=true;
+    navigator.geolocation.getCurrentPosition(function(pos){
+      driver.geoPreviewBusy=false;
+      driver.geoPermission='granted';
+      if(driver.sending || driver.paused || !session.uid || !isDriverAuthorized()) return;
+      driver.lastPos=pos; driver.geoPreviewAt=Date.now();
+      mountDriverMap();
+      setGpsBox('Status: localização já permitida neste aparelho ✓ — você já está no mapa aqui embaixo. Nada é enviado aos moradores até tocar em “Avisar saída da garagem”; aí a posição só atualiza e o envio começa.<br>Sua posição agora: '+pos.coords.latitude.toFixed(5)+', '+pos.coords.longitude.toFixed(5)+(pos.coords.accuracy ? ' (±'+Math.round(pos.coords.accuracy)+' m)' : '')+'<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
+    }, function(err){
+      driver.geoPreviewBusy=false;
+      if(err && err.code===1){ driver.geoPermission='denied'; driver.lastPos=null; driver.geoPreviewAt=0; mountDriverMap(); }
+      updateDriverGeoUI();
+    }, { enableHighAccuracy:true, maximumAge:30000, timeout:12000 });
+  }
+  function syncDriverGeoPermission(){
+    if(!('geolocation' in navigator)){ updateDriverGeoUI(); return; }
+    if(!navigator.permissions || !navigator.permissions.query){ updateDriverGeoUI(); return; }
+    try{
+      navigator.permissions.query({ name:'geolocation' }).then(function(st){
+        driver.geoPermission=st.state; /* 'granted' | 'prompt' | 'denied' */
+        updateDriverGeoUI();
+        if(st.state==='granted') refreshDriverGeoPreview(false);
+        st.addEventListener('change', function(){
+          driver.geoPermission=st.state;
+          if(st.state==='granted'){ updateDriverGeoUI(); refreshDriverGeoPreview(true); }
+          else if(st.state==='denied' && !driver.sending){
+            driver.lastPos=null; driver.geoPreviewAt=0; mountDriverMap(); updateDriverGeoUI();
+          } else updateDriverGeoUI();
+        });
+      }).catch(function(){ updateDriverGeoUI(); });
+    }catch(e){ updateDriverGeoUI(); }
+  }
   /* Pilha de ações do motorista: os três botões se habilitam pela fase da
      rota — parado: só "Avisar saída"; enviando ou pausado: "Pausar/Retomar
      localização" e "Encerrar rota" liberados. */
@@ -6364,6 +6470,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
     return { id:id||null, nome:nome||'', empresaUid: session.driverEmpresaUid || session.empresaUid || (id && unidadesCache[id] ? (unidadesCache[id].empresaUid||null) : null), empresaNome: (id && unidadesCache[id] ? (unidadesCache[id].empresaNome||'') : '') || session.empresaNome || '' };
   }
   function sendDriverPos(pos){
+    driver.geoPermission='granted'; /* posição recebida: a permissão está dada neste aparelho */
     driver.lastPos=pos; driver.lastSentAt=Date.now();
     var lat=pos.coords.latitude, lng=pos.coords.longitude;
     var uni=currentRouteUnit();
@@ -6453,6 +6560,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
       else driver.lastPos=pos;
     }, function(err){
       if(err && err.code===1){
+        driver.geoPermission='denied';
         /* Permissão negada de verdade: aí sim para tudo — e a rota que
            acabou de abrir volta para a garagem, em vez de ficar
            "em rota aguardando GPS" para sempre no mapa do morador. */
@@ -6511,6 +6619,13 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
       setGpsBox('Status: aparelho sem geolocalização — nada será enviado.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
       return;
     }
+    if(driver.geoPermission==='denied'){
+      /* Bloqueada nas configurações: nem abre a rota — sem isso o
+         morador via "em rota aguardando GPS" e logo depois garagem. */
+      gpsToastMsg('Localização bloqueada neste aparelho — libere nas configurações do navegador para iniciar a rota.');
+      updateDriverGeoUI();
+      return;
+    }
     /* Unidade da rota = a do cadastro/autorização do motorista,
        automática. Sem unidade definida no cadastro, a rota começa
        do mesmo jeito, sem travar o início. */
@@ -6518,7 +6633,14 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
     var freshStart=!driver.paused; /* retomar após a pausa NÃO reinicia o relógio da rota */
     driver.sending=true; driver.paused=false;
     driverRouteUI();
-    setGpsBox('Status: pedindo permissão de localização…<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
+    /* Já permitiu antes? Nada de pedir de novo: só atualiza a posição
+       no mapa e começa o envio. O pedido do navegador só aparece na
+       primeira vez ('prompt') — ou nem aparece, se já estiver dada. */
+    setGpsBox(driver.geoPermission==='granted'
+      ? 'Status: localização já permitida neste aparelho ✓ — atualizando sua posição no mapa…<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível')
+      : driver.geoPermission==='prompt'
+        ? 'Status: pedindo permissão de localização… Toque em “Permitir” — o celular lembra e não pede de novo nas próximas rotas.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível')
+        : 'Status: atualizando sua posição no mapa…<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
     if(freshStart) driver.routeStartedAt=Date.now();
     else if(!driver.routeStartedAt){
       var ownRoute=routeForDriver(session.uid);
@@ -6599,8 +6721,9 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
     driver.routeStartedAt=0;
     if(writeGarage && recordHistory && histWasActive && histStartedAt) recordRouteHistory(histStartedAt, Date.now());
     if(writeGarage && fbDb && session.uid) fbDb.ref('motoristas/'+session.uid).update({ emRota:false }).catch(function(){});
-    setGpsBox('Status: envio parado.<br>Conexão: '+(fbOk ? 'ativa' : 'indisponível'));
-    mountDriverMap(); /* sem posição, o mapa do motorista volta ao aviso de "você ainda não aparece" */
+    setGpsBox(driverGeoIdleHtml('Rota encerrada — envio parado.'));
+    mountDriverMap(); /* sem posição enviada, o mapa volta à prévia da própria posição */
+    refreshDriverGeoPreview(true); /* permissão já dada: ele continua se vendo no mapa, sem enviar nada */
   }
 
   function restoreRealBanner(){
@@ -6687,13 +6810,97 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
   });
   $('dismissAlert').addEventListener('click',function(){ banner.classList.remove('show'); restoreRealBanner(); });
 
-  /* ───────── Minha casa: endereço + raio ───────── */
+  /* ───────── Minha casa: endereço + raio ─────────
+     PERSISTÊNCIA (correção do "não fica salvo"): endereço, número,
+     bairro, raio, ponto da casa no mapa e unidade do morador ficam
+     gravados NA CONTA, em usuarios/{uid}.casa (+ unidadeMoradorId/
+     Nome), no mesmo Firebase do perfil. Antes, "Salvar meu endereço"
+     só mudava o texto na tela e o ponto do GPS vivia só na memória:
+     fechou o app, sumia tudo — campos vazios, mapa travado e o pedido
+     de localização de novo. Agora, ao entrar, applySavedCasa() restaura
+     tudo do perfil e o mapa já abre destravado na casa salva. */
   var radiusRange=$('radiusRange'), radiusVal=$('radiusVal');
   var radiusMountTimer=null;
+  var casaApplying=false, casaSaveTimer=null;
+  function casaPayload(){
+    return {
+      rua: ($('street') ? $('street').value.trim() : ''),
+      numero: ($('num') ? $('num').value.trim() : ''),
+      bairro: ($('hood') ? $('hood').value.trim() : ''),
+      raio: state.radius,
+      lat: state.geo ? state.geo.lat : null,
+      lng: state.geo ? state.geo.lng : null,
+      homeFromGps: !!state.homeFromGps,
+      atualizadoEm: Date.now()
+    };
+  }
+  /* Grava casa + unidade juntas, numa ida só ao banco. Resolve true
+     quando salvou na conta; false sem login ou se a gravação falhar —
+     quem chama decide o aviso (nunca fingir que salvou). */
+  function persistCasa(){
+    if(!fbDb || !session.uid) return Promise.resolve(false);
+    return fbDb.ref('usuarios/'+session.uid).update({
+      casa: casaPayload(),
+      unidadeMoradorId: session.unidadeMoradorId,
+      unidadeMoradorNome: session.unidadeMoradorNome
+    }).then(function(){ return true; }).catch(function(){ return false; });
+  }
+  function persistCasaSoon(){
+    if(casaApplying || !session.uid) return;
+    if(casaSaveTimer) clearTimeout(casaSaveTimer);
+    casaSaveTimer=setTimeout(function(){ casaSaveTimer=null; persistCasa(); }, 800);
+  }
+  /* Restaura (ou limpa, com null) a casa salva da conta na tela:
+     campos, raio, ponto no mapa e trava do mapa. */
+  function applySavedCasa(casa){
+    casaApplying=true;
+    var rua=casa ? (casa.rua||'') : '';
+    var num=casa ? (casa.numero||'') : '';
+    var hood=casa ? (casa.bairro||'') : '';
+    if($('street')) $('street').value=rua;
+    if($('num')) $('num').value=num;
+    if($('hood')) $('hood').value=hood;
+    var lat=casa ? parseFloat(casa.lat) : NaN;
+    var lng=casa ? parseFloat(casa.lng) : NaN;
+    state.geo=(!isNaN(lat) && !isNaN(lng)) ? { lat:lat, lng:lng } : null;
+    setHomeFromGpsUI(!!(casa && casa.homeFromGps && state.geo));
+    var raio=casa ? parseInt(casa.raio,10) : NaN;
+    radiusRange.value=(!isNaN(raio) && raio>=50 && raio<=900) ? String(Math.round(raio/50)*50) : '400';
+    var addrTxt=rua ? (rua+(num?', '+num:'')+(hood?' • '+hood:'')) : 'Endereço não informado';
+    if($('headAddr')) $('headAddr').textContent=addrTxt;
+    var da=$('dashAddr'); if(da) da.textContent=addrTxt;
+    var gs=$('geoState');
+    if(gs) gs.textContent=state.geo ? (state.homeFromGps ? 'Ativada' : 'Definida pelo endereço') : 'Não ativada';
+    var cb=$('coordsBox');
+    if(cb){
+      if(state.geo){ cb.textContent='Casa salva na sua conta: '+state.geo.lat.toFixed(5)+', '+state.geo.lng.toFixed(5)+(rua?' • '+rua+(hood?' • '+hood:''):''); cb.classList.add('show'); }
+      else { cb.textContent=''; cb.classList.remove('show'); }
+    }
+    applyRadius();
+    casaApplying=false;
+    syncMapLock();
+    if(currentScreen==='rota') refreshMapVisibility();
+  }
+  /* Permissão de localização já concedida neste aparelho: ativa a
+     casa sozinho ao entrar, sem mostrar o pedido de novo. Se a pessoa
+     ainda não decidiu ('prompt') ou negou, nada acontece aqui — o
+     botão "Usar minha localização" continua sendo o caminho, e a
+     trava do mapa continua valendo até ela escolher. */
+  function maybeAutoGeo(){
+    if(!session.uid || session.papel!=='morador' || state.geo) return;
+    if(!('geolocation' in navigator) || !navigator.permissions || !navigator.permissions.query) return;
+    navigator.permissions.query({ name:'geolocation' }).then(function(st){
+      if(st.state==='granted' && !state.geo && session.uid) requestGeo(true);
+      st.onchange=function(){
+        if(st.state==='granted' && !state.geo && session.uid && session.papel==='morador') requestGeo(true);
+      };
+    }).catch(function(){});
+  }
   function applyRadius(){
     state.radius=parseInt(radiusRange.value,10);
     radiusVal.textContent=state.radius+' m da sua casa';
     var dr=$('dashRadius'); if(dr) dr.textContent=state.radius+' m';
+    persistCasaSoon(); /* o raio escolhido também fica salvo na conta */
     if(state.geo){ /* arrastar o controle dispara dezenas de eventos: remonta o círculo uma vez, ao parar */
       if(radiusMountTimer) clearTimeout(radiusMountTimer);
       radiusMountTimer=setTimeout(function(){ radiusMountTimer=null; mountRealMap(); },220);
@@ -6789,6 +6996,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
       var cb=$('coordsBox'); if(cb){ cb.textContent='Rua escolhida na lista: '+road+(hood?' • '+hood:'')+' — '+lat.toFixed(5)+', '+lng.toFixed(5); cb.classList.add('show'); }
       var gs=$('geoState'); if(gs) gs.textContent='Definida pelo endereço';
       refreshMapVisibility();
+      persistCasa(); /* rua escolhida + ponto já ficam salvos na conta */
     }
     /* Escolher na lista não é o GPS do celular — o selo de "número opcional" continua valendo só para quem usou a localização.
        Se a pessoa já tinha usado a localização, mantém o estado. */
@@ -6886,19 +7094,42 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
   });
 
   $('saveHome').addEventListener('click',function(){
+    var btn=$('saveHome');
     var street=$('street').value.trim()||'Sua rua';
     var num=$('num').value.trim();
     var hood=$('hood').value.trim();
+    /* A unidade entra no mesmo salvamento: se o seletor estiver com
+       uma escolha que ainda não foi gravada, ela vai junto agora. */
+    var unitSel=$('residentUnitCasa');
+    if(unitSel && unitSel.value && unitSel.value!==session.unidadeMoradorId){
+      session.unidadeMoradorId=unitSel.value;
+      session.unidadeMoradorNome=unidadesCache[unitSel.value] ? (unidadesCache[unitSel.value].nome||'') : session.unidadeMoradorNome;
+    }
     /* Número vazio é aceito quando a casa veio da localização do celular (state.homeFromGps ou state.geo).
        Sem localização e sem número, salva mesmo assim, mas avisa que o número ajuda a identificar a casa. */
     var noNumNote = (!num && state.homeFromGps) ? ' (sem número — vale a localização do celular)' : '';
     $('headAddr').textContent=street+(num?', '+num:'')+(hood?' • '+hood:'');
     var da=$('dashAddr'); if(da) da.textContent=street+(num?', '+num:'')+(hood?' • '+hood:'');
     var t=$('homeToast');
-    t.textContent='Endereço salvo: '+street+(num?', '+num:'')+(hood?' — '+hood:'')+noNumNote+' ✓';
-    t.classList.add('show');
-    addNotif('home','Endereço atualizado','Seus alertas agora valem para '+street+(num?', '+num:'')+(noNumNote?' (localização do celular)':'')+'.');
-    setTimeout(function(){t.classList.remove('show')},3500);
+    var unitNote=session.unidadeMoradorNome ? ' • Unidade '+session.unidadeMoradorNome : '';
+    function done(saved){
+      btn.disabled=false; btn.textContent='Salvar meu endereço';
+      if(saved || !session.uid){
+        t.textContent='Endereço salvo'+(session.uid?' na sua conta':'')+': '+street+(num?', '+num:'')+(hood?' — '+hood:'')+unitNote+noNumNote+' ✓';
+        addNotif('home','Endereço atualizado','Seus alertas agora valem para '+street+(num?', '+num:'')+(noNumNote?' (localização do celular)':'')+'.');
+      } else {
+        /* Nunca dizer "salvo" se a gravação na conta falhou. */
+        t.textContent='Não deu para salvar na sua conta agora — confira a internet e toque em “Salvar meu endereço” de novo.';
+      }
+      t.classList.add('show');
+      setTimeout(function(){t.classList.remove('show')},4500);
+      renderResidentUnitOptions();
+      if(typeof refreshResidentRoute==='function') refreshResidentRoute(true);
+    }
+    if(session.uid){
+      btn.disabled=true; btn.textContent='Salvando…';
+      persistCasa().then(done);
+    } else done(false);
   });
 
   /* ───────── Botões de navegação (atalhos e voltar) ───────── */
@@ -7558,36 +7789,48 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
       m.style.display=''; m.textContent=text; m.style.color=isError ? '#FF9D94' : '';
     });
   }
-  function requestGeo(){
-    if(!('geolocation' in navigator)){ showGeoMsg('Este aparelho não oferece localização pelo navegador.', true); return; }
-    showGeoMsg('Buscando sua localização…', false);
+  /* auto=true: a permissão JÁ foi concedida neste aparelho e o app
+     está só recolocando a casa no mapa ao entrar — sem pedido novo,
+     sem mensagens de espera e sem sobrescrever um endereço que a
+     pessoa já tinha digitado e salvo. */
+  function requestGeo(auto){
+    if(!('geolocation' in navigator)){ if(!auto) showGeoMsg('Este aparelho não oferece localização pelo navegador.', true); return; }
+    if(!auto) showGeoMsg('Buscando sua localização…', false);
+    var hadStreet=($('street') ? $('street').value.trim() : '');
     navigator.geolocation.getCurrentPosition(function(pos){
+      driver.geoPermission='granted'; /* mesma permissão do aparelho: a área do motorista já reconhece */
       state.geo={ lat:pos.coords.latitude, lng:pos.coords.longitude };
+      setHomeFromGpsUI(true);
       var txt='Latitude '+state.geo.lat.toFixed(5)+' • Longitude '+state.geo.lng.toFixed(5)+(pos.coords.accuracy ? ' • precisão de ±'+Math.round(pos.coords.accuracy)+' m' : '');
       var cb=$('coordsBox'); cb.textContent=txt; cb.classList.add('show');
       $('geoState').textContent='Ativada';
-      showGeoMsg('Localização ativada. Buscando o nome da sua rua…', false);
+      if(!auto) showGeoMsg('Localização ativada. Buscando o nome da sua rua…', false);
       refreshMapVisibility();
+      persistCasa(); /* o ponto da casa já fica salvo na conta */
       /* Preenche a rua (e o bairro) automaticamente a partir do ponto do GPS */
       reverseGeocodeStreet(state.geo.lat, state.geo.lng).then(function(info){
-        if(info && info.road){
+        if(info && info.road && !(auto && hadStreet)){
           fillAddressFromGeo(info.road, info.hood);
           if(cb) cb.textContent=txt+' • Rua identificada: '+info.road+(info.hood?' • '+info.hood:'');
           showGeoMsg('Localização ativada. Sua rua — '+info.road+' — foi preenchida no endereço acima e sua casa foi colocada no mapa real. O número pode ficar vazio.', false);
-          addNotif('pin','Localização ativada','Sua casa agora aparece no mapa real. Rua preenchida automaticamente: '+info.road+'.');
+          if(!auto) addNotif('pin','Localização ativada','Sua casa agora aparece no mapa real. Rua preenchida automaticamente: '+info.road+'.');
+        } else if(auto && hadStreet){
+          showGeoMsg('Localização ativada — sua casa já está no mapa, no endereço salvo na sua conta.', false);
         } else {
-          setHomeFromGpsUI(true);
           showGeoMsg('Localização ativada. Sua casa foi colocada no mapa real, mas não deu para identificar o nome da rua — digite a rua acima (as sugestões aparecem enquanto você digita). O número pode ficar vazio.', false);
-          addNotif('pin','Localização ativada','Sua casa agora aparece no mapa real das suas ruas.');
+          if(!auto) addNotif('pin','Localização ativada','Sua casa agora aparece no mapa real das suas ruas.');
         }
+        persistCasa(); /* rua/bairro preenchidos também ficam salvos */
       });
     }, function(err){
+      if(err && err.code===1) driver.geoPermission='denied';
+      if(auto) return; /* ativação automática falhou: a trava e o botão continuam, sem nag */
       var msg = err && err.code===1 ? 'Permissão negada. Libere a localização nas configurações do navegador e tente de novo.' : 'Não foi possível obter sua localização agora. Tente de novo ao ar livre ou com o GPS ligado.';
       showGeoMsg(msg, true);
     }, { enableHighAccuracy:true, timeout:12000, maximumAge:60000 });
   }
-  $('geoBtn').addEventListener('click', requestGeo);
-  $('geoBtn2').addEventListener('click', requestGeo);
+  $('geoBtn').addEventListener('click', function(){ requestGeo(false); });
+  $('geoBtn2').addEventListener('click', function(){ requestGeo(false); });
   $('addrBtn').addEventListener('click', function(){ switchScreen('casa'); });
 
   /* ───────── VLT Natal (CBTU): grade oficial, estações, estimativa e mapa ─────────
@@ -8336,7 +8579,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:50%;tran
     initMessaging(); updatePushUI(); renewPushToken();
     refreshMapVisibility();
     if(currentScreen==='vlt') mountVltMap();
-    if(currentScreen==='motorista') mountDriverMap();
+    if(currentScreen==='motorista'){ syncDriverGeoPermission(); mountDriverMap(); }
     if(currentScreen==='admmapa') mountAdminMap();
   }
   if(document.readyState==='complete') onDeferredScriptsReady();
