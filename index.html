@@ -355,10 +355,10 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:36px}
 .nb-map-pin-label{font-size:11px;font-weight:800;line-height:1.2;background:#092830;color:#08141A;padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(8,20,26,.22);white-space:nowrap}
 .nb-map-pin-badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0E6B74;border:3px solid #fff;box-shadow:0 8px 18px rgba(8,20,26,.30);color:#fff}
 .nb-map-pin-badge svg{width:23px;height:23px}
-.nb-map-pin--truck .nb-map-pin-badge{width:52px;height:52px;background:#0E6B74;color:#08141A;animation:truckPinPulse 1.8s ease-in-out infinite}
+.nb-map-pin--truck .nb-map-pin-badge{width:52px;height:52px;background:#D9930D;color:#1A1200;animation:truckPinPulse 1.8s ease-in-out infinite}
 .nb-map-pin--truck .nb-map-pin-badge svg{width:28px;height:28px}
-.nb-map-pin--truck .nb-map-pin-label{background:#0E6B74;color:#08141A}
-@keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(8,20,26,.30),0 0 0 0 rgba(14,107,116,.45)}50%{box-shadow:0 8px 18px rgba(8,20,26,.30),0 0 0 9px rgba(14,107,116,0)}}
+.nb-map-pin--truck .nb-map-pin-label{background:#D9930D;color:#1A1200}
+@keyframes truckPinPulse{0%,100%{box-shadow:0 8px 18px rgba(8,20,26,.30),0 0 0 0 rgba(217,147,13,.45)}50%{box-shadow:0 8px 18px rgba(8,20,26,.30),0 0 0 9px rgba(217,147,13,0)}}
 /* ——— Pino do caminhão sobre o mapa fixo: desliza sem remontar o mapa ——— */
 .truck-pin-overlay{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-100%);transition:left 3.2s linear,top 3.2s linear,opacity .3s ease;will-change:left,top}
 .truck-pin-overlay.stale{opacity:.72;filter:grayscale(.45)}
@@ -1165,8 +1165,8 @@ button.dir-row{cursor:pointer}
    por cima quando ele é o fundo. */
 .legend-dot{border:1px solid rgba(255,255,255,.38)}
 .nb-map-pin-label{background:#08141A;color:#FFFFFF;border:1px solid rgba(255,255,255,.28)}
-.nb-map-pin--truck .nb-map-pin-badge{background:#0E6B74;color:#FFFFFF}
-.nb-map-pin--truck .nb-map-pin-label{background:#0E6B74;color:#FFFFFF}
+.nb-map-pin--truck .nb-map-pin-badge{background:#D9930D;color:#1A1200}
+.nb-map-pin--truck .nb-map-pin-label{background:#D9930D;color:#1A1200}
 .vlt-pin-label{background:#08141A;color:#FFFFFF;border:1px solid rgba(255,255,255,.28)}
 .vlt-pin--norte .vlt-pin-badge{color:#08141A}
 .line-tag.norte{color:#08141A}
@@ -1213,9 +1213,12 @@ body:not(.on-vlt) .map-card.is-near{animation:radiusPulseMint 1.1s ease-in-out i
 @keyframes radiusPulseMint{0%,100%{box-shadow:0 0 0 0 rgba(145,208,189,0)}50%{box-shadow:0 0 0 5px rgba(145,208,189,.30)}}
 body:not(.on-vlt) .nb-map-pin-label{background:#030506;color:#FFFFFF}
 body:not(.on-vlt) .nb-map-pin-badge{background:#26544B;box-shadow:0 8px 18px rgba(3,5,6,.35)}
-body:not(.on-vlt) .nb-map-pin--truck .nb-map-pin-badge{background:#26544B;color:#FFFFFF;animation:truckPinPulseMint 1.8s ease-in-out infinite}
-body:not(.on-vlt) .nb-map-pin--truck .nb-map-pin-label{background:#26544B;color:#FFFFFF}
-@keyframes truckPinPulseMint{0%,100%{box-shadow:0 8px 18px rgba(3,5,6,.35),0 0 0 0 rgba(145,208,189,.45)}50%{box-shadow:0 8px 18px rgba(3,5,6,.35),0 0 0 9px rgba(145,208,189,0)}}
+/* Caminhão em âmbar, casa em verde: no mapa os dois pinos não se confundem. */
+body:not(.on-vlt) .nb-map-pin--truck .nb-map-pin-badge{background:#D9930D;color:#1A1200;animation:truckPinPulseAmber 1.8s ease-in-out infinite}
+body:not(.on-vlt) .nb-map-pin--truck .nb-map-pin-label{background:#D9930D;color:#1A1200}
+body:not(.on-vlt) .nb-map-pin--truck.nb-map-pin--selected .nb-map-pin-badge{background:#91D0BD;color:#030506}
+body:not(.on-vlt) .nb-map-pin--truck.nb-map-pin--selected .nb-map-pin-label{background:#91D0BD;color:#030506}
+@keyframes truckPinPulseAmber{0%,100%{box-shadow:0 8px 18px rgba(3,5,6,.35),0 0 0 0 rgba(217,147,13,.45)}50%{box-shadow:0 8px 18px rgba(3,5,6,.35),0 0 0 9px rgba(217,147,13,0)}}
 body:not(.on-vlt) .svc-choice .svc-meta .dot{background:#9AB6A7}
 body:not(.on-vlt) .svc-choice .svc-meta.live .dot{background:#91D0BD;box-shadow:0 0 0 4px #173A33}
 body:not(.on-vlt) .svc-choice .svc-meta .dot.train-dot{background:#68A2BD}
@@ -1889,11 +1892,11 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:0;right:
             <div class="truck-pins-layer" id="truckPinsReal" style="display:none" aria-hidden="true"></div>
             <button type="button" class="map-recenter" id="recenterReal" style="display:none">Recentrar mapa</button>
           </div>
-          <p class="real-note" id="realNote" style="display:none">Mapa real das suas ruas. O pino azul é a sua casa e o círculo é o seu raio de alerta. A garagem não é marcada no mapa — ela aparece só como aviso de status no card de rastreio (“Na garagem” / “saiu da garagem”). Quando o motorista está enviando o GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo dele.</p>
+          <p class="real-note" id="realNote" style="display:none">Mapa real das suas ruas. O pino verde é a sua casa, o círculo é o seu raio de alerta e o pino âmbar é o caminhão. A garagem não é marcada no mapa — ela aparece só como aviso de status no card de rastreio (“Na garagem” / “saiu da garagem”). Quando o motorista está enviando o GPS, o desenho do caminhão aparece andando neste mapa com a posição ao vivo dele.</p>
         </div>
       </div>
       <div class="map-legend">
-        <span><i class="legend-dot" style="background:#26544B"></i>Caminhões da sua unidade</span>
+        <span><i class="legend-dot" style="background:#D9930D"></i>Caminhões da sua unidade</span>
         <span><i class="legend-dot" style="background:#91D0BD"></i>Sua casa + raio</span>
       </div>
     </section>
@@ -1974,7 +1977,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:0;right:
       <div class="accordion-body">
         <div class="coords show" id="gpsBox" style="margin-top:14px">Status: parado — nenhum envio ativo.<br>Conexão: <span id="fbState">conectando…</span></div>
         <p class="desc">Na primeira vez, ao tocar em “Avisar saída”, este celular pede a permissão de localização. Depois que você permite, o aparelho lembra: nas próximas rotas não pede de novo — é só tocar em “Avisar saída da garagem” e a sua posição atualiza no mapa, já compartilhando ao vivo durante a rota. É assim que os moradores acompanham o caminhão no mapa. Se a localização for negada ou falhar, os moradores continuam vendo o caminhão na garagem. Para pausar sem encerrar a rota, use o botão areia “Pausar localização” no Controle da rota, acima — tocando nele de novo, o compartilhamento volta. Durante a rota, o app tenta manter a tela acesa para o GPS não pausar; se o celular bloquear mesmo assim, o envio pausa com a tela bloqueada e retoma sozinho assim que você desbloquear ou voltar ao app — a rota não se encerra por isso.</p>
-        <p class="desc">No mapa acima, o pino verde-água “Caminhão” é você. Se a localização já foi permitida neste aparelho, você já aparece nele antes de sair — nada é enviado aos moradores até você tocar em “Avisar saída da garagem”. Em rota, o caminhão acompanha a sua posição enquanto você dirige, e o mapa se atualiza sozinho, sem piscar.</p>
+        <p class="desc">No mapa acima, o pino âmbar “Caminhão” é você. Se a localização já foi permitida neste aparelho, você já aparece nele antes de sair — nada é enviado aos moradores até você tocar em “Avisar saída da garagem”. Em rota, o caminhão acompanha a sua posição enquanto você dirige, e o mapa se atualiza sozinho, sem piscar.</p>
         <p class="desc"><b>Durante a rota:</b> sua posição aparece ao vivo no mapa dos moradores, com o selo “AO VIVO”. Se o sinal cair por um momento, eles veem a última posição até o sinal voltar. Ao encerrar a rota, o caminhão volta a aparecer na garagem.</p>
       </div>
     </details>
@@ -7508,7 +7511,7 @@ body.mgmt-mode.on-mgmt .mgmt-mobilebar{display:flex;position:fixed;left:0;right:
   /* ───────── Mapa do motorista: ele se vê dirigindo ─────────
      Fica na área do motorista e mostra o caminhão (ele) na posição GPS
      atual deste celular. A base é montada uma vez; quem anda é só o
-     pino verde-água sobre o mapa, sem remontar e sem piscar. */
+     pino âmbar sobre o mapa, sem remontar e sem piscar. */
   var driverHandle=null;
   function mountDriverMap(force){
     var el=$('driverMap'); if(!el) return;
